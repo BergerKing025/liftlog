@@ -67,7 +67,6 @@ export function SettingsScreen({
   let [p, C] = useState(null);
   let [k, v] = useState(false);
   let [N, S] = useState("");
-  let [w, b] = useState(false);
   let [L, U] = useState("");
   let [F, z] = useState(false);
   let [H, W] = useState("");
@@ -177,13 +176,13 @@ export function SettingsScreen({
   let ue = async () => {
     try {
       await navigator.clipboard.writeText(V);
-      notify("Copied. Paste it into your sheet.");
+      notify("Workout history copied.");
     } catch {
       if (ae.current) {
         ae.current.select();
         try {
           document.execCommand("copy");
-          notify("Copied. Paste it into your sheet.");
+          notify("Workout history copied.");
         } catch {
           notify("Select the text and copy it manually.");
         }
@@ -194,7 +193,7 @@ export function SettingsScreen({
     let g = parseImport(N);
     if (!g.length) {
       notify(
-        "No rows found. Paste rows with a date, exercise, and reps and weight columns.",
+        "Nothing to import. Paste workout history with a date, exercise, and reps and weight for each set.",
       );
       return;
     }
@@ -210,7 +209,7 @@ export function SettingsScreen({
       }),
       !J.length)
     ) {
-      notify(`Nothing new. All ${g.length} rows are already in the app.`);
+      notify(`Nothing new. All ${g.length} entries are already in the app.`);
       return;
     }
     update((ne) => {
@@ -551,9 +550,7 @@ export function SettingsScreen({
               {g && (
                 <p className="muted small">
                   {g.name}
-                  {
-                    " is the main profile and can't be deleted here. To erase its data, use Reset the app in Your Data."
-                  }
+                  {" is the main profile and can't be deleted."}
                 </p>
               )}
               {p && (
@@ -1662,7 +1659,7 @@ export function SettingsScreen({
               </li>
               <li>
                 {
-                  "Everything is saved on this device. In Your data, Copy log backs up to your sheet and Import rows brings sheet data in. "
+                  "Everything is saved on this device. In Your Data, Copy Workout History copies every entry as text, and Import Workout History adds entries from that text. "
                 }
               </li>
               <li>
@@ -1694,8 +1691,8 @@ export function SettingsScreen({
                 GitHub Sync, in Settings, saves your data to a private GitHub
                 repository a few seconds after each change and merges in changes
                 from your other devices, so nothing is lost. A workout in
-                progress stays on your phone until you finish it. Start Over and
-                Restore turn auto-sync off so they never overwrite your GitHub
+                progress stays on your phone until you finish it. Restoring a
+                backup turns auto-sync off so it never overwrites your GitHub
                 copy.
               </li>
               <li>
@@ -1714,20 +1711,21 @@ export function SettingsScreen({
         <section className="card">
           <h2 className="disp">Back Up or Move Your Data</h2>
           <p className="muted small">
-            This exports every entry in the same columns as your Google Sheet
-            (Run: speed in the reps column, miles in the weight column, and the
-            run time in minutes in an extra last column).
+            Every entry as text, one row per exercise: the date, the exercise,
+            then reps and weight for each set. Runs list speed as reps, miles as
+            weight, and the run time in minutes in a last column. Paste it
+            anywhere to keep a copy, or import it on another device.
           </p>
           <textarea
             ref={ae}
             className="inp ta"
             readOnly={true}
             value={V}
-            aria-label="Exported log"
+            aria-label="Workout history"
           />
           <button className="btn" onClick={ue}>
             <Download size={16} aria-hidden="true" />
-            {" Copy log"}
+            {" Copy Workout History"}
           </button>
           <p
             className="small strong"
@@ -1735,18 +1733,18 @@ export function SettingsScreen({
               marginTop: 14,
             }}
           >
-            Import Rows from Your Sheet
+            Import Workout History
           </p>
           <textarea
             className="inp ta"
             value={N}
             onChange={(g) => S(g.target.value)}
-            placeholder="Paste rows copied from your Google Sheet"
-            aria-label="Rows to import"
+            placeholder="Paste workout history here"
+            aria-label="Workout history to import"
           />
           <button className="btn ghost" onClick={se}>
             <Upload size={16} aria-hidden="true" />
-            {" Import rows"}
+            {" Import Workout History"}
           </button>
         </section>
       )}
@@ -1864,39 +1862,6 @@ export function SettingsScreen({
             >
               <Upload size={16} aria-hidden="true" />
               {" Restore from backup"}
-            </button>
-          )}
-        </section>
-      )}
-      {Q === "data" && (
-        <section className="card">
-          <h2 className="disp">Start Over</h2>
-          <p className="muted small">
-            {t.uid === DEFAULT_USER_ID
-              ? "Resets everything to the demo data: the workout log through Dec 8, 2026 and its routines."
-              : `Erases ${(a.users.find((g) => g.id === a.current) || a.users[0]).name}'s workouts, weigh-ins, notes and settings and goes back to the Push, Pull and Legs routines. Other users are not affected.`}
-          </p>
-          {w ? (
-            <div className="row">
-              <button
-                className="btn danger-solid"
-                onClick={() => {
-                  update(() =>
-                    t.uid === DEFAULT_USER_ID ? seedState() : blankState(),
-                  );
-                  b(false);
-                  notify("Reset." + Ne());
-                }}
-              >
-                Yes, erase my changes
-              </button>
-              <button className="btn ghost" onClick={() => b(false)}>
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <button className="btn ghost danger" onClick={() => b(true)}>
-              Reset the app
             </button>
           )}
         </section>
