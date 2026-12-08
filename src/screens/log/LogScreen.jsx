@@ -1,0 +1,78 @@
+import React from "react";
+import { today } from "../../lib/format.js";
+import { weeklyWorkoutCounts } from "../../logic/schedule.js";
+import { chartColors } from "../../styles/theme.js";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "../../ui/charts.jsx";
+import { WorkoutCalendar } from "./WorkoutCalendar.jsx";
+
+export function LogScreen({ S, update, dark }) {
+  let a = chartColors(dark);
+  let l = weeklyWorkoutCounts(S, today(), 8);
+  return (
+    <div className="stack">
+      <h1 className="sr-only">Log</h1>
+      <WorkoutCalendar S={S} update={update} />
+      <section className="card">
+        <h2 className="disp">Workouts per Week</h2>
+        <div
+          style={{
+            width: "100%",
+            height: 150,
+          }}
+        >
+          <ResponsiveContainer>
+            <BarChart
+              data={l}
+              margin={{
+                top: 8,
+                right: 8,
+                bottom: 0,
+                left: -24,
+              }}
+            >
+              <CartesianGrid stroke={a.grid} vertical={false} />
+              <XAxis
+                dataKey="week"
+                tick={{
+                  fontSize: 11,
+                  fill: a.tick,
+                }}
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis
+                allowDecimals={false}
+                domain={[0, 5]}
+                tick={{
+                  fontSize: 11,
+                  fill: a.tick,
+                }}
+                tickLine={false}
+                axisLine={false}
+              />
+              <Tooltip
+                cursor={{
+                  fill: a.cursor,
+                }}
+              />
+              <Bar
+                dataKey="sessions"
+                name="Workouts"
+                fill={a.bar}
+                radius={[3, 3, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
+    </div>
+  );
+}

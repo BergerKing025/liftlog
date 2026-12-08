@@ -1,0 +1,889 @@
+import React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
+import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
+import { nowISO, today } from "./lib/format.js";
+import { achievementToast, checkAchievements } from "./logic/achievements.js";
+import { ensureDraft } from "./logic/draft.js";
+import { blankState, loadState } from "./logic/state.js";
+import {
+  DEFAULT_USER_ID,
+  USERS_KEY,
+  defaultUsers,
+  liveUsers,
+  mergeUsers,
+  stateKeyFor,
+  syncPathFor,
+  usersPathFor,
+} from "./logic/users.js";
+import { LogScreen } from "./screens/log/LogScreen.jsx";
+import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
+import { ProgressScreen } from "./screens/progress/ProgressScreen.jsx";
+import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
+import { TodayScreen } from "./screens/today/TodayScreen.jsx";
+import { CSS } from "./styles/css.js";
+import { paletteVars } from "./styles/theme.js";
+import {
+  GitHubError,
+  githubDelete,
+  githubRead,
+  githubWriteState,
+  githubWriteUsers,
+} from "./sync/github.js";
+import {
+  DEFAULT_SYNC,
+  LOCAL_ONLY_SETTINGS,
+  SYNC_KEY,
+  combinedHash,
+  mergeStates,
+  stateHash,
+  usersHash,
+} from "./sync/sync.js";
+import {
+  ClipboardList,
+  Dumbbell,
+  Medal,
+  Settings,
+  TrendingUp,
+} from "./ui/icons.jsx";
+
+const NAV_ITEMS = [
+  ["today", "Today", Dumbbell],
+  ["progress", "Progress", TrendingUp],
+  ["medals", "Medals", Medal],
+  ["log", "Log", ClipboardList],
+  ["settings", "Settings", Settings],
+];
+
+export function App() {
+  let [t, s] = useState(null);
+  let [n, a] = useState("today");
+  let [l, o] = useState(0);
+  let [u, i] = useState("");
+  let r = useRef(null);
+  let [f, h] = useState(null);
+  let c = useRef(null);
+  let [p, C] = useState(false);
+  let k = useCallback(async (M) => {
+    c.current = M;
+    h(M);
+    try {
+      await window.storage.set(USERS_KEY, JSON.stringify(M));
+    } catch (P) {
+      console.error("Could not save users", P);
+    }
+  }, []);
+  useEffect(() => {
+    (async () => {
+      let M = null;
+      try {
+        let m = await window.storage.get(USERS_KEY);
+        if (m && m.value) {
+          M = JSON.parse(m.value);
+        }
+      } catch {
+        M = null;
+      }
+      let P = !M || !Array.isArray(M.users) || !M.users.length;
+      if (P) {
+        M = {
+          v: 1,
+          current: DEFAULT_USER_ID,
+          users: defaultUsers(),
+        };
+      }
+      try {
+        let m = new URLSearchParams(window.location.search).get("user");
+        if (m) {
+          let A = liveUsers(M.users).find(
+            (B) => B.id === m || B.name.toLowerCase() === m.toLowerCase(),
+          );
+          if (A) {
+            M = {
+              ...M,
+              current: A.id,
+            };
+          }
+        }
+      } catch {}
+      if (!liveUsers(M.users).some((m) => m.id === M.current)) {
+        M = {
+          ...M,
+          current: (liveUsers(M.users)[0] || M.users[0]).id,
+        };
+      }
+      let { state } = await loadState(M.current);
+      if (P) {
+        let m = state.settings && state.settings.appIcon;
+        M = {
+          ...M,
+          users: M.users.map((A) =>
+            A.id === DEFAULT_USER_ID && APP_ICONS.some((B) => B.id === m)
+              ? {
+                  ...A,
+                  icon: m,
+                }
+              : A,
+          ),
+        };
+      }
+      c.current = M;
+      h(M);
+      try {
+        await window.storage.set(USERS_KEY, JSON.stringify(M));
+      } catch {}
+      s(state);
+    })();
+  }, []);
+  useEffect(() => {
+    if (!t || !t.uid) {
+      return;
+    }
+    let M = setTimeout(async () => {
+      try {
+        await window.storage.set(stateKeyFor(t.uid), JSON.stringify(t));
+      } catch (P) {
+        console.error("Save failed", P);
+      }
+    }, 400);
+    return () => clearTimeout(M);
+  }, [t]);
+  let v = useCallback(
+    (M) =>
+      s((P) => {
+        let y = M(P);
+        return !y || y === P
+          ? P
+          : (y.uid !== P.uid &&
+              (y = {
+                ...y,
+                uid: P.uid,
+              }),
+            stateHash(y) === stateHash(P)
+              ? y
+              : {
+                  ...y,
+                  updatedAt: nowISO(),
+                });
+      }),
+    [],
+  );
+  let N = useCallback((M) => {
+    i(M);
+    clearTimeout(r.current);
+    r.current = setTimeout(() => i(""), 2600);
+  }, []);
+  useEffect(() => {
+    if (!t || !t.uid || !t.achSeen) {
+      return;
+    }
+    let M = checkAchievements(t, today());
+    if (M.state !== t) {
+      v((P) => ({
+        ...P,
+        achSeen: M.state.achSeen,
+      }));
+      if (M.newly.length) {
+        N(achievementToast(M.newly));
+      }
+    }
+  }, [
+    t && t.log,
+    t && t.weights,
+    t && t.workouts,
+    t && t.settings && t.settings.profile,
+    t && t.achSeen,
+  ]);
+  let [S, w] = useState(DEFAULT_SYNC);
+  let [b, L] = useState(false);
+  let [U, F] = useState({
+    state: "off",
+    at: "",
+    msg: "",
+  });
+  let z = useRef({
+    cfg: DEFAULT_SYNC,
+    S: null,
+    busy: false,
+    again: false,
+    lastHash: "",
+    toasted: false,
+    boot: false,
+    retry: null,
+  });
+  let H = useRef(null);
+  let W = useRef(null);
+  let $ = useRef(null);
+  H.current = N;
+  z.current.cfg = S;
+  z.current.S = t;
+  useEffect(() => {
+    (async () => {
+      try {
+        let M = await window.storage.get(SYNC_KEY);
+        if (M && M.value) {
+          let P = {
+            ...DEFAULT_SYNC,
+            ...JSON.parse(M.value),
+          };
+          z.current.cfg = P;
+          z.current.lastHash = P.lastHash || "";
+          w(P);
+        }
+      } catch {}
+      L(true);
+    })();
+  }, []);
+  let d = useCallback(async (M) => {
+    let P = {
+      ...z.current.cfg,
+      ...M,
+    };
+    z.current.cfg = P;
+    w(P);
+    try {
+      await window.storage.set(SYNC_KEY, JSON.stringify(P));
+    } catch (y) {
+      console.error("Could not save sync settings", y);
+    }
+    return P;
+  }, []);
+  let D = useCallback(async (M) => {
+    let P = z.current;
+    let y = P.cfg;
+    if (!y.repo || !y.token) {
+      return {
+        ok: false,
+        msg: "Sync isn't set up yet.",
+      };
+    }
+    if (!P.S) {
+      return {
+        ok: false,
+        msg: "The app is still loading.",
+      };
+    }
+    if (typeof navigator < "u" && navigator.onLine === false) {
+      F((B) => ({
+        ...B,
+        state: "offline",
+      }));
+      return {
+        ok: false,
+        msg: "You're offline. It will sync when you're back.",
+      };
+    }
+    if (P.busy) {
+      P.again = true;
+      return {
+        ok: false,
+        msg: "A sync is already running.",
+      };
+    }
+    P.busy = true;
+    clearTimeout(P.retry);
+    F((B) => ({
+      ...B,
+      state: "syncing",
+      msg: "",
+    }));
+    let m = {
+      ok: true,
+    };
+    let A = P.S.uid;
+    if (!A) {
+      P.busy = false;
+      return {
+        ok: false,
+        msg: "The app is still loading.",
+      };
+    }
+    try {
+      let B = {
+        ...y,
+        path: usersPathFor(y),
+      };
+      let V = null;
+      for (let g = 0; ; g++) {
+        let O = await githubRead(B, "users");
+        if (
+          ((V = mergeUsers(
+            c.current ? c.current.users : defaultUsers(),
+            O ? O.users : [],
+          )),
+          !O || usersHash(V) !== usersHash(O.users))
+        ) {
+          try {
+            await githubWriteUsers(B, V, O && O.sha);
+          } catch (J) {
+            if ((J.status === 409 || J.status === 422) && g < 2) {
+              continue;
+            }
+            throw J;
+          }
+        }
+        break;
+      }
+      if (c.current && usersHash(V) !== usersHash(c.current.users)) {
+        k({
+          ...c.current,
+          users: V,
+        });
+      }
+      let le = new Set();
+      for (let g of V.filter((O) => O.deleted && O.id !== DEFAULT_USER_ID)) {
+        if (g.id !== A) {
+          try {
+            await window.storage.delete(stateKeyFor(g.id));
+          } catch {}
+        }
+        if (!g.rm) {
+          try {
+            let O = {
+              ...y,
+              path: syncPathFor(y, g.id),
+            };
+            let J = await githubRead(O);
+            if (J) {
+              await githubDelete(O, J.sha);
+            }
+            le.add(g.id);
+          } catch {}
+        }
+      }
+      if (
+        (le.size &&
+          c.current &&
+          k({
+            ...c.current,
+            users: c.current.users.map((g) =>
+              le.has(g.id)
+                ? {
+                    ...g,
+                    rm: true,
+                  }
+                : g,
+            ),
+          }),
+        V.some((g) => g.id === A && g.deleted))
+      ) {
+        P.leave = true;
+        F((g) => ({
+          ...g,
+          state: "ok",
+          msg: "",
+        }));
+        return m;
+      }
+      let Ne = {
+        ...y,
+        path: syncPathFor(y, A),
+      };
+      let ue = null;
+      for (let g = 0; ; g++) {
+        let O = await githubRead(Ne);
+        let J = {
+          ...P.S,
+          draft: null,
+        };
+        if (
+          ((ue = O ? mergeStates(J, O.state) : J),
+          !O || stateHash(ue) !== stateHash(O.state))
+        ) {
+          try {
+            await githubWriteState(Ne, ue, O && O.sha);
+          } catch (ne) {
+            if ((ne.status === 409 || ne.status === 422) && g < 2) {
+              continue;
+            }
+            throw ne;
+          }
+        }
+        break;
+      }
+      s((g) => {
+        if (g.uid !== A) {
+          return g;
+        }
+        let O = {
+          ...mergeStates(
+            {
+              ...g,
+              draft: null,
+            },
+            ue,
+          ),
+          uid: A,
+        };
+        return stateHash(O) === stateHash(g)
+          ? g
+          : ensureDraft({
+              ...O,
+              draft: g.draft,
+            });
+      });
+      P.lastHash = combinedHash(ue, V);
+      P.toasted = false;
+      let se = nowISO();
+      F({
+        state: "ok",
+        at: se,
+        msg: "",
+      });
+      d({
+        lastAt: se,
+        lastHash: P.lastHash,
+      });
+    } catch (B) {
+      m = {
+        ok: false,
+        msg:
+          B instanceof GitHubError
+            ? B.message
+            : "Couldn't reach GitHub. Check your connection.",
+      };
+      F((V) => ({
+        ...V,
+        state: "error",
+        msg: m.msg,
+      }));
+      if (!P.toasted && !M) {
+        P.toasted = true;
+        H.current("GitHub sync failed. Your data is safe on this device.");
+      }
+      if (![401, 403, 404].includes(B.status)) {
+        P.retry = setTimeout(() => W.current && W.current(false), 60000);
+      }
+    } finally {
+      P.busy = false;
+      if (P.leave) {
+        P.leave = false;
+        setTimeout(() => $.current && $.current(), 0);
+      }
+      if (P.again) {
+        P.again = false;
+        setTimeout(() => W.current && W.current(false), 800);
+      }
+    }
+    return m;
+  }, []);
+  W.current = D;
+  let x = useCallback(
+    async (M, P = {}) => {
+      let y = z.current;
+      let m = c.current;
+      if (!m || M === m.current || y.switching) {
+        return;
+      }
+      let A = m.users.find((B) => B.id === M && !B.deleted);
+      if (A) {
+        y.switching = true;
+        C(true);
+        try {
+          let B = y.S;
+          let V = y.cfg;
+          if (!P.discard && B && B.uid) {
+            try {
+              await window.storage.set(stateKeyFor(B.uid), JSON.stringify(B));
+            } catch (ue) {
+              console.error("Save failed", ue);
+            }
+          }
+          if (
+            !P.discard &&
+            B &&
+            V.repo &&
+            V.token &&
+            V.auto &&
+            navigator.onLine !== false &&
+            combinedHash(B, m.users) !== y.lastHash
+          ) {
+            await Promise.race([
+              W.current(true),
+              new Promise((ue) => setTimeout(ue, 7000)),
+            ]);
+          }
+          for (let ue = 0; y.busy && ue < 80; ue++) {
+            await new Promise((se) => setTimeout(se, 100));
+          }
+          let { state, had } = await loadState(M);
+          await k({
+            ...c.current,
+            current: M,
+          });
+          y.lastHash = "";
+          y.S = state;
+          s(state);
+          N(
+            `Switched to ${A.name}.` +
+              (!had && V.repo && V.token
+                ? " Loading their data from GitHub."
+                : ""),
+          );
+          setTimeout(() => {
+            if (W.current) {
+              W.current(false);
+            }
+          }, 400);
+        } finally {
+          y.switching = false;
+          C(false);
+        }
+      }
+    },
+    [N, k],
+  );
+  let T = useCallback(
+    async (M, P) => {
+      let y = c.current;
+      let m = (M || "").trim();
+      if (!m) {
+        return {
+          ok: false,
+          msg: "Give the user a name.",
+        };
+      }
+      if (
+        liveUsers(y.users).some(
+          (se) => se.name.toLowerCase() === m.toLowerCase(),
+        )
+      ) {
+        return {
+          ok: false,
+          msg: "There's already a user with that name.",
+        };
+      }
+      let A =
+        "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      let B = nowISO();
+      let V = z.current.S;
+      let le = {};
+      LOCAL_ONLY_SETTINGS.forEach((se) => {
+        if (se !== "appIcon" && V && V.settings[se] !== void 0) {
+          le[se] = V.settings[se];
+        }
+      });
+      let Ne = blankState();
+      let ue = {
+        ...Ne,
+        uid: A,
+        settings: {
+          ...Ne.settings,
+          ...le,
+        },
+        updatedAt: B,
+      };
+      try {
+        await window.storage.set(stateKeyFor(A), JSON.stringify(ue));
+      } catch {
+        return {
+          ok: false,
+          msg: "Couldn't save the new user on this device.",
+        };
+      }
+      await k({
+        ...y,
+        users: [
+          ...y.users,
+          {
+            id: A,
+            name: m,
+            icon: P || "tape",
+            mt: B,
+            at: B,
+          },
+        ],
+      });
+      return {
+        ok: true,
+        id: A,
+      };
+    },
+    [k],
+  );
+  let E = useCallback(
+    async (M, P) => {
+      let y = c.current;
+      let m = liveUsers(y.users).find((B) => B.id === M);
+      if (!m) {
+        return {
+          ok: false,
+          msg: "That user doesn't exist.",
+        };
+      }
+      let A = {
+        ...m,
+        ...P,
+      };
+      if (P.name !== void 0) {
+        if (((A.name = P.name.trim()), !A.name)) {
+          return {
+            ok: false,
+            msg: "Give the user a name.",
+          };
+        }
+        if (
+          liveUsers(y.users).some(
+            (B) => B.id !== M && B.name.toLowerCase() === A.name.toLowerCase(),
+          )
+        ) {
+          return {
+            ok: false,
+            msg: "There's already a user with that name.",
+          };
+        }
+      }
+      A.mt = nowISO();
+      await k({
+        ...y,
+        users: y.users.map((B) => (B.id === M ? A : B)),
+      });
+      return {
+        ok: true,
+      };
+    },
+    [k],
+  );
+  let I = useCallback(
+    async (M) => {
+      let P = c.current;
+      let y = P && P.users.find((A) => A.id === M && !A.deleted);
+      if (!y) {
+        return {
+          ok: false,
+          msg: "That profile doesn't exist.",
+        };
+      }
+      if (M === DEFAULT_USER_ID) {
+        return {
+          ok: false,
+          msg: "The main profile can't be deleted. Use Reset the app in Your Data to erase its data.",
+        };
+      }
+      let m = P.users.filter((A) => !A.deleted && A.id !== M);
+      if (!m.length) {
+        return {
+          ok: false,
+          msg: "There has to be at least one profile.",
+        };
+      }
+      if (z.current.S && z.current.S.uid === M) {
+        await x((m.find((A) => A.id === DEFAULT_USER_ID) || m[0]).id, {
+          discard: true,
+        });
+      }
+      await k({
+        ...c.current,
+        users: c.current.users.map((A) =>
+          A.id === M
+            ? {
+                ...A,
+                deleted: true,
+                mt: nowISO(),
+              }
+            : A,
+        ),
+      });
+      try {
+        await window.storage.delete(stateKeyFor(M));
+      } catch {}
+      setTimeout(() => {
+        if (W.current) {
+          W.current(false);
+        }
+      }, 300);
+      return {
+        ok: true,
+        name: y.name,
+      };
+    },
+    [x, k],
+  );
+  let Z = useCallback(async () => {
+    let M = c.current;
+    let P = z.current.S && z.current.S.uid;
+    if (!M || !P || !M.users.some((A) => A.id === P && A.deleted)) {
+      return;
+    }
+    let y = liveUsers(M.users);
+    let m = y.find((A) => A.id === DEFAULT_USER_ID) || y[0];
+    if (m) {
+      await x(m.id, {
+        discard: true,
+      });
+      N(`That profile was deleted on another device. Switched to ${m.name}.`);
+    }
+  }, [x, N]);
+  $.current = Z;
+  let ae = t && f ? combinedHash(t, f.users) : "";
+  useEffect(() => {
+    if (
+      !t ||
+      !b ||
+      !S.repo ||
+      !S.token ||
+      !S.auto ||
+      ae === z.current.lastHash
+    ) {
+      return;
+    }
+    let M = setTimeout(() => D(false), 4000);
+    return () => clearTimeout(M);
+  }, [ae, b, S.repo, S.token, S.auto]);
+  useEffect(() => {
+    if (!(!t || !b || z.current.boot)) {
+      z.current.boot = true;
+      if (S.repo && S.token && S.auto) {
+        D(false);
+      }
+    }
+  }, [!!t, b]);
+  useEffect(() => {
+    let M = () => {
+      let P = z.current.cfg;
+      let y = z.current.S;
+      if (!(!P.repo || !P.token || !P.auto || !y)) {
+        if (document.visibilityState === "hidden") {
+          if (
+            !c.current ||
+            combinedHash(y, c.current.users) !== z.current.lastHash
+          ) {
+            W.current(false);
+          }
+        } else {
+          W.current(false);
+        }
+      }
+    };
+    document.addEventListener("visibilitychange", M);
+    window.addEventListener("online", M);
+    return () => {
+      document.removeEventListener("visibilitychange", M);
+      window.removeEventListener("online", M);
+    };
+  }, []);
+  let [Q, de] = useState(
+    () =>
+      !!(
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      ),
+  );
+  useEffect(() => {
+    if (!window.matchMedia) {
+      return;
+    }
+    let M = window.matchMedia("(prefers-color-scheme: dark)");
+    let P = (y) => de(y.matches);
+    if (M.addEventListener) {
+      M.addEventListener("change", P);
+    } else if (M.addListener) {
+      M.addListener(P);
+    }
+    return () => {
+      if (M.removeEventListener) {
+        M.removeEventListener("change", P);
+      } else if (M.removeListener) {
+        M.removeListener(P);
+      }
+    };
+  }, []);
+  let be = f ? f.users.find((M) => M.id === f.current) : null;
+  let j = be ? be.icon || "tape" : null;
+  useEffect(() => {
+    if (j) {
+      try {
+        if (!new URLSearchParams(window.location.search).get("icon")) {
+          applyAppIcon(j);
+        }
+      } catch {}
+    }
+  }, [j]);
+  let X = (t && t.settings.theme) || "light";
+  let ee = X === "dark" || (X === "system" && Q);
+  let te = (t && t.settings.palette) || "forest";
+  let me = paletteVars(te, ee);
+  useEffect(() => {
+    let M = me["--paper"] || (ee ? "#0F1512" : "#EDF0ED");
+    document.documentElement.style.background = M;
+    document.body.style.background = M;
+    let P = document.querySelector('meta[name="theme-color"]');
+    if (P) {
+      P.setAttribute("content", M);
+    }
+  }, [ee, te]);
+  return t ? (
+    <div className={"ll" + (ee ? " dark" : "")} style={me}>
+      <style>{CSS}</style>
+      <main className="page">
+        <ErrorBoundary key={n + (n === "settings" ? l : "")}>
+          {n === "today" && (
+            <TodayScreen
+              S={t}
+              update={v}
+              notify={N}
+              userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
+            />
+          )}
+          {n === "progress" && (
+            <ProgressScreen S={t} dark={ee} update={v} notify={N} />
+          )}
+          {n === "medals" && <MedalsScreen S={t} update={v} />}
+          {n === "log" && <LogScreen S={t} update={v} dark={ee} />}
+          {n === "settings" && (
+            <SettingsScreen
+              key={l}
+              S={t}
+              update={v}
+              notify={N}
+              U={{
+                users: liveUsers(f.users),
+                current: f.current,
+                switchTo: x,
+                add: T,
+                edit: E,
+                remove: I,
+                busy: p,
+              }}
+              sync={S}
+              saveSync={d}
+              syncState={U}
+              runSync={D}
+            />
+          )}
+        </ErrorBoundary>
+      </main>
+      {u && (
+        <div className="toast" role="status">
+          {u}
+        </div>
+      )}
+      <nav className="nav" aria-label="Sections">
+        {NAV_ITEMS.map(([M, P, Icon]) => (
+          <button
+            key={M}
+            className={"navb" + (n === M ? " on" : "")}
+            aria-current={n === M ? "page" : void 0}
+            onClick={() => {
+              if (M === "settings" && n === "settings") {
+                o((m) => m + 1);
+              }
+              a(M);
+              if (window.scrollTo) {
+                window.scrollTo(0, 0);
+              }
+            }}
+          >
+            <Icon size={20} aria-hidden="true" />
+            <span>{P}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  ) : (
+    <div className="ll">
+      <style>{CSS}</style>
+      <p className="loading">Loading your log...</p>
+    </div>
+  );
+}

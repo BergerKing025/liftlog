@@ -1,0 +1,190 @@
+import {
+  DEFAULT_ROTATION,
+  DEFAULT_WEEKLY_SET_GOALS,
+  LEGACY_STATE_KEY,
+} from "../constants.js";
+import { DEFAULT_PLAN, PLAN_VERSION } from "../data/exercises.js";
+import { applyIdFixes, migrateFromV1, seedState } from "../data/seed.js";
+import { today } from "../lib/format.js";
+import { computeAchievements } from "./achievements.js";
+import { buildDraftItem, draftHasProgress, ensureDraft } from "./draft.js";
+import { DEFAULT_USER_ID, stateKeyFor } from "./users.js";
+
+export const newId = (t = 0) =>
+  "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + t;
+
+export function blankState() {
+  let s = {
+    ...seedState(),
+    log: [],
+    weights: [],
+    workouts: [],
+    baselines: {},
+    frozen: {},
+    notes: {},
+    deleted: [],
+    custom: {},
+    overrides: {},
+    routineOv: {},
+    runGoals: {},
+    vacations: [],
+    startedAt: {},
+    idFix: 1,
+    lastDeload: today(),
+    draft: null,
+  };
+  delete s.lastDay;
+  return ensureDraft(s);
+}
+
+function normalizeState(t, s) {
+  if (
+    ((t = {
+      custom: {},
+      overrides: {},
+      routineOv: {},
+      runGoals: {},
+      vacations: [],
+      startedAt: {},
+      frozen: {},
+      baselines: {},
+      workouts: [],
+      rotation: [...DEFAULT_ROTATION],
+      weights: [],
+      notes: {},
+      deleted: [],
+      ...t,
+    }),
+    (t.settings = {
+      weekStart: 0,
+      maxDumbbell: 50,
+      rest: 90,
+      restOn: false,
+      appIcon: "tape",
+      theme: "system",
+      medalSort: "closest",
+      weeklyGoal: 3,
+      weightLook: "plain",
+      tapeColor: "#F4C20D",
+      palette: "forest",
+      confetti: true,
+      ...t.settings,
+      goals: {
+        ...DEFAULT_WEEKLY_SET_GOALS,
+        ...((t.settings || {}).goals || {}),
+      },
+      profile: {
+        sex: "male",
+        age: 29,
+        weight: 153,
+        ...((t.settings || {}).profile || {}),
+      },
+    }),
+    (t = applyIdFixes(t)),
+    (t.planV || 1) < PLAN_VERSION &&
+      ((t = {
+        ...t,
+        plan: JSON.parse(JSON.stringify(DEFAULT_PLAN)),
+        planV: PLAN_VERSION,
+        rotation: [...DEFAULT_ROTATION],
+      }),
+      (t = ensureDraft(t))),
+    (!t.draft ||
+      ((t.draft.date !== today() || t.draft.v !== 2) &&
+        !draftHasProgress(t.draft))) &&
+      (t = ensureDraft(t)),
+    t.settings.goalsV !== 2)
+  ) {
+    let n = {
+      ...t.settings.goals,
+    };
+    if (n.Back && n.Back[0] === 9 && n.Back[1] === 15) {
+      n.Back = [9, 18];
+    }
+    t.settings = {
+      ...t.settings,
+      goals: n,
+      goalsV: 2,
+    };
+  }
+  if (
+    (t.settings.restV !== 2 &&
+      (t.settings = {
+        ...t.settings,
+        restV: 2,
+        restOn: false,
+      }),
+    t.settings.lookV !== 2 &&
+      (t.settings = {
+        ...t.settings,
+        lookV: 2,
+        weightLook:
+          (t.settings.weightLook || "tape") === "tape"
+            ? "plain"
+            : t.settings.weightLook,
+      }),
+    t.draft && t.draft.items)
+  ) {
+    let n = t.draft;
+    t = {
+      ...t,
+      draft: {
+        ...n,
+        items: n.items.map((a) => ({
+          ...buildDraftItem(t, a.name, n.deload, n.date || today(), n.day),
+          sets: a.sets,
+        })),
+      },
+    };
+  }
+  if (!t.achSeen) {
+    let n = today();
+    let a = {};
+    try {
+      computeAchievements(t, n)
+        .filter((l) => l.unlocked)
+        .forEach((l) => {
+          a[l.id] = l.date || n;
+        });
+    } catch {}
+    t = {
+      ...t,
+      achSeen: a,
+    };
+  }
+  return {
+    ...t,
+    uid: s,
+  };
+}
+
+export async function loadState(t) {
+  let s = null;
+  let n = false;
+  try {
+    let a = await window.storage.get(stateKeyFor(t));
+    if (a && a.value) {
+      s = JSON.parse(a.value);
+      n = true;
+    }
+  } catch {
+    s = null;
+  }
+  if (!s) {
+    if (t === DEFAULT_USER_ID) {
+      s = seedState();
+      try {
+        let a = await window.storage.get(LEGACY_STATE_KEY);
+        if (a && a.value) {
+          s = migrateFromV1(s, JSON.parse(a.value));
+        }
+      } catch {}
+    } else {
+      s = blankState();
+    }
+  }
+  return {
+    state: normalizeState(s, t),
+    had: n,
+  };
+}

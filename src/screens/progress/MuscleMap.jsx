@@ -1,0 +1,225 @@
+import React, { useMemo, useState } from "react";
+import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
+import { BODY_PATHS } from "../../data/bodyPaths.js";
+import { fmtNum } from "../../lib/format.js";
+import {
+  FATIGUE_LABELS,
+  fatigueLevel,
+  muscleAdvice,
+} from "../../logic/fatigue.js";
+
+function BodyFigure({ view, info, sel, onSel }) {
+  let l = {
+    transform: "translate(240 0) scale(-1 1)",
+  };
+  let o = (h, c, p) => (
+    <g key={p}>
+      <path d={h} {...c} />
+      <path d={h} {...c} {...l} />
+    </g>
+  );
+  let u = {
+    fill: "var(--mm-body)",
+  };
+  let i = [BODY_PATHS.body.neckL, BODY_PATHS.body.torsoL, ...BODY_PATHS.body.L];
+  let r = {
+    stroke: "var(--card)",
+    strokeWidth: 2.4,
+    strokeLinejoin: "round",
+  };
+  let f = Object.entries(BODY_PATHS.muscles[view]).sort(
+    ([h], [c]) => (h === sel) - (c === sel),
+  );
+  return (
+    <svg
+      viewBox="0 0 240 520"
+      className="mm-fig"
+      role="group"
+      aria-label={view === "front" ? "Front of the body" : "Back of the body"}
+    >
+      <path d={BODY_PATHS.body.head} {...u} />
+      {o(BODY_PATHS.body.ear, u, "ear")}
+      {i.map((h, c) => o(h, u, "b" + c))}
+      {BODY_PATHS.statics[view].map((h, c) =>
+        o(
+          h,
+          {
+            fill: "var(--mm-static)",
+            ...r,
+            strokeWidth: 2.2,
+          },
+          "t" + c,
+        ),
+      )}
+      {f.map(([h, c]) => {
+        let p = sel === h;
+        let C = {
+          fill:
+            info[h].level > 0
+              ? `var(--mm-l${info[h].level})`
+              : "var(--mm-fresh)",
+          ...r,
+          ...(p
+            ? {
+                stroke: "var(--ink)",
+                strokeWidth: 2.6,
+              }
+            : {}),
+        };
+        let k = () => onSel(p ? null : h);
+        return (
+          <g
+            key={h}
+            className="mm-m"
+            role="button"
+            tabIndex={0}
+            aria-pressed={p}
+            aria-label={`${h}: ${info[h].label}, ${fmtNum(info[h].sets)} sets`}
+            onClick={k}
+            onKeyDown={(v) => {
+              if (v.key === "Enter" || v.key === " ") {
+                v.preventDefault();
+                k();
+              }
+            }}
+          >
+            {c.parts.map((v, N) => o(v, C, "c" + N))}
+            {c.ln.map((v, N) =>
+              o(
+                v,
+                {
+                  fill: "none",
+                  stroke: "var(--card)",
+                  strokeOpacity: 0.55,
+                  strokeWidth: 1.1,
+                  strokeLinecap: "round",
+                  pointerEvents: "none",
+                },
+                "n" + N,
+              ),
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function MuscleMap({ wk, goals, fat, last }) {
+  let [l, o] = useState(null);
+  let u = useMemo(() => {
+    let p = {};
+    MUSCLES.forEach((C) => {
+      let k = goals[C] || DEFAULT_WEEKLY_SET_GOALS[C] || [0, 0];
+      let v = wk[C] || 0;
+      let N = fat[C] || {
+        score: 0,
+        ready: 0,
+      };
+      p[C] = {
+        sets: v,
+        score: N.score,
+        ready: N.ready,
+        band: k,
+        ...fatigueLevel(N.score, k),
+      };
+    });
+    return p;
+  }, [wk, goals, fat]);
+  let i = muscleAdvice(u);
+  let r = (p) =>
+    u[p].level > 0 ? `var(--mm-l${u[p].level})` : "var(--mm-fresh)";
+  let f = (p) =>
+    last[p] == null
+      ? "Not trained yet."
+      : last[p] === 0
+        ? "Last trained today."
+        : last[p] === 1
+          ? "Last trained yesterday."
+          : `Last trained ${last[p]} days ago.`;
+  let h = MUSCLES.every((p) => u[p].level === 0);
+  let c = (p) =>
+    last[p] == null
+      ? ""
+      : u[p].ready === 0
+        ? " Recovered."
+        : ` About ${u[p].ready} more day${u[p].ready === 1 ? "" : "s"} to recover.`;
+  return (
+    <React.Fragment>
+      <div className="mm-figs">
+        <figure className="mm-figure">
+          <BodyFigure view="front" info={u} sel={l} onSel={o} />
+          <figcaption className="small muted">Front</figcaption>
+        </figure>
+        <figure className="mm-figure">
+          <BodyFigure view="back" info={u} sel={l} onSel={o} />
+          <figcaption className="small muted">Back</figcaption>
+        </figure>
+      </div>
+      <div className="mm-legend" aria-hidden="true">
+        {FATIGUE_LABELS.map((p, C) => (
+          <span key={p}>
+            <i
+              style={{
+                background: C === 0 ? "var(--mm-fresh)" : `var(--mm-l${C})`,
+              }}
+            />
+            {p}
+          </span>
+        ))}
+      </div>
+      <div className="mm-info" aria-live="polite">
+        {l ? (
+          <React.Fragment>
+            <p>
+              <span className="strong">{l}</span>
+              <span
+                className="mm-lvl"
+                style={{
+                  background: r(l),
+                  color: u[l].level >= 4 ? "#fff" : "#18231E",
+                }}
+              >
+                {u[l].label}
+              </span>
+            </p>
+            <p className="small">
+              {fmtNum(u[l].sets)}
+              {" sets in the last 7 days. Your weekly goal is "}
+              {u[l].band[0]}
+              {" to "}
+              {u[l].band[1]}
+              {". "}
+              {f(l)}
+              {c(l)}
+            </p>
+            <button className="link" onClick={() => o(null)}>
+              Show summary
+            </button>
+          </React.Fragment>
+        ) : (
+          <React.Fragment>
+            {i.tired.length > 0 && (
+              <p className="small">
+                <span className="strong">Most fatigued:</span>{" "}
+                {i.tired.map((p) => `${p} (${u[p].label})`).join(", ")}
+              </p>
+            )}
+            {i.rested.length > 0 && (
+              <p className="small">
+                <span className="strong">Rested and under goal:</span>{" "}
+                {i.rested.join(", ")}
+              </p>
+            )}
+            {h && (
+              <p className="small muted">
+                Everything is rested. Log a workout and the muscles you train
+                will light up here.
+              </p>
+            )}
+          </React.Fragment>
+        )}
+      </div>
+    </React.Fragment>
+  );
+}
