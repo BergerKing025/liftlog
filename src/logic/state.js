@@ -15,7 +15,25 @@ export const newId = (t = 0) =>
 
 export function blankState() {
   let s = {
-    ...seedState(),
+    v: 2,
+    planV: PLAN_VERSION,
+    rotation: [...DEFAULT_ROTATION],
+    plan: JSON.parse(JSON.stringify(DEFAULT_PLAN)),
+    settings: {
+      maxDumbbell: 50,
+      rest: 90,
+      restOn: false,
+      restV: 2,
+      appIcon: "tape",
+      theme: "system",
+      medalSort: "closest",
+      weightLook: "plain",
+      tapeColor: "#F4C20D",
+      lookV: 2,
+      weeklyGoal: 3,
+      goalsV: 2,
+      goals: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SET_GOALS)),
+    },
     log: [],
     weights: [],
     workouts: [],
@@ -33,7 +51,6 @@ export function blankState() {
     lastDeload: today(),
     draft: null,
   };
-  delete s.lastDay;
   return ensureDraft(s);
 }
 

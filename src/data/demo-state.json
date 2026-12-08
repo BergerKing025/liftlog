@@ -1,0 +1,8010 @@
+{
+  "custom": {
+    "Wrist Curls": {
+      "muscles": [
+        "Forearms"
+      ],
+      "type": "Dumbbell",
+      "sets": 3,
+      "goal": 12,
+      "inc": 5
+    },
+    "Farmer Carry": {
+      "muscles": [
+        "Forearms"
+      ],
+      "type": "Bodyweight",
+      "sets": 3,
+      "goal": 30,
+      "inc": 5,
+      "mode": "time"
+    },
+    "Triceps Cable Pulldown": {
+      "muscles": [
+        "Triceps"
+      ],
+      "type": "Machine",
+      "sets": 3,
+      "goal": 12,
+      "inc": 5,
+      "std": "Triceps Extension"
+    }
+  },
+  "overrides": {
+    "Cable Lateral Raise": {
+      "inc": 5,
+      "mode": "weight",
+      "goal": 12,
+      "sets": 3
+    },
+    "Converging Chest Press": {
+      "muscles": [
+        "Chest"
+      ]
+    },
+    "Dumbbell Calf Raise": {
+      "sets": 3,
+      "goal": 15,
+      "inc": 5
+    },
+    "Leg Curl": {
+      "muscles": [
+        "Hamstrings",
+        "Calves"
+      ]
+    },
+    "Diverging Seated Row": {
+      "muscles": [
+        "Back",
+        "Traps",
+        "Biceps"
+      ]
+    },
+    "Wrist Curls": {
+      "sets": 3,
+      "goal": 12,
+      "inc": 2.5
+    },
+    "Leg Press": {
+      "muscles": [
+        "Quads",
+        "Glutes",
+        "Hamstrings"
+      ]
+    }
+  },
+  "routineOv": {
+    "Push - Heavy": {
+      "Dumbbell Chest Press": {
+        "goal": 8
+      },
+      "Incline Dumbbell Press": {
+        "goal": 8
+      },
+      "Dumbbell Shoulder Press": {
+        "goal": 8
+      },
+      "Abdominal Crunch": {
+        "goal": 8
+      },
+      "Cable Lateral Raise": {
+        "goal": 8
+      },
+      "Cable Overhead Tricep Extension": {
+        "goal": 8
+      },
+      "Pec Fly": {
+        "goal": 8
+      },
+      "Rear Delt Fly": {
+        "goal": 8
+      },
+      "Overhead Dumbbell Extension": {
+        "goal": 8
+      }
+    }
+  },
+  "runGoals": {},
+  "vacations": [
+    {
+      "id": "nmwtlkla9n3y70",
+      "start": "2026-09-09",
+      "end": "2026-09-21",
+      "mt": "2026-11-23T18:26:36.609Z"
+    },
+    {
+      "id": "nmwtlllke5g940",
+      "start": "2026-11-26",
+      "end": "2026-11-29",
+      "mt": "2026-11-23T18:27:23.630Z"
+    }
+  ],
+  "startedAt": {
+    "Push - Heavy": "2026-12-01"
+  },
+  "frozen": {
+    "Dumbbell Side Bend": true,
+    "Dumbbell Shrug": true,
+    "Dumbbell Calf Raise": true,
+    "Back Extension": true
+  },
+  "baselines": {
+    "Leg Extension|vol": 2063.33,
+    "Inner Thigh|vol": 3156.67,
+    "Leg Press|vol": 4973.33,
+    "Leg Curl|vol": 2040,
+    "Rotary Torso|vol": 2766.67,
+    "Diverging Seated Row|vol": 2286.67,
+    "Dumbbell Side Bend|vol": 1800,
+    "Outer Thigh|vol": 3140,
+    "Abdominal Crunch|vol": 1980,
+    "Converging Shoulder Press|vol": 916.67,
+    "Lateral Raise|vol": 1120,
+    "Converging Chest Press|vol": 1260,
+    "Diverging Lat Pulldown|vol": 2606.67,
+    "Seated Dip|vol": 2820,
+    "Dumbbell Shrug|vol": 1800,
+    "Dumbbell Calf Raise|vol": 1800,
+    "Glute Extension|vol": 1176.67,
+    "Dumbbell Curl|vol": 513.33,
+    "Back Extension|vol": 5160,
+    "Pec Fly|vol": 2040,
+    "Diverging Low Row|vol": 2553.33,
+    "Dumbbell Shoulder Press|vol": 440,
+    "Triceps Extension|vol": 1295,
+    "Dumbbell Chest Press|vol": 810,
+    "Cross Body Hammer Curl|vol": 480,
+    "Incline Dumbbell Press|vol": 573.33,
+    "Overhead Dumbbell Extension|vol": 791.67,
+    "Dumbbell Row|vol": 613.33,
+    "Rear Delt Fly|vol": 1260,
+    "Run|vol": 0.62,
+    "Pallof Press|vol": 940,
+    "Cable Lateral Raise|vol": 286.67,
+    "Cable Overhead Tricep Extension|vol": 1210,
+    "Reverse Curl|vol": 326.67,
+    "Triceps Cable Pulldown|vol": 1295,
+    "Wrist Curls|vol": 310,
+    "Farmer Carry|vol": 150
+  },
+  "workouts": [
+    {
+      "date": "2026-11-12",
+      "day": "Legs",
+      "deload": false
+    },
+    {
+      "date": "2026-11-13",
+      "day": "Push",
+      "deload": false
+    },
+    {
+      "date": "2026-11-14",
+      "day": "Pull",
+      "deload": false
+    },
+    {
+      "date": "2026-11-16",
+      "day": "Legs",
+      "deload": false
+    },
+    {
+      "date": "2026-11-18",
+      "day": "Push",
+      "deload": false
+    },
+    {
+      "date": "2026-11-20",
+      "day": "Pull",
+      "deload": false
+    },
+    {
+      "date": "2026-11-23",
+      "day": "Legs",
+      "deload": true
+    },
+    {
+      "date": "2026-11-24",
+      "day": "Push",
+      "deload": true
+    },
+    {
+      "date": "2026-11-26",
+      "day": "Pull",
+      "deload": true
+    },
+    {
+      "date": "2026-11-30",
+      "day": "Push",
+      "deload": false
+    },
+    {
+      "date": "2026-12-01",
+      "day": "Pull",
+      "deload": false
+    },
+    {
+      "date": "2026-12-03",
+      "day": "Legs",
+      "deload": false
+    },
+    {
+      "date": "2026-12-04",
+      "day": "Push",
+      "deload": false
+    },
+    {
+      "date": "2026-12-05",
+      "day": "Pull",
+      "deload": false
+    },
+    {
+      "date": "2026-12-07",
+      "day": "Legs",
+      "deload": false
+    },
+    {
+      "date": "2026-12-08",
+      "day": "Push",
+      "deload": false
+    }
+  ],
+  "rotation": [
+    "Pull",
+    "Legs",
+    "Push"
+  ],
+  "weights": [
+    {
+      "id": "nmwdjhbzx0h230",
+      "date": "2026-11-12",
+      "w": 153.8
+    },
+    {
+      "id": "nmwf163psnnob0",
+      "date": "2026-11-13",
+      "w": 153.4,
+      "mt": "2026-11-13T13:46:41.872Z"
+    },
+    {
+      "id": "nmwghvqjo88150",
+      "date": "2026-11-14",
+      "w": 154.4,
+      "mt": "2026-11-14T14:22:17.892Z"
+    },
+    {
+      "id": "nmwi1kvjoain20",
+      "date": "2026-11-15",
+      "w": 154.8,
+      "mt": "2026-11-15T16:21:29.652Z"
+    },
+    {
+      "id": "nmwjblg2ym5780",
+      "date": "2026-11-16",
+      "w": 156.2,
+      "mt": "2026-11-16T13:49:38.602Z"
+    },
+    {
+      "id": "nmwksccc9ptui0",
+      "date": "2026-11-17",
+      "w": 154.6,
+      "mt": "2026-11-17T14:26:13.497Z"
+    },
+    {
+      "id": "nmwmernyedvee0",
+      "date": "2026-11-18",
+      "w": 153.4,
+      "mt": "2026-11-18T17:41:46.118Z"
+    },
+    {
+      "id": "nmwno33y0t9ab0",
+      "date": "2026-11-19",
+      "w": 156.4,
+      "mt": "2026-11-19T14:50:22.776Z"
+    },
+    {
+      "id": "nmwp3cm023hl70",
+      "date": "2026-11-20",
+      "w": 156.6,
+      "mt": "2026-11-20T14:45:26.498Z"
+    },
+    {
+      "id": "nmwqio321tigc0",
+      "date": "2026-11-21",
+      "w": 156.4,
+      "mt": "2026-11-21T14:42:02.233Z"
+    },
+    {
+      "id": "nmwrw5fbxq1qw0",
+      "date": "2026-11-22",
+      "w": 157.2,
+      "mt": "2026-11-22T13:47:12.477Z"
+    },
+    {
+      "id": "nmwtjqpq8tohk0",
+      "date": "2026-11-23",
+      "w": 154.2,
+      "mt": "2026-11-23T17:35:23.072Z"
+    },
+    {
+      "id": "nmwun8l1glbxo0",
+      "date": "2026-11-24",
+      "w": 155.4,
+      "mt": "2026-11-24T12:01:01.828Z"
+    },
+    {
+      "id": "nmww56anrxa110",
+      "date": "2026-11-25",
+      "w": 154.6,
+      "mt": "2026-11-25T15:15:36.412Z"
+    },
+    {
+      "id": "nmx3ax7usr9a00",
+      "date": "2026-11-30",
+      "w": 155,
+      "mt": "2026-11-30T13:26:11.716Z"
+    },
+    {
+      "id": "nmx4wu613xcxz0",
+      "date": "2026-12-01",
+      "w": 155.2,
+      "mt": "2026-12-01T16:27:27.111Z"
+    },
+    {
+      "id": "nmx6a3talhhb00",
+      "date": "2026-12-02",
+      "w": 157,
+      "mt": "2026-12-02T15:53:09.115Z"
+    },
+    {
+      "id": "nmx7prghbsbvy0",
+      "date": "2026-12-03",
+      "w": 155.4,
+      "mt": "2026-12-03T15:32:41.903Z"
+    },
+    {
+      "id": "nmx90w46g0ci90",
+      "date": "2026-12-04",
+      "w": 156.2,
+      "mt": "2026-12-04T13:32:01.192Z"
+    },
+    {
+      "id": "nmxagkv480kvc0",
+      "date": "2026-12-05",
+      "w": 157.4,
+      "mt": "2026-12-05T13:38:56.264Z"
+    },
+    {
+      "id": "nmxdckrrmh1280",
+      "date": "2026-12-07",
+      "w": 158.4,
+      "mt": "2026-12-07T14:10:11.986Z"
+    },
+    {
+      "id": "nmxeqbm7ezw3i0",
+      "date": "2026-12-08",
+      "w": 155.4,
+      "mt": "2026-12-08T17:51:47.688Z"
+    }
+  ],
+  "notes": {
+    "Cable Lateral Raise": "start with right arm",
+    "Cable Overhead Tricep Extension": "use rope",
+    "Wrist Curls": "palms up!",
+    "Farmer Carry": "40lbs"
+  },
+  "deleted": [
+    {
+      "id": "nmwgf3o3vrh810",
+      "at": "2026-11-14T14:22:14.769Z"
+    },
+    {
+      "id": "nmwm67gfdyik50",
+      "at": "2026-11-18T17:41:43.040Z"
+    },
+    {
+      "id": "nmwtgdu6i3qao0",
+      "at": "2026-11-23T17:35:20.373Z"
+    },
+    {
+      "id": "nmwtlk3g0l10w0",
+      "at": "2026-11-23T18:27:16.321Z"
+    },
+    {
+      "id": "nmwuz2rd6s0sc0",
+      "at": "2026-11-24T17:32:36.251Z"
+    },
+    {
+      "id": "nmww9nasx1zba0",
+      "at": "2026-11-25T15:16:14.430Z"
+    },
+    {
+      "id": "nmx43qq6zgf4y0",
+      "at": "2026-12-01T02:53:06.405Z"
+    },
+    {
+      "id": "nmx43qjc0v90y0",
+      "at": "2026-12-01T02:53:07.856Z"
+    }
+  ],
+  "deloadAt": {
+    "Push": "2026-11-24",
+    "Pull": "2026-11-24",
+    "Legs": "2026-11-24"
+  },
+  "v": 2,
+  "planV": 3,
+  "log": [
+    {
+      "id": "s0000",
+      "date": "2026-08-04",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0001",
+      "date": "2026-08-04",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0002",
+      "date": "2026-08-04",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 120
+        },
+        {
+          "r": 12,
+          "w": 140
+        }
+      ]
+    },
+    {
+      "id": "s0003",
+      "date": "2026-08-04",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0004",
+      "date": "2026-08-04",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 8,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 70
+        },
+        {
+          "r": 6,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0005",
+      "date": "2026-08-04",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0006",
+      "date": "2026-08-04",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 6,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0007",
+      "date": "2026-08-04",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0008",
+      "date": "2026-08-04",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0009",
+      "date": "2026-08-08",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 6,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0010",
+      "date": "2026-08-08",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0011",
+      "date": "2026-08-08",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0012",
+      "date": "2026-08-08",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 4,
+          "w": 60
+        },
+        {
+          "r": 5,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0013",
+      "date": "2026-08-08",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 8,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0014",
+      "date": "2026-08-08",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0015",
+      "date": "2026-08-08",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 6,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0016",
+      "date": "2026-08-08",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 6,
+          "w": 50
+        },
+        {
+          "r": 6,
+          "w": 50
+        },
+        {
+          "r": 6,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0017",
+      "date": "2026-08-10",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0018",
+      "date": "2026-08-10",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0019",
+      "date": "2026-08-10",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0020",
+      "date": "2026-08-10",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0021",
+      "date": "2026-08-10",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0022",
+      "date": "2026-08-10",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0023",
+      "date": "2026-08-10",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 5,
+          "w": 50
+        },
+        {
+          "r": 5,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0024",
+      "date": "2026-08-10",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0025",
+      "date": "2026-08-10",
+      "ex": "Cable Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0026",
+      "date": "2026-08-10",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0027",
+      "date": "2026-08-15",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 6,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0028",
+      "date": "2026-08-15",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 7,
+          "w": 20
+        },
+        {
+          "r": 6,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0029",
+      "date": "2026-08-15",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0030",
+      "date": "2026-08-15",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 7,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0031",
+      "date": "2026-08-15",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0032",
+      "date": "2026-08-15",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 9,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0033",
+      "date": "2026-08-15",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0034",
+      "date": "2026-08-15",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0035",
+      "date": "2026-08-15",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 4,
+          "w": 40
+        },
+        {
+          "r": 4,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0036",
+      "date": "2026-08-16",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0037",
+      "date": "2026-08-16",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0038",
+      "date": "2026-08-16",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "s0039",
+      "date": "2026-08-16",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0040",
+      "date": "2026-08-16",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0041",
+      "date": "2026-08-19",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0042",
+      "date": "2026-08-19",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0043",
+      "date": "2026-08-19",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0044",
+      "date": "2026-08-19",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0045",
+      "date": "2026-08-19",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0046",
+      "date": "2026-08-19",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0047",
+      "date": "2026-08-19",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0048",
+      "date": "2026-08-19",
+      "ex": "Barbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 6,
+          "w": 30
+        },
+        {
+          "r": 6,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0049",
+      "date": "2026-08-21",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        }
+      ]
+    },
+    {
+      "id": "s0050",
+      "date": "2026-08-21",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0051",
+      "date": "2026-08-21",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0052",
+      "date": "2026-08-21",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0053",
+      "date": "2026-08-21",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0054",
+      "date": "2026-08-26",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0055",
+      "date": "2026-08-26",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0056",
+      "date": "2026-08-26",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0057",
+      "date": "2026-08-26",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 6,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0058",
+      "date": "2026-08-30",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0059",
+      "date": "2026-08-30",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0060",
+      "date": "2026-08-30",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0061",
+      "date": "2026-08-30",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0062",
+      "date": "2026-08-30",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0063",
+      "date": "2026-08-30",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0064",
+      "date": "2026-09-03",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0065",
+      "date": "2026-09-03",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0066",
+      "date": "2026-09-03",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 5,
+          "w": 20
+        },
+        {
+          "r": 6,
+          "w": 15
+        },
+        {
+          "r": 7,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0067",
+      "date": "2026-09-03",
+      "ex": "Triceps Cable Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ],
+      "mt": "2026-12-04T00:57:42.643Z"
+    },
+    {
+      "id": "s0068",
+      "date": "2026-09-03",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0069",
+      "date": "2026-09-03",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0070",
+      "date": "2026-09-05",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 110
+        },
+        {
+          "r": 12,
+          "w": 110
+        },
+        {
+          "r": 12,
+          "w": 110
+        }
+      ]
+    },
+    {
+      "id": "s0071",
+      "date": "2026-09-05",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0072",
+      "date": "2026-09-05",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0073",
+      "date": "2026-09-05",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0074",
+      "date": "2026-09-05",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0075",
+      "date": "2026-09-05",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0076",
+      "date": "2026-09-05",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0077",
+      "date": "2026-09-06",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0078",
+      "date": "2026-09-06",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0079",
+      "date": "2026-09-06",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 5,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0080",
+      "date": "2026-09-06",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0081",
+      "date": "2026-09-06",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0082",
+      "date": "2026-09-06",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0083",
+      "date": "2026-09-06",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 11,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0084",
+      "date": "2026-09-23",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0085",
+      "date": "2026-09-23",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0086",
+      "date": "2026-09-23",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0087",
+      "date": "2026-09-23",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 9,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0088",
+      "date": "2026-09-23",
+      "ex": "Triceps Cable Pulldown",
+      "sets": [
+        {
+          "r": 10,
+          "w": 45
+        },
+        {
+          "r": 10,
+          "w": 45
+        },
+        {
+          "r": 10,
+          "w": 45
+        }
+      ],
+      "mt": "2026-12-04T00:57:42.643Z"
+    },
+    {
+      "id": "s0089",
+      "date": "2026-09-23",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 6,
+          "w": 40
+        },
+        {
+          "r": 5,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0090",
+      "date": "2026-09-23",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 6,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0091",
+      "date": "2026-09-23",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0092",
+      "date": "2026-09-25",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 10,
+          "w": 55
+        },
+        {
+          "r": 10,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0093",
+      "date": "2026-09-25",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 120
+        },
+        {
+          "r": 12,
+          "w": 120
+        },
+        {
+          "r": 12,
+          "w": 120
+        }
+      ]
+    },
+    {
+      "id": "s0094",
+      "date": "2026-09-25",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0095",
+      "date": "2026-09-25",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        }
+      ]
+    },
+    {
+      "id": "s0096",
+      "date": "2026-09-25",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 10,
+          "w": 35
+        },
+        {
+          "r": 10,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0097",
+      "date": "2026-09-25",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 8,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0098",
+      "date": "2026-09-25",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0099",
+      "date": "2026-09-27",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0100",
+      "date": "2026-09-27",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 8,
+          "w": 75
+        },
+        {
+          "r": 8,
+          "w": 75
+        },
+        {
+          "r": 8,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0101",
+      "date": "2026-09-27",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0102",
+      "date": "2026-09-27",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0103",
+      "date": "2026-09-27",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 110
+        },
+        {
+          "r": 12,
+          "w": 120
+        }
+      ]
+    },
+    {
+      "id": "s0104",
+      "date": "2026-09-27",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0105",
+      "date": "2026-09-27",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 12.5
+        },
+        {
+          "r": 12,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0106",
+      "date": "2026-09-28",
+      "ex": "Converging Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0107",
+      "date": "2026-09-28",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "s0108",
+      "date": "2026-09-28",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 8,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "s0109",
+      "date": "2026-09-28",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0110",
+      "date": "2026-09-28",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0111",
+      "date": "2026-09-28",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0112",
+      "date": "2026-09-28",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0113",
+      "date": "2026-09-28",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 11,
+          "w": 10
+        },
+        {
+          "r": 8,
+          "w": 10
+        },
+        {
+          "r": 8,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0114",
+      "date": "2026-09-30",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 130
+        },
+        {
+          "r": 12,
+          "w": 130
+        },
+        {
+          "r": 12,
+          "w": 130
+        }
+      ]
+    },
+    {
+      "id": "s0115",
+      "date": "2026-09-30",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0116",
+      "date": "2026-09-30",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0117",
+      "date": "2026-09-30",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 10,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0118",
+      "date": "2026-09-30",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 10,
+          "w": 35
+        },
+        {
+          "r": 10,
+          "w": 35
+        },
+        {
+          "r": 10,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0119",
+      "date": "2026-09-30",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0120",
+      "date": "2026-09-30",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0121",
+      "date": "2026-10-02",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        },
+        {
+          "r": 10,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0122",
+      "date": "2026-10-02",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 120
+        },
+        {
+          "r": 12,
+          "w": 120
+        },
+        {
+          "r": 12,
+          "w": 120
+        }
+      ]
+    },
+    {
+      "id": "s0123",
+      "date": "2026-10-02",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0124",
+      "date": "2026-10-02",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0125",
+      "date": "2026-10-02",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0126",
+      "date": "2026-10-02",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0127",
+      "date": "2026-10-08",
+      "ex": "Converging Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0128",
+      "date": "2026-10-08",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        }
+      ]
+    },
+    {
+      "id": "s0129",
+      "date": "2026-10-08",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0130",
+      "date": "2026-10-08",
+      "ex": "Triceps Cable Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 7,
+          "w": 45
+        }
+      ],
+      "mt": "2026-12-04T00:57:42.643Z"
+    },
+    {
+      "id": "s0131",
+      "date": "2026-10-08",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0132",
+      "date": "2026-10-08",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0133",
+      "date": "2026-10-08",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0134",
+      "date": "2026-10-08",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "s0135",
+      "date": "2026-10-09",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 130
+        },
+        {
+          "r": 12,
+          "w": 130
+        },
+        {
+          "r": 12,
+          "w": 130
+        }
+      ]
+    },
+    {
+      "id": "s0136",
+      "date": "2026-10-09",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        }
+      ]
+    },
+    {
+      "id": "s0137",
+      "date": "2026-10-09",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0138",
+      "date": "2026-10-09",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0139",
+      "date": "2026-10-09",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0140",
+      "date": "2026-10-09",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0141",
+      "date": "2026-10-09",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0142",
+      "date": "2026-10-11",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0143",
+      "date": "2026-10-11",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 125
+        },
+        {
+          "r": 12,
+          "w": 135
+        },
+        {
+          "r": 12,
+          "w": 135
+        }
+      ]
+    },
+    {
+      "id": "s0144",
+      "date": "2026-10-11",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 6,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0145",
+      "date": "2026-10-11",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 10,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0146",
+      "date": "2026-10-11",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0147",
+      "date": "2026-10-11",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0148",
+      "date": "2026-10-11",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0149",
+      "date": "2026-10-12",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0150",
+      "date": "2026-10-12",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0151",
+      "date": "2026-10-12",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0152",
+      "date": "2026-10-12",
+      "ex": "Dumbbell Lateral Raise",
+      "sets": [
+        {
+          "r": 8,
+          "w": 10
+        },
+        {
+          "r": 6,
+          "w": 10
+        },
+        {
+          "r": 7,
+          "w": 7.5
+        }
+      ]
+    },
+    {
+      "id": "s0153",
+      "date": "2026-10-12",
+      "ex": "Overhead Dumbbell Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0154",
+      "date": "2026-10-12",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0155",
+      "date": "2026-10-12",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0156",
+      "date": "2026-10-12",
+      "ex": "Seated Dip",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 8,
+          "w": 90
+        },
+        {
+          "r": 8,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0157",
+      "date": "2026-10-14",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 10,
+          "w": 140
+        },
+        {
+          "r": 10,
+          "w": 140
+        }
+      ]
+    },
+    {
+      "id": "s0158",
+      "date": "2026-10-14",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0159",
+      "date": "2026-10-14",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0160",
+      "date": "2026-10-14",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 8,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0161",
+      "date": "2026-10-14",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        }
+      ]
+    },
+    {
+      "id": "s0162",
+      "date": "2026-10-14",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 10,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0163",
+      "date": "2026-10-14",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0164",
+      "date": "2026-10-14",
+      "ex": "Rotary Torso",
+      "sets": [
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 10,
+          "w": 85
+        },
+        {
+          "r": 10,
+          "w": 85
+        }
+      ]
+    },
+    {
+      "id": "s0165",
+      "date": "2026-10-16",
+      "ex": "Diverging Lat Pulldown",
+      "sets": [
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 10,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0166",
+      "date": "2026-10-16",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 135
+        },
+        {
+          "r": 12,
+          "w": 135
+        },
+        {
+          "r": 12,
+          "w": 135
+        }
+      ]
+    },
+    {
+      "id": "s0167",
+      "date": "2026-10-16",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 7,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0168",
+      "date": "2026-10-16",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0169",
+      "date": "2026-10-16",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ]
+    },
+    {
+      "id": "s0170",
+      "date": "2026-10-16",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0171",
+      "date": "2026-10-18",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0172",
+      "date": "2026-10-18",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0173",
+      "date": "2026-10-18",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 9,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0174",
+      "date": "2026-10-18",
+      "ex": "Overhead Dumbbell Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        },
+        {
+          "r": 7,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0175",
+      "date": "2026-10-18",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0176",
+      "date": "2026-10-21",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0177",
+      "date": "2026-10-21",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 12,
+          "w": 140
+        }
+      ]
+    },
+    {
+      "id": "s0178",
+      "date": "2026-10-21",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0179",
+      "date": "2026-10-21",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 6,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0180",
+      "date": "2026-10-21",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0181",
+      "date": "2026-10-21",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0182",
+      "date": "2026-10-21",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0183",
+      "date": "2026-10-22",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0184",
+      "date": "2026-10-22",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0185",
+      "date": "2026-10-22",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0186",
+      "date": "2026-10-22",
+      "ex": "Dumbbell Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 7.5
+        },
+        {
+          "r": 10,
+          "w": 7.5
+        },
+        {
+          "r": 10,
+          "w": 7.5
+        }
+      ]
+    },
+    {
+      "id": "s0187",
+      "date": "2026-10-22",
+      "ex": "Overhead Dumbbell Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 8,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0188",
+      "date": "2026-10-22",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 8,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0189",
+      "date": "2026-10-22",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 10,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0190",
+      "date": "2026-10-25",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 12,
+          "w": 140
+        }
+      ]
+    },
+    {
+      "id": "s0191",
+      "date": "2026-10-25",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "s0192",
+      "date": "2026-10-25",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ]
+    },
+    {
+      "id": "s0193",
+      "date": "2026-10-25",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 10,
+          "w": 100
+        },
+        {
+          "r": 10,
+          "w": 100
+        },
+        {
+          "r": 8,
+          "w": 100
+        }
+      ]
+    },
+    {
+      "id": "s0194",
+      "date": "2026-10-25",
+      "ex": "Glute Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0195",
+      "date": "2026-10-25",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0196",
+      "date": "2026-10-25",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0197",
+      "date": "2026-10-26",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0198",
+      "date": "2026-10-26",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0199",
+      "date": "2026-10-26",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0200",
+      "date": "2026-10-26",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0201",
+      "date": "2026-10-26",
+      "ex": "Overhead Dumbbell Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ]
+    },
+    {
+      "id": "s0202",
+      "date": "2026-10-26",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0203",
+      "date": "2026-10-26",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "s0204",
+      "date": "2026-10-26",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0205",
+      "date": "2026-10-28",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0206",
+      "date": "2026-10-28",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 145
+        },
+        {
+          "r": 12,
+          "w": 145
+        },
+        {
+          "r": 12,
+          "w": 145
+        }
+      ]
+    },
+    {
+      "id": "s0207",
+      "date": "2026-10-28",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 9,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0208",
+      "date": "2026-10-28",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0209",
+      "date": "2026-10-28",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        }
+      ]
+    },
+    {
+      "id": "s0210",
+      "date": "2026-10-28",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0211",
+      "date": "2026-10-28",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0212",
+      "date": "2026-11-02",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0213",
+      "date": "2026-11-02",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0214",
+      "date": "2026-11-02",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0215",
+      "date": "2026-11-02",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 5,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0216",
+      "date": "2026-11-02",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0217",
+      "date": "2026-11-02",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0218",
+      "date": "2026-11-02",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        }
+      ]
+    },
+    {
+      "id": "s0219",
+      "date": "2026-11-02",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 15,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0220",
+      "date": "2026-11-03",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0221",
+      "date": "2026-11-03",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0222",
+      "date": "2026-11-03",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0223",
+      "date": "2026-11-03",
+      "ex": "Cross Body Hammer Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0224",
+      "date": "2026-11-03",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0225",
+      "date": "2026-11-03",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0226",
+      "date": "2026-11-03",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0227",
+      "date": "2026-11-03",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 6,
+          "w": 0.5
+        }
+      ]
+    },
+    {
+      "id": "s0228",
+      "date": "2026-11-04",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        }
+      ]
+    },
+    {
+      "id": "s0229",
+      "date": "2026-11-04",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "s0230",
+      "date": "2026-11-04",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0231",
+      "date": "2026-11-04",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 10,
+          "w": 95
+        }
+      ]
+    },
+    {
+      "id": "s0232",
+      "date": "2026-11-04",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 10,
+          "w": 100
+        },
+        {
+          "r": 10,
+          "w": 100
+        }
+      ]
+    },
+    {
+      "id": "s0233",
+      "date": "2026-11-04",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0234",
+      "date": "2026-11-04",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0235",
+      "date": "2026-11-04",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 6,
+          "w": 0.6
+        }
+      ]
+    },
+    {
+      "id": "s0236",
+      "date": "2026-11-07",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 7,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "s0237",
+      "date": "2026-11-07",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0238",
+      "date": "2026-11-07",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "id": "s0239",
+      "date": "2026-11-07",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 8,
+          "w": 10
+        },
+        {
+          "r": 8,
+          "w": 10
+        },
+        {
+          "r": 4,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0240",
+      "date": "2026-11-07",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0241",
+      "date": "2026-11-07",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 10,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "s0242",
+      "date": "2026-11-07",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0243",
+      "date": "2026-11-07",
+      "ex": "Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ]
+    },
+    {
+      "id": "s0244",
+      "date": "2026-11-11",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0245",
+      "date": "2026-11-11",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ]
+    },
+    {
+      "id": "s0246",
+      "date": "2026-11-11",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 145
+        },
+        {
+          "r": 12,
+          "w": 145
+        },
+        {
+          "r": 12,
+          "w": 145
+        }
+      ]
+    },
+    {
+      "id": "s0247",
+      "date": "2026-11-11",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0248",
+      "date": "2026-11-11",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 10,
+          "w": 10
+        },
+        {
+          "r": 10,
+          "w": 10
+        }
+      ]
+    },
+    {
+      "id": "s0249",
+      "date": "2026-11-11",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        }
+      ]
+    },
+    {
+      "id": "s0250",
+      "date": "2026-11-11",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "s0251",
+      "date": "2026-11-11",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "nmwdmkiqz57vk0",
+      "date": "2026-11-12",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 6,
+          "w": 0.75
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk031n83",
+      "date": "2026-11-12",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        },
+        {
+          "r": 12,
+          "w": 95
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk04twp2",
+      "date": "2026-11-12",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk0a86q0",
+      "date": "2026-11-12",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 160
+        },
+        {
+          "r": 10,
+          "w": 160
+        },
+        {
+          "r": 10,
+          "w": 160
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk0kq116",
+      "date": "2026-11-12",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk0msjd1",
+      "date": "2026-11-12",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk0sbso4",
+      "date": "2026-11-12",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 10,
+          "w": 100
+        }
+      ]
+    },
+    {
+      "id": "nmwdmklk0tuej7",
+      "date": "2026-11-12",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ]
+    },
+    {
+      "id": "nmwfhzt6n76e70",
+      "date": "2026-11-13",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 6,
+          "w": 0.5,
+          "m": 5
+        }
+      ],
+      "mt": "2026-11-15T15:38:58.132Z"
+    },
+    {
+      "id": "nmwfhzusr57ut0",
+      "date": "2026-11-13",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.851Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzusrn2ts1",
+      "date": "2026-11-13",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.851Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzuss0zyk7",
+      "date": "2026-11-13",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 10,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzussde9t8",
+      "date": "2026-11-13",
+      "ex": "Overhead Dumbbell Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 6,
+          "w": 25
+        },
+        {
+          "r": 6,
+          "w": 25
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzussdqoj2",
+      "date": "2026-11-13",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzusse19p3",
+      "date": "2026-11-13",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzussh3tp6",
+      "date": "2026-11-13",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzusslwh25",
+      "date": "2026-11-13",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwfhzussw5d34",
+      "date": "2026-11-13",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 6,
+          "w": 15
+        },
+        {
+          "r": 5,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-13T21:37:43.852Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwh133yawv400",
+      "date": "2026-11-14",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 6,
+          "w": 1,
+          "m": 10
+        }
+      ],
+      "mt": "2026-11-14T23:19:54.562Z"
+    },
+    {
+      "id": "nmwh136j33qxf5",
+      "date": "2026-11-14",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j34aeb1",
+      "date": "2026-11-14",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3h50f6",
+      "date": "2026-11-14",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3imdq2",
+      "date": "2026-11-14",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3kv8i7",
+      "date": "2026-11-14",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 10,
+          "w": 50
+        },
+        {
+          "r": 8,
+          "w": 50
+        },
+        {
+          "r": 10,
+          "w": 50
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3t73c4",
+      "date": "2026-11-14",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 10,
+          "w": 10
+        },
+        {
+          "r": 10,
+          "w": 10
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3trg53",
+      "date": "2026-11-14",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 8,
+          "w": 85
+        },
+        {
+          "r": 8,
+          "w": 85
+        },
+        {
+          "r": 8,
+          "w": 85
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwh136j3v6hc0",
+      "date": "2026-11-14",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ],
+      "mt": "2026-11-14T23:19:57.903Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwjhwnu20y7p5",
+      "date": "2026-11-16",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 15,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu28ver0",
+      "date": "2026-11-16",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 160
+        },
+        {
+          "r": 12,
+          "w": 160
+        },
+        {
+          "r": 12,
+          "w": 160
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu299ed1",
+      "date": "2026-11-16",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu2kqyo3",
+      "date": "2026-11-16",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 8,
+          "w": 100
+        },
+        {
+          "r": 8,
+          "w": 100
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu2lp8q4",
+      "date": "2026-11-16",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 10,
+          "w": 100
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu2w3j22",
+      "date": "2026-11-16",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 8,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.562Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwjhwnu3zsme6",
+      "date": "2026-11-16",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        }
+      ],
+      "mt": "2026-11-16T16:46:19.563Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwme1isy96jp6",
+      "date": "2026-11-18",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isyb15z0",
+      "date": "2026-11-18",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        },
+        {
+          "r": 8,
+          "w": 30
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isyd7ya5",
+      "date": "2026-11-18",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isygtoz1",
+      "date": "2026-11-18",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isyhoju3",
+      "date": "2026-11-18",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 8,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isyji9b4",
+      "date": "2026-11-18",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 6,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isymx4b2",
+      "date": "2026-11-18",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 9,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwme1isytx4g7",
+      "date": "2026-11-18",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-18T17:21:26.386Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwp7i2rziqek0",
+      "date": "2026-11-20",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 5.921,
+          "w": 0.5,
+          "m": 5.066666666666666
+        }
+      ],
+      "mt": "2026-11-20T16:41:39.983Z"
+    },
+    {
+      "id": "nmwp7id060wo17",
+      "date": "2026-11-20",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 10,
+          "w": 10
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06cpsa2",
+      "date": "2026-11-20",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06ebck1",
+      "date": "2026-11-20",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-21T15:06:02.130Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06i83m6",
+      "date": "2026-11-20",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06t8ee4",
+      "date": "2026-11-20",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 10,
+          "w": 80
+        },
+        {
+          "r": 8,
+          "w": 80
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06v6d20",
+      "date": "2026-11-20",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06vqb25",
+      "date": "2026-11-20",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwp7id06wr7q3",
+      "date": "2026-11-20",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 9,
+          "w": 85
+        },
+        {
+          "r": 8,
+          "w": 85
+        },
+        {
+          "r": 8,
+          "w": 85
+        }
+      ],
+      "mt": "2026-11-20T16:41:53.238Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmwtift5dbmsm0",
+      "date": "2026-11-23",
+      "ex": "Run",
+      "sets": [
+        {
+          "r": 5.921,
+          "w": 0.5,
+          "m": 5.066666666666666
+        }
+      ],
+      "mt": "2026-11-23T16:58:54.673Z"
+    },
+    {
+      "id": "nmwtifu7q1rud0",
+      "date": "2026-11-23",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 140
+        },
+        {
+          "r": 12,
+          "w": 140
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qcbrw3",
+      "date": "2026-11-23",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qh3vs2",
+      "date": "2026-11-23",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qijyp1",
+      "date": "2026-11-23",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qipqh4",
+      "date": "2026-11-23",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qjzre6",
+      "date": "2026-11-23",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwtifu7qr2jk5",
+      "date": "2026-11-23",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-23T16:58:56.054Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmwuxocg07mx40",
+      "date": "2026-11-24",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg09k107",
+      "date": "2026-11-24",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0ct3g4",
+      "date": "2026-11-24",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 10
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0ebpt1",
+      "date": "2026-11-24",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0ez682",
+      "date": "2026-11-24",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0gm4v5",
+      "date": "2026-11-24",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0nn283",
+      "date": "2026-11-24",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwuxocg0xsl36",
+      "date": "2026-11-24",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-24T16:53:13.344Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmwxt6ig35zj75",
+      "date": "2026-11-26",
+      "ex": "Wrist Curls",
+      "sets": [
+        {
+          "r": 12,
+          "w": 5
+        },
+        {
+          "r": 12,
+          "w": 5
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig37qrv0",
+      "date": "2026-11-26",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig3adk94",
+      "date": "2026-11-26",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig3djug6",
+      "date": "2026-11-26",
+      "ex": "Cable Lat Pulldown",
+      "sets": [
+        {
+          "r": 12,
+          "w": 55
+        },
+        {
+          "r": 12,
+          "w": 55
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig3k8v82",
+      "date": "2026-11-26",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig3p2vx3",
+      "date": "2026-11-26",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmwxt6ig3pi1q1",
+      "date": "2026-11-26",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-26T17:10:41.379Z",
+      "rt": "Pull",
+      "dl": true
+    },
+    {
+      "id": "nmx3hr6g304s37",
+      "date": "2026-11-30",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 10,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g39pw22",
+      "date": "2026-11-30",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3binv0",
+      "date": "2026-11-30",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3bw3o6",
+      "date": "2026-11-30",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 8,
+          "w": 70
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3hj4h1",
+      "date": "2026-11-30",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        },
+        {
+          "r": 12,
+          "w": 20
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3lszu3",
+      "date": "2026-11-30",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3qu265",
+      "date": "2026-11-30",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx3hr6g3rrgp4",
+      "date": "2026-11-30",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ],
+      "mt": "2026-11-30T16:37:27.267Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx4wfatv9ryx8",
+      "date": "2026-12-01",
+      "ex": "Wrist Curls",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        }
+      ],
+      "mt": "2026-12-01T16:16:43.167Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvetot0",
+      "date": "2026-12-01",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        },
+        {
+          "r": 12,
+          "w": 25
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvfvf86",
+      "date": "2026-12-01",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvk2wj3",
+      "date": "2026-12-01",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        },
+        {
+          "r": 12,
+          "w": 85
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvnfi74",
+      "date": "2026-12-01",
+      "ex": "Diverging Seated Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        },
+        {
+          "r": 12,
+          "w": 80
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvnfxy2",
+      "date": "2026-12-01",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        },
+        {
+          "r": 12,
+          "w": 150
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvq68e5",
+      "date": "2026-12-01",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 15,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvstdo7",
+      "date": "2026-12-01",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        },
+        {
+          "r": 12,
+          "w": 10
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx4wfatvu9i51",
+      "date": "2026-12-01",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ],
+      "mt": "2026-12-01T16:15:53.491Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmx7pao9793ei4",
+      "date": "2026-12-03",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao979zkq3",
+      "date": "2026-12-03",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 11,
+          "w": 100
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97aka60",
+      "date": "2026-12-03",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 170
+        },
+        {
+          "r": 12,
+          "w": 170
+        },
+        {
+          "r": 8,
+          "w": 170
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97d1m57",
+      "date": "2026-12-03",
+      "ex": "Farmer Carry",
+      "sets": [
+        {
+          "r": 30,
+          "w": 0
+        },
+        {
+          "r": 30,
+          "w": 0
+        },
+        {
+          "r": 30,
+          "w": 0
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97ew5r6",
+      "date": "2026-12-03",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97gzkv2",
+      "date": "2026-12-03",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97htkl5",
+      "date": "2026-12-03",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx7pao97y5lp1",
+      "date": "2026-12-03",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        },
+        {
+          "r": 10,
+          "w": 65
+        }
+      ],
+      "mt": "2026-12-03T15:19:38.827Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmx98gcw41n625",
+      "date": "2026-12-04",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 7,
+          "w": 40
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw44dhn2",
+      "date": "2026-12-04",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 12,
+          "w": 15
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4hpm56",
+      "date": "2026-12-04",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4mnaj1",
+      "date": "2026-12-04",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 25
+        },
+        {
+          "r": 8,
+          "w": 25
+        },
+        {
+          "r": 8,
+          "w": 25
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4qnh03",
+      "date": "2026-12-04",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        },
+        {
+          "r": 12,
+          "w": 70
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4tgyy0",
+      "date": "2026-12-04",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4u5777",
+      "date": "2026-12-04",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4y21a4",
+      "date": "2026-12-04",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 8,
+          "w": 15
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmx98gcw4yx3p9",
+      "date": "2026-12-04",
+      "ex": "Farmer Carry",
+      "sets": [
+        {
+          "r": 60,
+          "w": 0
+        },
+        {
+          "r": 60,
+          "w": 0
+        },
+        {
+          "r": 60,
+          "w": 0
+        }
+      ],
+      "mt": "2026-12-04T17:03:42.916Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxaqf0rb0i5h3",
+      "date": "2026-12-05",
+      "ex": "Diverging Low Row",
+      "sets": [
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        },
+        {
+          "r": 12,
+          "w": 90
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rb8pje5",
+      "date": "2026-12-05",
+      "ex": "Dumbbell Side Bend",
+      "sets": [
+        {
+          "r": 15,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbd0lh0",
+      "date": "2026-12-05",
+      "ex": "Dumbbell Row",
+      "sets": [
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        },
+        {
+          "r": 10,
+          "w": 30
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbgmqz8",
+      "date": "2026-12-05",
+      "ex": "Wrist Curls",
+      "sets": [
+        {
+          "r": 12,
+          "w": 12.5
+        },
+        {
+          "r": 12,
+          "w": 12.5
+        },
+        {
+          "r": 12,
+          "w": 12.5
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbh6aq6",
+      "date": "2026-12-05",
+      "ex": "Dumbbell Shrug",
+      "sets": [
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        },
+        {
+          "r": 12,
+          "w": 50
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbifzl2",
+      "date": "2026-12-05",
+      "ex": "Back Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 155
+        },
+        {
+          "r": 12,
+          "w": 155
+        },
+        {
+          "r": 12,
+          "w": 155
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbn4tj1",
+      "date": "2026-12-05",
+      "ex": "Dumbbell Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        },
+        {
+          "r": 10,
+          "w": 20
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxaqf0rbqcyc7",
+      "date": "2026-12-05",
+      "ex": "Reverse Curl",
+      "sets": [
+        {
+          "r": 10,
+          "w": 12.5
+        },
+        {
+          "r": 10,
+          "w": 12.5
+        },
+        {
+          "r": 10,
+          "w": 12.5
+        }
+      ],
+      "mt": "2026-12-05T18:14:19.799Z",
+      "rt": "Pull"
+    },
+    {
+      "id": "nmxdm149hka5d0",
+      "date": "2026-12-07",
+      "ex": "Leg Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 170
+        },
+        {
+          "r": 12,
+          "w": 170
+        },
+        {
+          "r": 12,
+          "w": 170
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.221Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149i5thc1",
+      "date": "2026-12-07",
+      "ex": "Leg Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149i7jv85",
+      "date": "2026-12-07",
+      "ex": "Outer Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 105
+        },
+        {
+          "r": 10,
+          "w": 105
+        },
+        {
+          "r": 8,
+          "w": 105
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149i87fp7",
+      "date": "2026-12-07",
+      "ex": "Farmer Carry",
+      "sets": [
+        {
+          "r": 60,
+          "w": 0
+        },
+        {
+          "r": 60,
+          "w": 0
+        },
+        {
+          "r": 60,
+          "w": 0
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149i9d2f3",
+      "date": "2026-12-07",
+      "ex": "Pallof Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 12,
+          "w": 35
+        },
+        {
+          "r": 8,
+          "w": 35
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149ifgwi2",
+      "date": "2026-12-07",
+      "ex": "Leg Curl",
+      "sets": [
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        },
+        {
+          "r": 12,
+          "w": 65
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149iiyht4",
+      "date": "2026-12-07",
+      "ex": "Inner Thigh",
+      "sets": [
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        },
+        {
+          "r": 12,
+          "w": 100
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxdm149ir9yn6",
+      "date": "2026-12-07",
+      "ex": "Dumbbell Calf Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        },
+        {
+          "r": 12,
+          "w": 60
+        }
+      ],
+      "mt": "2026-12-07T18:34:51.222Z",
+      "rt": "Legs"
+    },
+    {
+      "id": "nmxezdkon0q110",
+      "date": "2026-12-08",
+      "ex": "Dumbbell Chest Press",
+      "sets": [
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        },
+        {
+          "r": 12,
+          "w": 30
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.559Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkone7252",
+      "date": "2026-12-08",
+      "ex": "Dumbbell Shoulder Press",
+      "sets": [
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        },
+        {
+          "r": 8,
+          "w": 20
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.559Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkonjbr94",
+      "date": "2026-12-08",
+      "ex": "Cable Lateral Raise",
+      "sets": [
+        {
+          "r": 12,
+          "w": 15
+        },
+        {
+          "r": 10,
+          "w": 15
+        },
+        {
+          "r": 6,
+          "w": 15
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.560Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkonl2g91",
+      "date": "2026-12-08",
+      "ex": "Incline Dumbbell Press",
+      "sets": [
+        {
+          "r": 10,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        },
+        {
+          "r": 10,
+          "w": 25
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.559Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkonmg7u3",
+      "date": "2026-12-08",
+      "ex": "Abdominal Crunch",
+      "sets": [
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 12,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.559Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkoog2wx6",
+      "date": "2026-12-08",
+      "ex": "Pec Fly",
+      "sets": [
+        {
+          "r": 10,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        },
+        {
+          "r": 10,
+          "w": 75
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.560Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkookpd77",
+      "date": "2026-12-08",
+      "ex": "Rear Delt Fly",
+      "sets": [
+        {
+          "r": 12,
+          "w": 45
+        },
+        {
+          "r": 10,
+          "w": 45
+        },
+        {
+          "r": 8,
+          "w": 45
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.560Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkoovx0e5",
+      "date": "2026-12-08",
+      "ex": "Cable Overhead Tricep Extension",
+      "sets": [
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 12,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.560Z",
+      "rt": "Push"
+    },
+    {
+      "id": "nmxezdkooy3zt8",
+      "date": "2026-12-08",
+      "ex": "Triceps Cable Pulldown",
+      "sets": [
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 10,
+          "w": 40
+        },
+        {
+          "r": 8,
+          "w": 40
+        }
+      ],
+      "mt": "2026-12-08T17:36:13.560Z",
+      "rt": "Push"
+    }
+  ],
+  "plan": {
+    "Push": [
+      "Dumbbell Chest Press",
+      "Incline Dumbbell Press",
+      "Dumbbell Shoulder Press",
+      "Abdominal Crunch",
+      "Cable Lateral Raise",
+      "Cable Overhead Tricep Extension",
+      "Pec Fly",
+      "Rear Delt Fly",
+      "Triceps Cable Pulldown"
+    ],
+    "Pull": [
+      "Dumbbell Row",
+      "Dumbbell Curl",
+      "Diverging Lat Pulldown",
+      "Back Extension",
+      "Diverging Low Row",
+      "Diverging Seated Row",
+      "Dumbbell Side Bend",
+      "Dumbbell Shrug",
+      "Reverse Curl",
+      "Wrist Curls"
+    ],
+    "Legs": [
+      "Leg Press",
+      "Leg Extension",
+      "Leg Curl",
+      "Pallof Press",
+      "Inner Thigh",
+      "Outer Thigh",
+      "Dumbbell Calf Raise",
+      "Farmer Carry"
+    ],
+    "Push - Heavy": [
+      "Dumbbell Chest Press",
+      "Incline Dumbbell Press",
+      "Dumbbell Shoulder Press",
+      "Abdominal Crunch",
+      "Cable Lateral Raise",
+      "Cable Overhead Tricep Extension",
+      "Pec Fly",
+      "Rear Delt Fly",
+      "Overhead Dumbbell Extension"
+    ]
+  },
+  "settings": {
+    "weekStart": 0,
+    "maxDumbbell": 100,
+    "rest": 30,
+    "restOn": true,
+    "appIcon": "tape",
+    "theme": "system",
+    "medalSort": "closest",
+    "weeklyGoal": 3,
+    "weightLook": "plain",
+    "tapeColor": "#F4C20D",
+    "palette": "forest",
+    "confetti": true,
+    "restV": 2,
+    "lookV": 2,
+    "goalsV": 2,
+    "goals": {
+      "Chest": [
+        10,
+        20
+      ],
+      "Back": [
+        10,
+        20
+      ],
+      "Shoulders": [
+        10,
+        20
+      ],
+      "Biceps": [
+        3,
+        9
+      ],
+      "Triceps": [
+        3,
+        9
+      ],
+      "Traps": [
+        3,
+        9
+      ],
+      "Forearms": [
+        3,
+        9
+      ],
+      "Quads": [
+        6,
+        12
+      ],
+      "Hamstrings": [
+        3,
+        9
+      ],
+      "Glutes": [
+        3,
+        9
+      ],
+      "Hips": [
+        3,
+        6
+      ],
+      "Calves": [
+        3,
+        6
+      ],
+      "Core": [
+        3,
+        9
+      ]
+    },
+    "profile": {
+      "sex": "male",
+      "age": 30,
+      "weight": 155,
+      "weightAuto": true
+    },
+    "histRoutines": true
+  },
+  "lastDay": "Push",
+  "lastDeload": "2026-11-24",
+  "draft": null,
+  "updatedAt": "2026-12-08T19:26:21.098Z",
+  "idFix": 1,
+  "renames": {
+    "Triceps Extension": "Triceps Cable Pulldown"
+  },
+  "achSeen": {
+    "first-rep": "2026-08-04",
+    "warming-up": "2026-09-03",
+    "on-a-roll": "2026-11-04",
+    "goal-getter": "2026-08-16",
+    "four-week": "2026-10-16",
+    "weekend-warrior": "2026-08-16",
+    "well-rounded": "2026-08-16",
+    "weigh-in-habit": "2026-11-21",
+    "smart-training": "2026-11-23",
+    "regular": "2026-12-07"
+  }
+}

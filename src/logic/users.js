@@ -18,7 +18,7 @@ export const usersPathFor = (t) => dirOf(t.path) + "users.json";
 export const defaultUsers = () => [
   {
     id: DEFAULT_USER_ID,
-    name: "Brandon",
+    name: "Demo",
     icon: "tape",
     mt: "",
     at: "",

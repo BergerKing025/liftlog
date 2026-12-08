@@ -1873,7 +1873,7 @@ export function SettingsScreen({
           <h2 className="disp">Start Over</h2>
           <p className="muted small">
             {t.uid === DEFAULT_USER_ID
-              ? "Resets everything to your log as of Nov 12, 2026 and the Push, Pull and Legs routines."
+              ? "Resets everything to the demo data: the workout log through Dec 8, 2026 and its routines."
               : `Erases ${(a.users.find((g) => g.id === a.current) || a.users[0]).name}'s workouts, weigh-ins, notes and settings and goes back to the Push, Pull and Legs routines. Other users are not affected.`}
           </p>
           {w ? (
