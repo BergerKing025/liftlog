@@ -12,11 +12,7 @@ import {
   finishWorkout,
   routineChoices,
 } from "../../logic/draft.js";
-import {
-  allExerciseNames,
-  getExerciseConfig,
-  toggleKey,
-} from "../../logic/exercises.js";
+import { allExerciseNames, getExerciseConfig } from "../../logic/exercises.js";
 import { describeNext } from "../../logic/progression.js";
 import { describePR } from "../../logic/records.js";
 import { activeVacation, weeksSinceDeload } from "../../logic/schedule.js";
@@ -113,35 +109,6 @@ export function TodayScreen({ S: t, update, notify, userName }) {
       }));
     }
   };
-  let H = (d, D) => {
-    let x = l.items[d].sets.some((T) => T.done);
-    update((T) => {
-      let E = {
-        ...T,
-        frozen: toggleKey(T.frozen, D),
-      };
-      return E.draft.items[d].sets.some((I) => I.done)
-        ? E
-        : {
-            ...E,
-            draft: {
-              ...E.draft,
-              items: E.draft.items.map((I, Z) =>
-                Z === d
-                  ? buildDraftItem(E, D, E.draft.deload, today(), E.draft.day)
-                  : I,
-              ),
-            },
-          };
-    });
-    notify(
-      x
-        ? "Saved. It takes effect from your next session."
-        : (t.frozen || {})[D]
-          ? "Weight unfrozen."
-          : "Weight frozen. It won't go up until you unfreeze it.",
-    );
-  };
   let W = (d) => {
     if (d) {
       update((D) => ({
@@ -162,13 +129,6 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     <div className="stack">
       {C && <Confetti key={C.id} count={C.count} />}
       <div className="titlebar">
-        <div>
-          <p className="muted small">
-            {i ? "Next Workout" : "Today's Workout"}
-            {userName ? " \xB7 " + userName : ""}
-          </p>
-          <h1 className="disp day">{l.day}</h1>
-        </div>
         <button
           className={"switch" + (l.deload ? " on" : "")}
           role="switch"
@@ -340,7 +300,6 @@ export function TodayScreen({ S: t, update, notify, userName }) {
               ),
             }))
           }
-          onFreeze={() => H(D, d.name)}
           onRemove={() =>
             b((x) => ({
               ...x,

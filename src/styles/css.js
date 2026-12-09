@@ -52,6 +52,10 @@ export const CSS = `
 .ll .check{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--field);display:grid;place-items:center;cursor:pointer;margin-left:auto;flex-shrink:0;color:transparent;transition:background .12s}
 .ll .check.on{background:#2E7B4E;border-color:#2E7B4E;color:#fff}
 .ll .card.complete{border-color:var(--up)}
+.ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
+.ll .sec-intro{margin-bottom:12px}
+.ll .dz-card > p + p{margin-top:6px}
+.ll .dz-card .field{margin-top:10px}
 .ll .ex-foot{display:flex;justify-content:space-between;margin-top:8px}
 .ll .link{background:none;border:0;padding:6px 0;font-size:13px;text-decoration:underline;cursor:pointer;color:var(--hold)} .ll .link.danger{color:var(--down)} .ll .link.confirm{font-weight:700}
 .ll details{margin-top:6px} .ll summary{cursor:pointer;color:var(--hold);font-weight:600}

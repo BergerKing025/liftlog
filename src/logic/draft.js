@@ -201,3 +201,24 @@ export function finishWorkout(t) {
     },
   };
 }
+
+// Freeze or unfreeze an exercise's weight. If today's workout includes it
+// and no set is checked off yet, rebuild that card so it uses the new rule.
+export function toggleFreeze(state, name) {
+  let frozen = { ...(state.frozen || {}) };
+  if (frozen[name]) delete frozen[name];
+  else frozen[name] = true;
+  let next = { ...state, frozen };
+  let d = next.draft;
+  if (d && d.items) {
+    next.draft = {
+      ...d,
+      items: d.items.map((it) =>
+        it.name === name && !it.sets.some((x) => x.done)
+          ? buildDraftItem(next, name, d.deload, today(), d.day)
+          : it,
+      ),
+    };
+  }
+  return next;
+}

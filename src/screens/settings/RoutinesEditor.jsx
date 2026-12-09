@@ -12,6 +12,7 @@ import {
   draftHasProgress,
   ensureDraft,
   nextRoutine,
+  toggleFreeze,
 } from "../../logic/draft.js";
 import {
   allExerciseNames,
@@ -502,15 +503,37 @@ export function RoutinesEditor({ S: t, update, notify, onOpenExercises }) {
                   <span className={V ? "strong" : "muted"}>
                     {Ne(B)}
                     {V ? ` (default ${Ne(A)})` : ""}
+                    {A.frozen
+                      ? le
+                        ? " \u00B7 Target frozen"
+                        : " \u00B7 Weight frozen"
+                      : ""}
                   </span>
-                  <button
-                    className="link"
-                    aria-expanded={N === y}
-                    aria-label={"Change goal for " + y}
-                    onClick={() => S(N === y ? null : y)}
-                  >
-                    {N === y ? "Done" : "Change goal"}
-                  </button>
+                  <span className="routine-links">
+                    <button
+                      className="link"
+                      aria-pressed={A.frozen}
+                      aria-label={(A.frozen ? "Unfreeze " : "Freeze ") + y}
+                      onClick={() => {
+                        update((st) => toggleFreeze(st, y));
+                        notify(
+                          A.frozen
+                            ? `${y} unfrozen.`
+                            : `${y} frozen. Its ${le ? "target" : "weight"} won't go up until you unfreeze it.`,
+                        );
+                      }}
+                    >
+                      {A.frozen ? "Unfreeze" : "Freeze"}
+                    </button>
+                    <button
+                      className="link"
+                      aria-expanded={N === y}
+                      aria-label={"Change goal for " + y}
+                      onClick={() => S(N === y ? null : y)}
+                    >
+                      {N === y ? "Done" : "Change goal"}
+                    </button>
+                  </span>
                 </div>
                 {N === y && (
                   <div className="editbox">

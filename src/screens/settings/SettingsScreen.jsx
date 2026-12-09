@@ -32,6 +32,11 @@ import {
   getProfile,
   strengthTargets,
 } from "../../logic/medals.js";
+import {
+  allExerciseNames,
+  deleteExercise,
+  exerciseUsage,
+} from "../../logic/exercises.js";
 import { isValidVacation, weekStartDay } from "../../logic/schedule.js";
 import { blankState, loadState, newId } from "../../logic/state.js";
 import { DEFAULT_USER_ID, stateSummary } from "../../logic/users.js";
@@ -65,6 +70,7 @@ export function SettingsScreen({
   }));
   let [h, c] = useState(null);
   let [p, C] = useState(null);
+  let [delEx, setDelEx] = useState(null);
   let [k, v] = useState(false);
   let [N, S] = useState("");
   let [L, U] = useState("");
@@ -512,6 +518,83 @@ export function SettingsScreen({
                   "These actions can't be undone. Nothing here happens until you confirm it more than once."
                 }
               </p>
+              <h3 className="disp dz-h">Delete an Exercise</h3>
+              <p className="muted small">
+                Erases the exercise and all of its logged sessions, notes and
+                medals, and removes it from every routine. To keep its history,
+                just remove it from your routines instead.
+              </p>
+              <label className="field">
+                Exercise
+                <select
+                  className="inp"
+                  value={delEx ? delEx.name : ""}
+                  onChange={(e) =>
+                    setDelEx(
+                      e.target.value
+                        ? { name: e.target.value, ok: false }
+                        : null,
+                    )
+                  }
+                >
+                  <option value="">Choose an exercise</option>
+                  {allExerciseNames(t).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {delEx &&
+                (() => {
+                  let use = exerciseUsage(t, delEx.name);
+                  return (
+                    <div
+                      className="dz-confirm"
+                      role="group"
+                      aria-label={`Confirm deleting ${delEx.name}`}
+                    >
+                      <p className="small strong">This permanently erases:</p>
+                      <p className="small">
+                        {use.sessions
+                          ? `${use.sessions} logged ${use.sessions === 1 ? "session" : "sessions"} (${use.sets} sets), from ${formatLongDate(use.first)} to ${formatLongDate(use.last)}.`
+                          : "Nothing has been logged for it yet."}
+                        {use.routines.length
+                          ? ` It is in ${use.routines.join(", ")}.`
+                          : ""}
+                      </p>
+                      <label className="chk small dz-ack">
+                        <input
+                          type="checkbox"
+                          checked={delEx.ok}
+                          onChange={(e) =>
+                            setDelEx({ ...delEx, ok: e.target.checked })
+                          }
+                        />
+                        {`I understand that ${delEx.name} and its history will be permanently deleted.`}
+                      </label>
+                      <div className="row">
+                        <button
+                          className="btn ghost"
+                          onClick={() => setDelEx(null)}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          className="btn danger-solid"
+                          disabled={!delEx.ok}
+                          onClick={() => {
+                            update((st) => deleteExercise(st, delEx.name));
+                            notify(`Deleted ${delEx.name}.`);
+                            setDelEx(null);
+                          }}
+                        >
+                          {`Delete ${delEx.name} forever`}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })()}
               <h3 className="disp dz-h">Delete a Profile</h3>
               <p className="muted small">
                 Deleting a profile permanently erases everything in it:
@@ -1424,37 +1507,27 @@ export function SettingsScreen({
             <h2 className="disp">Logging a Workout</h2>
             <ul className="rules small">
               <li>
-                Today shows the next routine in your rotation. Tap another
-                routine in the rotation, at the top, to switch.
-              </li>
-              <li>
-                Each exercise shows a target weight. Reps start blank and the
-                weight is filled in. Type your reps, then tap the check mark to
-                log the set.
-              </li>
-              <li>
                 {
-                  "Under every set you can see last time's reps and weight. When you beat it, a green tag shows by how much, like +10 lb or +2 reps."
+                  "Today shows the next routine in your rotation. Tap another routine to switch."
                 }
               </li>
               <li>
-                An optional rest timer can count down after each set. It is off
-                by default. Turn it on and set its length in Equipment and Rest.
+                {
+                  "Type your reps and tap the check to log a set. Last time's sets show underneath."
+                }
               </li>
               <li>
-                Tap More on any exercise to add a set, freeze its weight, add a
-                note (for form cues or machine settings like seat height), or
-                skip it. A note shows on its card and in its history.
+                {"More on an exercise adds a set or a note, or skips it."}
               </li>
               <li>
-                Timed exercises, like planks, show a Start button on each set.
-                Tap it to count up and tap again to stop and fill in the
-                seconds, or just type them. Your phone buzzes when you reach the
-                target. Switch any exercise to Time in Exercises.
+                {
+                  "A card turns green when every set is done, and gold when you hit your goal on every set at one weight."
+                }
               </li>
               <li>
-                Finish workout saves everything, then shows any new personal
-                bests, any medals you earned, and what changes next time.
+                {
+                  "Finish Workout saves it and shows new bests, medals and what changes next time."
+                }
               </li>
             </ul>
           </section>
@@ -1462,246 +1535,64 @@ export function SettingsScreen({
             <h2 className="disp">How the Weight Is Chosen</h2>
             <ul className="rules small">
               <li>
-                Every exercise is 3 sets with a goal of 12 reps on every set.
-              </li>
-              <li>
                 {
-                  "Hit 12 on all 3 sets and the weight goes up by that exercise's jump (Add Weight)."
+                  "Hit your rep goal on every set and the weight goes up by the exercise's jump (Add Weight). Otherwise it stays while you build reps."
                 }
               </li>
               <li>
-                Otherwise the weight stays and you work toward 12 (Build Reps).
-              </li>
-              <li>
-                Averaging under 7 reps two sessions in a row with no
-                improvement: about 10% lighter (Back Off).
-              </li>
-              <li>
-                Stalled is hard to trigger on purpose. It takes at least five
-                sessions at one weight where none of the last four beat your
-                earlier best (more total reps, or more reps on any single set),
-                spread over at least two weeks.
-              </li>
-              <li>
-                Away 14 days or more: you start a little lighter and rebuild
-                (Ease Back In).
-              </li>
-              <li>
-                At your heaviest dumbbell, the weight holds (Max Dumbbell). Set
-                that limit in Equipment and rest.
-              </li>
-              <li>
-                To rename an exercise, open it in Exercises and tap Rename. Your
-                logged sessions, routines, goals, notes and medals all move to
-                the new name. Renaming a built-in exercise makes it your own
-                copy and hides the original, and renaming it back to the
-                original name restores it.
-              </li>
-              <li>
-                Freeze weight, under More on an exercise or in Exercises, keeps
-                an exercise at its current weight. It still eases you back in
-                after a long break.
-              </li>
-              <li>
                 {
-                  "Timed exercises work the same way with seconds. Hold the target on every set and it goes up by that exercise's jump (Add Time). Otherwise it holds while you build time."
+                  "Averaging under 7 reps two sessions in a row: about 10% lighter (Back Off). Back after 14+ days: a little lighter (Ease Back In)."
                 }
               </li>
               <li>
-                Deload Week, on Today, makes everything about 10% lighter with
-                one fewer set. Each routine counts from the last deload workout
-                you finished on that routine, so finishing one on Legs restarts
-                the 8-week reminder for Legs only. Deload sessions are lighter
-                on purpose, so the next normal workout is based on your last
-                normal one, not on the deload. A vacation restarts the timers
-                for every routine.
+                {
+                  "Freeze an exercise in Routines to keep its weight where it is."
+                }
               </li>
               <li>
-                Vacations, in Settings, are days you cannot train. A vacation
-                never breaks a streak: a week with a vacation day either counts,
-                if you still hit your goal, or is skipped. Vacation days between
-                workouts also keep your days-in-a-row going, and they do not
-                count as time away.
+                {
+                  "Deload Week makes everything about 10% lighter with one fewer set."
+                }
+              </li>
+              <li>
+                {
+                  "Timed exercises work the same way, with seconds instead of reps."
+                }
               </li>
             </ul>
           </section>
           <section className="card">
-            <h2 className="disp">Medals</h2>
+            <h2 className="disp">Medals and Achievements</h2>
             <ul className="rules small">
               <li>
-                Sets: 12, 36, 75 and 150 for Bronze, Silver, Gold and Platinum,
-                the same for every exercise. Runs: 4, 12, 25 and 50.
+                {
+                  "Each exercise earns Bronze to Platinum for sets, volume and max weight. Max weight compares your estimated one-rep max with strength standards for your profile."
+                }
               </li>
               <li>
-                Volume (reps times weight): the number of sessions it would take
-                at the standard weights for that exercise, 4, 12, 25 and 50
-                sessions of 3 sets of 10 at the beginner, novice, intermediate
-                and advanced weights, rounded to clean numbers. Runs count miles
-                (10, 50, 150 and 500).
-              </li>
-              <li>
-                Max Weight uses your estimated one-rep max, your best set
-                adjusted for how many reps you did, against strength standards
-                for your profile. Bronze, Silver, Gold and Platinum are the
-                beginner, novice, intermediate and advanced standards. Set your
-                age, sex and bodyweight in Settings, Account, Profile, or tick
-                the box there to use your latest weigh-in. Machine standards are
-                approximate because stacks differ by brand, and a target that
-                needs dumbbells heavier than your heaviest is marked.
-              </li>
-              <li>
-                Timed exercises count total seconds held (10 minutes, 30
-                minutes, 1 hour and 2 hours), and Longest Hold uses your average
-                hold per set: 30 seconds, 1, 2 and 3 minutes.
-              </li>
-              <li>
-                On the Medals screen, filter by All, Sets, Volume or Max Weight,
-                and sort by closest to next medal, highest medal, biggest
-                strength gain, name, most sets, most volume, or last trained.
+                {
+                  "Achievements reward showing up, streaks and running. Streaks use your weekly goal, and vacations never break them."
+                }
               </li>
             </ul>
           </section>
           <section className="card">
-            <h2 className="disp">Achievements</h2>
+            <h2 className="disp">Progress and Data</h2>
             <ul className="rules small">
-              <li>
-                Switch to Achievements at the top of the Medals screen. There
-                are 20, worth 1,000 points in all. Most are about showing up and
-                about running, since the medals already cover each exercise.
-              </li>
-              <li>
-                They are worked out from your history and settings, so ones you
-                have already earned unlock right away. They always show the
-                current picture: if you change something that earned one, like
-                your profile, it locks again.
-              </li>
-              <li>
-                Locked ones show your progress. Two are secret until you unlock
-                them.
-              </li>
-              <li>
-                You are told as soon as you finish a workout or log a run.
-                Streaks use the weekly workout goal from the Log screen, and
-                vacation days never break them.
-              </li>
-            </ul>
-          </section>
-          <section className="card">
-            <h2 className="disp">Progress</h2>
-            <ul className="rules small">
-              <li>
-                Exercise History, on Progress, lists every exercise you have
-                logged. Tick Only exercises in my routines to shorten the list
-                to the ones that are in a routine right now (Run always stays).
-                The box remembers your choice on this device.
-              </li>
-              <li>
-                Muscle Fatigue, on Progress, colours a body figure by how
-                fatigued each muscle is right now. Every day you work a muscle
-                adds fatigue equal to its sets, harder sessions take longer to
-                recover from (about 2 days for 1 set, 3.6 days for 6 sets, up to
-                6 days), and sessions close together stack up. The colour
-                compares what is left with your weekly goal for that muscle:
-                grey is rested, then sand, orange and coral, and deep red once
-                the leftover fatigue passes your weekly goal. Tap a muscle for
-                details, or open Sets per muscle for the weekly numbers and goal
-                bands. A set counts as 1 for the main muscle and half for each
-                helper muscle (like glutes on Leg Press). Change the goals in
-                Weekly Set Goals.
-              </li>
-              <li>
-                Bodyweight, at the bottom, is where you log your weight. It
-                shows your weigh-ins as dots and your 7-day average as a line,
-                plus whether your weight is steady while your lifts rise.
-              </li>
-              <li>
-                Personal bests are the heaviest weight (5+ reps), then the most
-                total reps at the same weight, then the most volume. The summary
-                shows one per exercise, and deload workouts do not count.
-              </li>
-              <li>
-                Exercise history: choose an exercise to see its average weight
-                or volume per session, plus a table of every session. Average
-                weight is the mean of all your sets. Goal hit means 12 on every
-                set, and Heavier means a higher average weight than the time
-                before.
-              </li>
-            </ul>
-          </section>
-          <section className="card">
-            <h2 className="disp">Log, Routines, Look and Data</h2>
-            <ul className="rules small">
-              <li>
-                The Log tab has your Workout Calendar and your workouts per week
-                for the last 8 weeks. Filled days are workouts, ring days are
-                runs, a ring around a filled day means both, and tapping a day
-                shows what you did. A week begins on the day you choose in
-                Settings, Account, Profile (Sunday to start). A streak is weeks
-                in a row that reach your weekly goal, which you set there. Edit
-                Log, in Settings, lets you pick a day and add, edit or delete
-                its entries.
-              </li>
               <li>
                 {
-                  "Push, Pull and Legs are your starting routines. In Routines you build workouts: add your own, start from a copy of another, choose and order each routine's exercises, rename, delete, and choose which ones are in the rotation."
+                  "Muscle Fatigue colors each muscle by recent work against your weekly set goals. A set counts fully for the main muscle and half for helpers."
                 }
               </li>
               <li>
-                In Exercises, tap any exercise to change its main muscle, helper
-                muscles, equipment, sets, goal reps, weight jump, freeze, or
-                note, or create a brand-new exercise.
-              </li>
-              <li>
-                In Appearance, pick Light, Dark or Match My Phone, one of six
-                looks for the target weight, and an app icon. iPhone only reads
-                the icon when an app is added to the Home Screen, so the steps
-                are on that page.
-              </li>
-              <li>
                 {
-                  "Everything is saved on this device. In Your Data, Copy Workout History copies every entry as text, and Import Workout History adds entries from that text. "
+                  "Bodyweight shows weigh-ins as dots and your 7-day average as a line."
                 }
               </li>
               <li>
-                In Routines, tap Change goal on an exercise to give it its own
-                sets, goal, or jump in that one routine. Your defaults in
-                Exercises stay the same. If you change the rep goal, that
-                routine keeps its own progress for the exercise.
-              </li>
-              <li>
-                In Exercises, Run lets you set optional goals: a target distance
-                that grows by an amount you choose, a time goal for a distance,
-                and runs or miles per week. The Run card on Today shows your
-                progress and tells you when you hit one. Runs are logged as a
-                distance and a time, like 27:30 or just 27.5 for minutes. Runs
-                from before time was tracked show an estimate: their distance
-                divided by their old speed, to the nearest minute.
-              </li>
-              <li>
-                Users, in Settings, lets you add people and switch between them.
-                Each user has their own workouts, routines, medals, weigh-ins
-                and app icon.
-              </li>
-              <li>
                 {
-                  "Danger Zone, in Settings, App, is where you delete a profile. It shows what is inside it, offers a backup, and asks you to tick a box and type the profile's name first, because it can't be undone. The original profile can't be deleted."
+                  "GitHub Sync backs up your data and keeps your devices in step. Your Data copies or imports workout history and full backups."
                 }
-              </li>
-              <li>
-                GitHub Sync, in Settings, saves your data to a private GitHub
-                repository a few seconds after each change and merges in changes
-                from your other devices, so nothing is lost. A workout in
-                progress stays on your phone until you finish it. Restoring a
-                backup turns auto-sync off so it never overwrites your GitHub
-                copy.
-              </li>
-              <li>
-                Full Backup, in Your Data, saves everything (entries, weigh-ins,
-                notes, routines and settings) as one piece of text you can paste
-                back to restore.
-              </li>
-              <li>
-                Tap Settings again at any time to jump back to the full menu.
               </li>
             </ul>
           </section>

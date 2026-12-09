@@ -1,18 +1,14 @@
 {
   "custom": {
     "Wrist Curls": {
-      "muscles": [
-        "Forearms"
-      ],
+      "muscles": ["Forearms"],
       "type": "Dumbbell",
       "sets": 3,
       "goal": 12,
       "inc": 5
     },
     "Farmer Carry": {
-      "muscles": [
-        "Forearms"
-      ],
+      "muscles": ["Forearms"],
       "type": "Bodyweight",
       "sets": 3,
       "goal": 30,
@@ -20,9 +16,7 @@
       "mode": "time"
     },
     "Triceps Cable Pulldown": {
-      "muscles": [
-        "Triceps"
-      ],
+      "muscles": ["Triceps"],
       "type": "Machine",
       "sets": 3,
       "goal": 12,
@@ -38,9 +32,7 @@
       "sets": 3
     },
     "Converging Chest Press": {
-      "muscles": [
-        "Chest"
-      ]
+      "muscles": ["Chest"]
     },
     "Dumbbell Calf Raise": {
       "sets": 3,
@@ -48,17 +40,10 @@
       "inc": 5
     },
     "Leg Curl": {
-      "muscles": [
-        "Hamstrings",
-        "Calves"
-      ]
+      "muscles": ["Hamstrings", "Calves"]
     },
     "Diverging Seated Row": {
-      "muscles": [
-        "Back",
-        "Traps",
-        "Biceps"
-      ]
+      "muscles": ["Back", "Traps", "Biceps"]
     },
     "Wrist Curls": {
       "sets": 3,
@@ -66,11 +51,7 @@
       "inc": 2.5
     },
     "Leg Press": {
-      "muscles": [
-        "Quads",
-        "Glutes",
-        "Hamstrings"
-      ]
+      "muscles": ["Quads", "Glutes", "Hamstrings"]
     }
   },
   "routineOv": {
@@ -249,11 +230,7 @@
       "deload": false
     }
   ],
-  "rotation": [
-    "Pull",
-    "Legs",
-    "Push"
-  ],
+  "rotation": ["Pull", "Legs", "Push"],
   "weights": [
     {
       "id": "nmwdjhbzx0h230",
@@ -7926,58 +7903,19 @@
     "lookV": 2,
     "goalsV": 2,
     "goals": {
-      "Chest": [
-        10,
-        20
-      ],
-      "Back": [
-        10,
-        20
-      ],
-      "Shoulders": [
-        10,
-        20
-      ],
-      "Biceps": [
-        3,
-        9
-      ],
-      "Triceps": [
-        3,
-        9
-      ],
-      "Traps": [
-        3,
-        9
-      ],
-      "Forearms": [
-        3,
-        9
-      ],
-      "Quads": [
-        6,
-        12
-      ],
-      "Hamstrings": [
-        3,
-        9
-      ],
-      "Glutes": [
-        3,
-        9
-      ],
-      "Hips": [
-        3,
-        6
-      ],
-      "Calves": [
-        3,
-        6
-      ],
-      "Core": [
-        3,
-        9
-      ]
+      "Chest": [10, 20],
+      "Back": [10, 20],
+      "Shoulders": [10, 20],
+      "Biceps": [3, 9],
+      "Triceps": [3, 9],
+      "Traps": [3, 9],
+      "Forearms": [3, 9],
+      "Quads": [6, 12],
+      "Hamstrings": [3, 9],
+      "Glutes": [3, 9],
+      "Hips": [3, 6],
+      "Calves": [3, 6],
+      "Core": [3, 9]
     },
     "profile": {
       "sex": "male",

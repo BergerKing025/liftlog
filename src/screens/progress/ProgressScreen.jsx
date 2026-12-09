@@ -183,13 +183,6 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
             the box to see everything you have logged.
           </p>
         )}
-        {!h && (
-          <p className="muted small hist-hint">
-            {
-              "Pick an exercise to see its graph and every session you've logged."
-            }
-          </p>
-        )}
         {h && (
           <React.Fragment>
             <div className="seg" role="tablist">

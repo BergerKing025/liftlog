@@ -31,7 +31,12 @@ export const allExerciseNames = (t) => {
       ...t.log.map((n) => n.ex),
     ]),
   ]
-    .filter((n) => n !== "Run" && !(s.has(n) && !t.log.some((a) => a.ex === n)))
+    .filter(
+      (n) =>
+        n !== "Run" &&
+        !(s.has(n) && !t.log.some((a) => a.ex === n)) &&
+        !((t.removed || {})[n] && !(t.custom || {})[n]),
+    )
     .sort();
 };
 
@@ -344,5 +349,72 @@ export function renameExercise(t, s, n) {
         : t.draft,
     },
     name: r,
+  };
+}
+
+// What deleting an exercise would erase, for the confirmation screen.
+export function exerciseUsage(t, name) {
+  let entries = t.log.filter((l) => l.ex === name);
+  let dates = entries.map((l) => l.date).sort();
+  return {
+    sessions: entries.length,
+    sets: entries.reduce((n, l) => n + realSets(l.sets).length, 0),
+    first: dates[0] || null,
+    last: dates[dates.length - 1] || null,
+    routines: Object.keys(t.plan || {}).filter((r) => t.plan[r].includes(name)),
+  };
+}
+
+// Permanently remove an exercise: its logged sessions (with tombstones so
+// sync doesn't bring them back), its place in every routine, and its
+// settings, note, freeze and medal baselines. A built-in exercise is also
+// hidden from the exercise lists.
+export function deleteExercise(t, name) {
+  if (name === "Run") return t;
+  let at = nowISO();
+  let omit = (obj) => {
+    let o = { ...(obj || {}) };
+    delete o[name];
+    return o;
+  };
+  let plan = {};
+  Object.keys(t.plan || {}).forEach((r) => {
+    plan[r] = t.plan[r].filter((x) => x !== name);
+  });
+  let routineOv = {};
+  Object.keys(t.routineOv || {}).forEach((r) => {
+    routineOv[r] = omit(t.routineOv[r]);
+  });
+  let baselines = {};
+  Object.keys(t.baselines || {}).forEach((k) => {
+    if (!k.startsWith(name + "|")) baselines[k] = t.baselines[k];
+  });
+  let renames = {};
+  Object.keys(t.renames || {}).forEach((k) => {
+    if (k !== name && t.renames[k] !== name) renames[k] = t.renames[k];
+  });
+  let gone = t.log.filter((l) => l.ex === name);
+  let removed = { ...(t.removed || {}) };
+  if (EXERCISE_LIBRARY[name]) removed[name] = true;
+  let draft = t.draft
+    ? {
+        ...t.draft,
+        items: (t.draft.items || []).filter((it) => it.name !== name),
+      }
+    : t.draft;
+  return {
+    ...t,
+    log: t.log.filter((l) => l.ex !== name),
+    deleted: [...(t.deleted || []), ...gone.map((l) => ({ id: l.id, at }))],
+    plan,
+    routineOv,
+    baselines,
+    renames,
+    removed,
+    custom: omit(t.custom),
+    overrides: omit(t.overrides),
+    frozen: omit(t.frozen),
+    notes: omit(t.notes),
+    draft,
   };
 }

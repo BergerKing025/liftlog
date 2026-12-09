@@ -9,13 +9,7 @@ import {
   parseDate,
   today,
 } from "../../lib/format.js";
-import {
-  monthlyWeightChange,
-  strengthDirection,
-  weightChangeOver,
-  weightInsight,
-  weightTrend,
-} from "../../logic/bodyweight.js";
+import { weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
 import { newId } from "../../logic/state.js";
 import {
   CartesianGrid,
@@ -43,8 +37,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
   });
   let F = useMemo(() => weightTrend(o), [t.weights]);
   let z = u === "all" ? F : F.filter((j) => j.date >= addDays(l, -Number(u)));
-  let H = monthlyWeightChange(F);
-  let W = useMemo(() => strengthDirection(t, l), [t.log]);
   let $ = F[F.length - 1];
   let d = z.flatMap((j) => [j.w, j.trend]);
   let D = d.length ? niceTicks(Math.min(...d), Math.max(...d), 1, 5) : [0, 1];
@@ -53,7 +45,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
     raw: j.w,
     trend: j.trend,
   }));
-  let T = $ ? weightInsight(H, W, $.trend) : "";
   let E = () => {
     let j = parseFloat(h);
     if (!(j >= 50 && j <= 700) || !r) {
@@ -205,7 +196,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               Add another weigh-in to see a change.
             </p>
           )}
-          {T && <p className="small strong verdict">{T}</p>}
           {x.length > 0 ? (
             <div
               style={{

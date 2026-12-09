@@ -20,7 +20,6 @@ export function ExerciseCard({
   noteEl,
   onSets,
   onRemove,
-  onFreeze,
   notify,
   startRest,
 }) {
@@ -118,10 +117,20 @@ export function ExerciseCard({
     ]);
   };
   let H = item.sets.filter(($) => $.done).length;
+  let allDone = H > 0 && H === item.sets.length;
+  // Gold outline: every set done, at least the goal number of sets, each
+  // set at or above the rep goal (or target time), all at one weight.
+  let goalHit =
+    allDone &&
+    item.sets.length >= cfg.sets &&
+    item.sets.every(($) => Number($.r) >= (p ? sug.target : cfg.goal)) &&
+    new Set(item.sets.map(($) => Number($.w) || 0)).size === 1;
   let W = sug.last && sug.last.sets ? sug.last.sets : [];
   return (
     <section
-      className={"card ex" + (H && H === item.sets.length ? " complete" : "")}
+      className={
+        "card ex" + (allDone ? " complete" : "") + (goalHit ? " goal-hit" : "")
+      }
       aria-label={item.name}
     >
       <div className="ex-head">
@@ -305,15 +314,6 @@ export function ExerciseCard({
         <div className="more-body small">
           <button className="link" onClick={z}>
             Add a set
-          </button>
-          <button className="link" onClick={onFreeze}>
-            {p
-              ? cfg.frozen
-                ? "Unfreeze target"
-                : "Freeze target"
-              : cfg.frozen
-                ? "Unfreeze weight"
-                : "Freeze weight"}
           </button>
           {!note && noteEl}
           <button className="link danger" onClick={onRemove}>

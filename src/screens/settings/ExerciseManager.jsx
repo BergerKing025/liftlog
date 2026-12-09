@@ -203,7 +203,7 @@ export function ExerciseManager({ S: t, update, notify }) {
     <React.Fragment>
       <section className="card">
         <h2 className="disp">Your Exercises</h2>
-        <p className="muted small">
+        <p className="muted small sec-intro">
           Tap an exercise to change its main and helper muscles, equipment,
           whether it is measured by weight or by time, sets, goal, jump, or
           note. These are your defaults. To use a different goal for an exercise
