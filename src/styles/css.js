@@ -55,6 +55,9 @@ export const CSS = `
 .ll .card.complete{border-color:var(--up)}
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
+.ll .setup-help{margin:0}
+.ll .setup-help summary{cursor:pointer;padding:4px 0}
+.ll .setup-steps{margin:10px 0 10px 18px;padding:0;display:flex;flex-direction:column;gap:10px;line-height:1.45}
 .ll .stat-unit{font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
 .ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:6px;margin-top:0}
 .ll .field .height-row .inp{width:52px;flex:none}

@@ -260,6 +260,47 @@ export function GitHubSyncCard({
           </button>
         </div>
       </section>
+      <section className="card">
+        <details className="setup-help">
+          <summary className="strong">How to set up GitHub Sync</summary>
+          <ol className="small setup-steps">
+            <li>
+              <span className="strong">Make a private repository.</span> On
+              GitHub, choose New repository, name it (for example liftlog-data),
+              set it to <span className="strong">Private</span>, tick Add a
+              README file, and create it.
+            </li>
+            <li>
+              <span className="strong">Create a token.</span> In GitHub, open
+              Settings → Developer settings → Personal access tokens →
+              Fine-grained tokens → Generate new token. Give it a name and an
+              expiration date.
+            </li>
+            <li>
+              <span className="strong">Limit it to that repository.</span> Under
+              Repository access, choose Only select repositories and pick your
+              new repository. Under Repository permissions, set Contents to{" "}
+              <span className="strong">Read and write</span>. Generate the token
+              and copy it. GitHub only shows it once.
+            </li>
+            <li>
+              <span className="strong">Connect LiftLog.</span> Above, enter the
+              repository as yourname/liftlog-data, leave Branch as main and File
+              path as it is, and paste the token. Tap Save settings, then Test
+              connection.
+            </li>
+            <li>
+              <span className="strong">Sync.</span> Turn on Sync automatically
+              after changes, or tap Sync now. Do the same on your other devices
+              with the same repository to share your data.
+            </li>
+          </ol>
+          <p className="muted small">
+            The token is saved only on this device. When it expires, create a
+            new one and paste it here.
+          </p>
+        </details>
+      </section>
     </React.Fragment>
   );
 }
