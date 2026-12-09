@@ -378,4 +378,5 @@ export const CSS = `
 .ll .tw-row{gap:8px}
 .ll .adduser-toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
 .ll .adduser-body{margin-top:12px}
+.ll .btn.danger.confirm{background:#B3402F;border-color:#B3402F;color:#fff}
 `;

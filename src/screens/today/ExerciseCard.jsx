@@ -63,6 +63,12 @@ export function ExerciseCard({
     C($, "r", String(Math.max(0, Math.round(D + d))));
   };
   let [N, S] = useState(null);
+  let [skipAsk, setSkipAsk] = useState(false);
+  useEffect(() => {
+    if (!skipAsk) return;
+    let id = setTimeout(() => setSkipAsk(false), 4000);
+    return () => clearTimeout(id);
+  }, [skipAsk]);
   let [, w] = useState(0);
   let b = useRef(false);
   let L = N ? Math.max(0, Math.floor((Date.now() - N.t0) / 1000)) : 0;
@@ -344,9 +350,19 @@ export function ExerciseCard({
             <Lock size={14} aria-hidden="true" />
             {cfg.frozen ? "Unfreeze" : p ? "Freeze Target" : "Freeze Weight"}
           </button>
-          <button className="btn ghost sm danger skip" onClick={onRemove}>
+          <button
+            className={"btn ghost sm danger skip" + (skipAsk ? " confirm" : "")}
+            onClick={() => {
+              if (skipAsk) {
+                setSkipAsk(false);
+                onRemove();
+              } else {
+                setSkipAsk(true);
+              }
+            }}
+          >
             <XIcon size={14} aria-hidden="true" />
-            Skip
+            {skipAsk ? "Confirm Skip" : "Skip"}
           </button>
         </div>
       </details>
