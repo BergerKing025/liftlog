@@ -56,14 +56,14 @@ export const CSS = `
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
 .ll .stat-unit{font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
-.ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:8px;margin-top:0}
-.ll .field .height-row .inp{width:60px;flex:none}
-.ll .hw-row{display:flex;gap:16px;align-items:flex-start}
+.ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:6px;margin-top:0}
+.ll .field .height-row .inp{width:52px;flex:none}
+.ll .hw-row{display:flex;gap:14px;align-items:flex-start}
 .ll .hw-row > .field{margin-top:0}
 .ll .hw-row > .field{flex:none}
-.ll .hw-row > .field .bw-inp{width:84px}
+.ll .hw-row > .field .bw-inp{width:76px}
 .ll .hw-row > .field.grow{flex:1;min-width:0}
-.ll .age-field .inp{width:64px}
+.ll .age-field .inp{width:52px}
 .ll .sex-row{margin:10px 0 4px}
 .ll .sex-row .seg{margin:0;height:44px}
 .ll .sex-row .seg .segb{height:100%}

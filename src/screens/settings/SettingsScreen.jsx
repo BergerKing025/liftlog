@@ -782,29 +782,29 @@ export function SettingsScreen({
                 "Medal targets come from strength standards, which depend mainly on bodyweight, sex and age. Height is only used for BMI."
               }
             </p>
-            <div className="hw-row sex-row">
-              <div className="field grow">
-                <span>Sex</span>
-                <div className="seg" role="group" aria-label="Sex">
-                  {[
-                    ["male", "Male"],
-                    ["female", "Female"],
-                  ].map(([g, O]) => (
-                    <button
-                      key={g}
-                      className={"segb" + (y.sex === g ? " on" : "")}
-                      aria-pressed={y.sex === g}
-                      onClick={() =>
-                        m({
-                          sex: g,
-                        })
-                      }
-                    >
-                      {O}
-                    </button>
-                  ))}
-                </div>
+            <div className="field">
+              <span>Sex</span>
+              <div className="seg" role="group" aria-label="Sex">
+                {[
+                  ["male", "Male"],
+                  ["female", "Female"],
+                ].map(([g, O]) => (
+                  <button
+                    key={g}
+                    className={"segb" + (y.sex === g ? " on" : "")}
+                    aria-pressed={y.sex === g}
+                    onClick={() =>
+                      m({
+                        sex: g,
+                      })
+                    }
+                  >
+                    {O}
+                  </button>
+                ))}
               </div>
+            </div>
+            <div className="hw-row">
               <label className="field age-field">
                 <span>Age</span>
                 <NumberInput
@@ -819,8 +819,6 @@ export function SettingsScreen({
                   }
                 />
               </label>
-            </div>
-            <div className="hw-row">
               <div className="field">
                 <span>Height</span>
                 <div className="row height-row">
