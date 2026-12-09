@@ -271,7 +271,7 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
               </ResponsiveContainer>
             </div>
             <p className="muted small chart-key">
-              {`Dots are sessions. The line averages your last ${TREND_N} sessions`}
+              {`The line averages your last ${TREND_N} sessions`}
               {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
             </p>
             {!p && (
