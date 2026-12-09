@@ -65,7 +65,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),Xn.default.createElement("b
 .ll .card.complete{border-color:var(--up)}
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
-.ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:8px}
+.ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:8px;margin-top:0}
 .ll .field .height-row .inp{width:60px;flex:none}
 .ll .hw-row{display:flex;gap:16px;align-items:flex-start}
 .ll .hw-row > .field{margin-top:0}
