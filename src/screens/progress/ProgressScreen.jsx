@@ -370,37 +370,39 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
                 </tbody>
               </table>
             </div>
-            {S.length > 12 && (
-              <button className="btn ghost sm" onClick={() => N(!v)}>
-                {v ? "Show fewer" : `Show all ${S.length} sessions`}
-              </button>
-            )}
-            {$ && (
-              <p className="small">
-                {S.length}
-                {" sessions. "}
-                {p ? "Distance" : w ? "Average hold" : "Average weight"}
-                {" went from "}
-                {fmtNum($.a)}
-                {" to "}
-                {fmtNum(d.a)}
-                {"."}
-              </p>
-            )}
-            {W && (
-              <div className="why next">
-                <KindChip kind={W.kind} timed={w} />
-                <p className="small">
-                  <span className="strong">
-                    {w
-                      ? `Next time: ${fmtDuration(W.target)} on every set.`
-                      : `Next time: ${W.weight == null ? "pick a weight" : fmtNum(W.weight) + " lb"}, goal ${H.goal} on every set.`}
-                  </span>
-                  {W.why ? " " + W.why : ""}
+            <div className="hist-foot">
+              {S.length > 12 && (
+                <button className="btn ghost sm" onClick={() => N(!v)}>
+                  {v ? "Show Fewer" : `Show All ${S.length} Sessions`}
+                </button>
+              )}
+              {$ && (
+                <p className="small muted">
+                  {S.length}
+                  {" sessions. "}
+                  {p ? "Distance" : w ? "Average hold" : "Average weight"}
+                  {" went from "}
+                  {fmtNum($.a)}
+                  {" to "}
+                  {fmtNum(d.a)}
+                  {"."}
                 </p>
-              </div>
-            )}
-            {p && <p className="small">{suggestRun(t, l).why}</p>}
+              )}
+              {W && (
+                <div className="why">
+                  <KindChip kind={W.kind} timed={w} />
+                  <p className="small">
+                    <span className="strong">
+                      {w
+                        ? `Next time: ${fmtDuration(W.target)} on every set.`
+                        : `Next time: ${W.weight == null ? "pick a weight" : fmtNum(W.weight) + " lb"}, goal ${H.goal} on every set.`}
+                    </span>
+                    {W.why ? " " + W.why : ""}
+                  </p>
+                </div>
+              )}
+              {p && <p className="small">{suggestRun(t, l).why}</p>}
+            </div>
           </React.Fragment>
         )}
       </section>

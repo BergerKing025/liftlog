@@ -31,20 +31,18 @@ import { Pencil, Trash2 } from "../../ui/icons.jsx";
 export function BodyWeightCard({ S: t, update, notify, C: a }) {
   let l = today();
   let o = t.weights || [];
-  let [u, i] = useState("12");
+  let [u, i] = useState("28");
   let [r, f] = useState(l);
   let [h, c] = useState("");
   let [p, C] = useState(false);
   let [k, v] = useState(null);
-  let [N, S] = useState("28");
   let [w, b] = useState(null);
   let [L, U] = useState({
     date: "",
     w: "",
   });
   let F = useMemo(() => weightTrend(o), [t.weights]);
-  let z =
-    u === "all" ? F : F.filter((j) => j.date >= addDays(l, -7 * Number(u)));
+  let z = u === "all" ? F : F.filter((j) => j.date >= addDays(l, -Number(u)));
   let H = monthlyWeightChange(F);
   let W = useMemo(() => strengthDirection(t, l), [t.log]);
   let $ = F[F.length - 1];
@@ -144,16 +142,14 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
     b(null);
     notify("Weigh-in updated.");
   };
-  let Q = [
-    ["7", "1 week"],
-    ["14", "2 weeks"],
-    ["28", "4 weeks"],
-    ["90", "3 months"],
-    ["180", "6 months"],
-    ["365", "1 year"],
-    ["all", "All time"],
+  let PERIODS = [
+    ["28", "4W"],
+    ["84", "12W"],
+    ["182", "6M"],
+    ["365", "1Y"],
+    ["all", "All"],
   ];
-  let de = weightChangeOver(F, N === "all" ? null : Number(N));
+  let de = weightChangeOver(F, u === "all" ? null : Number(u));
   let be = [...F].reverse().slice(0, p ? void 0 : 6);
   return (
     <section className="card">
@@ -162,7 +158,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
         <p className="muted small">No weigh-ins yet. Add one below.</p>
       ) : (
         <React.Fragment>
-          <div className="stats">
+          <div className="stats two">
             <div className="stat">
               <span className="disp stat-n">{fmtNum($.w)}</span>
               <span className="small muted">Most Recent (lb)</span>
@@ -171,76 +167,9 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               <span className="disp stat-n">{fmtNum($.trend)}</span>
               <span className="small muted">Trend (lb)</span>
             </div>
-            <div className="stat">
-              <span className="disp stat-n">
-                {H ? (H.delta > 0 ? "+" : "") + fmtNum(H.delta) : "-"}
-              </span>
-              <span className="small muted">
-                {H
-                  ? H.days >= 28
-                    ? "Last 4 Weeks"
-                    : `Last ${H.days} Days`
-                  : "Need 2 Weeks"}
-              </span>
-            </div>
           </div>
-          <div className="wchange">
-            <label className="field">
-              Change over
-              <select
-                className="inp"
-                value={N}
-                onChange={(j) => S(j.target.value)}
-              >
-                {Q.map(([j, X]) => (
-                  <option key={j} value={j}>
-                    {X}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {de ? (
-              <React.Fragment>
-                <p className="wchg">
-                  <span className="strong">
-                    {de.delta > 0
-                      ? "Gained"
-                      : de.delta < 0
-                        ? "Lost"
-                        : "No change"}
-                  </span>{" "}
-                  <span className="disp wchg-n">
-                    {de.delta === 0 ? "0" : fmtNum(Math.abs(de.delta))}
-                    {" lb"}
-                  </span>
-                </p>
-                <p className="small muted">
-                  {"Trend "}
-                  {fmtNum(de.from)}
-                  {" to "}
-                  {fmtNum(de.to)}
-                  {" lb"}
-                  {de.partial
-                    ? `, since your first weigh-in (${formatShortDate(de.since)}, ${de.days} days)`
-                    : ""}
-                  {
-                    ". Based on your trend, so one heavy or light day doesn't swing it."
-                  }
-                </p>
-              </React.Fragment>
-            ) : (
-              <p className="small muted">
-                Add another weigh-in to see a change.
-              </p>
-            )}
-          </div>
-          {T && <p className="small strong verdict">{T}</p>}
-          <div className="seg" role="group" aria-label="Chart range">
-            {[
-              ["4", "4 Weeks"],
-              ["12", "12 Weeks"],
-              ["all", "All"],
-            ].map(([j, X]) => (
+          <div className="seg" role="group" aria-label="Time period">
+            {PERIODS.map(([j, X]) => (
               <button
                 key={j}
                 className={"segb" + (u === j ? " on" : "")}
@@ -251,6 +180,32 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               </button>
             ))}
           </div>
+          {de ? (
+            <div className="wchange">
+              <p className="wchg">
+                <span className="strong">
+                  {de.delta > 0
+                    ? "Gained"
+                    : de.delta < 0
+                      ? "Lost"
+                      : "No change"}
+                </span>{" "}
+                <span className="disp wchg-n">
+                  {de.delta === 0 ? "0" : fmtNum(Math.abs(de.delta))}
+                  {" lb"}
+                </span>
+              </p>
+              <p className="small muted">
+                {`Trend ${fmtNum(de.from)} → ${fmtNum(de.to)} lb`}
+                {de.partial ? ` since ${formatShortDate(de.since)}` : ""}
+              </p>
+            </div>
+          ) : (
+            <p className="small muted wchange-empty">
+              Add another weigh-in to see a change.
+            </p>
+          )}
+          {T && <p className="small strong verdict">{T}</p>}
           {x.length > 0 ? (
             <div
               style={{
@@ -441,7 +396,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
             ),
           )}
           {F.length > 6 && (
-            <button className="btn ghost sm" onClick={() => C(!p)}>
+            <button className="btn ghost sm more-btn" onClick={() => C(!p)}>
               {p ? "Show Fewer" : `Show All ${F.length}`}
             </button>
           )}

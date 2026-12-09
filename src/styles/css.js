@@ -213,6 +213,12 @@ export const CSS = `
 .ll .stat-n{font-size:22px;line-height:1.1}
 .ll .stepper{display:flex;align-items:center;gap:10px;margin-top:6px}
 .ll .verdict{margin:2px 0 8px}
+.ll .stats.two{grid-template-columns:repeat(2,1fr)}
+.ll .wchange-empty{margin:8px 0}
+.ll .more-btn{margin-top:12px}
+.ll .hist-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:12px}
+.ll .hist-foot .why{margin:0}
+.ll .wchange p+p{margin-top:2px}
 .ll .editbox{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px;margin:6px 0}
 .ll .editbox .row{margin-top:10px}
 .ll .usernote{margin:4px 0 8px;background:var(--notice-bg);border-radius:6px;padding:6px 8px;word-break:break-word}
