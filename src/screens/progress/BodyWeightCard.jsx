@@ -384,7 +384,9 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
                     {parseDate(j.date).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
-                      year: "numeric",
+                      ...(j.date.slice(0, 4) === l.slice(0, 4)
+                        ? {}
+                        : { year: "numeric" }),
                     })}
                     {", trend "}
                     {fmtNum(j.trend)}

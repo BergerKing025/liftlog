@@ -234,7 +234,9 @@ export function ExerciseHistory({
                 let de = parseDate(E.date).toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
-                  year: "numeric",
+                  ...(E.date.slice(0, 4) === l.slice(0, 4)
+                    ? {}
+                    : { year: "numeric" }),
                 });
                 if (p) {
                   let te = E.sets[0];
