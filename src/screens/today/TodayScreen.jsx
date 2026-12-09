@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Pencil } from "../../ui/icons.jsx";
+import { chime, unlockAudio } from "../../lib/sound.js";
 import {
   fmtThousands,
   formatShortDate,
@@ -35,7 +36,12 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     if (o <= 0) {
       return;
     }
-    let d = setTimeout(() => u((D) => D - 1), 1000);
+    let d = setTimeout(() => {
+      if (o === 1) {
+        chime();
+      }
+      u((D) => D - 1);
+    }, 1000);
     return () => clearTimeout(d);
   }, [o]);
   let v = draftHasProgress(l);
@@ -308,6 +314,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           notify={notify}
           startRest={() => {
             if (t.settings.restOn === true) {
+              unlockAudio();
               u(t.settings.rest);
             }
           }}

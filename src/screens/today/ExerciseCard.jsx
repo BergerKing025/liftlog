@@ -1,4 +1,5 @@
 import React from "react";
+import { chime, unlockAudio } from "../../lib/sound.js";
 import { NoteText } from "./ExerciseNote.jsx";
 import { fmtTimedSets } from "../../logic/exercises.js";
 import { timedWeightJump } from "../../logic/progression.js";
@@ -74,11 +75,7 @@ export function ExerciseCard({
       let d = Math.floor((Date.now() - N.t0) / 1000);
       if (!b.current && sug.target && d >= sug.target) {
         b.current = true;
-        try {
-          if (navigator.vibrate) {
-            navigator.vibrate([200, 100, 200]);
-          }
-        } catch {}
+        chime();
       }
     }, 250);
     return () => clearInterval($);
@@ -90,6 +87,7 @@ export function ExerciseCard({
       return;
     }
     if (!N) {
+      unlockAudio();
       b.current = false;
       S({
         i: $,
