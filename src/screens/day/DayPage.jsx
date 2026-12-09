@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   fmtHoldTimes,
   fmtNum,
@@ -16,13 +16,15 @@ import {
 } from "../../logic/exercises.js";
 import { fmtPace, runMinutes } from "../../logic/runs.js";
 import { activityByDate, vacationDays } from "../../logic/schedule.js";
-import { ChevronLeft, ChevronRight } from "../../ui/icons.jsx";
+import { ChevronLeft, ChevronRight, Pencil } from "../../ui/icons.jsx";
+import { LogEditor } from "../settings/LogEditor.jsx";
 
 // One day from the Log calendar: what you did, plus links to each exercise.
-export function DayPage({ date, S: t }) {
-  let longDate = parseDate(date).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
+export function DayPage({ date, S: t, update, notify }) {
+  let [editing, setEditing] = useState(false);
+  let shortDate = parseDate(date).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
     day: "numeric",
     year: "numeric",
   });
@@ -58,24 +60,47 @@ export function DayPage({ date, S: t }) {
         Log
       </button>
       <section className="card">
-        <h1 className="disp page-title">{longDate}</h1>
-        <p className="muted small">
-          {routines.length
-            ? routines.map((w) => w.day).join(" + ")
-            : lifts.length
-              ? "Workout"
-              : runs.length
-                ? "Run"
-                : onVacation
-                  ? "Vacation"
-                  : "Rest day"}
-          {routines.some((w) => w.deload) && (
-            <span className="tag tag-deload">Deload</span>
-          )}
-          {onVacation && (routines.length || entries.length) ? (
-            <span className="tag tag-deload">Vacation</span>
-          ) : null}
-        </p>
+        <div className="day-head">
+          <div className="grow">
+            <p className="small muted day-date">{shortDate}</p>
+            <h1 className="disp page-title">
+              {routines.length
+                ? routines.map((w) => w.day).join(" + ")
+                : lifts.length
+                  ? "Workout"
+                  : runs.length
+                    ? "Run"
+                    : onVacation
+                      ? "Vacation"
+                      : "Rest Day"}
+            </h1>
+            {(routines.some((w) => w.deload) ||
+              (onVacation && (routines.length || entries.length))) && (
+              <p className="day-tags">
+                {routines.some((w) => w.deload) && (
+                  <span className="tag tag-deload">Deload</span>
+                )}
+                {onVacation && (routines.length || entries.length) ? (
+                  <span className="tag tag-deload">Vacation</span>
+                ) : null}
+              </p>
+            )}
+          </div>
+          <button
+            className="btn ghost sm"
+            aria-pressed={editing}
+            onClick={() => setEditing(!editing)}
+          >
+            {editing ? (
+              "Done"
+            ) : (
+              <React.Fragment>
+                <Pencil size={14} aria-hidden="true" />
+                Edit
+              </React.Fragment>
+            )}
+          </button>
+        </div>
         {lifts.length > 0 && (
           <div className="stats two day-stats">
             <div className="stat">
@@ -88,40 +113,45 @@ export function DayPage({ date, S: t }) {
             </div>
           </div>
         )}
-        {entries.length === 0 && (
+        {!editing && entries.length === 0 && (
           <p className="small muted day-empty">Nothing logged this day.</p>
         )}
-        {lifts.map((e) => (
-          <a key={e.id} className="dayrow" href={hrefFor.exercise(e.ex)}>
-            <span className="grow">
-              <span className="small strong">{e.ex}</span>
-              <span className="small muted">
-                {setsText(e)}
-                {isDeload(e) && !routines.some((w) => w.deload) ? (
-                  <span className="tag tag-deload">Deload</span>
-                ) : null}
+        {!editing &&
+          lifts.map((e) => (
+            <a key={e.id} className="dayrow" href={hrefFor.exercise(e.ex)}>
+              <span className="grow">
+                <span className="small strong">{e.ex}</span>
+                <span className="small muted">
+                  {setsText(e)}
+                  {isDeload(e) && !routines.some((w) => w.deload) ? (
+                    <span className="tag tag-deload">Deload</span>
+                  ) : null}
+                </span>
               </span>
-            </span>
-            <ChevronRight size={16} aria-hidden="true" />
-          </a>
-        ))}
-        {runs.map((e) => (
-          <a key={e.id} className="dayrow" href={hrefFor.exercise("Run")}>
-            <span className="grow">
-              <span className="small strong">Run</span>
-              <span className="small muted">
-                {`${fmtNum(e.sets[0].w)} mi in ${fmtPace(runMinutes(e.sets[0]))}`}
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          ))}
+        {!editing &&
+          runs.map((e) => (
+            <a key={e.id} className="dayrow" href={hrefFor.exercise("Run")}>
+              <span className="grow">
+                <span className="small strong">Run</span>
+                <span className="small muted">
+                  {`${fmtNum(e.sets[0].w)} mi in ${fmtPace(runMinutes(e.sets[0]))}`}
+                </span>
               </span>
-            </span>
-            <ChevronRight size={16} aria-hidden="true" />
-          </a>
-        ))}
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          ))}
         {weighIn && (
           <p className="small muted day-weigh">
             {`Weighed in at ${fmtNum(weighIn.w)} lb.`}
           </p>
         )}
       </section>
+      {editing && (
+        <LogEditor S={t} update={update} notify={notify} date={date} />
+      )}
       <div className="day-nav">
         {prev ? (
           <a

@@ -839,7 +839,9 @@ export function App() {
           {n === "log" && (
             <LogScreen S={t} update={v} dark={ee} month={route.sub} />
           )}
-          {n === "day" && <DayPage date={route.sub} S={t} />}
+          {n === "day" && (
+            <DayPage date={route.sub} S={t} update={v} notify={N} />
+          )}
           {n === "exercise" && (
             <ExercisePage
               slug={route.sub}

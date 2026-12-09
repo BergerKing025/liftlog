@@ -24,13 +24,15 @@ import {
 import { newId } from "../../logic/state.js";
 import { Pencil, Trash2 } from "../../ui/icons.jsx";
 
-export function LogEditor({ S: t, update, notify }) {
+// With `date`, edits just that day (used on a day page) and hides the
+// day picker.
+export function LogEditor({ S: t, update, notify, date }) {
   let a = today();
   let l = useMemo(
     () => [...new Set(t.log.map((x) => x.date))].sort().reverse(),
     [t.log],
   );
-  let [o, u] = useState(l[0] || a);
+  let [o, u] = useState(date || l[0] || a);
   let i = () => [
     {
       r: "",
@@ -193,47 +195,51 @@ export function LogEditor({ S: t, update, notify }) {
   };
   return (
     <React.Fragment>
-      <section className="card">
-        <h2 className="disp">Pick a Day</h2>
-        <label className="field">
-          Day
-          <input
-            className="inp"
-            type="date"
-            value={o}
-            onChange={(x) => {
-              if (x.target.value) {
-                z(x.target.value);
-              }
-            }}
-          />
-        </label>
-        {l.length > 0 && (
-          <React.Fragment>
-            <p className="small muted">Recent Days</p>
-            <div className="pills">
-              {l.slice(0, 8).map((x) => (
-                <button
-                  key={x}
-                  className={"pill" + (x === o ? " on" : "")}
-                  aria-pressed={x === o}
-                  onClick={() => z(x)}
-                >
-                  {formatShortDate(x)}
-                </button>
-              ))}
-            </div>
-          </React.Fragment>
-        )}
-      </section>
+      {!date && (
+        <section className="card">
+          <h2 className="disp">Pick a Day</h2>
+          <label className="field">
+            Day
+            <input
+              className="inp"
+              type="date"
+              value={o}
+              onChange={(x) => {
+                if (x.target.value) {
+                  z(x.target.value);
+                }
+              }}
+            />
+          </label>
+          {l.length > 0 && (
+            <React.Fragment>
+              <p className="small muted">Recent Days</p>
+              <div className="pills">
+                {l.slice(0, 8).map((x) => (
+                  <button
+                    key={x}
+                    className={"pill" + (x === o ? " on" : "")}
+                    aria-pressed={x === o}
+                    onClick={() => z(x)}
+                  >
+                    {formatShortDate(x)}
+                  </button>
+                ))}
+              </div>
+            </React.Fragment>
+          )}
+        </section>
+      )}
       <section className="card">
         <h2 className="disp">
-          {parseDate(o).toLocaleDateString("en-US", {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
+          {date
+            ? "Entries"
+            : parseDate(o).toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
         </h2>
         {L.length === 0 && (
           <p className="muted small">Nothing logged on this day.</p>
