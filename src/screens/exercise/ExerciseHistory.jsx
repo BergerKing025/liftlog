@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { hrefFor } from "../../lib/router.js";
 import { KindChip } from "../../components/KindChip.jsx";
 import {
   fmtDuration,
@@ -38,7 +39,7 @@ import { ExerciseNote } from "../today/ExerciseNote.jsx";
 
 // Graph, every session and next-time suggestion for one exercise.
 // Used in Progress and on the exercise page.
-export function ExerciseHistory({ name: h, S: t, update, colors: o }) {
+export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
   let l = today();
   let p = h === "Run";
   let [C, k] = useState("b");
@@ -202,8 +203,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o }) {
         </div>
       )}
       <h3 className="disp tbl-h">
-        Every Session ({S.length}
-        {")"}
+        {compact ? "Most Recent Session" : `Every Session (${S.length})`}
       </h3>
       <div className="tablewrap">
         <table className="hist">
@@ -218,7 +218,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o }) {
           <tbody>
             {[...S]
               .reverse()
-              .slice(0, v ? void 0 : 12)
+              .slice(0, compact ? 1 : v ? void 0 : 12)
               .map((E, I) => {
                 let Z = S.length - 1 - I;
                 let ae = Z > 0 ? S[Z - 1] : null;
@@ -293,7 +293,12 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o }) {
         </table>
       </div>
       <div className="hist-foot">
-        {S.length > 12 && (
+        {compact && (
+          <a className="link" href={hrefFor.exercise(h)}>
+            {`All ${S.length} ${S.length === 1 ? "session" : "sessions"} and medals`}
+          </a>
+        )}
+        {!compact && S.length > 12 && (
           <button className="btn ghost sm" onClick={() => N(!v)}>
             {v ? "Show Fewer" : `Show All ${S.length} Sessions`}
           </button>

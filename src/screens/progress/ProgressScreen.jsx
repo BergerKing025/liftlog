@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { hrefFor } from "../../lib/router.js";
 import { KindChip } from "../../components/KindChip.jsx";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import {
@@ -120,11 +119,8 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
           </p>
         )}
         {h && (
-          <a className="link ex-open" href={hrefFor.exercise(h)}>
-            Open {h} page
-          </a>
+          <ExerciseHistory name={h} S={t} update={update} colors={o} compact />
         )}
-        {h && <ExerciseHistory name={h} S={t} update={update} colors={o} />}
       </section>
       <section className="card">
         <h2 className="disp">Muscle Fatigue</h2>
