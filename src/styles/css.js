@@ -6,7 +6,8 @@ export const CSS = `
 .ll .disp{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",sans-serif-condensed,Arial,sans-serif);text-transform:var(--disp-tt,none);font-weight:800;letter-spacing:-.01em;margin:0}
 .ll h1,.ll h2,.ll h3,.ll p,.ll ul{margin:0}
 .ll .loading{padding:40px;text-align:center;color:var(--muted)}
-.ll .page{width:100%;max-width:560px;margin:0 auto;padding:18px 14px 96px}
+.ll .page{width:100%;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 96px}
+.ll::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:5}
 .ll .stack{display:flex;flex-direction:column;gap:12px}
 .ll .day{font-size:40px;line-height:1}
 .ll .muted{color:var(--muted)} .ll .small{font-size:13px} .ll .strong{font-weight:700} .ll .grow{flex:1}
@@ -272,8 +273,8 @@ export const CSS = `
 .ll .exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:50px}
 .ll .exh-text{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ll .expanel{padding:4px 12px 12px;border-top:1px solid var(--line)}
-.ll .exgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.ll .exgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
+.ll .exgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+.ll .exgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;align-items:end}
 .ll .exnote{margin:8px 0}
 .ll .expanel .btn{margin-top:6px}
 .ll .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
