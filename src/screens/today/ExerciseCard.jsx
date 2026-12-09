@@ -1,4 +1,6 @@
 import React from "react";
+import { fmtTimedSets } from "../../logic/exercises.js";
+import { timedWeightJump } from "../../logic/progression.js";
 import { hrefFor } from "../../lib/router.js";
 import { useEffect, useRef, useState } from "react";
 import { KindChip } from "../../components/KindChip.jsx";
@@ -26,6 +28,16 @@ export function ExerciseCard({
 }) {
   let { sug } = item;
   let p = cfg.mode === "time";
+  // Timed exercise that also tracks weight, like a farmer carry: one weight
+  // for the whole exercise, applied to every set not yet checked off.
+  let tw = p && !!cfg.weighted;
+  let wStep = timedWeightJump(cfg);
+  let curW =
+    parseFloat(
+      (item.sets.find(($) => !$.done) || item.sets[0] || { w: "" }).w,
+    ) || 0;
+  let setAllWeights = (val) =>
+    onSets(item.sets.map(($) => ($.done ? $ : { ...$, w: String(val) })));
   let C = ($, d, D) =>
     onSets(
       item.sets.map((x, T) =>
@@ -146,7 +158,7 @@ export function ExerciseCard({
             {" / "}
             {cfg.type}
             {p
-              ? `. Timed: ${cfg.sets} sets, ${fmtDuration(sug.target)} each`
+              ? `. Timed: ${cfg.sets} sets, ${fmtDuration(sug.target)} each${tw && sug.weight ? ` at ${fmtNum(sug.weight)} lb` : ""}`
               : cfg.sets !== 3 || cfg.goal !== 12
                 ? `. Goal: ${cfg.sets} sets of ${cfg.goal}`
                 : ""}
@@ -170,7 +182,7 @@ export function ExerciseCard({
             {formatShortDate(sug.last.date)}
             {":"}
           </span>{" "}
-          {p ? fmtHoldTimes(sug.last.reps) : fmtSets(sug.last.sets)}
+          {p ? fmtTimedSets(sug.last.sets) : fmtSets(sug.last.sets)}
         </p>
       ) : (
         <p className="lastline small muted">
@@ -178,6 +190,33 @@ export function ExerciseCard({
         </p>
       )}
       {note && noteEl}
+      {tw && (
+        <div className="tw-row">
+          <span className="small strong">Weight</span>
+          <button
+            className="step"
+            aria-label={`${item.name}: lighter`}
+            onClick={() => setAllWeights(Math.max(0, curW - wStep))}
+          >
+            <Minus size={14} />
+          </button>
+          <input
+            className="inp w"
+            inputMode="decimal"
+            aria-label={`${item.name} weight in pounds`}
+            value={item.sets.find(($) => !$.done)?.w ?? item.sets[0]?.w ?? ""}
+            onChange={(e) => setAllWeights(e.target.value)}
+          />
+          <button
+            className="step"
+            aria-label={`${item.name}: heavier`}
+            onClick={() => setAllWeights(curW + wStep)}
+          >
+            <Plus size={14} />
+          </button>
+          <span className="muted small">lb</span>
+        </div>
+      )}
       <div className="sets">
         {item.sets.map(($, d) => {
           let D = W[d];
@@ -186,7 +225,9 @@ export function ExerciseCard({
             let E = parseFloat($.r);
             let I = parseFloat($.w);
             if (p) {
-              if (E > D.r) {
+              if (tw && I > (Number(D.w) || 0)) {
+                x = `+${fmtNum(+(I - (Number(D.w) || 0)).toFixed(2))} lb`;
+              } else if (E > D.r) {
                 x = `+${fmtNum(E - D.r)} sec`;
               } else if (E === D.r) {
                 x = "Matched";

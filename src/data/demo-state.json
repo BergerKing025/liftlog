@@ -13,7 +13,10 @@
       "sets": 3,
       "goal": 30,
       "inc": 5,
-      "mode": "time"
+      "mode": "time",
+      "weighted": true,
+      "maxTime": 60,
+      "wInc": 5
     },
     "Triceps Cable Pulldown": {
       "muscles": ["Triceps"],
@@ -367,8 +370,7 @@
   "notes": {
     "Cable Lateral Raise": "start with right arm",
     "Cable Overhead Tricep Extension": "use rope",
-    "Wrist Curls": "palms up!",
-    "Farmer Carry": "40lbs"
+    "Wrist Curls": "palms up!"
   },
   "deleted": [
     {
@@ -7027,15 +7029,15 @@
       "sets": [
         {
           "r": 30,
-          "w": 0
+          "w": 40
         },
         {
           "r": 30,
-          "w": 0
+          "w": 40
         },
         {
           "r": 30,
-          "w": 0
+          "w": 40
         }
       ],
       "mt": "2026-12-03T15:19:38.827Z",
@@ -7300,15 +7302,15 @@
       "sets": [
         {
           "r": 60,
-          "w": 0
+          "w": 40
         },
         {
           "r": 60,
-          "w": 0
+          "w": 40
         },
         {
           "r": 60,
-          "w": 0
+          "w": 40
         }
       ],
       "mt": "2026-12-04T17:03:42.916Z",
@@ -7552,15 +7554,15 @@
       "sets": [
         {
           "r": 60,
-          "w": 0
+          "w": 40
         },
         {
           "r": 60,
-          "w": 0
+          "w": 40
         },
         {
           "r": 60,
-          "w": 0
+          "w": 40
         }
       ],
       "mt": "2026-12-07T18:34:51.222Z",

@@ -15,6 +15,10 @@ const KIND_META = {
     label: "Add Weight",
     Icon: ArrowUp,
   },
+  upweight: {
+    label: "Add Weight",
+    Icon: ArrowUp,
+  },
   hold: {
     label: "Build Reps",
     Icon: Minus,

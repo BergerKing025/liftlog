@@ -11,6 +11,7 @@ import { ensureDraft } from "../../logic/draft.js";
 import {
   allExerciseNames,
   fmtSets,
+  fmtTimedSets,
   getExerciseConfig,
 } from "../../logic/exercises.js";
 import { computeBaselines } from "../../logic/medals.js";
@@ -368,7 +369,7 @@ export function LogEditor({ S: t, update, notify }) {
                   {x.ex === "Run"
                     ? `${fmtNum(x.sets[0].w)} mi in ${fmtPace(runMinutes(x.sets[0]))}`
                     : b(x.ex)
-                      ? fmtHoldTimes(x.sets.map((T) => T.r))
+                      ? fmtTimedSets(x.sets)
                       : fmtSets(x.sets)}
                 </p>
               </div>

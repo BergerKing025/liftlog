@@ -77,6 +77,43 @@ function repGoalProgress(t, s) {
   };
 }
 
+// Default ceiling and weight step for timed exercises that also track weight.
+export const timedMax = (t) =>
+  t.maxTime || Math.max(t.goal * 2, t.goal + t.inc);
+export const timedWeightJump = (t) => t.wInc || 5;
+
+// Time first, then weight: replay history. Hitting the target time on every
+// set adds the time jump; once the next step would pass the max time, the
+// weight goes up instead and the time drops back to the goal. Carrying more
+// weight than before also restarts the time at the goal.
+function weightedTimedProgress(t, s) {
+  let max = timedMax(t);
+  let target = t.goal;
+  let weight = null;
+  let before = target;
+  let nextWeight = null;
+  let upWeight = false;
+  s.forEach((l) => {
+    let w = mostCommonWeight(l.sets) || null;
+    if (w != null && weight != null && w > weight) target = t.goal;
+    if (w != null) weight = w;
+    before = target;
+    nextWeight = weight;
+    upWeight = false;
+    let o = realSets(l.sets);
+    if (o.length >= t.sets && o.every((u) => u.r >= target)) {
+      if (target + t.inc <= max) target += t.inc;
+      else {
+        // At the max time: add weight (or ask for one) and restart the time.
+        nextWeight = weight != null ? weight + timedWeightJump(t) : null;
+        target = t.goal;
+        upWeight = true;
+      }
+    }
+  });
+  return { before, next: target, weight, nextWeight, upWeight };
+}
+
 function suggestTimed(t, s, n, a = {}) {
   let { sets, goal, inc } = t;
   let i = 5;
@@ -85,7 +122,7 @@ function suggestTimed(t, s, n, a = {}) {
     return {
       kind: "new",
       timed: true,
-      weight: 0,
+      weight: t.weighted ? null : 0,
       target: goal,
       reps: r(goal),
       why: "",
@@ -94,8 +131,11 @@ function suggestTimed(t, s, n, a = {}) {
   }
   let f = s[s.length - 1];
   let h = realSets(f.sets);
-  let { before, next } = repGoalProgress(t, s);
+  let wp = t.weighted ? weightedTimedProgress(t, s) : null;
+  let { before, next } = wp || repGoalProgress(t, s);
   let C = h.length >= sets && h.every((w) => w.r >= before);
+  // Weight for this session: unchanged unless it's time to add weight.
+  let wNow = wp ? wp.weight : 0;
   let k = daysBetween(
     a.lastDate && a.lastDate > f.date ? a.lastDate : f.date,
     n,
@@ -103,7 +143,7 @@ function suggestTimed(t, s, n, a = {}) {
   let v = {
     date: f.date,
     reps: h.map((w) => w.r),
-    weight: 0,
+    weight: wp ? mostCommonWeight(f.sets) : 0,
     sets: h,
     timed: true,
   };
@@ -123,19 +163,21 @@ function suggestTimed(t, s, n, a = {}) {
   }
   if (!N) {
     N = C
-      ? {
-          kind: t.frozen ? "frozen" : "up",
-          target: t.frozen ? before : next,
-        }
+      ? t.frozen
+        ? { kind: "frozen", target: before }
+        : wp && wp.upWeight
+          ? { kind: "upweight", target: next, weight: wp.nextWeight }
+          : { kind: "up", target: next }
       : {
           kind: "hold",
           target: before,
         };
   }
+  let wOut = wp ? (N.weight != null ? N.weight : wNow) : 0;
   let S = {
     kind: N.kind,
     timed: true,
-    weight: 0,
+    weight: wOut,
     target: N.target,
     reps: r(N.target),
     why: "",
@@ -149,7 +191,7 @@ function suggestTimed(t, s, n, a = {}) {
     S = {
       kind: "deload",
       timed: true,
-      weight: 0,
+      weight: wp ? wNow : 0,
       target: w,
       reps: r(w, Math.max(2, sets - 1)),
       why: "Deload week: about 10% shorter and one fewer set. End each set with plenty left in the tank.",
@@ -316,5 +358,5 @@ export function suggestWeighted(t, s, n, a = {}) {
 
 export const describeNext = (t) =>
   t.timed
-    ? `${fmtDuration(t.target)} per set, ${t.kind === "up" ? "time goes up" : t.kind === "frozen" ? "target frozen" : t.kind === "ease" ? "ease back in" : t.kind === "deload" ? "lighter week" : "build time"}`
+    ? `${fmtDuration(t.target)} per set${t.weight ? ` at ${fmtNum(t.weight)} lb` : ""}, ${t.kind === "upweight" ? "weight goes up" : t.kind === "up" ? "time goes up" : t.kind === "frozen" ? "target frozen" : t.kind === "ease" ? "ease back in" : t.kind === "deload" ? "lighter week" : "build time"}`
     : `${t.weight == null ? "pick a weight" : fmtNum(t.weight) + " lb"}, ${t.kind === "up" ? "weight goes up" : t.kind === "down" ? "backing off" : t.kind === "maxdb" ? "add reps" : t.kind === "stall" ? "break the plateau" : t.kind === "frozen" ? "weight frozen" : "build reps"}`;

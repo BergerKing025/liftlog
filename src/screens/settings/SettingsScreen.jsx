@@ -1583,7 +1583,7 @@ export function SettingsScreen({
               </li>
               <li>
                 {
-                  "Timed exercises work the same way, with seconds instead of reps."
+                  "Timed exercises work the same way, with seconds instead of reps. Set one to Time and weight, like a farmer carry, and it adds time up to a max, then adds weight and starts the time over."
                 }
               </li>
             </ul>

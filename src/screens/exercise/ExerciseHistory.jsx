@@ -14,6 +14,7 @@ import {
 import {
   entriesFor,
   fmtSets,
+  fmtTimedSets,
   getExerciseConfig,
   makeDeloadFilter,
   realSets,
@@ -252,7 +253,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
                     </tr>
                   );
                 }
-                let be = w ? fmtHoldTimes(Q.map((te) => te.r)) : fmtSets(Q);
+                let be = w ? fmtTimedSets(Q) : fmtSets(Q);
                 let j = Q.length >= H.sets && Q.every((te) => te.r >= H.goal);
                 let X =
                   ae &&

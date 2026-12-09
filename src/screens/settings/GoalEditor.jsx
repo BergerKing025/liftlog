@@ -2,21 +2,25 @@ import React, { useEffect, useState } from "react";
 import { NumberField } from "../../components/inputs.jsx";
 import { MUSCLES } from "../../constants.js";
 
+import { timedMax, timedWeightJump } from "../../logic/progression.js";
+
+// Sets, goal and jump for an exercise. Timed exercises that also track
+// weight get a max time and a weight jump too.
 export function GoalEditor({ c, onSave, children }) {
   let a = c.mode === "time";
-  let [l, o] = useState({
+  let tw = a && !!c.weighted;
+  let fromCfg = () => ({
     sets: c.sets,
     goal: c.goal,
     inc: c.inc,
+    ...(tw ? { maxTime: timedMax(c), wInc: timedWeightJump(c) } : {}),
   });
+  let [l, o] = useState(fromCfg);
   useEffect(() => {
-    o({
-      sets: c.sets,
-      goal: c.goal,
-      inc: c.inc,
-    });
-  }, [c.sets, c.goal, c.inc, c.mode]);
-  let u = l.sets !== c.sets || l.goal !== c.goal || l.inc !== c.inc;
+    o(fromCfg());
+  }, [c.sets, c.goal, c.inc, c.mode, c.weighted, c.maxTime, c.wInc]);
+  let u = JSON.stringify(l) !== JSON.stringify(fromCfg());
+  let set = (k) => (i) => o((r) => ({ ...r, [k]: i }));
   return (
     <React.Fragment>
       <div className="exgrid3">
@@ -25,12 +29,7 @@ export function GoalEditor({ c, onSave, children }) {
           value={l.sets}
           min={1}
           max={10}
-          onCommit={(i) =>
-            o((r) => ({
-              ...r,
-              sets: i,
-            }))
-          }
+          onCommit={set("sets")}
         />
         {a ? (
           <React.Fragment>
@@ -39,24 +38,14 @@ export function GoalEditor({ c, onSave, children }) {
               value={l.goal}
               min={5}
               max={600}
-              onCommit={(i) =>
-                o((r) => ({
-                  ...r,
-                  goal: i,
-                }))
-              }
+              onCommit={set("goal")}
             />
             <NumberField
               label="Jump (sec)"
               value={l.inc}
               min={1}
               max={60}
-              onCommit={(i) =>
-                o((r) => ({
-                  ...r,
-                  inc: i,
-                }))
-              }
+              onCommit={set("inc")}
             />
           </React.Fragment>
         ) : (
@@ -66,12 +55,7 @@ export function GoalEditor({ c, onSave, children }) {
               value={l.goal}
               min={1}
               max={50}
-              onCommit={(i) =>
-                o((r) => ({
-                  ...r,
-                  goal: i,
-                }))
-              }
+              onCommit={set("goal")}
             />
             <NumberField
               label="Jump (lb)"
@@ -79,32 +63,37 @@ export function GoalEditor({ c, onSave, children }) {
               min={0.5}
               max={50}
               inputMode="decimal"
-              onCommit={(i) =>
-                o((r) => ({
-                  ...r,
-                  inc: i,
-                }))
-              }
+              onCommit={set("inc")}
             />
           </React.Fragment>
         )}
       </div>
+      {tw && (
+        <div className="exgrid3">
+          <NumberField
+            label="Max time (sec)"
+            value={l.maxTime}
+            min={10}
+            max={1200}
+            onCommit={set("maxTime")}
+          />
+          <NumberField
+            label="Weight jump (lb)"
+            value={l.wInc}
+            min={0.5}
+            max={50}
+            inputMode="decimal"
+            onCommit={set("wInc")}
+          />
+        </div>
+      )}
       {children}
       {u && (
         <div className="row">
           <button className="btn sm" onClick={() => onSave(l)}>
             Save
           </button>
-          <button
-            className="btn sm ghost"
-            onClick={() =>
-              o({
-                sets: c.sets,
-                goal: c.goal,
-                inc: c.inc,
-              })
-            }
-          >
+          <button className="btn sm ghost" onClick={() => o(fromCfg())}>
             Cancel
           </button>
         </div>

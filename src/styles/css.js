@@ -54,6 +54,9 @@ export const CSS = `
 .ll .card.complete{border-color:var(--up)}
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
+.ll .tw-row{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
+.ll .tw-row .strong{margin-right:auto}
+.ll .tw-row .inp.w{width:72px;text-align:center}
 .ll a.exlink{color:inherit;text-decoration:none}
 .ll a.btn{text-decoration:none}
 .ll a.link{display:inline-block}

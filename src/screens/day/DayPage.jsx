@@ -9,6 +9,7 @@ import {
 import { goBack, hrefFor, navigate } from "../../lib/router.js";
 import {
   fmtSets,
+  fmtTimedSets,
   getExerciseConfig,
   makeDeloadFilter,
   realSets,
@@ -37,7 +38,7 @@ export function DayPage({ date, S: t }) {
   let next = days.find((d) => d > date && d <= today());
   let setsText = (e) =>
     getExerciseConfig(e.ex, t).mode === "time"
-      ? fmtHoldTimes(realSets(e.sets).map((s) => s.r))
+      ? fmtTimedSets(e.sets)
       : fmtSets(e.sets);
   let totalSets = lifts.reduce((n, e) => n + realSets(e.sets).length, 0);
   let volume = lifts.reduce(

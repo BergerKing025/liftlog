@@ -1,5 +1,5 @@
 import { DEFAULT_EXERCISE, EXERCISE_LIBRARY } from "../data/exercises.js";
-import { fmtNum, nowISO } from "../lib/format.js";
+import { fmtHoldTimes, fmtNum, nowISO } from "../lib/format.js";
 
 export const getExerciseConfig = (t, s, n) => ({
   ...DEFAULT_EXERCISE,
@@ -417,4 +417,15 @@ export function deleteExercise(t, name) {
     notes: omit(t.notes),
     draft,
   };
+}
+
+// "60, 60, 45 sec" for timed sets, plus "at 40 lb" when weight was carried.
+export function fmtTimedSets(t) {
+  let s = realSets(t || []);
+  let times = fmtHoldTimes(s.map((n) => n.r));
+  let ws = s.map((n) => Number(n.w) || 0);
+  if (!ws.some((w) => w > 0)) return times;
+  return ws.every((w) => w === ws[0])
+    ? `${times} at ${fmtNum(ws[0])} lb`
+    : `${times}, ${ws.map((w) => fmtNum(w)).join("/")} lb`;
 }

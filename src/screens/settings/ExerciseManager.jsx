@@ -73,9 +73,14 @@ export function ExerciseManager({ S: t, update, notify }) {
     });
   };
   let z = (d, D) => {
-    if (D === "time") {
+    if (D === "time" || D === "timew") {
+      if (getExerciseConfig(d, t).mode === "time") {
+        U(d, { weighted: D === "timew" });
+        return;
+      }
       U(d, {
         mode: "time",
+        weighted: D === "timew",
         goal: 30,
         inc: 5,
       });
@@ -88,6 +93,7 @@ export function ExerciseManager({ S: t, update, notify }) {
     };
     U(d, {
       mode: "weight",
+      weighted: false,
       goal: x.mode === "time" ? DEFAULT_REP_GOAL : x.goal,
       inc: x.mode === "time" ? 5 : x.inc,
     });
@@ -99,6 +105,7 @@ export function ExerciseManager({ S: t, update, notify }) {
         {[
           ["weight", "Weight and reps"],
           ["time", "Time"],
+          ["timew", "Time and weight"],
         ].map(([T, E]) => (
           <button
             key={T}
@@ -113,7 +120,9 @@ export function ExerciseManager({ S: t, update, notify }) {
       <span className="small muted">
         {mode === "time"
           ? "Hold for seconds, like a plank. Set the goal time below and it grows by the jump each time you hit it on every set."
-          : "Lift for reps at a weight."}
+          : mode === "timew"
+            ? "Seconds with a weight, like a farmer carry. Time grows by the jump until it reaches the max, then the weight goes up and the time starts over at the goal."
+            : "Lift for reps at a weight."}
         {hasHistory
           ? " Past sessions stay as you logged them, so switching an exercise you've already done can look odd in its history and medals."
           : ""}
@@ -172,9 +181,10 @@ export function ExerciseManager({ S: t, update, notify }) {
       sets: i.sets,
       goal: i.goal,
       inc: i.inc,
-      ...(i.mode === "time"
+      ...(i.mode === "time" || i.mode === "timew"
         ? {
             mode: "time",
+            ...(i.mode === "timew" ? { weighted: true } : {}),
           }
         : {}),
     };
@@ -231,13 +241,13 @@ export function ExerciseManager({ S: t, update, notify }) {
               hasHistory={false}
               onPick={(d) =>
                 r(
-                  d === "time"
+                  d === "time" || d === "timew"
                     ? {
                         ...i,
                         mode: d,
                         goal: 30,
                         inc: 5,
-                        type: "Bodyweight",
+                        type: d === "timew" ? "Dumbbell" : "Bodyweight",
                         muscle: i.muscle,
                       }
                     : {
@@ -311,7 +321,7 @@ export function ExerciseManager({ S: t, update, notify }) {
                   })
                 }
               />
-              {i.mode === "time" ? (
+              {i.mode === "time" || i.mode === "timew" ? (
                 <React.Fragment>
                   <NumberField
                     label="Goal time (sec)"
@@ -688,11 +698,22 @@ export function ExerciseManager({ S: t, update, notify }) {
                             </label>
                           </div>
                           <H
-                            mode={x.mode === "time" ? "time" : "weight"}
+                            mode={
+                              x.mode === "time"
+                                ? x.weighted
+                                  ? "timew"
+                                  : "time"
+                                : "weight"
+                            }
                             hasHistory={entriesFor(t.log, D).length > 0}
                             onPick={(I) => {
                               if (
-                                I !== (x.mode === "time" ? "time" : "weight")
+                                I !==
+                                (x.mode === "time"
+                                  ? x.weighted
+                                    ? "timew"
+                                    : "time"
+                                  : "weight")
                               ) {
                                 z(D, I);
                               }
