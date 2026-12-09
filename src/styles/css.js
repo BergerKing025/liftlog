@@ -54,6 +54,11 @@ export const CSS = `
 .ll .card.complete{border-color:var(--up)}
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
+.ll .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ll .card-head h2{margin-bottom:0}
+.ll .card-head .histfilter{margin:0;white-space:nowrap;flex:none}
+.ll .chart-key{margin-top:4px}
+.ll .tag-deload{background:var(--track);color:var(--muted)}
 .ll .dz-card > p + p{margin-top:6px}
 .ll .dz-card .field{margin-top:10px}
 .ll .ex-foot{display:flex;justify-content:space-between;margin-top:8px}

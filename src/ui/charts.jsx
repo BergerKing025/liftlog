@@ -156,8 +156,16 @@ function LineChart({ data, width, height, children }) {
             {k &&
               data.map((q, ul) =>
                 typeof q[x] == "number" ? (
-                  <circle key={ul} cx={y(ul)} cy={A(q[x])} r={J} fill={B}>
-                    <title>{`${q[p]}: ${q[x]}`}</title>
+                  <circle
+                    key={ul}
+                    cx={y(ul)}
+                    cy={A(q[x])}
+                    r={q.deload ? J + 0.5 : J}
+                    fill={q.deload ? "var(--card)" : B}
+                    stroke={q.deload ? B : "none"}
+                    strokeWidth={q.deload ? 2 : 0}
+                  >
+                    <title>{`${q[p]}: ${q[x]}${q.deload ? " (deload)" : ""}`}</title>
                   </circle>
                 ) : null,
               )}

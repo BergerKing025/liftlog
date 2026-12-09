@@ -83,7 +83,7 @@ export function historyForRoutine(t, s, n) {
     : a.filter((r) => !o.includes(i(r)));
 }
 
-function makeDeloadFilter(t) {
+export function makeDeloadFilter(t) {
   let s = t.workouts || [];
   let n = new Set(
     s.filter((l) => l && l.deload).map((l) => l.date + "|" + l.day),

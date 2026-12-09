@@ -16,6 +16,7 @@ import {
   fmtSets,
   getExerciseConfig,
   loggedExerciseNames,
+  makeDeloadFilter,
   realSets,
 } from "../../logic/exercises.js";
 import { daysSinceTrained, muscleFatigue } from "../../logic/fatigue.js";
@@ -71,13 +72,15 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
     }
   }, [i, h]);
   let p = h === "Run";
-  let [C, k] = useState("a");
+  let [C, k] = useState("b");
   let [v, N] = useState(false);
   useEffect(() => {
-    k("a");
+    k(h === "Run" ? "a" : "b");
     N(false);
   }, [h]);
   let S = entriesFor(t.log, h);
+  let isDeload = makeDeloadFilter(t);
+  let hasDeload = !p && S.some(isDeload);
   let w = !!h && !p && getExerciseConfig(h, t).mode === "time";
   let b = S.map((E) =>
     p
@@ -91,11 +94,13 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
             d: formatShortDate(E.date),
             a: +avgReps(E).toFixed(1),
             b: realSets(E.sets).reduce((I, Z) => I + Z.r, 0),
+            deload: isDeload(E),
           }
         : {
             d: formatShortDate(E.date),
             a: avgWeight(E),
             b: E.sets.reduce((I, Z) => I + (Z.r > 0 ? Z.r * Z.w : 0), 0),
+            deload: isDeload(E),
           },
   );
   let L = p
@@ -142,7 +147,25 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
     <div className="stack">
       <h1 className="sr-only">Progress</h1>
       <section className="card">
-        <h2 className="disp">Exercise History</h2>
+        <div className="card-head">
+          <h2 className="disp">Exercise History</h2>
+          <label className="chk small histfilter">
+            <input
+              type="checkbox"
+              checked={u}
+              onChange={() =>
+                update((E) => ({
+                  ...E,
+                  settings: {
+                    ...E.settings,
+                    histRoutines: !u,
+                  },
+                }))
+              }
+            />
+            Routines only
+          </label>
+        </div>
         <label className="field">
           Exercise
           <select className="inp" value={h} onChange={(E) => c(E.target.value)}>
@@ -152,41 +175,16 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
             ))}
           </select>
         </label>
-        <label className="chk small histfilter">
-          <input
-            type="checkbox"
-            checked={u}
-            onChange={() =>
-              update((E) => ({
-                ...E,
-                settings: {
-                  ...E.settings,
-                  histRoutines: !u,
-                },
-              }))
-            }
-          />
-          Only exercises in my routines
-          {f < r.length ? (
-            <span className="muted">
-              {" ("}
-              {f}
-              {" of "}
-              {r.length}
-              {")"}
-            </span>
-          ) : null}
-        </label>
         {u && i.length === 0 && (
           <p className="muted small">
             None of the exercises in your routines have been logged yet. Untick
-            the box to see everything you have logged.
+            Routines only to see everything you have logged.
           </p>
         )}
         {h && (
           <React.Fragment>
             <div className="seg" role="tablist">
-              {["a", "b"].map((E) => (
+              {(p ? ["a", "b"] : ["b", "a"]).map((E) => (
                 <button
                   key={E}
                   role="tab"
@@ -252,6 +250,11 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            {hasDeload && (
+              <p className="muted small chart-key">
+                Hollow dots are deload sessions.
+              </p>
+            )}
             {!p && (
               <div className="hist-note">
                 <ExerciseNote name={h} S={t} update={update} />
@@ -335,6 +338,9 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
                           <td>{de}</td>
                           <td>
                             {be}
+                            {isDeload(E) && (
+                              <span className="tag tag-deload">Deload</span>
+                            )}
                             {j && (
                               <span className="tag tag-good">Goal hit</span>
                             )}
