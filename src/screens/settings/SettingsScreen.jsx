@@ -41,6 +41,31 @@ import { isValidVacation, weekStartDay } from "../../logic/schedule.js";
 import { blankState, loadState, newId } from "../../logic/state.js";
 import { DEFAULT_USER_ID, stateSummary } from "../../logic/users.js";
 import { PALETTES, paletteSwatches } from "../../styles/theme.js";
+import { hrefFor, navigate } from "../../lib/router.js";
+
+// Settings pages and categories, as they appear in the address bar.
+const SETTINGS_SLUGS = {
+  "cat:account": "account",
+  "cat:training": "training",
+  "cat:data": "data-and-sync",
+  "cat:app": "app",
+  users: "users",
+  profile: "profile",
+  look: "appearance",
+  plan: "routines",
+  exercises: "exercises",
+  goals: "set-goals",
+  equip: "equipment",
+  vacations: "vacations",
+  editlog: "edit-log",
+  sync: "github-sync",
+  data: "your-data",
+  rules: "how-it-works",
+  danger: "danger-zone",
+};
+const settingsSlug = (id) => (id ? SETTINGS_SLUGS[id] || null : null);
+const settingsPageFromSlug = (slug) =>
+  Object.keys(SETTINGS_SLUGS).find((k) => SETTINGS_SLUGS[k] === slug) || null;
 import {
   ChevronLeft,
   ChevronRight,
@@ -55,6 +80,7 @@ import { LogEditor } from "./LogEditor.jsx";
 import { RoutinesEditor } from "./RoutinesEditor.jsx";
 
 export function SettingsScreen({
+  page,
   S: t,
   update,
   notify,
@@ -84,7 +110,8 @@ export function SettingsScreen({
     icon: "tape",
   });
   let ae = useRef(null);
-  let [Q, de] = useState(null);
+  let Q = settingsPageFromSlug(page);
+  let de = (g) => navigate(hrefFor.settings(settingsSlug(g)));
   let be = (g) => {
     de(g);
     if (window.scrollTo) {

@@ -1,0 +1,171 @@
+import React, { useMemo } from "react";
+import { MedalRow } from "../../components/MedalRow.jsx";
+import { fmtDuration, fmtNum, formatShortDate } from "../../lib/format.js";
+import { goBack, hrefFor, slugify } from "../../lib/router.js";
+import { toggleFreeze } from "../../logic/draft.js";
+import {
+  allExerciseNames,
+  entriesFor,
+  getExerciseConfig,
+  loggedExerciseNames,
+  makeDeloadFilter,
+  realSets,
+} from "../../logic/exercises.js";
+import { computeMedals } from "../../logic/medals.js";
+import { chartColors } from "../../styles/theme.js";
+import { ChevronLeft } from "../../ui/icons.jsx";
+import { ExerciseHistory } from "./ExerciseHistory.jsx";
+
+export const findExerciseBySlug = (t, slug) =>
+  [...new Set([...allExerciseNames(t), ...loggedExerciseNames(t), "Run"])].find(
+    (n) => slugify(n) === slug,
+  ) || null;
+
+// Everything about one exercise: history, medals and its settings.
+export function ExercisePage({ slug, S: t, update, notify, dark }) {
+  let name = findExerciseBySlug(t, slug);
+  let medals = useMemo(
+    () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
+    [t.log, t.baselines, t.settings.profile, t.custom, t.overrides, name],
+  );
+  let back = (
+    <button className="back" onClick={() => goBack(hrefFor.tab("progress"))}>
+      <ChevronLeft size={20} aria-hidden="true" />
+      Back
+    </button>
+  );
+  if (!name) {
+    return (
+      <div className="stack">
+        {back}
+        <section className="card">
+          <h1 className="disp page-title">Exercise not found</h1>
+          <p className="muted small">It may have been renamed or deleted.</p>
+        </section>
+      </div>
+    );
+  }
+  let run = name === "Run";
+  let cfg = getExerciseConfig(name, t);
+  let timed = cfg.mode === "time";
+  let isDeload = makeDeloadFilter(t);
+  let sessions = entriesFor(t.log, name);
+  let normal = sessions.filter((e) => !isDeload(e));
+  let routines = Object.keys(t.plan || {}).filter((r) =>
+    t.plan[r].includes(name),
+  );
+  let best = null;
+  if (!run) {
+    normal.forEach((e) =>
+      realSets(e.sets).forEach((s) => {
+        let better = timed
+          ? !best || s.r > best.r
+          : !best || s.w > best.w || (s.w === best.w && s.r > best.r);
+        if (better) best = { ...s, date: e.date };
+      }),
+    );
+  } else {
+    sessions.forEach((e) => {
+      if (!best || e.sets[0].w > best.w) best = { ...e.sets[0], date: e.date };
+    });
+  }
+  let bestText = !best
+    ? "-"
+    : run
+      ? `${fmtNum(best.w)} mi`
+      : timed
+        ? fmtDuration(best.r)
+        : `${fmtNum(best.w)} × ${best.r}`;
+  return (
+    <div className="stack">
+      {back}
+      <section className="card">
+        <h1 className="disp page-title">{name}</h1>
+        {!run && (
+          <p className="muted small">
+            {cfg.muscles.join(", ") || "Custom"}
+            {" / "}
+            {cfg.type}
+            {timed ? " / Timed" : ""}
+          </p>
+        )}
+        <div className="stats">
+          <div className="stat">
+            <span className="disp stat-n">{sessions.length}</span>
+            <span className="small muted">Sessions</span>
+          </div>
+          <div className="stat">
+            <span className="disp stat-n">{bestText}</span>
+            <span className="small muted">
+              {run ? "Longest" : timed ? "Longest Hold" : "Best Set (lb)"}
+            </span>
+          </div>
+          <div className="stat">
+            <span className="disp stat-n">
+              {sessions.length ? formatShortDate(sessions[0].date) : "-"}
+            </span>
+            <span className="small muted">First Logged</span>
+          </div>
+        </div>
+        {!run && (
+          <div className="ex-meta small">
+            <span className="muted">
+              {routines.length
+                ? `In ${routines.join(", ")}`
+                : "Not in any routine"}
+              {` · ${cfg.sets} × ${timed ? fmtDuration(cfg.goal) : cfg.goal}`}
+              {cfg.frozen
+                ? timed
+                  ? " · Target frozen"
+                  : " · Weight frozen"
+                : ""}
+            </span>
+            <span className="routine-links">
+              <button
+                className="link"
+                aria-pressed={cfg.frozen}
+                onClick={() => {
+                  update((st) => toggleFreeze(st, name));
+                  notify(
+                    cfg.frozen
+                      ? `${name} unfrozen.`
+                      : `${name} frozen. Its ${timed ? "target" : "weight"} won't go up until you unfreeze it.`,
+                  );
+                }}
+              >
+                {cfg.frozen ? "Unfreeze" : "Freeze"}
+              </button>
+              <a className="link" href={hrefFor.settings("exercises")}>
+                Edit
+              </a>
+            </span>
+          </div>
+        )}
+      </section>
+      {sessions.length > 0 && (
+        <section className="card">
+          <h2 className="disp">History</h2>
+          <ExerciseHistory
+            name={name}
+            S={t}
+            update={update}
+            colors={chartColors(dark)}
+          />
+        </section>
+      )}
+      {medals.length > 0 && (
+        <section className="card">
+          <h2 className="disp">Medals</h2>
+          {medals.map((m) => (
+            <MedalRow
+              key={m.key}
+              medal={m}
+              run={run}
+              maxDumbbell={t.settings.maxDumbbell}
+            />
+          ))}
+        </section>
+      )}
+    </div>
+  );
+}

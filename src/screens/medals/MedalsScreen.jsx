@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from "react";
+import { MedalRow } from "../../components/MedalRow.jsx";
+import { hrefFor } from "../../lib/router.js";
 import { MEDAL_TIERS } from "../../constants.js";
 import {
   fmtDuration,
@@ -222,77 +224,20 @@ export function MedalsScreen({ S: t, update }) {
           {v.map((w) => (
             <section className="card" key={w.name}>
               <div className="medal-head">
-                <h3 className="disp">{w.name}</h3>
+                <h3 className="disp">
+                  <a className="exlink" href={hrefFor.exercise(w.name)}>
+                    {w.name}
+                  </a>
+                </h3>
                 {S(w) && <span className="sorttag small">{S(w)}</span>}
               </div>
               {w.rs.map((b) => (
-                <div className="medal-row" key={b.key}>
-                  <div className="medal-top">
-                    <span className="small strong">{b.label}</span>
-                    {b.tier ? (
-                      <span className={"medal m-" + b.tier}>
-                        <Medal size={13} aria-hidden="true" />
-                        {b.tier}
-                      </span>
-                    ) : (
-                      <span className="muted small">No medal yet</span>
-                    )}
-                  </div>
-                  <div
-                    className="prog"
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(Math.min(1, b.progress) * 100)}
-                  >
-                    <div
-                      className={"prog-f " + (b.tier ? "m-" + b.tier : "")}
-                      style={{
-                        width: Math.min(100, b.progress * 100) + "%",
-                      }}
-                    />
-                  </div>
-                  <p className="muted small">
-                    {b.cat === "max"
-                      ? b.next == null
-                        ? `${b.timed ? "" : "Est. max "}${fmtNum(b.total)}${b.timed ? " sec" : " lb"}. Platinum reached.`
-                        : `${b.timed ? "" : "Est. max "}${fmtNum(b.total)}${b.timed ? " sec" : " lb"}. ${fmtNum(b.next)}${b.timed ? " sec" : " lb"} for ${MEDAL_TIERS[b.level]}.`
-                      : b.next == null
-                        ? `${fmtThousands(b.total)} total. Platinum reached.`
-                        : `${fmtThousands(b.total)} of ${fmtThousands(b.next)} for ${MEDAL_TIERS[b.level]}`}
-                  </p>
-                  {b.cat === "max" && b.capped && b.next != null && (
-                    <p className="muted small">
-                      {"That needs dumbbells heavier than your "}
-                      {t.settings.maxDumbbell}
-                      {" lb."}
-                    </p>
-                  )}
-                  {b.cat === "max" && (
-                    <p className="muted small">
-                      {"Started at "}
-                      {fmtNum(b.start)}
-                      {b.timed ? " sec" : " lb"}
-                      {", "}
-                      {b.gain >= 0 ? "+" : ""}
-                      {Math.round(b.gain * 100)}
-                      {"% so far."}
-                    </p>
-                  )}
-                  {b.cat === "vol" && b.typical != null && (
-                    <p className="muted small">
-                      {"Typical session: about "}
-                      {w.run
-                        ? fmtNum(+b.typical.toFixed(1)) + " mi"
-                        : fmtThousands(Math.round(b.typical)) +
-                          (b.timed ? " sec" : " lb")}
-                      {"."}
-                      {b.provisional
-                        ? " Targets lock in after 3 sessions."
-                        : ""}
-                    </p>
-                  )}
-                </div>
+                <MedalRow
+                  key={b.key}
+                  medal={b}
+                  run={w.run}
+                  maxDumbbell={t.settings.maxDumbbell}
+                />
               ))}
             </section>
           ))}

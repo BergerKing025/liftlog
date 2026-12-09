@@ -20,11 +20,13 @@ import {
   weeklyStreaks,
 } from "../../logic/schedule.js";
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
+import { hrefFor, navigate } from "../../lib/router.js";
 
-export function WorkoutCalendar({ S: t, update }) {
+export function WorkoutCalendar({ S: t, update, month }) {
   let n = today();
-  let [a, l] = useState(n.slice(0, 8) + "01");
-  let [o, u] = useState(null);
+  let [a, l] = useState(
+    month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
+  );
   let i = t.settings.weeklyGoal || 3;
   let r = useMemo(() => activityByDate(t), [t.log]);
   let f = useMemo(
@@ -61,11 +63,16 @@ export function WorkoutCalendar({ S: t, update }) {
   let w = (F) => {
     let z = parseDate(a);
     z.setMonth(z.getMonth() + F);
-    l(toISODate(z).slice(0, 8) + "01");
-    u(null);
+    let m = toISODate(z).slice(0, 8) + "01";
+    l(m);
+    navigate(
+      m === n.slice(0, 8) + "01"
+        ? hrefFor.tab("log")
+        : hrefFor.month(m.slice(0, 7)),
+      { replace: true },
+    );
   };
   let b = v.filter((F) => F && r[F]).length;
-  let L = o ? t.log.filter((F) => F.date === o) : [];
   let U = (F) =>
     update((z) => ({
       ...z,
@@ -174,12 +181,11 @@ export function WorkoutCalendar({ S: t, update }) {
                   : "") +
                 (!r[F] && h.has(F) ? " vac" : "") +
                 (F === n ? " today" : "") +
-                (F === o ? " sel" : "") +
                 (F > n ? " future" : "")
               }
-              aria-pressed={F === o}
               aria-label={`${formatShortDate(F)}${!r[F] && h.has(F) ? ", vacation" : ""}${r[F] ? (r[F].lift && r[F].run ? ", trained and ran" : r[F].lift ? ", trained" : ", ran") : ""}`}
-              onClick={() => u(o === F ? null : F)}
+              disabled={F > n}
+              onClick={() => navigate(hrefFor.day(F))}
             >
               {+F.slice(8)}
             </button>
@@ -215,26 +221,6 @@ export function WorkoutCalendar({ S: t, update }) {
         {b} {b === 1 ? "day" : "days"}
         {" this month"}
       </p>
-      {o && (
-        <div className="daypanel">
-          {L.length === 0 ? (
-            <p className="small muted">Nothing logged.</p>
-          ) : (
-            L.map((F) => (
-              <p key={F.id} className="small">
-                <span className="strong">{F.ex}</span>{" "}
-                <span className="muted">
-                  {F.ex === "Run"
-                    ? `${fmtNum(F.sets[0].w)} mi in ${fmtPace(runMinutes(F.sets[0]))}`
-                    : getExerciseConfig(F.ex, t).mode === "time"
-                      ? fmtHoldTimes(realSets(F.sets).map((z) => z.r))
-                      : fmtSets(F.sets)}
-                </span>
-              </p>
-            ))
-          )}
-        </div>
-      )}
     </section>
   );
 }

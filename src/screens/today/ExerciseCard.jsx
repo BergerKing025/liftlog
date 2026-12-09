@@ -1,4 +1,5 @@
 import React from "react";
+import { hrefFor } from "../../lib/router.js";
 import { useEffect, useRef, useState } from "react";
 import { KindChip } from "../../components/KindChip.jsx";
 import { WeightBadge } from "../../components/WeightBadge.jsx";
@@ -135,7 +136,11 @@ export function ExerciseCard({
     >
       <div className="ex-head">
         <div className="ex-title">
-          <h3 className="disp">{item.name}</h3>
+          <h3 className="disp">
+            <a className="exlink" href={hrefFor.exercise(item.name)}>
+              {item.name}
+            </a>
+          </h3>
           <p className="muted small">
             {cfg.muscles.join(", ") || "Custom"}
             {" / "}

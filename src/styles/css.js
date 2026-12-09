@@ -54,6 +54,19 @@ export const CSS = `
 .ll .card.complete{border-color:var(--up)}
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
+.ll a.exlink{color:inherit;text-decoration:none}
+.ll a.btn{text-decoration:none}
+.ll a.link{display:inline-block}
+.ll .ex-open{margin:-2px 0 8px}
+.ll .page-title{font-size:26px;line-height:1.15;margin-bottom:4px}
+.ll .dayrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.ll .dayrow:last-of-type{border-bottom:0}
+.ll .dayrow .grow{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ll .day-stats{margin:12px 0 4px}
+.ll .day-empty,.ll .day-weigh{margin-top:10px}
+.ll .day-nav{display:flex;justify-content:space-between}
+.ll .ex-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ll .cal-d:disabled{cursor:default}
 .ll .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .ll .card-head h2{margin-bottom:0}
 .ll .card-head .histfilter{margin:0;white-space:nowrap;flex:none}

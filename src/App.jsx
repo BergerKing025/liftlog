@@ -1,4 +1,7 @@
 import React from "react";
+import { hrefFor, navigate, navTabOf, useRoute } from "./lib/router.js";
+import { DayPage } from "./screens/day/DayPage.jsx";
+import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
@@ -57,7 +60,9 @@ const NAV_ITEMS = [
 
 export function App() {
   let [t, s] = useState(null);
-  let [n, a] = useState("today");
+  let route = useRoute();
+  let n = route.tab;
+  let navOn = navTabOf(route);
   let [l, o] = useState(0);
   let [u, i] = useState("");
   let r = useRef(null);
@@ -816,7 +821,9 @@ export function App() {
     <div className={"ll" + (ee ? " dark" : "")} style={me}>
       <style>{CSS}</style>
       <main className="page">
-        <ErrorBoundary key={n + (n === "settings" ? l : "")}>
+        <ErrorBoundary
+          key={n + (route.sub || "") + (n === "settings" ? l : "")}
+        >
           {n === "today" && (
             <TodayScreen
               S={t}
@@ -829,10 +836,23 @@ export function App() {
             <ProgressScreen S={t} dark={ee} update={v} notify={N} />
           )}
           {n === "medals" && <MedalsScreen S={t} update={v} />}
-          {n === "log" && <LogScreen S={t} update={v} dark={ee} />}
+          {n === "log" && (
+            <LogScreen S={t} update={v} dark={ee} month={route.sub} />
+          )}
+          {n === "day" && <DayPage date={route.sub} S={t} />}
+          {n === "exercise" && (
+            <ExercisePage
+              slug={route.sub}
+              S={t}
+              update={v}
+              notify={N}
+              dark={ee}
+            />
+          )}
           {n === "settings" && (
             <SettingsScreen
               key={l}
+              page={route.sub}
               S={t}
               update={v}
               notify={N}
@@ -862,13 +882,13 @@ export function App() {
         {NAV_ITEMS.map(([M, P, Icon]) => (
           <button
             key={M}
-            className={"navb" + (n === M ? " on" : "")}
-            aria-current={n === M ? "page" : void 0}
+            className={"navb" + (navOn === M ? " on" : "")}
+            aria-current={navOn === M ? "page" : void 0}
             onClick={() => {
               if (M === "settings" && n === "settings") {
                 o((m) => m + 1);
               }
-              a(M);
+              navigate(hrefFor.tab(M));
               if (window.scrollTo) {
                 window.scrollTo(0, 0);
               }

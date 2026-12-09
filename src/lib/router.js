@@ -1,0 +1,92 @@
+// Hash-based routes, so refresh and the back gesture keep your place.
+//
+//   #/                      Today
+//   #/progress              Progress
+//   #/medals                Medals
+//   #/log                   Log (this month)
+//   #/log/2026-10           Log, calendar on October 2026
+//   #/log/2026-10-12        One day
+//   #/settings              Settings menu
+//   #/settings/routines     A settings category or page
+//   #/exercise/leg-press    One exercise
+import { useEffect, useState } from "react";
+
+export const TABS = ["today", "progress", "medals", "log", "settings"];
+
+export function slugify(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function parseRoute(hash) {
+  let parts = (hash || "")
+    .replace(/^#\/?/, "")
+    .split("/")
+    .filter(Boolean)
+    .map((p) => decodeURIComponent(p));
+  let [head, sub] = parts;
+  if (head === "exercise" && sub) return { tab: "exercise", sub };
+  if (head === "log" && sub && /^\d{4}-\d{2}-\d{2}$/.test(sub))
+    return { tab: "day", sub };
+  if (TABS.includes(head)) return { tab: head, sub: sub || null };
+  return { tab: "today", sub: null };
+}
+
+// Which bottom-bar tab is lit for a route.
+export const navTabOf = (route) =>
+  route.tab === "exercise" ? null : route.tab === "day" ? "log" : route.tab;
+
+export const hrefFor = {
+  tab: (tab) => (tab === "today" ? "#/" : "#/" + tab),
+  exercise: (name) => "#/exercise/" + slugify(name),
+  day: (date) => "#/log/" + date,
+  month: (ym) => "#/log/" + ym,
+  settings: (slug) => "#/settings" + (slug ? "/" + slug : ""),
+};
+
+export function navigate(href, { replace = false } = {}) {
+  if (window.location.hash === href) return;
+  if (replace) {
+    keepScroll = true;
+    window.history.replaceState(null, "", href);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  } else {
+    window.location.hash = href;
+  }
+}
+
+// Go back within the app if this session has moved between pages,
+// otherwise go to a sensible parent page (e.g. after opening a link).
+// Remembered for the browser tab, so it survives a refresh.
+const MOVED_KEY = "liftlog-moved";
+const movedInApp = () => {
+  try {
+    return sessionStorage.getItem(MOVED_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+let keepScroll = false;
+export function goBack(fallback) {
+  if (movedInApp()) window.history.back();
+  else navigate(fallback);
+}
+
+export function useRoute() {
+  let [route, setRoute] = useState(() => parseRoute(window.location.hash));
+  useEffect(() => {
+    let on = () => {
+      try {
+        sessionStorage.setItem(MOVED_KEY, "1");
+      } catch {}
+      setRoute(parseRoute(window.location.hash));
+      if (!keepScroll && window.scrollTo) window.scrollTo(0, 0);
+      keepScroll = false;
+    };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  return route;
+}

@@ -21,7 +21,8 @@ Commit `app.js` along with your `src/` changes, since the site serves `app.js` d
 | --- | --- |
 | `src/main.jsx` | Entry point: storage shim and render |
 | `src/App.jsx` | App shell: users, sync, navigation |
-| `src/screens/` | One folder per tab: `today`, `progress`, `medals`, `log`, `settings` |
+| `src/screens/` | One folder per tab (`today`, `progress`, `medals`, `log`, `settings`), plus `exercise` and `day` pages |
+| `src/lib/router.js` | Page addresses (`#/progress`, `#/settings/routines`, `#/exercise/leg-press`, `#/log/2026-12-08`) |
 | `src/components/` | Shared pieces (weight badge, chips, inputs, error boundary) |
 | `src/logic/` | Training logic: progression, deloads, medals, achievements, runs, fatigue, state loading |
 | `src/sync/` | GitHub sync and merging |

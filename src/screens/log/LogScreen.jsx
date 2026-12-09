@@ -13,13 +13,13 @@ import {
 } from "../../ui/charts.jsx";
 import { WorkoutCalendar } from "./WorkoutCalendar.jsx";
 
-export function LogScreen({ S, update, dark }) {
+export function LogScreen({ S, update, dark, month }) {
   let a = chartColors(dark);
   let l = weeklyWorkoutCounts(S, today(), 8);
   return (
     <div className="stack">
       <h1 className="sr-only">Log</h1>
-      <WorkoutCalendar S={S} update={update} />
+      <WorkoutCalendar S={S} update={update} month={month} />
       <section className="card">
         <h2 className="disp">Workouts per Week</h2>
         <div
