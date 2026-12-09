@@ -57,7 +57,8 @@ export const CSS = `
 .ll .sec-intro{margin-bottom:12px}
 .ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:8px}
 .ll .field .height-row .inp{width:60px;flex:none}
-.ll .hw-row{display:flex;gap:16px;align-items:flex-end}
+.ll .hw-row{display:flex;gap:16px;align-items:flex-start}
+.ll .hw-row > .field{margin-top:0}
 .ll .hw-row > .field{flex:none}
 .ll .hw-row > .field .bw-inp{width:84px}
 .ll .hw-row + .chk{margin-top:2px}
