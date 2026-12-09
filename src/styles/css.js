@@ -56,7 +56,11 @@ export const CSS = `
 .ll .card.complete.goal-hit{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017}
 .ll .sec-intro{margin-bottom:12px}
 .ll .field .height-row{display:flex;flex-direction:row;align-items:center;gap:8px}
-.ll .field .height-row .inp{width:72px;flex:none}
+.ll .field .height-row .inp{width:60px;flex:none}
+.ll .hw-row{display:flex;gap:16px;align-items:flex-end}
+.ll .hw-row > .field{flex:none}
+.ll .hw-row > .field .bw-inp{width:84px}
+.ll .hw-row + .chk{margin-top:2px}
 .ll .bmi-link{margin:-2px 0 10px}
 .ll .tw-row{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
 .ll .tw-row .strong{margin-right:auto}

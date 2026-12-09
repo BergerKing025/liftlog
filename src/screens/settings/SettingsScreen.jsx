@@ -818,57 +818,60 @@ export function SettingsScreen({
                 }
               />
             </label>
-            <div className="field">
-              <span>Height</span>
-              <div className="row height-row">
-                <NumberInput
-                  className="inp w"
-                  min={3}
-                  max={8}
-                  aria-label="Height, feet"
-                  value={y.heightIn ? Math.floor(y.heightIn / 12) : ""}
-                  onCommit={(g) =>
-                    m({
-                      heightIn: g * 12 + (y.heightIn ? y.heightIn % 12 : 0),
-                    })
-                  }
-                />
-                <span className="muted small">ft</span>
-                <NumberInput
-                  className="inp w"
-                  min={0}
-                  max={11}
-                  aria-label="Height, inches"
-                  value={y.heightIn ? y.heightIn % 12 : ""}
-                  onCommit={(g) =>
-                    m({
-                      heightIn:
-                        (y.heightIn ? Math.floor(y.heightIn / 12) : 5) * 12 + g,
-                    })
-                  }
-                />
-                <span className="muted small">in</span>
+            <div className="hw-row">
+              <div className="field">
+                <span>Height</span>
+                <div className="row height-row">
+                  <NumberInput
+                    className="inp w"
+                    min={3}
+                    max={8}
+                    aria-label="Height, feet"
+                    value={y.heightIn ? Math.floor(y.heightIn / 12) : ""}
+                    onCommit={(g) =>
+                      m({
+                        heightIn: g * 12 + (y.heightIn ? y.heightIn % 12 : 0),
+                      })
+                    }
+                  />
+                  <span className="muted small">ft</span>
+                  <NumberInput
+                    className="inp w"
+                    min={0}
+                    max={11}
+                    aria-label="Height, inches"
+                    value={y.heightIn ? y.heightIn % 12 : ""}
+                    onCommit={(g) =>
+                      m({
+                        heightIn:
+                          (y.heightIn ? Math.floor(y.heightIn / 12) : 5) * 12 +
+                          g,
+                      })
+                    }
+                  />
+                  <span className="muted small">in</span>
+                </div>
               </div>
+              <label className="field">
+                Bodyweight (lb)
+                <NumberInput
+                  className="inp w bw-inp"
+                  inputMode="decimal"
+                  min={60}
+                  max={500}
+                  value={y.weight}
+                  disabled={!!y.weightFrom}
+                  onCommit={(g) =>
+                    m({
+                      weight: g,
+                    })
+                  }
+                />
+              </label>
             </div>
             <label className="chk small">
               <input type="checkbox" checked={y.weightAuto} onChange={A} />
               Always use my latest weigh-in
-            </label>
-            <label className="field">
-              Bodyweight (lb)
-              <NumberInput
-                className="inp w"
-                inputMode="decimal"
-                min={60}
-                max={500}
-                value={y.weight}
-                disabled={!!y.weightFrom}
-                onCommit={(g) =>
-                  m({
-                    weight: g,
-                  })
-                }
-              />
             </label>
           </section>
           <section className="card">
