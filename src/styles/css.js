@@ -73,7 +73,12 @@ export const CSS = `
 .ll .day-stats{margin:12px 0 4px}
 .ll .day-empty,.ll .day-weigh{margin-top:10px}
 .ll .day-nav{display:flex;justify-content:space-between}
-.ll .ex-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ll .ex-meta{margin-top:10px}
+.ll .ex-note{margin-top:6px}
+.ll .more-body.ex-actions{display:flex;flex-wrap:wrap;margin-top:10px}
+.ll .more-body.ex-actions > .btn{flex:1 1 0;width:auto}
+.ll .more-body.ex-actions > .noteedit{flex-basis:100%;order:-1}
+.ll .ex-actions > .noteedit{grid-column:1/-1}
 .ll .cal-d:disabled{cursor:default}
 .ll .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .ll .card-head h2{margin-bottom:0}

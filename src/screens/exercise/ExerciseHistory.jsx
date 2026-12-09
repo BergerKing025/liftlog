@@ -40,7 +40,14 @@ import { ExerciseNote } from "../today/ExerciseNote.jsx";
 
 // Graph, every session and next-time suggestion for one exercise.
 // Used in Progress and on the exercise page.
-export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
+export function ExerciseHistory({
+  name: h,
+  S: t,
+  update,
+  colors: o,
+  compact,
+  hideNote,
+}) {
   let l = today();
   let p = h === "Run";
   let [C, k] = useState("b");
@@ -198,7 +205,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
         {`The line averages your last ${TREND_N} sessions`}
         {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
       </p>
-      {!p && !compact && (
+      {!p && !compact && !hideNote && (
         <div className="hist-note">
           <ExerciseNote name={h} S={t} update={update} />
         </div>

@@ -13,7 +13,8 @@ import {
 } from "../../logic/exercises.js";
 import { computeMedals } from "../../logic/medals.js";
 import { chartColors } from "../../styles/theme.js";
-import { ChevronLeft } from "../../ui/icons.jsx";
+import { ChevronLeft, Lock, Pencil, Settings } from "../../ui/icons.jsx";
+import { ExerciseNote } from "../today/ExerciseNote.jsx";
 import { ExerciseHistory } from "./ExerciseHistory.jsx";
 
 export const findExerciseBySlug = (t, slug) =>
@@ -108,37 +109,54 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
           </div>
         </div>
         {!run && (
-          <div className="ex-meta small">
-            <span className="muted">
-              {routines.length
-                ? `In ${routines.join(", ")}`
-                : "Not in any routine"}
-              {` · ${cfg.sets} × ${timed ? fmtDuration(cfg.goal) : cfg.goal}`}
-              {cfg.frozen
-                ? timed
-                  ? " · Target frozen"
-                  : " · Weight frozen"
-                : ""}
-            </span>
-            <span className="routine-links">
-              <button
-                className="link"
-                aria-pressed={cfg.frozen}
-                onClick={() => {
-                  update((st) => toggleFreeze(st, name));
-                  notify(
-                    cfg.frozen
-                      ? `${name} unfrozen.`
-                      : `${name} frozen. Its ${timed ? "target" : "weight"} won't go up until you unfreeze it.`,
-                  );
-                }}
-              >
-                {cfg.frozen ? "Unfreeze" : "Freeze"}
-              </button>
-              <a className="link" href={hrefFor.settings("exercises")}>
-                Edit
-              </a>
-            </span>
+          <p className="muted small ex-meta">
+            {routines.length
+              ? `In ${routines.join(", ")}`
+              : "Not in any routine"}
+            {` · ${cfg.sets} × ${timed ? fmtDuration(cfg.goal) : cfg.goal}`}
+            {cfg.frozen
+              ? timed
+                ? " · Target frozen"
+                : " · Weight frozen"
+              : ""}
+          </p>
+        )}
+        {!run && (t.notes || {})[name] && (
+          <div className="ex-note">
+            <ExerciseNote name={name} S={t} update={update} />
+          </div>
+        )}
+        {!run && (
+          <div className="more-body ex-actions">
+            {!(t.notes || {})[name] && (
+              <ExerciseNote
+                name={name}
+                S={t}
+                update={update}
+                addClassName="btn ghost sm"
+                addLabel="Add Note"
+                addIcon={<Pencil size={14} aria-hidden="true" />}
+              />
+            )}
+            <button
+              className={"btn ghost sm" + (cfg.frozen ? " on" : "")}
+              aria-pressed={!!cfg.frozen}
+              onClick={() => {
+                update((st) => toggleFreeze(st, name));
+                notify(
+                  cfg.frozen
+                    ? `${name} unfrozen.`
+                    : `${name} frozen. Its ${timed ? "target" : "weight"} won't go up until you unfreeze it.`,
+                );
+              }}
+            >
+              <Lock size={14} aria-hidden="true" />
+              {cfg.frozen ? "Unfreeze" : "Freeze"}
+            </button>
+            <a className="btn ghost sm" href={hrefFor.settings("exercises")}>
+              <Settings size={14} aria-hidden="true" />
+              Edit
+            </a>
           </div>
         )}
       </section>
@@ -150,6 +168,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             S={t}
             update={update}
             colors={chartColors(dark)}
+            hideNote
           />
         </section>
       )}
