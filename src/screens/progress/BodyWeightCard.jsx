@@ -153,12 +153,18 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
         <React.Fragment>
           <div className={"stats" + (heightIn ? "" : " two")}>
             <div className="stat">
-              <span className="disp stat-n">{fmtNum($.w)}</span>
-              <span className="small muted">Most Recent (lb)</span>
+              <span className="disp stat-n">
+                {fmtNum($.w)}
+                <span className="stat-unit">lb</span>
+              </span>
+              <span className="small muted">Most Recent</span>
             </div>
             <div className="stat">
-              <span className="disp stat-n">{fmtNum($.trend)}</span>
-              <span className="small muted">Trend (lb)</span>
+              <span className="disp stat-n">
+                {fmtNum($.trend)}
+                <span className="stat-unit">lb</span>
+              </span>
+              <span className="small muted">Trend</span>
             </div>
             {heightIn ? (
               <div className="stat">
