@@ -9,7 +9,8 @@ import {
   parseDate,
   today,
 } from "../../lib/format.js";
-import { weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
+import { bmi, weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
+import { hrefFor } from "../../lib/router.js";
 import { newId } from "../../logic/state.js";
 import {
   CartesianGrid,
@@ -133,6 +134,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
     b(null);
     notify("Weigh-in updated.");
   };
+  let heightIn = ((t.settings || {}).profile || {}).heightIn || null;
   let PERIODS = [
     ["28", "4W"],
     ["84", "12W"],
@@ -149,7 +151,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
         <p className="muted small">No weigh-ins yet. Add one below.</p>
       ) : (
         <React.Fragment>
-          <div className="stats two">
+          <div className={"stats" + (heightIn ? "" : " two")}>
             <div className="stat">
               <span className="disp stat-n">{fmtNum($.w)}</span>
               <span className="small muted">Most Recent (lb)</span>
@@ -158,7 +160,21 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               <span className="disp stat-n">{fmtNum($.trend)}</span>
               <span className="small muted">Trend (lb)</span>
             </div>
+            {heightIn ? (
+              <div className="stat">
+                <span className="disp stat-n">{bmi($.trend, heightIn)}</span>
+                <span className="small muted">BMI</span>
+              </div>
+            ) : null}
           </div>
+          {!heightIn && (
+            <a
+              className="link small bmi-link"
+              href={hrefFor.settings("profile")}
+            >
+              Add your height to see BMI
+            </a>
+          )}
           <div className="seg" role="group" aria-label="Time period">
             {PERIODS.map(([j, X]) => (
               <button

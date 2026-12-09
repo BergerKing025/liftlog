@@ -48,3 +48,9 @@ export function weightChangeOver(t, s) {
         partial: u,
       };
 }
+
+// Body mass index from pounds and total inches, to one decimal.
+export function bmi(lb, inches) {
+  if (!(lb > 0) || !(inches > 0)) return null;
+  return Math.round(((703 * lb) / (inches * inches)) * 10) / 10;
+}

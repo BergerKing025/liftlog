@@ -53,7 +53,6 @@ const SETTINGS_SLUGS = {
   goals: "set-goals",
   equip: "equipment",
   vacations: "vacations",
-  editlog: "edit-log",
   sync: "github-sync",
   data: "your-data",
   rules: "how-it-works",
@@ -72,7 +71,6 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import { ExerciseManager } from "./ExerciseManager.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
-import { LogEditor } from "./LogEditor.jsx";
 import { RoutinesEditor } from "./RoutinesEditor.jsx";
 
 export function SettingsScreen({
@@ -123,7 +121,6 @@ export function SettingsScreen({
     equip: "Equipment and Rest",
     plan: "Routines",
     exercises: "Exercises",
-    editlog: "Edit Log",
     sync: "GitHub Sync",
     goals: "Weekly Set Goals",
     rules: "How It Works",
@@ -145,8 +142,8 @@ export function SettingsScreen({
     {
       id: "cat:data",
       title: "Data and Sync",
-      blurb: "Edit log, GitHub sync and backups",
-      pages: ["editlog", "sync", "data"],
+      blurb: "GitHub sync and backups",
+      pages: ["sync", "data"],
     },
     {
       id: "cat:app",
@@ -778,7 +775,7 @@ export function SettingsScreen({
             <h2 className="disp">Profile</h2>
             <p className="muted small">
               {
-                "Medal targets come from strength standards, which depend mainly on bodyweight, sex and age. Height doesn't change them. Changing these moves your targets."
+                "Medal targets come from strength standards, which depend mainly on bodyweight, sex and age. Height is only used for BMI."
               }
             </p>
             <div className="field">
@@ -817,6 +814,38 @@ export function SettingsScreen({
                 }
               />
             </label>
+            <div className="field">
+              <span>Height</span>
+              <div className="row height-row">
+                <NumberInput
+                  className="inp w"
+                  min={3}
+                  max={8}
+                  aria-label="Height, feet"
+                  value={y.heightIn ? Math.floor(y.heightIn / 12) : ""}
+                  onCommit={(g) =>
+                    m({
+                      heightIn: g * 12 + (y.heightIn ? y.heightIn % 12 : 0),
+                    })
+                  }
+                />
+                <span className="muted small">ft</span>
+                <NumberInput
+                  className="inp w"
+                  min={0}
+                  max={11}
+                  aria-label="Height, inches"
+                  value={y.heightIn ? y.heightIn % 12 : ""}
+                  onCommit={(g) =>
+                    m({
+                      heightIn:
+                        (y.heightIn ? Math.floor(y.heightIn / 12) : 5) * 12 + g,
+                    })
+                  }
+                />
+                <span className="muted small">in</span>
+              </div>
+            </div>
             <label className="chk small">
               <input type="checkbox" checked={y.weightAuto} onChange={A} />
               Always use my latest weigh-in
@@ -1418,7 +1447,6 @@ export function SettingsScreen({
       {Q === "exercises" && (
         <ExerciseManager S={t} update={update} notify={notify} />
       )}
-      {Q === "editlog" && <LogEditor S={t} update={update} notify={notify} />}
       {Q === "sync" && (
         <GitHubSyncCard
           sync={sync}
