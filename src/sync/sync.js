@@ -10,7 +10,10 @@ export const DEFAULT_SYNC = {
   lastHash: "",
 };
 
-export const LOCAL_ONLY_SETTINGS = [
+// Look-and-feel settings. They sync like everything else; this list is
+// used so a new user starts with the current look, and so data synced
+// before these settings were included doesn't wipe a device's look.
+export const APPEARANCE_SETTINGS = [
   "theme",
   "weightLook",
   "tapeColor",
@@ -20,6 +23,9 @@ export const LOCAL_ONLY_SETTINGS = [
   "confetti",
   "histRoutines",
 ];
+
+// Settings that stay on one device and never sync. Empty for now.
+export const LOCAL_ONLY_SETTINGS = [];
 
 const compareEntries = (t, s) =>
   t.date < s.date
@@ -166,6 +172,13 @@ export function mergeStates(t, s) {
       h[c] = t.settings[c];
     }
   });
+  // If the newer copy predates appearance syncing, keep the older copy's look.
+  let look = {};
+  APPEARANCE_SETTINGS.forEach((c) => {
+    if ((l.settings || {})[c] !== void 0) {
+      look[c] = l.settings[c];
+    }
+  });
   return {
     ...a,
     log: i,
@@ -181,6 +194,7 @@ export function mergeStates(t, s) {
     ),
     startedAt: mergeEarliest(t.startedAt, s.startedAt),
     settings: {
+      ...look,
       ...(a.settings || {}),
       ...h,
     },

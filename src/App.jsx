@@ -35,7 +35,7 @@ import {
 } from "./sync/github.js";
 import {
   DEFAULT_SYNC,
-  LOCAL_ONLY_SETTINGS,
+  APPEARANCE_SETTINGS,
   SYNC_KEY,
   combinedHash,
   mergeStates,
@@ -563,7 +563,7 @@ export function App() {
       let B = nowISO();
       let V = z.current.S;
       let le = {};
-      LOCAL_ONLY_SETTINGS.forEach((se) => {
+      APPEARANCE_SETTINGS.forEach((se) => {
         if (se !== "appIcon" && V && V.settings[se] !== void 0) {
           le[se] = V.settings[se];
         }
