@@ -141,7 +141,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
     ["all", "All"],
   ];
   let de = weightChangeOver(F, u === "all" ? null : Number(u));
-  let be = [...F].reverse().slice(0, p ? void 0 : 6);
+  let be = [...F].reverse().slice(0, p ? void 0 : 5);
   return (
     <section className="card">
       <h2 className="disp">Bodyweight</h2>
@@ -385,7 +385,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               </div>
             ),
           )}
-          {F.length > 6 && (
+          {F.length > 5 && (
             <button className="btn ghost sm more-btn" onClick={() => C(!p)}>
               {p ? "Show Fewer" : `Show All ${F.length}`}
             </button>

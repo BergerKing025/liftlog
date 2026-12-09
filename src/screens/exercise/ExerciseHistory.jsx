@@ -219,7 +219,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
           <tbody>
             {[...S]
               .reverse()
-              .slice(0, compact ? 1 : v ? void 0 : 12)
+              .slice(0, compact ? 1 : v ? void 0 : 5)
               .map((E, I) => {
                 let Z = S.length - 1 - I;
                 let ae = Z > 0 ? S[Z - 1] : null;
@@ -299,7 +299,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
             Open Exercise Page
           </a>
         )}
-        {!compact && S.length > 12 && (
+        {!compact && S.length > 5 && (
           <button className="btn ghost sm" onClick={() => N(!v)}>
             {v ? "Show Fewer" : `Show All ${S.length} Sessions`}
           </button>
