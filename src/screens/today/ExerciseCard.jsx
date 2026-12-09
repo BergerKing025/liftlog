@@ -1,4 +1,5 @@
 import React from "react";
+import { NoteText } from "./ExerciseNote.jsx";
 import { fmtTimedSets } from "../../logic/exercises.js";
 import { timedWeightJump } from "../../logic/progression.js";
 import { hrefFor } from "../../lib/router.js";
@@ -198,7 +199,7 @@ export function ExerciseCard({
           No history yet. This session sets the bar.
         </p>
       )}
-      {note && noteEl}
+      <NoteText text={note} />
       {tw && (
         <div className="tw-row">
           <span className="small strong">Weight</span>
@@ -371,7 +372,7 @@ export function ExerciseCard({
             <Plus size={14} aria-hidden="true" />
             Add Set
           </button>
-          {!note && noteEl}
+          {noteEl}
           <button
             className={"btn ghost sm" + (cfg.frozen ? " on" : "")}
             aria-pressed={!!cfg.frozen}

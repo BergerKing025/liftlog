@@ -286,6 +286,7 @@ export const CSS = `
 .ll .exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:50px}
 .ll .exh-text{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ll .expanel{padding:4px 12px 12px;border-top:1px solid var(--line)}
+.ll .card > .expanel{padding:0;border-top:0}
 .ll .exgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
 .ll .exgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;align-items:end}
 .ll .exnote{margin:8px 0}

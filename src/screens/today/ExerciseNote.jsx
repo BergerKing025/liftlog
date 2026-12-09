@@ -8,6 +8,7 @@ export function ExerciseNote({
   addClassName = "link",
   addLabel = "Add note",
   addIcon = null,
+  asButton = false,
 }) {
   let a = (S.notes || {})[name] || "";
   let [l, o] = useState(false);
@@ -59,6 +60,11 @@ export function ExerciseNote({
         </button>
       </div>
     </div>
+  ) : asButton ? (
+    <button className={addClassName} onClick={() => o(true)}>
+      {addIcon}
+      {a ? "Edit Note" : addLabel}
+    </button>
   ) : a ? (
     <p className="usernote small">
       <span className="strong">Note:</span> {a}{" "}
@@ -73,3 +79,11 @@ export function ExerciseNote({
     </button>
   );
 }
+
+// Just the note text, for showing a note above its Edit Note button.
+export const NoteText = ({ text }) =>
+  text ? (
+    <p className="usernote small">
+      <span className="strong">Note:</span> {text}
+    </p>
+  ) : null;

@@ -25,6 +25,38 @@ import { ChevronDown, ChevronUp, Plus } from "../../ui/icons.jsx";
 import { ExerciseNote } from "../today/ExerciseNote.jsx";
 import { GoalEditor, HelperMusclePicker } from "./GoalEditor.jsx";
 
+const H = ({ mode, onPick, hasHistory }) => (
+  <div className="field">
+    <span>Measured by</span>
+    <div className="seg" role="group" aria-label="Measured by">
+      {[
+        ["weight", "Weight and reps"],
+        ["time", "Time"],
+        ["timew", "Time and weight"],
+      ].map(([T, E]) => (
+        <button
+          key={T}
+          className={"segb" + (mode === T ? " on" : "")}
+          aria-pressed={mode === T}
+          onClick={() => onPick(T)}
+        >
+          {E}
+        </button>
+      ))}
+    </div>
+    <span className="small muted">
+      {mode === "time"
+        ? "Hold for seconds, like a plank. Set the goal time below and it grows by the jump each time you hit it on every set."
+        : mode === "timew"
+          ? "Seconds with a weight, like a farmer carry. Time grows by the jump until it reaches the max, then the weight goes up and the time starts over at the goal."
+          : "Lift for reps at a weight."}
+      {hasHistory
+        ? " Past sessions stay as you logged them, so switching an exercise you've already done can look odd in its history and medals."
+        : ""}
+    </span>
+  </div>
+);
+
 export function ExerciseManager({ S: t, update, notify }) {
   let [a, l] = useState("");
   let [o, u] = useState(null);
@@ -51,106 +83,6 @@ export function ExerciseManager({ S: t, update, notify }) {
     (b[D] = b[D] || []).push(d);
   });
   let L = [...MUSCLES, "Other"].filter((d) => b[d]);
-  let U = (d, D) =>
-    update((x) =>
-      ensureDraft({
-        ...x,
-        overrides: {
-          ...x.overrides,
-          [d]: {
-            ...(x.overrides[d] || {}),
-            ...D,
-          },
-        },
-      }),
-    );
-  let F = (d, D) => {
-    let x = getExerciseConfig(d, t)
-      .muscles.slice(1)
-      .filter((T) => T !== D);
-    U(d, {
-      muscles: D ? [D, ...x] : [],
-    });
-  };
-  let z = (d, D) => {
-    if (D === "time" || D === "timew") {
-      if (getExerciseConfig(d, t).mode === "time") {
-        U(d, { weighted: D === "timew" });
-        return;
-      }
-      U(d, {
-        mode: "time",
-        weighted: D === "timew",
-        goal: 30,
-        inc: 5,
-      });
-      return;
-    }
-    let x = {
-      ...DEFAULT_EXERCISE,
-      ...(EXERCISE_LIBRARY[d] || {}),
-      ...((t.custom || {})[d] || {}),
-    };
-    U(d, {
-      mode: "weight",
-      weighted: false,
-      goal: x.mode === "time" ? DEFAULT_REP_GOAL : x.goal,
-      inc: x.mode === "time" ? 5 : x.inc,
-    });
-  };
-  let H = ({ mode, onPick, hasHistory }) => (
-    <div className="field">
-      <span>Measured by</span>
-      <div className="seg" role="group" aria-label="Measured by">
-        {[
-          ["weight", "Weight and reps"],
-          ["time", "Time"],
-          ["timew", "Time and weight"],
-        ].map(([T, E]) => (
-          <button
-            key={T}
-            className={"segb" + (mode === T ? " on" : "")}
-            aria-pressed={mode === T}
-            onClick={() => onPick(T)}
-          >
-            {E}
-          </button>
-        ))}
-      </div>
-      <span className="small muted">
-        {mode === "time"
-          ? "Hold for seconds, like a plank. Set the goal time below and it grows by the jump each time you hit it on every set."
-          : mode === "timew"
-            ? "Seconds with a weight, like a farmer carry. Time grows by the jump until it reaches the max, then the weight goes up and the time starts over at the goal."
-            : "Lift for reps at a weight."}
-        {hasHistory
-          ? " Past sessions stay as you logged them, so switching an exercise you've already done can look odd in its history and medals."
-          : ""}
-      </span>
-    </div>
-  );
-  let W = () => {
-    if (!f) {
-      return;
-    }
-    let d = renameExercise(t, f.from, f.text);
-    if (d.error) {
-      notify(d.error);
-      return;
-    }
-    if (d.same) {
-      h(null);
-      return;
-    }
-    update((D) => {
-      let x = renameExercise(D, f.from, f.text);
-      return x.error ? D : ensureDraft(x.state);
-    });
-    u(d.name);
-    l("");
-    h(null);
-    notify(`Renamed to ${d.name}.`);
-  };
   let $ = () => {
     let d = i.name.trim();
     if (!d) {
@@ -608,155 +540,16 @@ export function ExerciseManager({ S: t, update, notify }) {
                         )}
                       </button>
                       {E && (
-                        <div className="expanel">
-                          <div className="exren">
-                            {f && f.from === D ? (
-                              <React.Fragment>
-                                <div className="row">
-                                  <input
-                                    className="inp grow"
-                                    maxLength={40}
-                                    value={f.text}
-                                    onChange={(I) =>
-                                      h({
-                                        ...f,
-                                        text: I.target.value,
-                                      })
-                                    }
-                                    onKeyDown={(I) => {
-                                      if (I.key === "Enter") {
-                                        W();
-                                      }
-                                    }}
-                                    aria-label="New exercise name"
-                                  />
-                                  <button className="btn sm" onClick={W}>
-                                    Save
-                                  </button>
-                                  <button
-                                    className="btn sm ghost"
-                                    onClick={() => h(null)}
-                                  >
-                                    Cancel
-                                  </button>
-                                </div>
-                                <p className="small muted">
-                                  Everything follows the new name: your logged
-                                  sessions, routines, goals, notes and medals.
-                                  {EXERCISE_LIBRARY[D] && !(t.custom || {})[D]
-                                    ? ` The original name, ${D}, is hidden. Rename it back to restore it.`
-                                    : ""}
-                                </p>
-                              </React.Fragment>
-                            ) : (
-                              <button
-                                className="link"
-                                onClick={() =>
-                                  h({
-                                    from: D,
-                                    text: D,
-                                  })
-                                }
-                              >
-                                Rename
-                              </button>
-                            )}
-                          </div>
-                          <div className="exgrid">
-                            <label className="field">
-                              Main muscle
-                              <select
-                                className="inp"
-                                value={x.muscles[0] || ""}
-                                onChange={(I) => F(D, I.target.value)}
-                              >
-                                {MUSCLES.map((I) => (
-                                  <option key={I}>{I}</option>
-                                ))}
-                                <option value="">Not counted</option>
-                              </select>
-                            </label>
-                            <label className="field">
-                              Equipment
-                              <select
-                                className="inp"
-                                value={
-                                  EXERCISE_TYPES.includes(x.type)
-                                    ? x.type
-                                    : "Other"
-                                }
-                                onChange={(I) =>
-                                  U(D, {
-                                    type: I.target.value,
-                                  })
-                                }
-                              >
-                                {EXERCISE_TYPES.map((I) => (
-                                  <option key={I}>{I}</option>
-                                ))}
-                              </select>
-                            </label>
-                          </div>
-                          <H
-                            mode={
-                              x.mode === "time"
-                                ? x.weighted
-                                  ? "timew"
-                                  : "time"
-                                : "weight"
-                            }
-                            hasHistory={entriesFor(t.log, D).length > 0}
-                            onPick={(I) => {
-                              if (
-                                I !==
-                                (x.mode === "time"
-                                  ? x.weighted
-                                    ? "timew"
-                                    : "time"
-                                  : "weight")
-                              ) {
-                                z(D, I);
-                              }
-                            }}
-                          />
-                          <HelperMusclePicker
-                            main={x.muscles[0] || ""}
-                            helpers={x.muscles.slice(1)}
-                            onChange={(I) =>
-                              U(D, {
-                                muscles: [x.muscles[0], ...I],
-                              })
-                            }
-                          />
-                          <GoalEditor
-                            c={x}
-                            onSave={(I) => {
-                              U(D, I);
-                              notify("Saved as the default for " + D + ".");
-                            }}
-                          >
-                            <label className="chk small">
-                              <input
-                                type="checkbox"
-                                checked={!!x.frozen}
-                                onChange={() =>
-                                  update((I) =>
-                                    ensureDraft({
-                                      ...I,
-                                      frozen: toggleKey(I.frozen, D),
-                                    }),
-                                  )
-                                }
-                              />
-                              {x.mode === "time"
-                                ? "Freeze target"
-                                : "Freeze weight"}
-                            </label>
-                            <div className="exnote">
-                              <ExerciseNote name={D} S={t} update={update} />
-                            </div>
-                          </GoalEditor>
-                        </div>
+                        <ExerciseSettingsPanel
+                          name={D}
+                          S={t}
+                          update={update}
+                          notify={notify}
+                          onRenamed={(n) => {
+                            u(n);
+                            l("");
+                          }}
+                        />
                       )}
                     </div>
                   );
@@ -767,5 +560,226 @@ export function ExerciseManager({ S: t, update, notify }) {
         )}
       </section>
     </React.Fragment>
+  );
+}
+
+// Settings for one exercise: name, muscles, equipment, how it's measured,
+// sets/goal/jump, freeze and note. Used in Exercises and on the exercise page.
+export function ExerciseSettingsPanel({
+  hideQuick,
+  name: D,
+  S: t,
+  update,
+  notify,
+  onRenamed,
+}) {
+  let [f, h] = useState(null);
+  let x = getExerciseConfig(D, t);
+  let T = Object.keys(t.plan).filter((r) => t.plan[r].includes(D));
+  let U = (d, D) =>
+    update((x) =>
+      ensureDraft({
+        ...x,
+        overrides: {
+          ...x.overrides,
+          [d]: {
+            ...(x.overrides[d] || {}),
+            ...D,
+          },
+        },
+      }),
+    );
+  let F = (d, D) => {
+    let x = getExerciseConfig(d, t)
+      .muscles.slice(1)
+      .filter((T) => T !== D);
+    U(d, {
+      muscles: D ? [D, ...x] : [],
+    });
+  };
+  let z = (d, D) => {
+    if (D === "time" || D === "timew") {
+      if (getExerciseConfig(d, t).mode === "time") {
+        U(d, { weighted: D === "timew" });
+        return;
+      }
+      U(d, {
+        mode: "time",
+        weighted: D === "timew",
+        goal: 30,
+        inc: 5,
+      });
+      return;
+    }
+    let x = {
+      ...DEFAULT_EXERCISE,
+      ...(EXERCISE_LIBRARY[d] || {}),
+      ...((t.custom || {})[d] || {}),
+    };
+    U(d, {
+      mode: "weight",
+      weighted: false,
+      goal: x.mode === "time" ? DEFAULT_REP_GOAL : x.goal,
+      inc: x.mode === "time" ? 5 : x.inc,
+    });
+  };
+  let W = () => {
+    if (!f) {
+      return;
+    }
+    let d = renameExercise(t, f.from, f.text);
+    if (d.error) {
+      notify(d.error);
+      return;
+    }
+    if (d.same) {
+      h(null);
+      return;
+    }
+    update((D) => {
+      let x = renameExercise(D, f.from, f.text);
+      return x.error ? D : ensureDraft(x.state);
+    });
+    if (onRenamed) {
+      onRenamed(d.name);
+    }
+    h(null);
+    notify(`Renamed to ${d.name}.`);
+  };
+  return (
+    <div className="expanel">
+      <div className="exren">
+        {f && f.from === D ? (
+          <React.Fragment>
+            <div className="row">
+              <input
+                className="inp grow"
+                maxLength={40}
+                value={f.text}
+                onChange={(I) =>
+                  h({
+                    ...f,
+                    text: I.target.value,
+                  })
+                }
+                onKeyDown={(I) => {
+                  if (I.key === "Enter") {
+                    W();
+                  }
+                }}
+                aria-label="New exercise name"
+              />
+              <button className="btn sm" onClick={W}>
+                Save
+              </button>
+              <button className="btn sm ghost" onClick={() => h(null)}>
+                Cancel
+              </button>
+            </div>
+            <p className="small muted">
+              Everything follows the new name: your logged sessions, routines,
+              goals, notes and medals.
+              {EXERCISE_LIBRARY[D] && !(t.custom || {})[D]
+                ? ` The original name, ${D}, is hidden. Rename it back to restore it.`
+                : ""}
+            </p>
+          </React.Fragment>
+        ) : (
+          <button
+            className="link"
+            onClick={() =>
+              h({
+                from: D,
+                text: D,
+              })
+            }
+          >
+            Rename
+          </button>
+        )}
+      </div>
+      <div className="exgrid">
+        <label className="field">
+          Main muscle
+          <select
+            className="inp"
+            value={x.muscles[0] || ""}
+            onChange={(I) => F(D, I.target.value)}
+          >
+            {MUSCLES.map((I) => (
+              <option key={I}>{I}</option>
+            ))}
+            <option value="">Not counted</option>
+          </select>
+        </label>
+        <label className="field">
+          Equipment
+          <select
+            className="inp"
+            value={EXERCISE_TYPES.includes(x.type) ? x.type : "Other"}
+            onChange={(I) =>
+              U(D, {
+                type: I.target.value,
+              })
+            }
+          >
+            {EXERCISE_TYPES.map((I) => (
+              <option key={I}>{I}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <H
+        mode={x.mode === "time" ? (x.weighted ? "timew" : "time") : "weight"}
+        hasHistory={entriesFor(t.log, D).length > 0}
+        onPick={(I) => {
+          if (
+            I !==
+            (x.mode === "time" ? (x.weighted ? "timew" : "time") : "weight")
+          ) {
+            z(D, I);
+          }
+        }}
+      />
+      <HelperMusclePicker
+        main={x.muscles[0] || ""}
+        helpers={x.muscles.slice(1)}
+        onChange={(I) =>
+          U(D, {
+            muscles: [x.muscles[0], ...I],
+          })
+        }
+      />
+      <GoalEditor
+        c={x}
+        onSave={(I) => {
+          U(D, I);
+          notify("Saved as the default for " + D + ".");
+        }}
+      >
+        {!hideQuick && (
+          <React.Fragment>
+            <label className="chk small">
+              <input
+                type="checkbox"
+                checked={!!x.frozen}
+                onChange={() =>
+                  update((I) =>
+                    ensureDraft({
+                      ...I,
+                      frozen: toggleKey(I.frozen, D),
+                    }),
+                  )
+                }
+              />
+              {x.mode === "time" ? "Freeze target" : "Freeze weight"}
+            </label>
+            <div className="exnote">
+              <ExerciseNote name={D} S={t} update={update} />
+            </div>
+          </React.Fragment>
+        )}
+      </GoalEditor>
+    </div>
   );
 }

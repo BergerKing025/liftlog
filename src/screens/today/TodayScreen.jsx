@@ -290,6 +290,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
               addClassName="btn ghost sm"
               addLabel="Add Note"
               addIcon={<Pencil size={14} aria-hidden="true" />}
+              asButton
             />
           }
           onFreeze={() => {

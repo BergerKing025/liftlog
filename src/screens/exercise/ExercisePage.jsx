@@ -1,7 +1,8 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { MedalRow } from "../../components/MedalRow.jsx";
 import { fmtDuration, fmtNum, formatShortDate } from "../../lib/format.js";
-import { goBack, hrefFor, slugify } from "../../lib/router.js";
+import { goBack, hrefFor, navigate, slugify } from "../../lib/router.js";
+import { ExerciseSettingsPanel } from "../settings/ExerciseManager.jsx";
 import { toggleFreeze } from "../../logic/draft.js";
 import {
   allExerciseNames,
@@ -14,7 +15,7 @@ import {
 import { computeMedals } from "../../logic/medals.js";
 import { chartColors } from "../../styles/theme.js";
 import { ChevronLeft, Lock, Pencil, Settings } from "../../ui/icons.jsx";
-import { ExerciseNote } from "../today/ExerciseNote.jsx";
+import { ExerciseNote, NoteText } from "../today/ExerciseNote.jsx";
 import { ExerciseHistory } from "./ExerciseHistory.jsx";
 
 export const findExerciseBySlug = (t, slug) =>
@@ -24,6 +25,7 @@ export const findExerciseBySlug = (t, slug) =>
 
 // Everything about one exercise: history, medals and its settings.
 export function ExercisePage({ slug, S: t, update, notify, dark }) {
+  let [editing, setEditing] = useState(false);
   let name = findExerciseBySlug(t, slug);
   let medals = useMemo(
     () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
@@ -123,21 +125,20 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
         )}
         {!run && (t.notes || {})[name] && (
           <div className="ex-note">
-            <ExerciseNote name={name} S={t} update={update} />
+            <NoteText text={t.notes[name]} />
           </div>
         )}
         {!run && (
           <div className="more-body ex-actions">
-            {!(t.notes || {})[name] && (
-              <ExerciseNote
-                name={name}
-                S={t}
-                update={update}
-                addClassName="btn ghost sm"
-                addLabel="Add Note"
-                addIcon={<Pencil size={14} aria-hidden="true" />}
-              />
-            )}
+            <ExerciseNote
+              name={name}
+              S={t}
+              update={update}
+              addClassName="btn ghost sm"
+              addLabel="Add Note"
+              addIcon={<Pencil size={14} aria-hidden="true" />}
+              asButton
+            />
             <button
               className={"btn ghost sm" + (cfg.frozen ? " on" : "")}
               aria-pressed={!!cfg.frozen}
@@ -153,13 +154,30 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
               <Lock size={14} aria-hidden="true" />
               {cfg.frozen ? "Unfreeze" : "Freeze"}
             </button>
-            <a className="btn ghost sm" href={hrefFor.settings("exercises")}>
+            <button
+              className={"btn ghost sm" + (editing ? " on" : "")}
+              aria-expanded={editing}
+              onClick={() => setEditing(!editing)}
+            >
               <Settings size={14} aria-hidden="true" />
-              Edit
-            </a>
+              {editing ? "Done" : "Edit"}
+            </button>
           </div>
         )}
       </section>
+      {editing && !run && (
+        <section className="card">
+          <h2 className="disp">Settings</h2>
+          <ExerciseSettingsPanel
+            hideQuick
+            name={name}
+            S={t}
+            update={update}
+            notify={notify}
+            onRenamed={(n) => navigate(hrefFor.exercise(n), { replace: true })}
+          />
+        </section>
+      )}
       {sessions.length > 0 && (
         <section className="card">
           <h2 className="disp">History</h2>
