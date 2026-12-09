@@ -411,7 +411,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
           )}
           {F.length > 5 && (
             <button className="btn ghost sm more-btn" onClick={() => C(!p)}>
-              {p ? "Show Fewer" : `Show All ${F.length}`}
+              {p ? "Show Fewer" : "Show All Weigh-Ins"}
             </button>
           )}
         </React.Fragment>

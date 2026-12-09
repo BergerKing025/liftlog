@@ -38,7 +38,7 @@ import {
 } from "../../ui/charts.jsx";
 import { ExerciseNote } from "../today/ExerciseNote.jsx";
 
-// Graph, every session and next-time suggestion for one exercise.
+// Graph, all sessions and next-time suggestion for one exercise.
 // Used in Progress and on the exercise page.
 export function ExerciseHistory({
   name: h,
@@ -211,7 +211,7 @@ export function ExerciseHistory({
         </div>
       )}
       <h3 className="disp tbl-h">
-        {compact ? "Most Recent Session" : `Every Session (${S.length})`}
+        {compact ? "Most Recent Session" : `All Sessions (${S.length})`}
       </h3>
       <div className="tablewrap">
         <table className="hist">
@@ -310,7 +310,7 @@ export function ExerciseHistory({
         )}
         {!compact && S.length > 5 && (
           <button className="btn ghost sm" onClick={() => N(!v)}>
-            {v ? "Show Fewer" : `Show All ${S.length} Sessions`}
+            {v ? "Show Fewer" : "Show All Sessions"}
           </button>
         )}
         {$ && (
