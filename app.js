@@ -85,7 +85,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),qn.default.createElement("b
 .ll .day-nav{display:flex;justify-content:space-between}
 .ll .ex-meta{margin-top:10px}
 .ll .ex-note{margin-top:6px}
-.ll .more-body.ex-actions{display:flex;flex-wrap:wrap;margin-top:10px}
+.ll .more-body.ex-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .ll .more-body.ex-actions > .btn{flex:1 1 0;width:auto}
 .ll .more-body.ex-actions > .noteedit{flex-basis:100%;order:-1}
 .ll .ex-actions > .noteedit{grid-column:1/-1}
@@ -275,7 +275,8 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),qn.default.createElement("b
 .ll .prevline{justify-content:flex-end}
 .ll .more{margin-top:8px}
 .ll .more summary{padding:6px 0;list-style-position:inside}
-.ll .more-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 2px}
+.ll .more-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0 2px}
+.ll .more-body > .btn{min-height:44px;font-size:14px;white-space:nowrap;padding:0 8px}
 .ll .more-body > .btn{width:100%}
 .ll .more-body .noteedit{grid-column:1/-1;order:-1}
 .ll .more-body .btn.on{background:var(--track)}
