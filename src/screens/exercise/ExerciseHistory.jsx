@@ -197,7 +197,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
         {`The line averages your last ${TREND_N} sessions`}
         {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
       </p>
-      {!p && (
+      {!p && !compact && (
         <div className="hist-note">
           <ExerciseNote name={h} S={t} update={update} />
         </div>
@@ -294,8 +294,8 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
       </div>
       <div className="hist-foot">
         {compact && (
-          <a className="link" href={hrefFor.exercise(h)}>
-            {`All ${S.length} ${S.length === 1 ? "session" : "sessions"} and medals`}
+          <a className="btn ghost sm" href={hrefFor.exercise(h)}>
+            Open Exercise Page
           </a>
         )}
         {!compact && S.length > 12 && (
@@ -315,7 +315,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
             {"."}
           </p>
         )}
-        {W && (
+        {W && !compact && (
           <div className="why">
             <KindChip kind={W.kind} timed={w} />
             <p className="small">
@@ -328,7 +328,7 @@ export function ExerciseHistory({ name: h, S: t, update, colors: o, compact }) {
             </p>
           </div>
         )}
-        {p && <p className="small">{suggestRun(t, l).why}</p>}
+        {p && !compact && <p className="small">{suggestRun(t, l).why}</p>}
       </div>
     </React.Fragment>
   );
