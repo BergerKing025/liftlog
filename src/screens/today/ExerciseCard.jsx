@@ -162,10 +162,10 @@ export function ExerciseCard({
           </p>
         </div>
         <WeightBadge
-          weight={p ? sug.target : sug.weight}
+          weight={p && !tw ? sug.target : sug.weight}
           look={look}
           color={tapeColor}
-          timed={p}
+          timed={p && !tw}
         />
       </div>
       <div className="why">
@@ -275,6 +275,9 @@ export function ExerciseCard({
                     className="inp"
                     inputMode="numeric"
                     aria-label={`Set ${d + 1} ${tw ? "seconds" : "reps"}`}
+                    placeholder={
+                      tw && sug.target ? String(sug.target) : undefined
+                    }
                     value={$.r}
                     onChange={(E) => C(d, "r", E.target.value)}
                     disabled={$.done}
