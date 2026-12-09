@@ -853,7 +853,7 @@ export function SettingsScreen({
                 </div>
               </div>
               <label className="field">
-                Bodyweight (lb)
+                Weight (lb)
                 <NumberInput
                   className="inp w bw-inp"
                   inputMode="decimal"
