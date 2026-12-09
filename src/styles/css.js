@@ -61,6 +61,11 @@ export const CSS = `
 .ll .hw-row > .field{margin-top:0}
 .ll .hw-row > .field{flex:none}
 .ll .hw-row > .field .bw-inp{width:84px}
+.ll .hw-row > .field.grow{flex:1;min-width:0}
+.ll .age-field .inp{width:64px}
+.ll .sex-row{margin:10px 0 4px}
+.ll .sex-row .seg{margin:0;height:44px}
+.ll .sex-row .seg .segb{height:100%}
 .ll .hw-row + .chk{margin-top:2px}
 .ll .bmi-link{margin:-2px 0 10px}
 .ll .tw-row{display:flex;align-items:center;gap:6px;margin:10px 0 4px}

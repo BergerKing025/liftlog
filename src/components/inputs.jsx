@@ -68,7 +68,17 @@ export function NumberInput({
       value={i}
       {...u}
       onChange={(h) => {
-        let c = h.target.value;
+        // Numbers only: digits, plus one decimal point for decimal fields.
+        let c = h.target.value.replace(
+          inputMode === "decimal" ? /[^0-9.]/g : /[^0-9]/g,
+          "",
+        );
+        if (inputMode === "decimal") {
+          let dot = c.indexOf(".");
+          if (dot >= 0) {
+            c = c.slice(0, dot + 1) + c.slice(dot + 1).replace(/\./g, "");
+          }
+        }
         r(c);
         let p = parseFloat(c);
         if (f(p)) {

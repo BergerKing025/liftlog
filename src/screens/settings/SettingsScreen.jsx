@@ -782,42 +782,44 @@ export function SettingsScreen({
                 "Medal targets come from strength standards, which depend mainly on bodyweight, sex and age. Height is only used for BMI."
               }
             </p>
-            <div className="field">
-              <span>Sex</span>
-              <div className="seg" role="group" aria-label="Sex">
-                {[
-                  ["male", "Male"],
-                  ["female", "Female"],
-                ].map(([g, O]) => (
-                  <button
-                    key={g}
-                    className={"segb" + (y.sex === g ? " on" : "")}
-                    aria-pressed={y.sex === g}
-                    onClick={() =>
-                      m({
-                        sex: g,
-                      })
-                    }
-                  >
-                    {O}
-                  </button>
-                ))}
+            <div className="hw-row sex-row">
+              <div className="field grow">
+                <span>Sex</span>
+                <div className="seg" role="group" aria-label="Sex">
+                  {[
+                    ["male", "Male"],
+                    ["female", "Female"],
+                  ].map(([g, O]) => (
+                    <button
+                      key={g}
+                      className={"segb" + (y.sex === g ? " on" : "")}
+                      aria-pressed={y.sex === g}
+                      onClick={() =>
+                        m({
+                          sex: g,
+                        })
+                      }
+                    >
+                      {O}
+                    </button>
+                  ))}
+                </div>
               </div>
+              <label className="field age-field">
+                <span>Age</span>
+                <NumberInput
+                  className="inp w"
+                  min={10}
+                  max={100}
+                  value={y.age}
+                  onCommit={(g) =>
+                    m({
+                      age: g,
+                    })
+                  }
+                />
+              </label>
             </div>
-            <label className="field">
-              Age
-              <NumberInput
-                className="inp w"
-                min={10}
-                max={100}
-                value={y.age}
-                onCommit={(g) =>
-                  m({
-                    age: g,
-                  })
-                }
-              />
-            </label>
             <div className="hw-row">
               <div className="field">
                 <span>Height</span>
@@ -838,7 +840,8 @@ export function SettingsScreen({
                   <NumberInput
                     className="inp w"
                     min={0}
-                    max={11}
+                    max={11.5}
+                    inputMode="decimal"
                     aria-label="Height, inches"
                     value={y.heightIn ? y.heightIn % 12 : ""}
                     onCommit={(g) =>
