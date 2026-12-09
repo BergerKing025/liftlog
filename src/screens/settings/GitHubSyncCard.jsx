@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import { GitHubError, githubError, githubHeaders } from "../../sync/github.js";
 
-export function GitHubSyncCard({ sync, saveSync, syncState, runSync, notify }) {
+export function GitHubSyncCard({
+  sync,
+  saveSync,
+  syncState,
+  runSync,
+  notify,
+  isDemo,
+}) {
   let [o, u] = useState({
     repo: sync.repo,
     branch: sync.branch,
@@ -213,6 +220,12 @@ export function GitHubSyncCard({ sync, saveSync, syncState, runSync, notify }) {
       </section>
       <section className="card">
         <h2 className="disp">Sync</h2>
+        {isDemo && (
+          <p className="small strong">
+            The Demo profile stays on this device and isn't synced. Switch to
+            your own profile in Users to sync it.
+          </p>
+        )}
         <p className="small" role="status">
           {w}
         </p>

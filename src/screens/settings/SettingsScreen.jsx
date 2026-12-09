@@ -35,7 +35,11 @@ import {
 } from "../../logic/exercises.js";
 import { isValidVacation, weekStartDay } from "../../logic/schedule.js";
 import { blankState, loadState, newId } from "../../logic/state.js";
-import { DEFAULT_USER_ID, stateSummary } from "../../logic/users.js";
+import {
+  DEFAULT_USER_ID,
+  DEMO_USER_ID,
+  stateSummary,
+} from "../../logic/users.js";
 import { PALETTES, paletteSwatches } from "../../styles/theme.js";
 import { hrefFor, navigate } from "../../lib/router.js";
 
@@ -1454,6 +1458,7 @@ export function SettingsScreen({
           syncState={syncState}
           runSync={runSync}
           notify={notify}
+          isDemo={t.uid === DEMO_USER_ID}
         />
       )}
       {Q === "goals" && (
@@ -1728,8 +1733,7 @@ export function SettingsScreen({
                   try {
                     let g = JSON.parse(L);
                     let O = g.state || g;
-                    let J =
-                      t.uid === DEFAULT_USER_ID ? seedState() : blankState();
+                    let J = t.uid === DEMO_USER_ID ? seedState() : blankState();
                     let ne = {
                       ...J,
                       ...O,

@@ -8,7 +8,7 @@ import { applyIdFixes, migrateFromV1, seedState } from "../data/seed.js";
 import { today } from "../lib/format.js";
 import { computeAchievements } from "./achievements.js";
 import { buildDraftItem, draftHasProgress, ensureDraft } from "./draft.js";
-import { DEFAULT_USER_ID, stateKeyFor } from "./users.js";
+import { DEFAULT_USER_ID, DEMO_USER_ID, stateKeyFor } from "./users.js";
 
 export const newId = (t = 0) =>
   "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + t;
@@ -188,8 +188,10 @@ export async function loadState(t) {
     s = null;
   }
   if (!s) {
-    if (t === DEFAULT_USER_ID) {
+    if (t === DEMO_USER_ID) {
       s = seedState();
+    } else if (t === DEFAULT_USER_ID) {
+      s = blankState();
       try {
         let a = await window.storage.get(LEGACY_STATE_KEY);
         if (a && a.value) {

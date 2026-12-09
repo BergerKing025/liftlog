@@ -11,6 +11,7 @@ import { ensureDraft } from "./logic/draft.js";
 import { blankState, loadState } from "./logic/state.js";
 import {
   DEFAULT_USER_ID,
+  DEMO_USER_ID,
   USERS_KEY,
   defaultUsers,
   liveUsers,
@@ -93,7 +94,7 @@ export function App() {
       if (P) {
         M = {
           v: 1,
-          current: DEFAULT_USER_ID,
+          current: DEMO_USER_ID,
           users: defaultUsers(),
         };
       }
@@ -311,15 +312,15 @@ export function App() {
       let V = null;
       for (let g = 0; ; g++) {
         let O = await githubRead(B, "users");
-        if (
-          ((V = mergeUsers(
-            c.current ? c.current.users : defaultUsers(),
-            O ? O.users : [],
-          )),
-          !O || usersHash(V) !== usersHash(O.users))
-        ) {
+        V = mergeUsers(
+          c.current ? c.current.users : defaultUsers(),
+          O ? O.users : [],
+        );
+        // The Demo profile stays on this device.
+        let shared = V.filter((u) => u.id !== DEMO_USER_ID);
+        if (!O || usersHash(shared) !== usersHash(O.users)) {
           try {
-            await githubWriteUsers(B, V, O && O.sha);
+            await githubWriteUsers(B, shared, O && O.sha);
           } catch (J) {
             if ((J.status === 409 || J.status === 422) && g < 2) {
               continue;
@@ -373,6 +374,14 @@ export function App() {
         V.some((g) => g.id === A && g.deleted))
       ) {
         P.leave = true;
+        F((g) => ({
+          ...g,
+          state: "ok",
+          msg: "",
+        }));
+        return m;
+      }
+      if (A === DEMO_USER_ID) {
         F((g) => ({
           ...g,
           state: "ok",

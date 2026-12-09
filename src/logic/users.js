@@ -4,6 +4,11 @@ export const DEFAULT_USER_ID = "brandon";
 
 export const USERS_KEY = "liftlog-users-v1";
 
+// The built-in Demo profile. It starts with sample history, is the active
+// profile on a fresh install, can be deleted like any other profile, and
+// is never synced to GitHub.
+export const DEMO_USER_ID = "demo";
+
 export const stateKeyFor = (t) =>
   t === DEFAULT_USER_ID ? STATE_KEY : STATE_KEY + "-" + t;
 
@@ -15,9 +20,17 @@ export const syncPathFor = (t, s) =>
 
 export const usersPathFor = (t) => dirOf(t.path) + "users.json";
 
+// A fresh install: a blank main profile ("Me") plus the Demo profile.
 export const defaultUsers = () => [
   {
     id: DEFAULT_USER_ID,
+    name: "Me",
+    icon: "tape",
+    mt: "",
+    at: "",
+  },
+  {
+    id: DEMO_USER_ID,
     name: "Demo",
     icon: "tape",
     mt: "",
