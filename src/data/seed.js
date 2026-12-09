@@ -1,5 +1,6 @@
 import { DEFAULT_REP_GOAL } from "../constants.js";
-import { nowISO } from "../lib/format.js";
+import { nowISO, today } from "../lib/format.js";
+import { checkAchievements } from "../logic/achievements.js";
 import { ensureDraft } from "../logic/draft.js";
 import { computeBaselines } from "../logic/medals.js";
 import DEMO_STATE from "./demo-state.json";
@@ -8,7 +9,11 @@ import DEMO_STATE from "./demo-state.json";
 // token is set up). It's a LiftLog backup's `state`, exported 2026-12-08.
 // To refresh it, replace demo-state.json with a newer export's `state`.
 export function seedState() {
-  return ensureDraft(JSON.parse(JSON.stringify(DEMO_STATE)));
+  let s = JSON.parse(JSON.stringify(DEMO_STATE));
+  // Count everything the demo has already earned as seen, so opening it
+  // doesn't pop up a pile of achievements.
+  s = checkAchievements(s, today()).state;
+  return ensureDraft(s);
 }
 
 const ID_FIXES = {
