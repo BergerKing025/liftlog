@@ -161,11 +161,6 @@ export function ExerciseCard({
             {cfg.muscles.join(", ") || "Custom"}
             {" / "}
             {cfg.type}
-            {p
-              ? `. Timed: ${cfg.sets} sets, ${fmtDuration(sug.target)} each${tw && sug.weight ? ` at ${fmtNum(sug.weight)} lb` : ""}`
-              : cfg.sets !== 3 || cfg.goal !== 12
-                ? `. Goal: ${cfg.sets} sets of ${cfg.goal}`
-                : ""}
           </p>
         </div>
         <WeightBadge
