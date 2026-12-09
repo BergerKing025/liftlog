@@ -13,6 +13,17 @@ import { DEFAULT_USER_ID, DEMO_USER_ID, stateKeyFor } from "./users.js";
 export const newId = (t = 0) =>
   "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + t;
 
+// Older builds filled a new profile with age 29 and 153 lb. Clear those
+// placeholders on profiles that have never logged anything.
+function blankProfile(t) {
+  let p = { sex: "male", ...((t.settings || {}).profile || {}) };
+  if (!(t.log || []).length && p.age === 29 && p.weight === 153) {
+    delete p.age;
+    delete p.weight;
+  }
+  return p;
+}
+
 export function blankState() {
   let s = {
     v: 2,
@@ -90,12 +101,7 @@ function normalizeState(t, s) {
         ...DEFAULT_WEEKLY_SET_GOALS,
         ...((t.settings || {}).goals || {}),
       },
-      profile: {
-        sex: "male",
-        age: 29,
-        weight: 153,
-        ...((t.settings || {}).profile || {}),
-      },
+      profile: blankProfile(t),
     }),
     (t = applyIdFixes(t)),
     (t.planV || 1) < PLAN_VERSION &&

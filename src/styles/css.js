@@ -376,4 +376,6 @@ export const CSS = `
 .ll .setrow.timed .step{width:32px}
 .ll .setrow.timed .timerbtn{width:38px;height:42px}
 .ll .tw-row{gap:8px}
+.ll .adduser-toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.ll .adduser-body{margin-top:12px}
 `;

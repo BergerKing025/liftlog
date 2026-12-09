@@ -110,6 +110,8 @@ export function getProfile(t) {
     weightAuto: n,
     weightFrom: a ? a.date : null,
     heightIn: s.heightIn > 0 ? s.heightIn : null,
+    ageSet: s.age > 0,
+    weightSet: !!a || s.weight > 0,
   };
 }
 

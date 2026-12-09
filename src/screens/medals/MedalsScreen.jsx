@@ -183,15 +183,22 @@ export function MedalsScreen({ S: t, update }) {
               </button>
             ))}
           </div>
-          <p className="muted small medal-note">
-            {"Targets use strength standards for a "}
-            {l.sex}
-            {", age "}
-            {l.age}
-            {", "}
-            {fmtNum(l.weight)}
-            {" lb lifter. Change that in Settings, Account, Profile."}
-          </p>
+          {!(l.ageSet && l.weightSet) ? (
+            <p className="muted small medal-note">
+              Add your age and weight in Settings, Account, Profile for targets
+              that fit you.
+            </p>
+          ) : (
+            <p className="muted small medal-note">
+              {"Targets use strength standards for a "}
+              {l.sex}
+              {", age "}
+              {l.age}
+              {", "}
+              {fmtNum(l.weight)}
+              {" lb lifter. Change that in Settings, Account, Profile."}
+            </p>
+          )}
           <label className="field sortfield">
             Sort by
             <select

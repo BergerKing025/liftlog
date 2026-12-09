@@ -66,8 +66,10 @@ const settingsSlug = (id) => (id ? SETTINGS_SLUGS[id] || null : null);
 const settingsPageFromSlug = (slug) =>
   Object.keys(SETTINGS_SLUGS).find((k) => SETTINGS_SLUGS[k] === slug) || null;
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Download,
   Sparkles,
   Upload,
@@ -103,6 +105,7 @@ export function SettingsScreen({
   let [$, d] = useState("");
   let [D, x] = useState(null);
   let [T, E] = useState(null);
+  let [addOpen, setAddOpen] = useState(false);
   let [I, Z] = useState({
     name: "",
     icon: "tape",
@@ -174,8 +177,6 @@ export function SettingsScreen({
         ...O.settings,
         profile: {
           sex: "male",
-          age: 29,
-          weight: 153,
           ...((O.settings && O.settings.profile) || {}),
           ...g,
         },
@@ -183,10 +184,11 @@ export function SettingsScreen({
     }));
   let A = () =>
     y.weightAuto
-      ? m({
-          weightAuto: false,
-          weight: Math.round(y.weight),
-        })
+      ? m(
+          y.weightFrom
+            ? { weightAuto: false, weight: Math.round(y.weight) }
+            : { weightAuto: false },
+        )
       : m({
           weightAuto: true,
         });
@@ -811,7 +813,7 @@ export function SettingsScreen({
                   className="inp w"
                   min={10}
                   max={100}
-                  value={y.age}
+                  value={y.ageSet ? y.age : ""}
                   onCommit={(g) =>
                     m({
                       age: g,
@@ -860,7 +862,7 @@ export function SettingsScreen({
                   inputMode="decimal"
                   min={60}
                   max={500}
-                  value={y.weight}
+                  value={y.weightSet ? y.weight : ""}
                   disabled={!!y.weightFrom}
                   onCommit={(g) =>
                     m({
@@ -1036,71 +1038,87 @@ export function SettingsScreen({
             ))}
           </section>
           <section className="card">
-            <h2 className="disp">Add a User</h2>
-            <p className="muted small">
-              They start with no history and the Push, Pull and Legs routines,
-              and you switch to them right away.
-            </p>
-            <label className="field">
-              Name
-              <input
-                className="inp"
-                maxLength={24}
-                value={I.name}
-                onChange={(g) =>
-                  Z({
-                    ...I,
-                    name: g.target.value,
-                  })
-                }
-              />
-            </label>
-            <div className="field">
-              <span>Icon</span>
-              <div className="icons" role="group" aria-label="New user icon">
-                {APP_ICONS.map((g) => (
-                  <button
-                    key={g.id}
-                    className={"iconopt" + (I.icon === g.id ? " on" : "")}
-                    aria-pressed={I.icon === g.id}
-                    onClick={() =>
+            <button
+              className="btn ghost adduser-toggle"
+              aria-expanded={addOpen}
+              onClick={() => setAddOpen(!addOpen)}
+            >
+              Add New User
+              {addOpen ? (
+                <ChevronUp size={18} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={18} aria-hidden="true" />
+              )}
+            </button>
+            {addOpen && (
+              <div className="stack adduser-body">
+                <label className="field">
+                  Name
+                  <input
+                    className="inp"
+                    maxLength={24}
+                    value={I.name}
+                    onChange={(g) =>
                       Z({
                         ...I,
-                        icon: g.id,
+                        name: g.target.value,
                       })
                     }
+                  />
+                </label>
+                <div className="field">
+                  <span>Icon</span>
+                  <div
+                    className="icons"
+                    role="group"
+                    aria-label="New user icon"
                   >
-                    <img
-                      src={svgDataUrl(g.svg)}
-                      alt=""
-                      width="48"
-                      height="48"
-                    />
-                    <span className="small strong">{g.label}</span>
-                  </button>
-                ))}
+                    {APP_ICONS.map((g) => (
+                      <button
+                        key={g.id}
+                        className={"iconopt" + (I.icon === g.id ? " on" : "")}
+                        aria-pressed={I.icon === g.id}
+                        onClick={() =>
+                          Z({
+                            ...I,
+                            icon: g.id,
+                          })
+                        }
+                      >
+                        <img
+                          src={svgDataUrl(g.svg)}
+                          alt=""
+                          width="48"
+                          height="48"
+                        />
+                        <span className="small strong">{g.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  className="btn"
+                  disabled={a.busy}
+                  onClick={async () => {
+                    let g = await a.add(I.name, I.icon);
+                    if (!g.ok) {
+                      notify(g.msg);
+                      return;
+                    }
+                    let O = I.name.trim();
+                    Z({
+                      name: "",
+                      icon: "tape",
+                    });
+                    setAddOpen(false);
+                    await a.switchTo(g.id);
+                    notify(`${O} added. You're now logging as ${O}.`);
+                  }}
+                >
+                  Add User
+                </button>
               </div>
-            </div>
-            <button
-              className="btn"
-              disabled={a.busy}
-              onClick={async () => {
-                let g = await a.add(I.name, I.icon);
-                if (!g.ok) {
-                  notify(g.msg);
-                  return;
-                }
-                let O = I.name.trim();
-                Z({
-                  name: "",
-                  icon: "tape",
-                });
-                await a.switchTo(g.id);
-                notify(`${O} added. You're now logging as ${O}.`);
-              }}
-            >
-              Add user
-            </button>
+            )}
           </section>
         </React.Fragment>
       )}
