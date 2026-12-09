@@ -27,11 +27,7 @@ import {
 } from "../../lib/format.js";
 import { ensureDraft } from "../../logic/draft.js";
 import { exportTSV, parseImport } from "../../logic/importExport.js";
-import {
-  computeBaselines,
-  getProfile,
-  strengthTargets,
-} from "../../logic/medals.js";
+import { computeBaselines, getProfile } from "../../logic/medals.js";
 import {
   allExerciseNames,
   deleteExercise,
@@ -193,7 +189,6 @@ export function SettingsScreen({
       : m({
           weightAuto: true,
         });
-  let B = (strengthTargets("Dumbbell Chest Press", t) || [])[2];
   let V = useMemo(() => exportTSV(t.log), [t.log]);
   let le = (g, O) => {
     let J = parseFloat(g);
@@ -842,33 +837,6 @@ export function SettingsScreen({
                 }
               />
             </label>
-            {y.weightAuto &&
-              (y.weightFrom ? (
-                <p className="muted small">
-                  {"Using "}
-                  {fmtNum(y.weight)}
-                  {" lb from your weigh-in on "}
-                  {formatShortDate(y.weightFrom)}
-                  {
-                    ". It updates each time you log a weigh-in, and your medal targets move with it."
-                  }
-                </p>
-              ) : (
-                <p className="muted small">
-                  {
-                    "You haven't logged a weigh-in yet, so the weight above is used until you do."
-                  }
-                </p>
-              ))}
-            {B && (
-              <p className="muted small">
-                {
-                  "For this profile, Gold on the Dumbbell Chest Press is an estimated one-rep max of "
-                }
-                {fmtNum(B)}
-                {" lb per dumbbell."}
-              </p>
-            )}
           </section>
           <section className="card">
             <h2 className="disp">Calendar</h2>
