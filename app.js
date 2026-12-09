@@ -44,7 +44,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),Qn.default.createElement("b
 .ll .why p{flex:1}
 .ll .why.next{margin-top:12px}
 .ll .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
-.ll .k-up{background:#2E7B4E} .ll .k-hold{background:#2F5E8C} .ll .k-down{background:#B3402F} .ll .k-ease{background:#7D5F10} .ll .k-new{background:#6B4E9B} .ll .k-stall{background:#8A4F1F} .ll .k-maxdb{background:#3A4B44} .ll .k-deload{background:#5C6A62}
+.ll .k-up,.ll .k-upweight{background:#2E7B4E} .ll .k-hold{background:#2F5E8C} .ll .k-down{background:#B3402F} .ll .k-ease{background:#7D5F10} .ll .k-new{background:#6B4E9B} .ll .k-stall{background:#8A4F1F} .ll .k-maxdb{background:#3A4B44} .ll .k-deload{background:#5C6A62}
 .ll .nx.k-up,.ll .nx.k-hold,.ll .nx.k-down,.ll .nx.k-ease,.ll .nx.k-new,.ll .nx.k-stall,.ll .nx.k-maxdb,.ll .nx.k-deload{background:none}
 .ll .nx.k-up{color:var(--up);font-weight:700} .ll .nx.k-down{color:var(--down);font-weight:700} .ll .nx.k-stall{color:var(--stall);font-weight:700}
 .ll .last{margin-bottom:6px}
