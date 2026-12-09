@@ -256,7 +256,10 @@ export const CSS = `
 .ll .prevline{justify-content:flex-end}
 .ll .more{margin-top:8px}
 .ll .more summary{padding:6px 0;list-style-position:inside}
-.ll .more-body{display:flex;flex-wrap:wrap;gap:2px 20px;padding:4px 0 2px}
+.ll .more-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 2px}
+.ll .more-body > .btn{width:100%}
+.ll .more-body .noteedit{grid-column:1/-1;order:-1}
+.ll .more-body .btn.on{background:var(--track)}
 .ll .icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .ll .iconopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;background:var(--paper);border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .ll .iconopt.on{border-color:var(--ink);background:var(--card)}

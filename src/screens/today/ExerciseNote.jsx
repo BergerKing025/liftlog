@@ -1,7 +1,14 @@
 import React from "react";
 import { useEffect, useState } from "react";
 
-export function ExerciseNote({ name, S, update }) {
+export function ExerciseNote({
+  name,
+  S,
+  update,
+  addClassName = "link",
+  addLabel = "Add note",
+  addIcon = null,
+}) {
   let a = (S.notes || {})[name] || "";
   let [l, o] = useState(false);
   let [u, i] = useState(a);
@@ -60,8 +67,9 @@ export function ExerciseNote({ name, S, update }) {
       </button>
     </p>
   ) : (
-    <button className="link" onClick={() => o(true)}>
-      Add note
+    <button className={addClassName} onClick={() => o(true)}>
+      {addIcon}
+      {addLabel}
     </button>
   );
 }

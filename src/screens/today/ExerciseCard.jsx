@@ -12,7 +12,15 @@ import {
   formatShortDate,
 } from "../../lib/format.js";
 import { fmtSets } from "../../logic/exercises.js";
-import { Check, Minus, Play, Plus, Square } from "../../ui/icons.jsx";
+import {
+  Check,
+  Lock,
+  Minus,
+  Play,
+  Plus,
+  Square,
+  X as XIcon,
+} from "../../ui/icons.jsx";
 
 export function ExerciseCard({
   item,
@@ -23,6 +31,7 @@ export function ExerciseCard({
   noteEl,
   onSets,
   onRemove,
+  onFreeze,
   notify,
   startRest,
 }) {
@@ -358,12 +367,22 @@ export function ExerciseCard({
       <details className="more">
         <summary>More</summary>
         <div className="more-body small">
-          <button className="link" onClick={z}>
-            Add a set
+          <button className="btn ghost sm" onClick={z}>
+            <Plus size={14} aria-hidden="true" />
+            Add Set
           </button>
           {!note && noteEl}
-          <button className="link danger" onClick={onRemove}>
-            Skip exercise
+          <button
+            className={"btn ghost sm" + (cfg.frozen ? " on" : "")}
+            aria-pressed={!!cfg.frozen}
+            onClick={onFreeze}
+          >
+            <Lock size={14} aria-hidden="true" />
+            {cfg.frozen ? "Unfreeze" : p ? "Freeze Target" : "Freeze Weight"}
+          </button>
+          <button className="btn ghost sm danger skip" onClick={onRemove}>
+            <XIcon size={14} aria-hidden="true" />
+            Skip
           </button>
         </div>
       </details>

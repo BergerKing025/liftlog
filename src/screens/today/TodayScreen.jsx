@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Pencil } from "../../ui/icons.jsx";
 import {
   fmtThousands,
   formatShortDate,
@@ -11,6 +12,7 @@ import {
   draftHasProgress,
   finishWorkout,
   routineChoices,
+  toggleFreeze,
 } from "../../logic/draft.js";
 import { allExerciseNames, getExerciseConfig } from "../../logic/exercises.js";
 import { describeNext } from "../../logic/progression.js";
@@ -280,7 +282,28 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           look={t.settings.weightLook || "plain"}
           tapeColor={t.settings.tapeColor || "#F4C20D"}
           note={(t.notes || {})[d.name]}
-          noteEl={<ExerciseNote name={d.name} S={t} update={update} />}
+          noteEl={
+            <ExerciseNote
+              name={d.name}
+              S={t}
+              update={update}
+              addClassName="btn ghost sm"
+              addLabel="Add Note"
+              addIcon={<Pencil size={14} aria-hidden="true" />}
+            />
+          }
+          onFreeze={() => {
+            let was = getExerciseConfig(d.name, t).frozen;
+            let started = d.sets.some((x) => x.done);
+            update((st) => toggleFreeze(st, d.name));
+            notify(
+              started
+                ? "Saved. It takes effect from your next session."
+                : was
+                  ? `${d.name} unfrozen.`
+                  : `${d.name} frozen. It won't go up until you unfreeze it.`,
+            );
+          }}
           notify={notify}
           startRest={() => {
             if (t.settings.restOn === true) {
