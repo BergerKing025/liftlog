@@ -346,4 +346,15 @@ export const CSS = `
 .ll .confetti i{position:absolute;top:-20px;opacity:0;animation-name:cfall;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes cfall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.ll .confetti{display:none}}
+
+/* Roomier set rows: bigger steppers and more space between controls */
+.ll .sets{gap:10px}
+.ll .setrow{gap:7px}
+.ll .setrow .inp{height:42px}
+.ll .setrow .step,.ll .tw-row .step{width:36px;height:42px}
+.ll .setrow .inp.w{width:56px}
+.ll .setrow.timed{gap:6px}
+.ll .setrow.timed .step{width:32px}
+.ll .setrow.timed .timerbtn{width:38px;height:42px}
+.ll .tw-row{gap:8px}
 `;
