@@ -103,6 +103,18 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
             deload: isDeload(E),
           },
   );
+  // Trend line: average of the last TREND_N non-deload sessions (up to and
+  // including this one). Deload sessions get no trend point, so the line
+  // runs straight past them.
+  const TREND_N = 3;
+  let kept = [];
+  b.forEach((pt) => {
+    if (pt.deload) return;
+    kept.push(pt);
+    let last = kept.slice(-TREND_N);
+    pt.ta = +(last.reduce((n, q) => n + q.a, 0) / last.length).toFixed(1);
+    pt.tb = +(last.reduce((n, q) => n + q.b, 0) / last.length).toFixed(1);
+  });
   let L = p
     ? {
         a: "Distance (mi)",
@@ -239,22 +251,29 @@ export function ProgressScreen({ S: t, dark, update, notify }) {
                     type="monotone"
                     dataKey={C}
                     name={L[C]}
+                    stroke="none"
+                    dot={{
+                      r: 3.5,
+                      fill: o.dot,
+                    }}
+                    isAnimationActive={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey={"t" + C}
+                    name="Trend"
                     stroke={o.line}
                     strokeWidth={2.5}
-                    dot={{
-                      r: 3,
-                      fill: o.line,
-                    }}
+                    dot={false}
                     isAnimationActive={false}
                   />
                 </LineChart>
               </ResponsiveContainer>
             </div>
-            {hasDeload && (
-              <p className="muted small chart-key">
-                Hollow dots are deload sessions.
-              </p>
-            )}
+            <p className="muted small chart-key">
+              {`Dots are sessions. The line averages your last ${TREND_N} sessions`}
+              {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
+            </p>
             {!p && (
               <div className="hist-note">
                 <ExerciseNote name={h} S={t} update={update} />
