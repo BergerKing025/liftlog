@@ -416,15 +416,15 @@ export const CSS = `
 .ll .me-stat b{display:block;font-size:24px;line-height:1.1}
 .ll .me-stat b small{font-size:13px;color:var(--muted)}
 .ll .me-stat span{font-size:12px;color:var(--muted);font-weight:600}
-.ll .mbadges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.ll .ex-medals{margin:12px 0 8px}
-.ll .mbadge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
-.ll .mb-disc{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
+.ll .mbadges{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.ll .mbadge{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
+.ll .mbadges .mbadge:only-child,.ll .mbadges .mbadge:nth-child(2):last-child{margin-right:auto}
+.ll .mb-disc{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
 .ll .mb-disc.none{background:none;color:var(--muted);border:2px dashed var(--field-line);box-shadow:none}
-.ll .mb-label{font-size:13px;font-weight:700;line-height:1.2}
-.ll .mb-tier{font-size:12px;color:var(--muted)}
-.ll .mb-num{font-size:16px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
-.ll .mb-num .muted{font-weight:600;font-size:13px}
+.ll .mb-text{display:flex;flex-direction:column;min-width:0}
+.ll .mb-label{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.15}
+.ll .mb-num{font-size:15px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ll .mb-num .muted{font-weight:600;font-size:12px}
 .ll .page-title{font-size:32px;line-height:1.1;margin:2px 0 4px}
 .ll .sec-h{display:flex;justify-content:space-between;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 2px 6px}
 .ll .rlist{background:var(--card);border:1px solid var(--line);border-radius:var(--r,12px)}

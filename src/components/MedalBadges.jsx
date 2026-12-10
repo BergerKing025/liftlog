@@ -12,8 +12,8 @@ const short = (n) =>
 
 const NAMES = {
   sets: (run) => (run ? "Runs" : "Sets"),
-  vol: (run, timed) => (run ? "Miles" : timed ? "Time Held" : "Volume"),
-  max: (run, timed) => (timed ? "Longest Hold" : "Max Weight"),
+  vol: (run, timed) => (run ? "Miles" : timed ? "Time" : "Volume"),
+  max: (run, timed) => (timed ? "Hold" : "Max"),
 };
 
 function iconFor(cat, run, timed) {
@@ -34,28 +34,30 @@ export function MedalBadges({ medals, run }) {
           <div className="mbadge" key={b.key}>
             <span
               className={"mb-disc" + (b.tier ? " m-" + b.tier : " none")}
-              aria-hidden="true"
+              aria-label={b.tier || "No medal"}
+              role="img"
             >
-              <Icon size={26} />
+              <Icon size={18} />
             </span>
-            <span className="mb-label">{label}</span>
-            <span className="mb-tier">{b.tier || "No medal"}</span>
-            <span
-              className="mb-num"
-              aria-label={
-                b.next == null
-                  ? `${label}: ${short(b.total)}, top tier reached`
-                  : `${label}: ${short(b.total)} of ${short(b.next)} for ${MEDAL_TIERS[b.level]}`
-              }
-            >
-              {b.next == null ? (
-                short(b.total)
-              ) : (
-                <React.Fragment>
-                  {short(b.total)}
-                  <span className="muted">/{short(b.next)}</span>
-                </React.Fragment>
-              )}
+            <span className="mb-text">
+              <span className="mb-label">{label}</span>
+              <span
+                className="mb-num"
+                aria-label={
+                  b.next == null
+                    ? `${label}: ${short(b.total)}, top tier reached`
+                    : `${label}: ${short(b.total)} of ${short(b.next)} for ${MEDAL_TIERS[b.level]}`
+                }
+              >
+                {b.next == null ? (
+                  short(b.total)
+                ) : (
+                  <React.Fragment>
+                    {short(b.total)}
+                    <span className="muted">/{short(b.next)}</span>
+                  </React.Fragment>
+                )}
+              </span>
             </span>
           </div>
         );
