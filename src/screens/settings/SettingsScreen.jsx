@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { NumberInput } from "../../components/inputs.jsx";
 import {
   TAPE_COLORS,
@@ -104,8 +104,12 @@ export function SettingsScreen({
   let [H, W] = useState("");
   let [$, d] = useState("");
   let [D, x] = useState(null);
-  let [T, E] = useState(null);
   let [addOpen, setAddOpen] = useState(false);
+  let meUser = a.users.find((g) => g.id === a.current) || a.users[0];
+  let [nameDraft, setNameDraft] = useState(meUser.name);
+  useEffect(() => {
+    setNameDraft(meUser.name);
+  }, [meUser.id, meUser.name]);
   let [I, Z] = useState({
     name: "",
     icon: "tape",
@@ -786,11 +790,57 @@ export function SettingsScreen({
         <React.Fragment>
           <section className="card">
             <h2 className="disp">Profile</h2>
-            <p className="muted small">
-              {
-                "Medal targets come from strength standards, which depend mainly on bodyweight, sex and age. Height is only used for BMI."
-              }
-            </p>
+            <label className="field">
+              Name
+              <input
+                className="inp"
+                maxLength={24}
+                value={nameDraft}
+                onChange={(O) => setNameDraft(O.target.value)}
+                onBlur={async () => {
+                  let O = nameDraft.trim();
+                  if (!O || O === meUser.name) {
+                    setNameDraft(meUser.name);
+                    return;
+                  }
+                  let K = await a.edit(meUser.id, {
+                    name: O,
+                    icon: meUser.icon,
+                  });
+                  if (!K.ok) {
+                    notify(K.msg);
+                    setNameDraft(meUser.name);
+                  }
+                }}
+              />
+            </label>
+            <div className="field">
+              <span>Icon</span>
+              <div className="icons" role="group" aria-label="User icon">
+                {APP_ICONS.map((O) => (
+                  <button
+                    key={O.id}
+                    className={"iconopt" + (meUser.icon === O.id ? " on" : "")}
+                    aria-pressed={meUser.icon === O.id}
+                    onClick={async () => {
+                      let K = await a.edit(meUser.id, {
+                        name: meUser.name,
+                        icon: O.id,
+                      });
+                      if (!K.ok) notify(K.msg);
+                    }}
+                  >
+                    <img
+                      src={svgDataUrl(O.svg)}
+                      alt=""
+                      width="48"
+                      height="48"
+                    />
+                    <span className="small strong">{O.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="field">
               <span>Sex</span>
               <div className="seg" role="group" aria-label="Sex">
@@ -921,125 +971,27 @@ export function SettingsScreen({
         <React.Fragment>
           <section className="card">
             <h2 className="disp">Users</h2>
-            <p className="muted small">
-              Each user has their own workouts, routines, weigh-ins, medals and
-              app icon. Tap Switch to change who you are logging as.
-              {sync.repo && sync.token
-                ? " Everyone syncs to your GitHub repository, each in their own file."
-                : " Turn on GitHub Sync to back everyone up and share them across your devices."}
-            </p>
             {a.users.map((g) => (
-              <div key={g.id}>
-                <div className="userrow">
-                  <img
-                    src={svgDataUrl(appIconSvg(g.icon))}
-                    alt=""
-                    width="44"
-                    height="44"
-                  />
-                  <div className="grow nm">
-                    <span className="strong">{g.name}</span>
-                    {g.id === a.current && (
-                      <span className="small muted">Current user</span>
-                    )}
-                  </div>
-                  {g.id !== a.current && (
-                    <button
-                      className="btn sm"
-                      disabled={a.busy}
-                      onClick={() => a.switchTo(g.id)}
-                    >
-                      Switch
-                    </button>
-                  )}
-                  <button
-                    className="btn sm ghost"
-                    onClick={() =>
-                      E(
-                        T && T.id === g.id
-                          ? null
-                          : {
-                              id: g.id,
-                              name: g.name,
-                              icon: g.icon,
-                            },
-                      )
-                    }
-                  >
-                    {T && T.id === g.id ? "Close" : "Edit"}
-                  </button>
+              <div className="userrow" key={g.id}>
+                <img
+                  src={svgDataUrl(appIconSvg(g.icon))}
+                  alt=""
+                  width="44"
+                  height="44"
+                />
+                <div className="grow nm">
+                  <span className="strong">{g.name}</span>
                 </div>
-                {T && T.id === g.id && (
-                  <div className="editbox">
-                    <label className="field">
-                      Name
-                      <input
-                        className="inp"
-                        maxLength={24}
-                        value={T.name}
-                        onChange={(O) =>
-                          E({
-                            ...T,
-                            name: O.target.value,
-                          })
-                        }
-                      />
-                    </label>
-                    <div className="field">
-                      <span>Icon</span>
-                      <div
-                        className="icons"
-                        role="group"
-                        aria-label="User icon"
-                      >
-                        {APP_ICONS.map((O) => (
-                          <button
-                            key={O.id}
-                            className={
-                              "iconopt" + (T.icon === O.id ? " on" : "")
-                            }
-                            aria-pressed={T.icon === O.id}
-                            onClick={() =>
-                              E({
-                                ...T,
-                                icon: O.id,
-                              })
-                            }
-                          >
-                            <img
-                              src={svgDataUrl(O.svg)}
-                              alt=""
-                              width="48"
-                              height="48"
-                            />
-                            <span className="small strong">{O.label}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="row">
-                      <button
-                        className="btn sm"
-                        onClick={async () => {
-                          let O = await a.edit(g.id, {
-                            name: T.name,
-                            icon: T.icon,
-                          });
-                          if (O.ok) {
-                            E(null);
-                            notify("Saved.");
-                          } else {
-                            notify(O.msg);
-                          }
-                        }}
-                      >
-                        Save
-                      </button>
-                      <button className="btn sm ghost" onClick={() => E(null)}>
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
+                {g.id === a.current ? (
+                  <span className="small muted">Current</span>
+                ) : (
+                  <button
+                    className="btn sm"
+                    disabled={a.busy}
+                    onClick={() => a.switchTo(g.id)}
+                  >
+                    Switch
+                  </button>
                 )}
               </div>
             ))}
