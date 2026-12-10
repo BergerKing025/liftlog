@@ -416,16 +416,13 @@ export const CSS = `
 .ll .me-stat b{display:block;font-size:24px;line-height:1.1}
 .ll .me-stat b small{font-size:13px;color:var(--muted)}
 .ll .me-stat span{font-size:12px;color:var(--muted);font-weight:600}
-.ll .mbadges{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:4px}
-.ll .mbadge{display:flex;align-items:center;gap:6px;min-width:0}
-.ll .mbadge:nth-child(1){justify-self:start}
-.ll .mbadge:nth-child(2){justify-self:center}
-.ll .mbadge:nth-child(3){justify-self:end}
-.ll .mb-disc{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.ll .mbadges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.ll .mbadge{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.ll .mb-disc{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;margin-bottom:5px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
 .ll .mb-disc.none{background:none;color:var(--muted);border:2px dashed var(--field-line);box-shadow:none}
-.ll .mb-text{display:flex;flex-direction:column;min-width:0}
-.ll .mb-label{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.15}
-.ll .mb-num{font-size:15px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ll .mb-text{display:flex;flex-direction:column;align-items:center;min-width:0}
+.ll .mb-label{font-size:12px;font-weight:700;color:var(--muted);line-height:1.15}
+.ll .mb-num{font-size:15px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ll .mb-num .muted{font-weight:600;font-size:12px}
 .ll .page-title{font-size:32px;line-height:1.1;margin:2px 0 4px}
 .ll .sec-h{display:flex;justify-content:space-between;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 2px 6px}

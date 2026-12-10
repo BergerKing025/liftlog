@@ -37,7 +37,7 @@ export function MedalBadges({ medals, run }) {
               aria-label={b.tier || "No medal"}
               role="img"
             >
-              <Icon size={18} />
+              <Icon size={24} />
             </span>
             <span className="mb-text">
               <span className="mb-label">{label}</span>
