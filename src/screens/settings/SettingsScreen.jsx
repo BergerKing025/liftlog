@@ -53,7 +53,7 @@ const SETTINGS_SLUGS = {
   profile: "profile",
   look: "appearance",
   plan: "routines",
-  goals: "set-goals",
+  goals: "goals",
   equip: "equipment",
   vacations: "vacations",
   sync: "github-sync",
@@ -63,7 +63,9 @@ const SETTINGS_SLUGS = {
 };
 const settingsSlug = (id) => (id ? SETTINGS_SLUGS[id] || null : null);
 const settingsPageFromSlug = (slug) =>
-  Object.keys(SETTINGS_SLUGS).find((k) => SETTINGS_SLUGS[k] === slug) || null;
+  Object.keys(SETTINGS_SLUGS).find(
+    (k) => SETTINGS_SLUGS[k] === (slug === "set-goals" ? "goals" : slug),
+  ) || null;
 import {
   ChevronDown,
   ChevronLeft,
@@ -76,6 +78,7 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
+import { Stepper } from "../../components/controls.jsx";
 
 export function SettingsScreen({
   page,
@@ -130,7 +133,7 @@ export function SettingsScreen({
     equip: "Equipment and Rest",
     plan: "Routines",
     sync: "GitHub Sync",
-    goals: "Weekly Set Goals",
+    goals: "Weekly Goals",
     rules: "How It Works",
     data: "Your Data",
   };
@@ -1430,72 +1433,96 @@ export function SettingsScreen({
         />
       )}
       {Q === "goals" && (
-        <section className="card">
-          <p className="muted small">
-            {
-              "These set the shaded bands under Sets per Muscle on the Me page. A set counts as 1 for an exercise's main muscle and half for each helper muscle. Adjust the goals to whatever feels reachable with your routines."
-            }
-          </p>
-          {MUSCLES.map((g) => {
-            let O = (t.settings.goals || DEFAULT_WEEKLY_SET_GOALS)[g] ||
-              DEFAULT_WEEKLY_SET_GOALS[g] || [0, 0];
-            let J = (ne, Be) =>
-              update((q) => {
-                let he = {
-                  ...(q.settings.goals || DEFAULT_WEEKLY_SET_GOALS),
-                };
-                let we = [...(he[g] || DEFAULT_WEEKLY_SET_GOALS[g] || [0, 0])];
-                we[ne] = le(Be, we[ne]);
-                he[g] = we;
-                return {
-                  ...q,
-                  settings: {
-                    ...q.settings,
-                    goals: he,
-                  },
-                };
-              });
-            return (
-              <div className="goalrow" key={g}>
-                <span className="small strong grow">{g}</span>
-                <label className="small">
-                  From
+        <React.Fragment>
+          <section className="card">
+            <h2 className="disp">Workouts</h2>
+            <div className="goal-wk">
+              <span>Workouts per week</span>
+              <Stepper
+                label="Workouts per week"
+                hideLabel
+                value={t.settings.weeklyGoal || 3}
+                min={1}
+                max={7}
+                onChange={(v) =>
+                  update((q) => ({
+                    ...q,
+                    settings: { ...q.settings, weeklyGoal: v },
+                  }))
+                }
+              />
+            </div>
+          </section>
+          <section className="card">
+            <h2 className="disp">Sets per Muscle</h2>
+            <p className="muted small">
+              A set counts as 1 for the main muscle and half for each helper.
+            </p>
+            <div className="goalrow goalhead small muted">
+              <span className="grow" />
+              <span className="gcol">From</span>
+              <span className="gcol">To</span>
+            </div>
+            {MUSCLES.map((g) => {
+              let O = (t.settings.goals || DEFAULT_WEEKLY_SET_GOALS)[g] ||
+                DEFAULT_WEEKLY_SET_GOALS[g] || [0, 0];
+              let J = (ne, Be) =>
+                update((q) => {
+                  let he = {
+                    ...(q.settings.goals || DEFAULT_WEEKLY_SET_GOALS),
+                  };
+                  let we = [
+                    ...(he[g] || DEFAULT_WEEKLY_SET_GOALS[g] || [0, 0]),
+                  ];
+                  we[ne] = le(Be, we[ne]);
+                  he[g] = we;
+                  return {
+                    ...q,
+                    settings: {
+                      ...q.settings,
+                      goals: he,
+                    },
+                  };
+                });
+              return (
+                <div className="goalrow" key={g}>
+                  <span className="strong grow">{g}</span>
                   <NumberInput
                     className="inp mini"
                     min={0}
                     max={99}
                     value={O[0]}
+                    aria-label={g + " from"}
                     onCommit={(ne) => J(0, ne)}
                   />
-                </label>
-                <label className="small">
-                  To
+                  <span className="muted goaldash">to</span>
                   <NumberInput
                     className="inp mini"
                     min={0}
                     max={99}
                     value={O[1]}
+                    aria-label={g + " to"}
                     onCommit={(ne) => J(1, ne)}
                   />
-                </label>
-              </div>
-            );
-          })}
-          <button
-            className="btn ghost sm"
-            onClick={() =>
-              update((g) => ({
-                ...g,
-                settings: {
-                  ...g.settings,
-                  goals: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SET_GOALS)),
-                },
-              }))
-            }
-          >
-            Use suggested goals
-          </button>
-        </section>
+                </div>
+              );
+            })}
+            <button
+              className="btn ghost sm"
+              onClick={() =>
+                update((g) => ({
+                  ...g,
+                  settings: {
+                    ...g.settings,
+                    goals: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SET_GOALS)),
+                  },
+                }))
+              }
+            >
+              Use Suggested Goals
+            </button>
+          </section>
+        </React.Fragment>
       )}
       {Q === "rules" && (
         <React.Fragment>

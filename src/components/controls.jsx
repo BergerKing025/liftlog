@@ -24,14 +24,23 @@ export function SwitchRow({ label, on, onChange }) {
 }
 
 // − value + with clamping.
-export function Stepper({ label, value, min, max, step = 1, onChange, show }) {
+export function Stepper({
+  label,
+  hideLabel,
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+  show,
+}) {
   let set = (v) => {
     let n = Math.round(Math.min(max, Math.max(min, v)) * 100) / 100;
     if (n !== value) onChange(n);
   };
   return (
     <div className="stepper-f">
-      <span className="lbl">{label}</span>
+      {!hideLabel && <span className="lbl">{label}</span>}
       <div className="stepper">
         <button
           type="button"

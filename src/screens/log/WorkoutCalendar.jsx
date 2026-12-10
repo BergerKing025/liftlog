@@ -73,14 +73,6 @@ export function WorkoutCalendar({ S: t, update, month }) {
     );
   };
   let b = v.filter((F) => F && r[F]).length;
-  let U = (F) =>
-    update((z) => ({
-      ...z,
-      settings: {
-        ...z.settings,
-        weeklyGoal: Math.min(7, Math.max(1, F)),
-      },
-    }));
   return (
     <section className="card">
       <h2 className="disp">Workout Calendar</h2>
@@ -111,28 +103,6 @@ export function WorkoutCalendar({ S: t, update, month }) {
           {"There is a vacation day this week, so it can't break your streak."}
         </p>
       )}
-      <div className="stepper small">
-        <span className="muted">Weekly goal</span>
-        <button
-          className="step"
-          aria-label="Lower weekly goal"
-          onClick={() => U(i - 1)}
-          disabled={i <= 1}
-        >
-          <Minus size={14} />
-        </button>
-        <span className="strong">
-          {i} {i === 1 ? "workout" : "workouts"}
-        </span>
-        <button
-          className="step"
-          aria-label="Raise weekly goal"
-          onClick={() => U(i + 1)}
-          disabled={i >= 7}
-        >
-          <Plus size={14} />
-        </button>
-      </div>
       <div className="cal-head">
         <button
           className="cal-nav"

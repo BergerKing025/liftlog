@@ -158,7 +158,13 @@ export const CSS = `
 .ll .prev{color:var(--muted)} .ll .beat{color:var(--up);font-weight:700}
 .ll .lastline{margin:2px 0 8px}
 .ll .goalr{font-size:11px}
-.ll .goalrow{display:flex;align-items:flex-end;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.ll .goalrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ll .goalhead{border-top:0;padding-bottom:0;font-weight:700}
+.ll .goalhead .gcol{width:58px;text-align:center}
+.ll .goalhead .gcol:last-child{margin-left:22px}
+.ll .goaldash{width:14px;text-align:center;font-size:13px}
+.ll .goal-wk{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.ll .goal-wk .stepper-f{width:140px}
 .ll .goalrow label{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-weight:600}
 .ll .k-frozen{background:#3F6B78}
 .ll .tbl-h{font-size:18px;margin-top:14px}
