@@ -106,3 +106,18 @@ export const Sparkles = icon([
   "M19 14v5",
   "M16.5 16.5h5",
 ]);
+export const Menu = icon(["M4 6h16", "M4 12h16", "M4 18h16"]);
+export const Search = icon([
+  "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z",
+  "M21 21l-4.3-4.3",
+]);
+export const User = icon([
+  "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+  "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+]);
+export const ListIcon = icon([
+  "M4 5h4v4H4z",
+  "M4 15h4v4H4z",
+  "M12 7h8",
+  "M12 17h8",
+]);

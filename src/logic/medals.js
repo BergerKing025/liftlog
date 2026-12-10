@@ -86,7 +86,7 @@ const HOLD_MEDAL_TIERS = [30, 60, 120, 180];
 
 const HOLD_VOLUME_MEDAL_TIERS = [600, 1800, 3600, 7200];
 
-const latestWeighIn = (t) =>
+export const latestWeighIn = (t) =>
   [...(t.weights || [])]
     .filter((s) => s && s.w > 0 && s.date)
     .sort((s, n) =>

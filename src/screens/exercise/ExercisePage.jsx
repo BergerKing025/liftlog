@@ -32,7 +32,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
     [t.log, t.baselines, t.settings.profile, t.custom, t.overrides, name],
   );
   let back = (
-    <button className="back" onClick={() => goBack(hrefFor.tab("progress"))}>
+    <button className="back" onClick={() => goBack(hrefFor.tab("exercises"))}>
       <ChevronLeft size={20} aria-hidden="true" />
       Back
     </button>

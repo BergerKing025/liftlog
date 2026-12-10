@@ -22,7 +22,8 @@ import {
 } from "./logic/users.js";
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
-import { ProgressScreen } from "./screens/progress/ProgressScreen.jsx";
+import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
+import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import { CSS } from "./styles/css.js";
@@ -43,20 +44,14 @@ import {
   stateHash,
   usersHash,
 } from "./sync/sync.js";
-import {
-  ClipboardList,
-  Dumbbell,
-  Medal,
-  Settings,
-  TrendingUp,
-} from "./ui/icons.jsx";
+import { ClipboardList, Dumbbell, ListIcon, Medal, User } from "./ui/icons.jsx";
 
 const NAV_ITEMS = [
-  ["today", "Today", Dumbbell],
-  ["progress", "Progress", TrendingUp],
+  ["exercises", "Exercises", ListIcon],
   ["medals", "Medals", Medal],
+  ["today", "Today", Dumbbell],
   ["log", "Log", ClipboardList],
-  ["settings", "Settings", Settings],
+  ["me", "Me", User],
 ];
 
 export function App() {
@@ -841,8 +836,20 @@ export function App() {
               userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
             />
           )}
-          {n === "progress" && (
-            <ProgressScreen S={t} dark={ee} update={v} notify={N} />
+          {n === "exercises" && <ExercisesScreen S={t} update={v} />}
+          {n === "me" && (
+            <MeScreen
+              S={t}
+              dark={ee}
+              update={v}
+              notify={N}
+              U={{
+                users: liveUsers(f.users),
+                current: f.current,
+                switchTo: x,
+                busy: p,
+              }}
+            />
           )}
           {n === "medals" && <MedalsScreen S={t} update={v} />}
           {n === "log" && (
@@ -893,20 +900,30 @@ export function App() {
         {NAV_ITEMS.map(([M, P, Icon]) => (
           <button
             key={M}
-            className={"navb" + (navOn === M ? " on" : "")}
+            className={
+              "navb" +
+              (navOn === M ? " on" : "") +
+              (M === "today" ? " nav-today" : "")
+            }
             aria-current={navOn === M ? "page" : void 0}
             onClick={() => {
-              if (M === "settings" && n === "settings") {
-                o((m) => m + 1);
-              }
               navigate(hrefFor.tab(M));
               if (window.scrollTo) {
                 window.scrollTo(0, 0);
               }
             }}
           >
-            <Icon size={20} aria-hidden="true" />
-            <span>{P}</span>
+            {M === "today" ? (
+              <span className="nav-disc">
+                <Icon size={22} aria-hidden="true" />
+                <span>{P}</span>
+              </span>
+            ) : (
+              <React.Fragment>
+                <Icon size={20} aria-hidden="true" />
+                <span>{P}</span>
+              </React.Fragment>
+            )}
           </button>
         ))}
       </nav>

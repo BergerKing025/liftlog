@@ -1,17 +1,18 @@
 // Hash-based routes, so refresh and the back gesture keep your place.
 //
 //   #/                      Today
-//   #/progress              Progress
+//   #/exercises             Exercise list
 //   #/medals                Medals
 //   #/log                   Log (this month)
 //   #/log/2026-10           Log, calendar on October 2026
 //   #/log/2026-10-12        One day
-//   #/settings              Settings menu
+//   #/me                    Me
+//   #/settings              Settings menu (opened from Me)
 //   #/settings/routines     A settings category or page
 //   #/exercise/leg-press    One exercise
 import { useEffect, useState } from "react";
 
-export const TABS = ["today", "progress", "medals", "log", "settings"];
+export const TABS = ["today", "exercises", "medals", "log", "me", "settings"];
 
 export function slugify(name) {
   return String(name)
@@ -28,6 +29,7 @@ export function parseRoute(hash) {
     .map((p) => decodeURIComponent(p));
   let [head, sub] = parts;
   if (head === "exercise" && sub) return { tab: "exercise", sub };
+  if (head === "progress") return { tab: "me", sub: null };
   if (head === "log" && sub && /^\d{4}-\d{2}-\d{2}$/.test(sub))
     return { tab: "day", sub };
   if (TABS.includes(head)) return { tab: head, sub: sub || null };
@@ -36,7 +38,13 @@ export function parseRoute(hash) {
 
 // Which bottom-bar tab is lit for a route.
 export const navTabOf = (route) =>
-  route.tab === "exercise" ? null : route.tab === "day" ? "log" : route.tab;
+  route.tab === "exercise"
+    ? "exercises"
+    : route.tab === "day"
+      ? "log"
+      : route.tab === "settings"
+        ? "me"
+        : route.tab;
 
 export const hrefFor = {
   tab: (tab) => (tab === "today" ? "#/" : "#/" + tab),

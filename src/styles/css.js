@@ -379,4 +379,35 @@ export const CSS = `
 .ll .adduser-toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
 .ll .adduser-body{margin-top:12px}
 .ll .btn.danger.confirm{background:#B3402F;border-color:#B3402F;color:#fff}
+.ll .nav-today{position:relative;border-top-color:transparent!important;padding-top:0;justify-content:flex-start}
+.ll .nav-disc{width:64px;height:64px;margin-top:-22px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:800;border:4px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ll .nav-today.on .nav-disc{background:var(--tape);color:#18231E}
+.ll .iconbtn{width:42px;height:42px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ll .ex-top{display:flex;gap:8px;align-items:center}
+.ll .ex-search{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--field-line);background:var(--field);border-radius:8px;padding:0 10px;color:var(--muted)}
+.ll .ex-search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);padding:10px 0}
+.ll .ex-grp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 2px 6px}
+.ll .ex-list{background:var(--card);border:1px solid var(--line);border-radius:var(--r,12px);overflow:hidden}
+.ll .ex-item{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.ll .ex-item:first-child{border-top:0}
+.ll .ex-item svg{color:var(--muted);flex:none}
+.ll .ex-nm{display:block;font-weight:700;font-size:15px;line-height:1.2}
+.ll .ex-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ll .me-top{display:flex;justify-content:flex-end;margin-bottom:-4px}
+.ll .me-head{display:flex;gap:14px;align-items:center}
+.ll .me-avatar{width:64px;height:64px;border-radius:16px;flex:none}
+.ll .me-name{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.ll .me-name .disp{font-size:30px;line-height:1.05}
+.ll .me-chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;background:none;border:0;padding:0;cursor:pointer}
+.ll .me-chip{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--track);color:var(--ink)}
+.ll .me-users{display:flex;flex-direction:column;gap:4px;padding:8px}
+.ll .me-user{display:flex;align-items:center;gap:10px;padding:8px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;color:var(--ink)}
+.ll .me-user img{border-radius:8px}
+.ll .me-users .btn{align-self:flex-start;margin:4px 0 2px 8px}
+.ll .me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ll .me-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r,12px);padding:10px;text-align:center;font:inherit;color:var(--ink)}
+.ll button.me-stat{cursor:pointer}
+.ll .me-stat b{display:block;font-size:24px;line-height:1.1}
+.ll .me-stat b small{font-size:13px;color:var(--muted)}
+.ll .me-stat span{font-size:12px;color:var(--muted);font-weight:600}
 `;
