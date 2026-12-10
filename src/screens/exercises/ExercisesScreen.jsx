@@ -15,16 +15,10 @@ export function ExercisesScreen({ S: t, update }) {
   let [q, setQ] = useState("");
   let sort = t.settings.exSort || "routine";
   let plan = t.plan || {};
-  let names = useMemo(() => {
-    let inPlan = new Set(Object.values(plan).flat());
-    let logged = new Set(t.log.map((e) => e.ex));
-    let custom = t.custom || {};
-    let n = allExerciseNames(t).filter(
-      (x) => inPlan.has(x) || logged.has(x) || custom[x],
-    );
-    if (logged.has("Run")) n.push("Run");
-    return n.sort();
-  }, [t.log, t.plan, t.custom, t.removed, t.renames]);
+  let names = useMemo(
+    () => [...new Set([...allExerciseNames(t), "Run"])].sort(),
+    [t.log, t.plan, t.custom, t.removed, t.renames],
+  );
   let info = (n) => {
     if (n === "Run") return { muscles: [], sub: "Cardio" };
     let c = getExerciseConfig(n, t);
@@ -80,7 +74,7 @@ export function ExercisesScreen({ S: t, update }) {
         <button
           className="iconbtn"
           aria-label="Add an exercise"
-          onClick={() => navigate(hrefFor.settings("exercises"))}
+          onClick={() => navigate(hrefFor.newExercise())}
         >
           <Plus size={20} aria-hidden="true" />
         </button>

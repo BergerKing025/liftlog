@@ -32,7 +32,7 @@ export function suggestRun(t, s) {
     return {
       dist: l,
       time: c(l),
-      why: "You've reached your distance goal. Keep repeating it, or raise the goal in Exercises.",
+      why: "You've reached your distance goal. Keep repeating it, or raise the goal on the Run page.",
     };
   }
   if (r >= 14) {

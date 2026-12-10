@@ -57,32 +57,27 @@ const H = ({ mode, onPick, hasHistory }) => (
   </div>
 );
 
-export function ExerciseManager({ S: t, update, notify }) {
-  let [a, l] = useState("");
-  let [o, u] = useState(null);
-  let [i, r] = useState(null);
-  let [f, h] = useState(null);
+// Form for making a new exercise. `routine` preselects a routine to add it to.
+export function NewExerciseForm({
+  S: t,
+  update,
+  notify,
+  routine,
+  onDone,
+  onCancel,
+}) {
   let c = allExerciseNames(t);
-  let p = (d) => Object.keys(t.plan).filter((D) => t.plan[D].includes(d));
-  let C = c.filter((d) => d.toLowerCase().includes(a.trim().toLowerCase()));
-  let k = t.runGoals || {};
-  let v = a.trim().toLowerCase();
-  let N = !v || ["run", "cardio"].some((d) => d.includes(v));
-  let S = (d) => (D) => {
-    let x = parseFloat(D);
-    return x > 0 && x <= d ? x : 0;
-  };
-  let w = (d) =>
-    update((D) => ({
-      ...D,
-      runGoals: mergeRunGoals(D, d),
-    }));
-  let b = {};
-  C.forEach((d) => {
-    let D = getExerciseConfig(d, t).muscles[0] || "Other";
-    (b[D] = b[D] || []).push(d);
+  let [i, r] = useState({
+    name: "",
+    muscle: "Chest",
+    type: "Dumbbell",
+    mode: "weight",
+    sets: 3,
+    goal: 12,
+    inc: 5,
+    routine: routine || "",
+    helpers: [],
   });
-  let L = [...MUSCLES, "Other"].filter((d) => b[d]);
   let $ = () => {
     let d = i.name.trim();
     if (!d) {
@@ -136,430 +131,316 @@ export function ExerciseManager({ S: t, update, notify }) {
       }
       return ensureDraft(E);
     });
-    r(null);
-    l("");
-    u(d);
     notify(`${d} created.`);
+    onDone && onDone(d);
   };
   return (
-    <React.Fragment>
-      <section className="card">
-        <h2 className="disp">Your Exercises</h2>
-        <p className="muted small sec-intro">
-          Tap an exercise to change its main and helper muscles, equipment,
-          whether it is measured by weight or by time, sets, goal, jump, or
-          note. These are your defaults. To use a different goal for an exercise
-          in just one routine, use Change goal in Routines. Add exercises to
-          your workouts in Routines.
-        </p>
-        {i ? (
-          <div className="newex">
-            <label className="field">
-              Name
-              <input
-                className="inp"
-                maxLength={40}
-                value={i.name}
-                onChange={(d) =>
-                  r({
-                    ...i,
-                    name: d.target.value,
-                  })
-                }
-              />
-            </label>
-            <H
-              mode={i.mode}
-              hasHistory={false}
-              onPick={(d) =>
-                r(
-                  d === "time" || d === "timew"
-                    ? {
-                        ...i,
-                        mode: d,
-                        goal: 30,
-                        inc: 5,
-                        type: d === "timew" ? "Dumbbell" : "Bodyweight",
-                        muscle: i.muscle,
-                      }
-                    : {
-                        ...i,
-                        mode: d,
-                        goal: 12,
-                        inc: 5,
-                        type: "Dumbbell",
-                      },
-                )
-              }
-            />
-            <div className="exgrid">
-              <label className="field">
-                Main muscle
-                <select
-                  className="inp"
-                  value={i.muscle}
-                  onChange={(d) =>
-                    r({
-                      ...i,
-                      muscle: d.target.value,
-                      helpers: i.helpers.filter((D) => D !== d.target.value),
-                    })
-                  }
-                >
-                  {MUSCLES.map((d) => (
-                    <option key={d}>{d}</option>
-                  ))}
-                  <option value="">Not counted</option>
-                </select>
-              </label>
-              <label className="field">
-                Equipment
-                <select
-                  className="inp"
-                  value={i.type}
-                  onChange={(d) =>
-                    r({
-                      ...i,
-                      type: d.target.value,
-                    })
-                  }
-                >
-                  {EXERCISE_TYPES.map((d) => (
-                    <option key={d}>{d}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <HelperMusclePicker
-              main={i.muscle}
-              helpers={i.helpers}
-              onChange={(d) =>
-                r({
+    <div className="newex">
+      <label className="field">
+        Name
+        <input
+          className="inp"
+          maxLength={40}
+          value={i.name}
+          onChange={(d) =>
+            r({
+              ...i,
+              name: d.target.value,
+            })
+          }
+        />
+      </label>
+      <H
+        mode={i.mode}
+        hasHistory={false}
+        onPick={(d) =>
+          r(
+            d === "time" || d === "timew"
+              ? {
                   ...i,
-                  helpers: d,
-                })
-              }
-            />
-            <div className="exgrid3">
-              <NumberField
-                label="Sets"
-                value={i.sets}
-                min={1}
-                max={10}
-                onCommit={(d) =>
-                  r({
-                    ...i,
-                    sets: d,
-                  })
+                  mode: d,
+                  goal: 30,
+                  inc: 5,
+                  type: d === "timew" ? "Dumbbell" : "Bodyweight",
+                  muscle: i.muscle,
                 }
-              />
-              {i.mode === "time" || i.mode === "timew" ? (
-                <React.Fragment>
-                  <NumberField
-                    label="Goal time (sec)"
-                    value={i.goal}
-                    min={5}
-                    max={600}
-                    onCommit={(d) =>
-                      r({
-                        ...i,
-                        goal: d,
-                      })
-                    }
-                  />
-                  <NumberField
-                    label="Jump (sec)"
-                    value={i.inc}
-                    min={1}
-                    max={60}
-                    onCommit={(d) =>
-                      r({
-                        ...i,
-                        inc: d,
-                      })
-                    }
-                  />
-                </React.Fragment>
-              ) : (
-                <React.Fragment>
-                  <NumberField
-                    label="Goal reps"
-                    value={i.goal}
-                    min={1}
-                    max={50}
-                    onCommit={(d) =>
-                      r({
-                        ...i,
-                        goal: d,
-                      })
-                    }
-                  />
-                  <NumberField
-                    label="Jump (lb)"
-                    value={i.inc}
-                    min={0.5}
-                    max={50}
-                    inputMode="decimal"
-                    onCommit={(d) =>
-                      r({
-                        ...i,
-                        inc: d,
-                      })
-                    }
-                  />
-                </React.Fragment>
-              )}
-            </div>
-            <label className="field">
-              Add to a routine (optional)
-              <select
-                className="inp"
-                value={i.routine}
-                onChange={(d) =>
-                  r({
-                    ...i,
-                    routine: d.target.value,
-                  })
-                }
-              >
-                <option value="">Not yet</option>
-                {Object.keys(t.plan).map((d) => (
-                  <option key={d}>{d}</option>
-                ))}
-              </select>
-            </label>
-            <div className="row">
-              <button className="btn sm" onClick={$}>
-                Create exercise
-              </button>
-              <button className="btn sm ghost" onClick={() => r(null)}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button
-            className="btn sm"
-            onClick={() =>
+              : {
+                  ...i,
+                  mode: d,
+                  goal: 12,
+                  inc: 5,
+                  type: "Dumbbell",
+                },
+          )
+        }
+      />
+      <div className="exgrid">
+        <label className="field">
+          Main muscle
+          <select
+            className="inp"
+            value={i.muscle}
+            onChange={(d) =>
               r({
-                name: "",
-                muscle: "Chest",
-                type: "Dumbbell",
-                mode: "weight",
-                sets: 3,
-                goal: 12,
-                inc: 5,
-                routine: "",
-                helpers: [],
+                ...i,
+                muscle: d.target.value,
+                helpers: i.helpers.filter((D) => D !== d.target.value),
               })
             }
           >
-            <Plus size={16} aria-hidden="true" />
-            {" Create a new exercise"}
-          </button>
-        )}
-        {!i && (
-          <React.Fragment>
-            <label
-              className="field"
-              style={{
-                marginTop: 12,
-              }}
-            >
-              Search
-              <input
-                className="inp"
-                type="search"
-                value={a}
-                onChange={(d) => l(d.target.value)}
-                placeholder={`${c.length} exercises`}
-              />
-            </label>
-            {C.length === 0 && !N && (
-              <p className="muted small">No exercises match.</p>
-            )}
-            {N && (
-              <div>
-                <p className="exgroup">Cardio</p>
-                <div className={"exrow" + (o === "Run" ? " open" : "")}>
-                  <button
-                    className="exhead"
-                    aria-expanded={o === "Run"}
-                    onClick={() => u(o === "Run" ? null : "Run")}
-                  >
-                    <span className="exh-text">
-                      <span className="small strong">Run</span>
-                      <span className="small muted">{describeRunGoals(k)}</span>
-                    </span>
-                    {o === "Run" ? (
-                      <ChevronUp size={18} aria-hidden="true" />
-                    ) : (
-                      <ChevronDown size={18} aria-hidden="true" />
-                    )}
-                  </button>
-                  {o === "Run" && (
-                    <div className="expanel">
-                      <p className="small muted">
-                        Runs are logged as a distance and a time. Every goal
-                        here is optional, and an empty box means no goal. Your
-                        progress shows on the Run card on Today.
-                      </p>
-                      <p className="small strong">Distance</p>
-                      <div className="exgrid">
-                        <CommitField
-                          label="Target distance (mi)"
-                          value={k.dist}
-                          parse={S(100)}
-                          show={fmtNum}
-                          placeholder="none"
-                          onCommit={(d) =>
-                            w({
-                              dist: d,
-                            })
-                          }
-                        />
-                        <CommitField
-                          label="Added each run (mi)"
-                          value={k.step}
-                          parse={S(5)}
-                          show={fmtNum}
-                          placeholder="0.1"
-                          onCommit={(d) =>
-                            w({
-                              step: d,
-                            })
-                          }
-                        />
-                      </div>
-                      <p className="small strong">Time goal</p>
-                      <div className="exgrid">
-                        <CommitField
-                          label="Distance (mi)"
-                          value={k.tDist}
-                          parse={S(100)}
-                          show={fmtNum}
-                          placeholder="none"
-                          onCommit={(d) =>
-                            w({
-                              tDist: d,
-                            })
-                          }
-                        />
-                        <CommitField
-                          label="Time (mm:ss)"
-                          value={k.tTime}
-                          parse={(d) => {
-                            let D = parseRunTime(d);
-                            return D > 0 && D <= 1440 ? D : 0;
-                          }}
-                          show={fmtPace}
-                          placeholder="none"
-                          inputMode="text"
-                          onCommit={(d) =>
-                            w({
-                              tTime: d,
-                            })
-                          }
-                        />
-                      </div>
-                      <p className="small strong">Each week</p>
-                      <div className="exgrid">
-                        <CommitField
-                          label="Runs per week"
-                          value={k.wRuns}
-                          parse={S(14)}
-                          show={fmtNum}
-                          placeholder="none"
-                          inputMode="numeric"
-                          onCommit={(d) =>
-                            w({
-                              wRuns: d,
-                            })
-                          }
-                        />
-                        <CommitField
-                          label="Miles per week"
-                          value={k.wMiles}
-                          parse={S(500)}
-                          show={fmtNum}
-                          placeholder="none"
-                          onCommit={(d) =>
-                            w({
-                              wMiles: d,
-                            })
-                          }
-                        />
-                      </div>
-                      {Object.keys(k).length > 0 && (
-                        <button
-                          className="link"
-                          onClick={() =>
-                            update((d) => ({
-                              ...d,
-                              runGoals: {},
-                            }))
-                          }
-                        >
-                          Clear all run goals
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-            {L.map((d) => (
-              <div key={d}>
-                <p className="exgroup">{d}</p>
-                {b[d].map((D) => {
-                  let x = getExerciseConfig(D, t);
-                  let T = p(D);
-                  let E = o === D;
-                  return (
-                    <div className={"exrow" + (E ? " open" : "")} key={D}>
-                      <button
-                        className="exhead"
-                        aria-expanded={E}
-                        onClick={() => u(E ? null : D)}
-                      >
-                        <span className="exh-text">
-                          <span className="small strong">{D}</span>
-                          <span className="small muted">
-                            {x.mode === "time" ? "Timed" : x.type}
-                            {". "}
-                            {T.length
-                              ? "In " + T.join(", ")
-                              : "Not in a routine"}
-                            {x.frozen ? ". Frozen" : ""}
-                          </span>
-                        </span>
-                        {E ? (
-                          <ChevronUp size={18} aria-hidden="true" />
-                        ) : (
-                          <ChevronDown size={18} aria-hidden="true" />
-                        )}
-                      </button>
-                      {E && (
-                        <ExerciseSettingsPanel
-                          name={D}
-                          S={t}
-                          update={update}
-                          notify={notify}
-                          onRenamed={(n) => {
-                            u(n);
-                            l("");
-                          }}
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+            {MUSCLES.map((d) => (
+              <option key={d}>{d}</option>
             ))}
+            <option value="">Not counted</option>
+          </select>
+        </label>
+        <label className="field">
+          Equipment
+          <select
+            className="inp"
+            value={i.type}
+            onChange={(d) =>
+              r({
+                ...i,
+                type: d.target.value,
+              })
+            }
+          >
+            {EXERCISE_TYPES.map((d) => (
+              <option key={d}>{d}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <HelperMusclePicker
+        main={i.muscle}
+        helpers={i.helpers}
+        onChange={(d) =>
+          r({
+            ...i,
+            helpers: d,
+          })
+        }
+      />
+      <div className="exgrid3">
+        <NumberField
+          label="Sets"
+          value={i.sets}
+          min={1}
+          max={10}
+          onCommit={(d) =>
+            r({
+              ...i,
+              sets: d,
+            })
+          }
+        />
+        {i.mode === "time" || i.mode === "timew" ? (
+          <React.Fragment>
+            <NumberField
+              label="Goal time (sec)"
+              value={i.goal}
+              min={5}
+              max={600}
+              onCommit={(d) =>
+                r({
+                  ...i,
+                  goal: d,
+                })
+              }
+            />
+            <NumberField
+              label="Jump (sec)"
+              value={i.inc}
+              min={1}
+              max={60}
+              onCommit={(d) =>
+                r({
+                  ...i,
+                  inc: d,
+                })
+              }
+            />
+          </React.Fragment>
+        ) : (
+          <React.Fragment>
+            <NumberField
+              label="Goal reps"
+              value={i.goal}
+              min={1}
+              max={50}
+              onCommit={(d) =>
+                r({
+                  ...i,
+                  goal: d,
+                })
+              }
+            />
+            <NumberField
+              label="Jump (lb)"
+              value={i.inc}
+              min={0.5}
+              max={50}
+              inputMode="decimal"
+              onCommit={(d) =>
+                r({
+                  ...i,
+                  inc: d,
+                })
+              }
+            />
           </React.Fragment>
         )}
-      </section>
-    </React.Fragment>
+      </div>
+      <label className="field">
+        Add to a routine
+        <select
+          className="inp"
+          value={i.routine}
+          onChange={(d) =>
+            r({
+              ...i,
+              routine: d.target.value,
+            })
+          }
+        >
+          <option value="">Not yet</option>
+          {Object.keys(t.plan).map((d) => (
+            <option key={d}>{d}</option>
+          ))}
+        </select>
+      </label>
+      <div className="row">
+        <button className="btn sm" onClick={$}>
+          Create exercise
+        </button>
+        <button className="btn sm ghost" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Goals for runs: distance, a time goal and weekly targets.
+export function RunGoalsPanel({ S: t, update }) {
+  let k = t.runGoals || {};
+  let S = (d) => (D) => {
+    let x = parseFloat(D);
+    return x > 0 && x <= d ? x : 0;
+  };
+  let w = (d) =>
+    update((D) => ({
+      ...D,
+      runGoals: mergeRunGoals(D, d),
+    }));
+  return (
+    <div className="expanel">
+      <p className="small muted">
+        Runs are logged as a distance and a time. Every goal here is optional,
+        and an empty box means no goal. Your progress shows on the Run card on
+        Today.
+      </p>
+      <p className="small strong">Distance</p>
+      <div className="exgrid">
+        <CommitField
+          label="Target distance (mi)"
+          value={k.dist}
+          parse={S(100)}
+          show={fmtNum}
+          placeholder="none"
+          onCommit={(d) =>
+            w({
+              dist: d,
+            })
+          }
+        />
+        <CommitField
+          label="Added each run (mi)"
+          value={k.step}
+          parse={S(5)}
+          show={fmtNum}
+          placeholder="0.1"
+          onCommit={(d) =>
+            w({
+              step: d,
+            })
+          }
+        />
+      </div>
+      <p className="small strong">Time goal</p>
+      <div className="exgrid">
+        <CommitField
+          label="Distance (mi)"
+          value={k.tDist}
+          parse={S(100)}
+          show={fmtNum}
+          placeholder="none"
+          onCommit={(d) =>
+            w({
+              tDist: d,
+            })
+          }
+        />
+        <CommitField
+          label="Time (mm:ss)"
+          value={k.tTime}
+          parse={(d) => {
+            let D = parseRunTime(d);
+            return D > 0 && D <= 1440 ? D : 0;
+          }}
+          show={fmtPace}
+          placeholder="none"
+          inputMode="text"
+          onCommit={(d) =>
+            w({
+              tTime: d,
+            })
+          }
+        />
+      </div>
+      <p className="small strong">Each week</p>
+      <div className="exgrid">
+        <CommitField
+          label="Runs per week"
+          value={k.wRuns}
+          parse={S(14)}
+          show={fmtNum}
+          placeholder="none"
+          inputMode="numeric"
+          onCommit={(d) =>
+            w({
+              wRuns: d,
+            })
+          }
+        />
+        <CommitField
+          label="Miles per week"
+          value={k.wMiles}
+          parse={S(500)}
+          show={fmtNum}
+          placeholder="none"
+          onCommit={(d) =>
+            w({
+              wMiles: d,
+            })
+          }
+        />
+      </div>
+      {Object.keys(k).length > 0 && (
+        <button
+          className="link"
+          onClick={() =>
+            update((d) => ({
+              ...d,
+              runGoals: {},
+            }))
+          }
+        >
+          Clear all run goals
+        </button>
+      )}
+    </div>
   );
 }
 

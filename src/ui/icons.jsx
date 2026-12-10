@@ -127,3 +127,11 @@ export const Layers = icon([
   "M2 12l10 5 10-5",
 ]);
 export const BarChart = icon(["M12 20V10", "M18 20V4", "M6 20v-4"]);
+export const Grip = icon([
+  "M9 6h.01",
+  "M15 6h.01",
+  "M9 12h.01",
+  "M15 12h.01",
+  "M9 18h.01",
+  "M15 18h.01",
+]);

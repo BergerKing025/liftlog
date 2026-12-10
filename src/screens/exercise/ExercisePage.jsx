@@ -2,7 +2,10 @@ import React, { useMemo, useState } from "react";
 import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { fmtDuration, fmtNum, formatShortDate } from "../../lib/format.js";
 import { goBack, hrefFor, navigate, slugify } from "../../lib/router.js";
-import { ExerciseSettingsPanel } from "../settings/ExerciseManager.jsx";
+import {
+  ExerciseSettingsPanel,
+  RunGoalsPanel,
+} from "../settings/ExerciseManager.jsx";
 import { toggleFreeze } from "../../logic/draft.js";
 import {
   allExerciseNames,
@@ -164,7 +167,25 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             </button>
           </div>
         )}
+        {run && (
+          <div className="more-body ex-actions">
+            <button
+              className={"btn ghost sm" + (editing ? " on" : "")}
+              aria-expanded={editing}
+              onClick={() => setEditing(!editing)}
+            >
+              <Settings size={14} aria-hidden="true" />
+              {editing ? "Done" : "Edit Goals"}
+            </button>
+          </div>
+        )}
       </section>
+      {editing && run && (
+        <section className="card">
+          <h2 className="disp">Run Goals</h2>
+          <RunGoalsPanel S={t} update={update} />
+        </section>
+      )}
       {editing && !run && (
         <section className="card">
           <h2 className="disp">Settings</h2>

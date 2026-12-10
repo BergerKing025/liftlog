@@ -27,9 +27,14 @@ export function parseRoute(hash) {
     .split("/")
     .filter(Boolean)
     .map((p) => decodeURIComponent(p));
-  let [head, sub] = parts;
+  let [head, sub, extra] = parts;
   if (head === "exercise" && sub) return { tab: "exercise", sub };
+  if (head === "routine" && sub) return { tab: "routine", sub };
+  if (head === "exercises" && sub === "new")
+    return { tab: "newexercise", sub: extra || null };
   if (head === "progress") return { tab: "me", sub: null };
+  if (head === "settings" && sub === "exercises")
+    return { tab: "exercises", sub: null };
   if (head === "log" && sub && /^\d{4}-\d{2}-\d{2}$/.test(sub))
     return { tab: "day", sub };
   if (TABS.includes(head)) return { tab: head, sub: sub || null };
@@ -38,17 +43,22 @@ export function parseRoute(hash) {
 
 // Which bottom-bar tab is lit for a route.
 export const navTabOf = (route) =>
-  route.tab === "exercise"
+  route.tab === "exercise" || route.tab === "newexercise"
     ? "exercises"
-    : route.tab === "day"
-      ? "log"
-      : route.tab === "settings"
-        ? "me"
-        : route.tab;
+    : route.tab === "routine"
+      ? "me"
+      : route.tab === "day"
+        ? "log"
+        : route.tab === "settings"
+          ? "me"
+          : route.tab;
 
 export const hrefFor = {
   tab: (tab) => (tab === "today" ? "#/" : "#/" + tab),
   exercise: (name) => "#/exercise/" + slugify(name),
+  routine: (name) => "#/routine/" + slugify(name),
+  newExercise: (routine) =>
+    "#/exercises/new" + (routine ? "/" + slugify(routine) : ""),
   day: (date) => "#/log/" + date,
   month: (ym) => "#/log/" + ym,
   settings: (slug) => "#/settings" + (slug ? "/" + slug : ""),

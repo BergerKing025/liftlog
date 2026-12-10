@@ -2,6 +2,8 @@ import React from "react";
 import { hrefFor, navigate, navTabOf, useRoute } from "./lib/router.js";
 import { DayPage } from "./screens/day/DayPage.jsx";
 import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
+import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
+import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
@@ -857,6 +859,17 @@ export function App() {
           )}
           {n === "day" && (
             <DayPage date={route.sub} S={t} update={v} notify={N} />
+          )}
+          {n === "routine" && (
+            <RoutinePage slug={route.sub} S={t} update={v} notify={N} />
+          )}
+          {n === "newexercise" && (
+            <NewExercisePage
+              routineSlug={route.sub}
+              S={t}
+              update={v}
+              notify={N}
+            />
           )}
           {n === "exercise" && (
             <ExercisePage

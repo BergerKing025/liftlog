@@ -53,7 +53,6 @@ const SETTINGS_SLUGS = {
   profile: "profile",
   look: "appearance",
   plan: "routines",
-  exercises: "exercises",
   goals: "set-goals",
   equip: "equipment",
   vacations: "vacations",
@@ -75,9 +74,8 @@ import {
   Upload,
 } from "../../ui/icons.jsx";
 import { Confetti } from "../today/Confetti.jsx";
-import { ExerciseManager } from "./ExerciseManager.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
-import { RoutinesEditor } from "./RoutinesEditor.jsx";
+import { RoutinesList } from "../routines/RoutinesList.jsx";
 
 export function SettingsScreen({
   page,
@@ -131,7 +129,6 @@ export function SettingsScreen({
     look: "Appearance",
     equip: "Equipment and Rest",
     plan: "Routines",
-    exercises: "Exercises",
     sync: "GitHub Sync",
     goals: "Weekly Set Goals",
     rules: "How It Works",
@@ -147,8 +144,8 @@ export function SettingsScreen({
     {
       id: "cat:training",
       title: "Training",
-      blurb: "Routines, exercises, goals, equipment and vacations",
-      pages: ["plan", "exercises", "goals", "equip", "vacations"],
+      blurb: "Routines, goals, equipment and vacations",
+      pages: ["plan", "goals", "equip", "vacations"],
     },
     {
       id: "cat:data",
@@ -1421,17 +1418,7 @@ export function SettingsScreen({
           </p>
         </section>
       )}
-      {Q === "plan" && (
-        <RoutinesEditor
-          S={t}
-          update={update}
-          notify={notify}
-          onOpenExercises={() => be("exercises")}
-        />
-      )}
-      {Q === "exercises" && (
-        <ExerciseManager S={t} update={update} notify={notify} />
-      )}
+      {Q === "plan" && <RoutinesList S={t} update={update} notify={notify} />}
       {Q === "sync" && (
         <GitHubSyncCard
           sync={sync}
@@ -1446,7 +1433,7 @@ export function SettingsScreen({
         <section className="card">
           <p className="muted small">
             {
-              "These set the shaded bands on the Progress screen. A set counts as 1 for an exercise's main muscle and half for each helper muscle. Adjust the goals to whatever feels reachable with your routines."
+              "These set the shaded bands under Sets per Muscle on the Me page. A set counts as 1 for an exercise's main muscle and half for each helper muscle. Adjust the goals to whatever feels reachable with your routines."
             }
           </p>
           {MUSCLES.map((g) => {
