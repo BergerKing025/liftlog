@@ -41,7 +41,7 @@ import {
   stateSummary,
 } from "../../logic/users.js";
 import { PALETTES, paletteSwatches } from "../../styles/theme.js";
-import { goBack, hrefFor, navigate } from "../../lib/router.js";
+import { hrefFor, navigate } from "../../lib/router.js";
 
 // Settings pages and categories, as they appear in the address bar.
 const SETTINGS_SLUGS = {
@@ -273,7 +273,7 @@ export function SettingsScreen({
     <div className="stack">
       {Q === null ? (
         <React.Fragment>
-          <button className="back" onClick={() => goBack(hrefFor.tab("me"))}>
+          <button className="back" onClick={() => navigate(hrefFor.tab("me"))}>
             <ChevronLeft size={20} aria-hidden="true" />
             Me
           </button>

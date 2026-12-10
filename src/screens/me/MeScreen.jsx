@@ -103,17 +103,13 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
               <ChevronDown size={18} aria-hidden="true" />
             )}
           </button>
-          <button
-            className="me-chips"
-            aria-label="Edit profile"
-            onClick={() => navigate(hrefFor.settings("profile"))}
-          >
+          <div className="me-chips">
             {chips.map((c) => (
               <span key={c} className="me-chip">
                 {c}
               </span>
             ))}
-          </button>
+          </div>
         </div>
       </div>
       {pick && (

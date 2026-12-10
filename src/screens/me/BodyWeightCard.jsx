@@ -9,8 +9,7 @@ import {
   parseDate,
   today,
 } from "../../lib/format.js";
-import { bmi, weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
-import { hrefFor } from "../../lib/router.js";
+import { weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
 import { newId } from "../../logic/state.js";
 import {
   CartesianGrid,
@@ -21,7 +20,7 @@ import {
   XAxis,
   YAxis,
 } from "../../ui/charts.jsx";
-import { Pencil, Trash2 } from "../../ui/icons.jsx";
+import { Pencil, Plus, Trash2 } from "../../ui/icons.jsx";
 
 export function BodyWeightCard({ S: t, update, notify, C: a }) {
   let l = today();
@@ -30,6 +29,8 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
   let [r, f] = useState(l);
   let [h, c] = useState("");
   let [p, C] = useState(false);
+  let [addOpen, setAddOpen] = useState(false);
+  let [listOpen, setListOpen] = useState(false);
   let [k, v] = useState(null);
   let [w, b] = useState(null);
   let [L, U] = useState({
@@ -74,6 +75,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
       ],
     }));
     c("");
+    setAddOpen(false);
     notify("Weigh-in saved.");
   };
   let I = (j) => {
@@ -134,7 +136,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
     b(null);
     notify("Weigh-in updated.");
   };
-  let heightIn = ((t.settings || {}).profile || {}).heightIn || null;
   let PERIODS = [
     ["28", "4W"],
     ["84", "12W"],
@@ -146,12 +147,25 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
   let be = [...F].reverse().slice(0, p ? void 0 : 5);
   return (
     <section className="card">
-      <h2 className="disp">Bodyweight</h2>
+      <div className="card-head">
+        <h2 className="disp">Weight</h2>
+        {de && (
+          <span
+            className={
+              "wbadge " + (de.delta > 0 ? "up" : de.delta < 0 ? "down" : "")
+            }
+          >
+            {de.delta > 0 ? "+" : de.delta < 0 ? "\u2212" : ""}
+            {fmtNum(Math.abs(de.delta))}
+            {" lb"}
+          </span>
+        )}
+      </div>
       {F.length === 0 ? (
-        <p className="muted small">No weigh-ins yet. Add one below.</p>
+        <p className="muted small">No weigh-ins yet.</p>
       ) : (
         <React.Fragment>
-          <div className={"stats" + (heightIn ? "" : " two")}>
+          <div className="stats two">
             <div className="stat">
               <span className="disp stat-n">
                 {fmtNum($.w)}
@@ -166,21 +180,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               </span>
               <span className="small muted">Trend</span>
             </div>
-            {heightIn ? (
-              <div className="stat">
-                <span className="disp stat-n">{bmi($.trend, heightIn)}</span>
-                <span className="small muted">BMI</span>
-              </div>
-            ) : null}
           </div>
-          {!heightIn && (
-            <a
-              className="link small bmi-link"
-              href={hrefFor.settings("profile")}
-            >
-              Add your height to see BMI
-            </a>
-          )}
           <div className="seg" role="group" aria-label="Time period">
             {PERIODS.map(([j, X]) => (
               <button
@@ -193,36 +193,11 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
               </button>
             ))}
           </div>
-          {de ? (
-            <div className="wchange">
-              <p className="wchg">
-                <span className="strong">
-                  {de.delta > 0
-                    ? "Gained"
-                    : de.delta < 0
-                      ? "Lost"
-                      : "No change"}
-                </span>{" "}
-                <span className="disp wchg-n">
-                  {de.delta === 0 ? "0" : fmtNum(Math.abs(de.delta))}
-                  {" lb"}
-                </span>
-              </p>
-              <p className="small muted">
-                {`Trend ${fmtNum(de.from)} → ${fmtNum(de.to)} lb`}
-                {de.partial ? ` since ${formatShortDate(de.since)}` : ""}
-              </p>
-            </div>
-          ) : (
-            <p className="small muted wchange-empty">
-              Add another weigh-in to see a change.
-            </p>
-          )}
           {x.length > 0 ? (
             <div
               style={{
                 width: "100%",
-                height: 200,
+                height: 170,
               }}
             >
               <ResponsiveContainer>
@@ -284,40 +259,60 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
           ) : (
             <p className="muted small">No weigh-ins in this range.</p>
           )}
-          <p className="muted small">
-            Dots are weigh-ins. The line is your 7-day average.
-          </p>
         </React.Fragment>
       )}
-      <div
-        className="run-fields"
-        style={{
-          marginTop: 10,
-        }}
-      >
-        <label className="field grow">
-          Date
-          <input
-            className="inp"
-            type="date"
-            value={r}
-            onChange={(j) => f(j.target.value)}
-          />
-        </label>
-        <label className="field grow">
-          Weight (lb)
-          <input
-            className="inp"
-            inputMode="decimal"
-            value={h}
-            onChange={(j) => c(j.target.value)}
-          />
-        </label>
+      <div className="row wbtns">
+        <button
+          className={"btn ghost sm" + (addOpen ? " on" : "")}
+          aria-expanded={addOpen}
+          onClick={() => setAddOpen(!addOpen)}
+        >
+          <Plus size={14} aria-hidden="true" />
+          Add Weigh-In
+        </button>
+        {F.length > 0 && (
+          <button
+            className={"btn ghost sm" + (listOpen ? " on" : "")}
+            aria-expanded={listOpen}
+            onClick={() => setListOpen(!listOpen)}
+          >
+            All Weigh-Ins
+          </button>
+        )}
       </div>
-      <button className="btn full" onClick={E}>
-        Save Weigh-In
-      </button>
-      {F.length > 0 && (
+      {addOpen && (
+        <React.Fragment>
+          <div
+            className="run-fields"
+            style={{
+              marginTop: 10,
+            }}
+          >
+            <label className="field grow">
+              Date
+              <input
+                className="inp"
+                type="date"
+                value={r}
+                onChange={(j) => f(j.target.value)}
+              />
+            </label>
+            <label className="field grow">
+              Weight (lb)
+              <input
+                className="inp"
+                inputMode="decimal"
+                value={h}
+                onChange={(j) => c(j.target.value)}
+              />
+            </label>
+          </div>
+          <button className="btn full" onClick={E}>
+            Save Weigh-In
+          </button>
+        </React.Fragment>
+      )}
+      {listOpen && F.length > 0 && (
         <React.Fragment>
           <h3 className="disp tbl-h">
             Weigh-Ins ({F.length}
