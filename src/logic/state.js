@@ -24,6 +24,8 @@ function blankProfile(t) {
   return p;
 }
 
+export const ACH_VERSION = 2;
+
 export function blankState() {
   let s = {
     v: 2,
@@ -160,6 +162,21 @@ function normalizeState(t, s) {
       },
     };
   }
+  // Achievements added in a later version unlock quietly the first time,
+  // so an update doesn't fire a pile of toasts for old workouts.
+  if (t.achSeen && (t.achVer || 1) < ACH_VERSION) {
+    let n = today();
+    let a = { ...t.achSeen };
+    try {
+      computeAchievements(t, n)
+        .filter((l) => l.unlocked && !a[l.id])
+        .forEach((l) => {
+          a[l.id] = l.date || n;
+        });
+    } catch {}
+    t = { ...t, achSeen: a };
+  }
+  t = { ...t, achVer: ACH_VERSION };
   if (!t.achSeen) {
     let n = today();
     let a = {};

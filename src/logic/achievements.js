@@ -1,4 +1,4 @@
-import { MUSCLES } from "../constants.js";
+import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../constants.js";
 import {
   ACHIEVEMENTS,
   BIG_DAY_LB,
@@ -13,7 +13,27 @@ import {
 } from "./exercises.js";
 import { computeMedals, firstDateAtLevel } from "./medals.js";
 import { mostCommonWeight } from "./progression.js";
-import { vacationDays, weekStartDay, weekStartOf } from "./schedule.js";
+import {
+  vacationDays,
+  weeklySetsByMuscle,
+  weekStartDay,
+  weekStartOf,
+} from "./schedule.js";
+
+const LEG_MUSCLES = ["Quads", "Hamstrings", "Glutes", "Calves"];
+
+// First item at which a running total reaches the target.
+function reachAt(items, target) {
+  let sum = 0;
+  let max = 0;
+  let date = null;
+  items.forEach(([d, v]) => {
+    sum += v;
+    if (sum > max) max = sum;
+    if (!date && sum >= target) date = d;
+  });
+  return { total: sum, date };
+}
 
 export function computeAchievements(t, s) {
   let n = t.log.filter((m) => m.date <= s);
@@ -73,6 +93,7 @@ export function computeAchievements(t, s) {
   let S = 0;
   let w = 0;
   let b = null;
+  let five = null;
   let L = null;
   l.forEach((m, A) => {
     let B = A ? daysBetween(l[A - 1], m) - N(l[A - 1], m) : 0;
@@ -82,6 +103,9 @@ export function computeAchievements(t, s) {
     }
     if (S === 3 && !b) {
       b = m;
+    }
+    if (S === 5 && !five) {
+      five = m;
     }
     if (A && !L && B >= 14) {
       L = m;
@@ -94,7 +118,13 @@ export function computeAchievements(t, s) {
     }
   });
   let F = {};
+  let isTimed = {};
   a.forEach((m) => {
+    if (!(m.ex in isTimed))
+      isTimed[m.ex] = getExerciseConfig(m.ex, t).mode === "time";
+  });
+  a.forEach((m) => {
+    if (isTimed[m.ex]) return;
     F[m.date] =
       (F[m.date] || 0) +
       (m.sets || []).reduce(
@@ -188,8 +218,158 @@ export function computeAchievements(t, s) {
     unlocked: le !== void 0 ? le : !!V,
   });
   let y = (u[weekStartOf(s, i)] || []).length;
+  // Weekly goal beaten by 2
+  let over = null;
+  let bestWeek = 0;
+  r.forEach((m) => {
+    bestWeek = Math.max(bestWeek, u[m].length);
+    if (!over && u[m].length >= o + 2) over = u[m][o + 1];
+  });
+  // Secret dates
+  let newYear = l.find((m) => m.slice(5) === "01-01") || null;
+  let xmas = l.find((m) => m.slice(5) === "12-25") || null;
+  // Lifetime volume, sets and reps
+  let vol = reachAt(
+    z.map((m) => [m, F[m]]),
+    0,
+  ).total;
+  let volAt = (n) =>
+    reachAt(
+      z.map((m) => [m, F[m]]),
+      n,
+    ).date;
+  let byDate = [...a].sort((m, A) =>
+    m.date < A.date ? -1 : m.date > A.date ? 1 : 0,
+  );
+  let setsByDay = {};
+  let setItems = [];
+  let repItems = [];
+  byDate.forEach((m) => {
+    let rs = realSets(m.sets || []);
+    setsByDay[m.date] = (setsByDay[m.date] || 0) + rs.length;
+    setItems.push([m.date, rs.length]);
+    if (!isTimed[m.ex])
+      repItems.push([m.date, rs.reduce((A, B) => A + B.r, 0)]);
+  });
+  let sets = reachAt(setItems, 1000);
+  let reps = reachAt(repItems, 10000);
+  let maxSetsDay = Math.max(0, ...Object.values(setsByDay));
+  let longHaul =
+    Object.keys(setsByDay)
+      .sort()
+      .find((m) => setsByDay[m] >= 30) || null;
+  // Leg days and distinct exercises
+  let legDays = [];
+  let seenEx = new Set();
+  let exDates = [];
+  byDate.forEach((m) => {
+    if (
+      legDays[legDays.length - 1] !== m.date &&
+      getExerciseConfig(m.ex, t).muscles.some((A) => LEG_MUSCLES.includes(A))
+    )
+      legDays.push(m.date);
+    if (!seenEx.has(m.ex)) {
+      seenEx.add(m.ex);
+      exDates.push(m.date);
+    }
+  });
+  // Every muscle at its weekly set goal (rolling 7 days)
+  let goals = (t.settings && t.settings.goals) || DEFAULT_WEEKLY_SET_GOALS;
+  let dialed = null;
+  let bestAtGoal = 0;
+  [...new Set(byDate.map((m) => m.date))].forEach((m) => {
+    if (dialed) return;
+    let w = weeklySetsByMuscle({ ...t, log: a }, m);
+    let ok = MUSCLES.filter(
+      (A) =>
+        (w[A] || 0) >=
+        ((goals[A] || DEFAULT_WEEKLY_SET_GOALS[A] || [0])[0] || 0),
+    ).length;
+    bestAtGoal = Math.max(bestAtGoal, ok);
+    if (ok >= MUSCLES.length) dialed = m;
+  });
+  // Records in one workout
+  let prDay = {};
+  x.forEach((m) => {
+    prDay[m] = (prDay[m] || 0) + 1;
+  });
+  let prBest = Math.max(0, ...Object.values(prDay));
+  let prParty =
+    Object.keys(prDay)
+      .sort()
+      .find((m) => prDay[m] >= 3) || null;
+  // Medals
+  let earned = I.filter((m) => m.level >= 1).length;
+  let goldPlus = I.filter((m) => m.level >= 3).length;
+  let silver = I.some((m) => m.level >= 2);
+  // Deloads
+  let deloads = [
+    ...new Set(
+      (t.workouts || [])
+        .filter((m) => m.deload && m.date <= s)
+        .map((m) => m.date),
+    ),
+  ].sort();
+  // Weigh-ins on consecutive days
+  let wDays = [...new Set(E)];
+  let wRun = 0;
+  let wBest = 0;
+  let wWeek = null;
+  wDays.forEach((m, A) => {
+    wRun = A && daysBetween(wDays[A - 1], m) === 1 ? wRun + 1 : 1;
+    wBest = Math.max(wBest, wRun);
+    if (wRun >= 7 && !wWeek) wWeek = m;
+  });
+  // Runs
+  let runs = n
+    .filter((m) => m.ex === "Run" && m.sets && m.sets[0])
+    .map((m) => ({ d: m.date, mi: m.sets[0].w, min: m.sets[0].r }))
+    .sort((m, A) => (m.d < A.d ? -1 : m.d > A.d ? 1 : 0));
+  let tenK = runs.find((m) => m.mi >= 6.2);
+  let fast = runs.find((m) => m.mi >= 1 && m.min > 0 && m.min / m.mi <= 8);
   return [
     P("first-rep", l.length, 1, M(1)),
+    P("getting-serious", l.length, 25, M(25)),
+    P("iron-habit", l.length, 200, M(200)),
+    P("five-alive", w, 5, five),
+    P("overachiever", Math.min(bestWeek, o + 2), o + 2, over),
+    P("half-year", k, 26, v[26]),
+    P("full-year", k, 52, v[52]),
+    P("new-year", 0, 1, newYear),
+    P("holiday-hustle", 0, 1, xmas),
+    P(
+      "heavier-day",
+      Math.round(H),
+      40000,
+      z.find((m) => F[m] >= 40000),
+    ),
+    P("quarter-million", Math.round(vol), 250000, volAt(250000)),
+    P("million-pound", Math.round(vol), 1000000, volAt(1000000)),
+    P("long-haul", maxSetsDay, 30, longHaul),
+    P("set-machine", sets.total, 1000, sets.date),
+    P("rep-counter", reps.total, 10000, reps.date),
+    P("dialed-in", bestAtGoal, MUSCLES.length, dialed),
+    P("never-skip", legDays.length, 25, legDays[24]),
+    P("explorer", seenEx.size, 25, exDates[24]),
+    P("personal-best", x.length, 1, x[0]),
+    P("pr-party", prBest, 3, prParty),
+    P("on-the-rise", x.length, 25, x[24]),
+    P(
+      "silver-lining",
+      silver ? 1 : 0,
+      1,
+      silver ? firstDateAtLevel(t, 2) : null,
+      silver,
+    ),
+    P("medal-collector", earned, 25, null, earned >= 25),
+    P("gold-rush", goldPlus, 10, null, goldPlus >= 10),
+    P("recharged", deloads.length, 5, deloads[4]),
+    P("daily-weigh", wBest, 7, wWeek),
+    P("scale-regular", E.length, 50, E[49]),
+    P("first-steps", runs.length, 1, runs[0] && runs[0].d),
+    P("cardio-regular", runs.length, 25, runs[24] && runs[24].d),
+    P("ten-k", +be.toFixed(2), 6.2, tenK && tenK.d),
+    P("speed-demon", 0, 1, fast && fast.d),
     P("warming-up", l.length, 10, M(10)),
     P("regular", l.length, 50, M(50)),
     P("centurion", l.length, 100, M(100)),

@@ -2,7 +2,9 @@ import React from "react";
 import { fmtTotal, formatLongDate } from "../../lib/format.js";
 import {
   Activity,
+  BarChart,
   Check,
+  Layers,
   Dumbbell,
   Lock,
   Medal,
@@ -25,6 +27,8 @@ const ACHIEVEMENT_ICONS = {
   Activity: Activity,
   Sparkles: Sparkles,
   RotateCcw: RotateCcw,
+  Layers: Layers,
+  BarChart: BarChart,
 };
 
 export function AchievementCard({ a: t }) {
