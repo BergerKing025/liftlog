@@ -51,7 +51,10 @@ export function ExercisesScreen({ S: t, update }) {
       .map((m) => [m, by[m]]);
   } else {
     let seen = new Set();
-    groups = Object.entries(plan)
+    let rot = t.rotation || Object.keys(plan);
+    let active = Object.keys(plan).filter((r) => rot.includes(r));
+    groups = active
+      .map((r) => [r, plan[r]])
       .filter(([, list]) => list.length)
       .map(([r, list]) => {
         list.forEach((n) => seen.add(n));

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { MedalRow } from "../../components/MedalRow.jsx";
+import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { fmtDuration, fmtNum, formatShortDate } from "../../lib/format.js";
 import { goBack, hrefFor, navigate, slugify } from "../../lib/router.js";
 import { ExerciseSettingsPanel } from "../settings/ExerciseManager.jsx";
@@ -193,14 +193,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
       {medals.length > 0 && (
         <section className="card">
           <h2 className="disp">Medals</h2>
-          {medals.map((m) => (
-            <MedalRow
-              key={m.key}
-              medal={m}
-              run={run}
-              maxDumbbell={t.settings.maxDumbbell}
-            />
-          ))}
+          <MedalBadges medals={medals} run={run} />
         </section>
       )}
     </div>

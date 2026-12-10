@@ -413,4 +413,12 @@ export const CSS = `
 .ll .me-stat b{display:block;font-size:24px;line-height:1.1}
 .ll .me-stat b small{font-size:13px;color:var(--muted)}
 .ll .me-stat span{font-size:12px;color:var(--muted);font-weight:600}
+.ll .mbadges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.ll .mbadge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.ll .mb-disc{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
+.ll .mb-disc.none{background:none;color:var(--muted);border:2px dashed var(--field-line);box-shadow:none}
+.ll .mb-label{font-size:13px;font-weight:700;line-height:1.2}
+.ll .mb-tier{font-size:12px;color:var(--muted)}
+.ll .mb-num{font-size:16px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.ll .mb-num .muted{font-weight:600;font-size:13px}
 `;
