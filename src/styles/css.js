@@ -396,17 +396,12 @@ export const CSS = `
 .ll .me-top{display:flex;justify-content:flex-end;margin-bottom:-4px}
 .ll .me-head{display:flex;gap:14px;align-items:center}
 .ll .me-avatar{width:64px;height:64px;border-radius:16px;flex:none}
-.ll .me-name{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
-.ll .me-name .disp{font-size:30px;line-height:1.05}
+.ll .me-name{font-size:30px;line-height:1.05;margin:0}
+.ll .mm-numbers{margin-top:14px}
 .ll .me-chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .ll .me-chip{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--track);color:var(--ink)}
-.ll .me-users{display:flex;flex-direction:column;gap:4px;padding:8px}
-.ll .me-user{display:flex;align-items:center;gap:10px;padding:8px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;color:var(--ink)}
-.ll .me-user img{border-radius:8px}
-.ll .me-users .btn{align-self:flex-start;margin:4px 0 2px 8px}
 .ll .me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ll .me-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r,12px);padding:10px;text-align:center;font:inherit;color:var(--ink)}
-.ll button.me-stat{cursor:pointer}
 .ll .wbadge{font-size:14px;font-weight:800;color:var(--ink);background:var(--track);padding:3px 8px;border-radius:6px}
 .ll .wbtns{margin-top:10px}
 .ll .btn.ghost.on{background:var(--track)}

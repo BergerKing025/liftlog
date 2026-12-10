@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { appIconSvg, svgDataUrl } from "../../data/appIcons.js";
 import { fmtNum, today } from "../../lib/format.js";
@@ -14,7 +14,7 @@ import {
   weeklySetsByMuscle,
   weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
-import { Check, ChevronDown, ChevronUp, Menu } from "../../ui/icons.jsx";
+import { Menu } from "../../ui/icons.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
 
@@ -38,7 +38,6 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
         cursor: "#E3E8E3",
         dot: "#8FA0AE",
       };
-  let [pick, setPick] = useState(false);
   let me = U.users.find((u) => u.id === U.current) || U.users[0];
   let y = getProfile(t);
   let lw = latestWeighIn(t);
@@ -91,18 +90,7 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
           height="64"
         />
         <div className="grow">
-          <button
-            className="me-name"
-            aria-expanded={pick}
-            onClick={() => setPick(!pick)}
-          >
-            <span className="disp">{me.name}</span>
-            {pick ? (
-              <ChevronUp size={18} aria-hidden="true" />
-            ) : (
-              <ChevronDown size={18} aria-hidden="true" />
-            )}
-          </button>
+          <h2 className="disp me-name">{me.name}</h2>
           <div className="me-chips">
             {chips.map((c) => (
               <span key={c} className="me-chip">
@@ -112,36 +100,6 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
           </div>
         </div>
       </div>
-      {pick && (
-        <div className="card me-users">
-          {U.users.map((u) => (
-            <button
-              key={u.id}
-              className="me-user"
-              disabled={U.busy}
-              onClick={async () => {
-                setPick(false);
-                if (u.id !== U.current) await U.switchTo(u.id);
-              }}
-            >
-              <img
-                src={svgDataUrl(appIconSvg(u.icon))}
-                alt=""
-                width="32"
-                height="32"
-              />
-              <span className="grow strong">{u.name}</span>
-              {u.id === U.current && <Check size={18} aria-hidden="true" />}
-            </button>
-          ))}
-          <button
-            className="btn ghost sm"
-            onClick={() => navigate(hrefFor.settings("users"))}
-          >
-            Manage Users
-          </button>
-        </div>
-      )}
       <div className="me-stats">
         <div className="me-stat">
           <b>{workouts}</b>
@@ -154,13 +112,10 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
           </b>
           <span>This Week</span>
         </div>
-        <button
-          className="me-stat"
-          onClick={() => navigate(hrefFor.tab("medals"))}
-        >
+        <div className="me-stat">
           <b>{medals}</b>
           <span>Medals</span>
-        </button>
+        </div>
       </div>
       <BodyWeightCard S={t} update={update} notify={notify} C={o} />
       <section className="card">
@@ -171,8 +126,8 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
           fat={muscleFatigue(t, l)}
           last={daysSinceTrained(t, l)}
         />
-        <details className="more mm-numbers">
-          <summary>Sets per muscle</summary>
+        <div className="mm-numbers">
+          <h3 className="disp tbl-h">Sets per Muscle</h3>
           <p className="muted small">
             The shaded band is your weekly goal for each muscle. Change the
             goals in Settings.
@@ -216,7 +171,7 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
               );
             })}
           </div>
-        </details>
+        </div>
       </section>
     </div>
   );
