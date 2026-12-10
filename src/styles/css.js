@@ -123,7 +123,9 @@ export const CSS = `
 .ll .rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:532px;background:var(--rest-bg);color:var(--rest-fg);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;z-index:5}
 .ll .rest-n{font-size:28px}
 .ll .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:9px 14px;border-radius:8px;font-size:14px;z-index:6;max-width:90%}
-.ll .nav{padding-bottom:env(safe-area-inset-bottom,0px);position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4}
+.ll .nav{padding-bottom:env(safe-area-inset-bottom,0px);padding-top:22px;position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;z-index:4;pointer-events:none}
+.ll .nav::before{content:"";position:absolute;left:0;right:0;top:22px;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:-1}
+.ll .nav .navb{pointer-events:auto}
 .ll .nav-in{display:flex}
 .ll .navb{flex:1;max-width:112px;background:none;border:0;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;cursor:pointer;color:var(--muted);font-weight:600;border-top:3px solid transparent}
 .ll .navb.on{color:var(--ink);border-top-color:var(--tape)}
