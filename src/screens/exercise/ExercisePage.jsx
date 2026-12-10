@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { MedalBadges } from "../../components/MedalBadges.jsx";
-import { fmtDuration, fmtNum, formatShortDate } from "../../lib/format.js";
+import { fmtDuration } from "../../lib/format.js";
 import { goBack, hrefFor, navigate, slugify } from "../../lib/router.js";
 import {
   ExerciseSettingsPanel,
@@ -12,8 +12,6 @@ import {
   entriesFor,
   getExerciseConfig,
   loggedExerciseNames,
-  makeDeloadFilter,
-  realSets,
 } from "../../logic/exercises.js";
 import { computeMedals } from "../../logic/medals.js";
 import { chartColors } from "../../styles/theme.js";
@@ -54,34 +52,10 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
   let run = name === "Run";
   let cfg = getExerciseConfig(name, t);
   let timed = cfg.mode === "time";
-  let isDeload = makeDeloadFilter(t);
   let sessions = entriesFor(t.log, name);
-  let normal = sessions.filter((e) => !isDeload(e));
   let routines = Object.keys(t.plan || {}).filter((r) =>
     t.plan[r].includes(name),
   );
-  let best = null;
-  if (!run) {
-    normal.forEach((e) =>
-      realSets(e.sets).forEach((s) => {
-        let better = timed
-          ? !best || s.r > best.r
-          : !best || s.w > best.w || (s.w === best.w && s.r > best.r);
-        if (better) best = { ...s, date: e.date };
-      }),
-    );
-  } else {
-    sessions.forEach((e) => {
-      if (!best || e.sets[0].w > best.w) best = { ...e.sets[0], date: e.date };
-    });
-  }
-  let bestText = !best
-    ? "-"
-    : run
-      ? `${fmtNum(best.w)} mi`
-      : timed
-        ? fmtDuration(best.r)
-        : `${fmtNum(best.w)} × ${best.r}`;
   return (
     <div className="stack">
       {back}
@@ -95,24 +69,11 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             {timed ? " / Timed" : ""}
           </p>
         )}
-        <div className="stats">
-          <div className="stat">
-            <span className="disp stat-n">{sessions.length}</span>
-            <span className="small muted">Sessions</span>
+        {medals.length > 0 && (
+          <div className="ex-medals">
+            <MedalBadges medals={medals} run={run} />
           </div>
-          <div className="stat">
-            <span className="disp stat-n">{bestText}</span>
-            <span className="small muted">
-              {run ? "Longest" : timed ? "Longest Hold" : "Best Set (lb)"}
-            </span>
-          </div>
-          <div className="stat">
-            <span className="disp stat-n">
-              {sessions.length ? formatShortDate(sessions[0].date) : "-"}
-            </span>
-            <span className="small muted">First Logged</span>
-          </div>
-        </div>
+        )}
         {!run && (
           <p className="muted small ex-meta">
             {routines.length
@@ -209,12 +170,6 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             colors={chartColors(dark)}
             hideNote
           />
-        </section>
-      )}
-      {medals.length > 0 && (
-        <section className="card">
-          <h2 className="disp">Medals</h2>
-          <MedalBadges medals={medals} run={run} />
         </section>
       )}
     </div>
