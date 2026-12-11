@@ -268,6 +268,20 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       <section className="card home-cal">
         <WorkoutCalendar S={t} update={update} local bare />
         <div className="home-cal-side">
+          <div className="stats home-streaks">
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.thisCount} of ${wGoal}`}</span>
+              <span className="small muted">This Week</span>
+            </div>
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.cur} ${streak.cur === 1 ? "wk" : "wks"}`}</span>
+              <span className="small muted">Current Streak</span>
+            </div>
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.best} ${streak.best === 1 ? "wk" : "wks"}`}</span>
+              <span className="small muted">Best Streak</span>
+            </div>
+          </div>
           <section className="home-week">
             <h2 className="disp">This Week</h2>
             {week.map((w) => (
@@ -287,20 +301,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
               </a>
             ))}
           </section>
-          <div className="stats home-streaks">
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.thisCount} of ${wGoal}`}</span>
-              <span className="small muted">This Week</span>
-            </div>
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.cur} ${streak.cur === 1 ? "wk" : "wks"}`}</span>
-              <span className="small muted">Current Streak</span>
-            </div>
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.best} ${streak.best === 1 ? "wk" : "wks"}`}</span>
-              <span className="small muted">Best Streak</span>
-            </div>
-          </div>
           <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} />
         </div>
       </section>
