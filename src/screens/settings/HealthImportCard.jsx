@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { formatShortDate } from "../../lib/format.js";
+import { formatLongDate, formatShortDate } from "../../lib/format.js";
 import { healthPathFor, useSteps, loadHealth } from "../../logic/health.js";
 import {
   GitHubError,
@@ -8,7 +8,7 @@ import {
 } from "../../sync/github.js";
 
 // Steps from Apple Health, written to GitHub by an iPhone Shortcut.
-export function HealthImportCard({ sync, uid, runSync, notify }) {
+export function HealthImportCard({ sync, uid, runSync, notify, first }) {
   let [busy, setBusy] = useState(false);
   useSteps(uid, ""); // re-render when new numbers arrive
   let path = healthPathFor(sync, uid);
@@ -122,6 +122,11 @@ export function HealthImportCard({ sync, uid, runSync, notify }) {
           Each run sends the last 14 days, so a missed day fills in the next
           time it runs.
         </p>
+        {first && (
+          <p className="muted small">
+            {`To bring in earlier days, change the filter once to Start Date is after ${formatLongDate(first)} (your first workout), run it, then change it back. Days before your first workout are never imported.`}
+          </p>
+        )}
       </details>
     </section>
   );

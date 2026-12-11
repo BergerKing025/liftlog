@@ -5,6 +5,7 @@ import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
 import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
 import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import {
+  firstWorkoutDate,
   healthPathFor,
   loadHealth,
   mergeSteps,
@@ -444,7 +445,7 @@ export function App() {
         let hp = { ...y, path: healthPathFor(y, A) };
         let hf = await githubReadText(hp, loadHealth(A).etag);
         if (hf && !hf.notModified)
-          mergeSteps(A, parseHealthCsv(hf.text), hf.etag);
+          mergeSteps(A, parseHealthCsv(hf.text), hf.etag, firstWorkoutDate(ue));
       } catch {}
       P.lastHash = combinedHash(ue, V);
       P.toasted = false;

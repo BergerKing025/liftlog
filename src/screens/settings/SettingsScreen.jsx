@@ -78,6 +78,7 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
 import { HealthImportCard } from "./HealthImportCard.jsx";
+import { firstWorkoutDate } from "../../logic/health.js";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
 import { Stepper } from "../../components/controls.jsx";
 
@@ -1437,6 +1438,7 @@ export function SettingsScreen({
         <HealthImportCard
           sync={sync}
           uid={t.uid}
+          first={firstWorkoutDate(t)}
           runSync={runSync}
           notify={notify}
         />

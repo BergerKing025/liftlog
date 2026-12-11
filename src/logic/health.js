@@ -43,11 +43,22 @@ export function saveHealth(uid, h) {
   } catch {}
 }
 
-// Newer numbers win; days missing from the file are kept.
-export function mergeSteps(uid, steps, etag) {
+// Newer numbers win; days missing from the file are kept. Days before
+// `from` (the first workout) are left out.
+export function mergeSteps(uid, steps, etag, from) {
   let h = loadHealth(uid);
-  saveHealth(uid, { steps: { ...h.steps, ...steps }, etag: etag || "" });
+  let all = { ...h.steps, ...steps };
+  let kept = {};
+  Object.keys(all).forEach((d) => {
+    if (!from || d >= from) kept[d] = all[d];
+  });
+  saveHealth(uid, { steps: kept, etag: etag || "" });
 }
+
+export const firstWorkoutDate = (t) =>
+  t.log.length
+    ? t.log.reduce((a, e) => (e.date < a ? e.date : a), t.log[0].date)
+    : null;
 
 export function useSteps(uid, date) {
   let read = () => (uid ? loadHealth(uid).steps[date] : undefined);
