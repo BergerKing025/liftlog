@@ -55,29 +55,14 @@ function MedalDisc({ m, tier, next }) {
   );
 }
 
-function GoalHero({ t, n, goal, streak, week }) {
+function GoalHero({ goal, streak }) {
   let have = streak.thisCount;
   let pct = Math.min(1, have / goal) * 100;
-  let left = goal - have;
-  let last = week[week.length - 1];
-  let todayDone = week.some((w) => w.d === n && w.lift);
-  let daysLeft = week.filter(
-    (w) => w.d > n || (w.d === n && !todayDone),
-  ).length;
-  let vac = vacationDays(t);
-  let vacWeek = week.some((w) => vac.has(w.d));
-  let wk = (x) => `${x} ${x === 1 ? "week" : "weeks"}`;
-  let msg;
-  if (left <= 0) msg = "";
-  else if (vacWeek) msg = "Vacation week, so your streak is safe.";
-  else if (left > daysLeft)
-    msg = "Not enough days left to hit the goal this week.";
-  else
-    msg = `${left} more ${left === 1 ? "workout" : "workouts"} by ${last.label === "Sat" ? "Saturday" : DAY_FULL[last.label]} ${streak.cur ? "keeps it alive" : "starts a new streak"}.`;
+  let hit = have >= goal;
   return (
     <div className="home-hero">
       <div
-        className={"home-ring" + (left <= 0 ? " hit" : "")}
+        className={"home-ring" + (hit ? " hit" : "")}
         style={{ "--p": pct + "%" }}
         role="img"
         aria-label={`${have} of ${goal} workouts this week`}
@@ -89,23 +74,10 @@ function GoalHero({ t, n, goal, streak, week }) {
           {streak.cur}
           <span>{streak.cur === 1 ? " week streak" : " week streak"}</span>
         </div>
-        {msg && (
-          <div className="small muted">{`${msg} Best ${wk(streak.best)}.`}</div>
-        )}
       </div>
     </div>
   );
 }
-
-const DAY_FULL = {
-  Sun: "Sunday",
-  Mon: "Monday",
-  Tue: "Tuesday",
-  Wed: "Wednesday",
-  Thu: "Thursday",
-  Fri: "Friday",
-  Sat: "Saturday",
-};
 
 function WeekBars({ t, n, goal }) {
   let data = useMemo(
@@ -358,7 +330,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       <section className="card home-cal">
         <WorkoutCalendar S={t} update={update} local bare />
         <div className="home-cal-side">
-          <GoalHero t={t} n={n} goal={wGoal} streak={streak} week={week} />
+          <GoalHero goal={wGoal} streak={streak} />
           <section className="home-week">
             <h2 className="disp">This Week</h2>
             <div className="home-strip">

@@ -646,7 +646,7 @@ export const CSS = `
 .ll .home-ring{--p:0%;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),var(--track) 0)}
 .ll .home-ring.hit{background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(#3FA46A var(--p),var(--track) 0)}
 .ll .home-ring span{font-size:22px}
-.ll .home-hero-n{font-size:34px;line-height:1;margin-bottom:6px}
+.ll .home-hero-n{font-size:34px;line-height:1}
 .ll .home-hero-n span{font-size:16px;color:var(--muted);font-family:var(--body-font,inherit);font-weight:600}
 .ll .home-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .ll .home-sd{border:1px solid var(--line);border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;min-width:0}
