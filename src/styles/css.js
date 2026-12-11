@@ -679,7 +679,7 @@ export const CSS = `
 .ll.desk .ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ll.desk .ach-grid>.card{margin:0}
 .ll .md-wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
-.ll .md-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px}
+.ll .md-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - 100px);overflow-y:auto}
 .ll .md-view{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;width:100%}
 .ll .md-view.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ll .md-view-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--track);color:var(--ink)}
@@ -692,7 +692,7 @@ export const CSS = `
 .ll .md-pbar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
 .ll .md-pbar i{display:block;height:100%;background:var(--tape);border-radius:3px}
 .ll .md-h{display:block;margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.ll .md-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:8px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.ll .md-opt{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border-radius:8px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
 .ll .md-opt.muted{color:var(--muted)}
 .ll .md-opt b{margin-left:auto;font-variant-numeric:tabular-nums}
 .ll .md-opt:hover{background:var(--track)}

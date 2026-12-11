@@ -400,25 +400,24 @@ function DeskMedals(props) {
                 </button>
               ))}
             </div>
-            <label className="field md-sort">
-              <span className="md-h">Sort</span>
-              <select
-                className="inp"
-                value={sort}
-                onChange={(w) =>
-                  update((b) => ({
-                    ...b,
-                    settings: { ...b.settings, medalSort: w.target.value },
-                  }))
-                }
-              >
-                {MEDAL_SORTS.map(([w, b]) => (
-                  <option key={w} value={w}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div>
+              <h4 className="md-h">Sort</h4>
+              {MEDAL_SORTS.map(([w, b]) => (
+                <button
+                  key={w}
+                  className={"md-opt" + (sort === w ? " sel" : "")}
+                  aria-pressed={sort === w}
+                  onClick={() =>
+                    update((x) => ({
+                      ...x,
+                      settings: { ...x.settings, medalSort: w },
+                    }))
+                  }
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
             <p className="small muted md-note">
               {prof.ageSet && prof.weightSet
                 ? `Targets use strength standards for a ${prof.sex}, age ${prof.age}, ${fmtNum(prof.weight)} lb lifter.`
