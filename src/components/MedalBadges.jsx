@@ -96,3 +96,50 @@ export function MedalBadges({ medals, run, detail, inline, slots }) {
     </div>
   );
 }
+
+// Desktop: one short row per medal: disc, number, bar, next target.
+export function MedalRows({ medals, run }) {
+  return (
+    <div className="mrows">
+      {medals.map((b) => {
+        let Icon = iconFor(b.cat, run, b.timed);
+        let label = NAMES[b.cat](run, b.timed);
+        let fmt = (x) =>
+          b.timed && b.cat !== "sets" ? fmtDuration(x) : short(x);
+        return (
+          <div className="mrow" key={b.key}>
+            <span
+              className={"mb-disc" + (b.tier ? " m-" + b.tier : " none")}
+              role="img"
+              aria-label={`${label}: ${b.tier || "no medal"}`}
+              title={label}
+            >
+              <Icon size={15} aria-hidden="true" />
+            </span>
+            <b className="mrow-n">{fmt(b.total)}</b>
+            <span
+              className="mb-bar"
+              role="progressbar"
+              aria-label={label + " progress"}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(Math.min(1, b.progress) * 100)}
+            >
+              <i
+                className={
+                  "m-" + (b.next == null ? b.tier : MEDAL_TIERS[b.level])
+                }
+                style={{ width: Math.min(100, b.progress * 100) + "%" }}
+              />
+            </span>
+            <span className="mrow-x">
+              {b.next == null
+                ? "Top tier"
+                : `${fmt(b.next)} for ${MEDAL_TIERS[b.level]}`}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

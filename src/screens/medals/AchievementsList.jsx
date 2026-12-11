@@ -4,7 +4,7 @@ import { today } from "../../lib/format.js";
 import { computeAchievements } from "../../logic/achievements.js";
 import { AchievementCard } from "./AchievementCard.jsx";
 
-export function AchievementsList({ S }) {
+export function AchievementsList({ S, desk }) {
   let s = today();
   let [n, a] = useState("all");
   let l = useMemo(
@@ -41,37 +41,39 @@ export function AchievementsList({ S }) {
   let p = n === "unlocked" ? h : n === "locked" ? c : [...h, ...c];
   return (
     <React.Fragment>
-      <section className="card ach-total">
-        <div className="ach-score">
-          <span className="disp ach-n">{r}</span>
-          <span className="muted small">
+      {!desk && (
+        <section className="card ach-total">
+          <div className="ach-score">
+            <span className="disp ach-n">{r}</span>
+            <span className="muted small">
+              {" of "}
+              {f}
+              {" points"}
+            </span>
+          </div>
+          <p className="small">
+            {i.length}
             {" of "}
-            {f}
-            {" points"}
-          </span>
-        </div>
-        <p className="small">
-          {i.length}
-          {" of "}
-          {u.length}
-          {" achievements unlocked"}
-        </p>
-        <div
-          className="prog"
-          role="progressbar"
-          aria-label="Achievement points"
-          aria-valuemin={0}
-          aria-valuemax={f}
-          aria-valuenow={r}
-        >
+            {u.length}
+            {" achievements unlocked"}
+          </p>
           <div
-            className="prog-f m-Gold"
-            style={{
-              width: (r / f) * 100 + "%",
-            }}
-          />
-        </div>
-      </section>
+            className="prog"
+            role="progressbar"
+            aria-label="Achievement points"
+            aria-valuemin={0}
+            aria-valuemax={f}
+            aria-valuenow={r}
+          >
+            <div
+              className="prog-f m-Gold"
+              style={{
+                width: (r / f) * 100 + "%",
+              }}
+            />
+          </div>
+        </section>
+      )}
       <div className="seg" role="group" aria-label="Filter achievements">
         {[
           ["all", "All"],
