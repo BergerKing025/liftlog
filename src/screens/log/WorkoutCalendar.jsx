@@ -93,12 +93,12 @@ export function WorkoutCalendar({ S: t, update, month, local, bare }) {
       {!bare && (
         <div className="stats">
           <div className="stat">
-            <span className="disp stat-n">
-              {f.thisCount}
-              {" of "}
-              {i}
+            <span className="disp stat-n">{b}</span>
+            <span className="small muted">
+              {S
+                ? "This Month"
+                : parseDate(a).toLocaleDateString("en-US", { month: "long" })}
             </span>
-            <span className="small muted">This Week</span>
           </div>
           <div className="stat">
             <span className="disp stat-n">
@@ -205,17 +205,6 @@ export function WorkoutCalendar({ S: t, update, month, local, bare }) {
           </span>
         )}
       </p>
-      {!bare && (
-        <p
-          className="small muted"
-          style={{
-            marginTop: 4,
-          }}
-        >
-          {b} {b === 1 ? "day" : "days"}
-          {" this month"}
-        </p>
-      )}
     </section>
   );
 }
