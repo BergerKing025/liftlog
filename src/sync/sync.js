@@ -22,11 +22,10 @@ export const APPEARANCE_SETTINGS = [
   "palette",
   "confetti",
   "histRoutines",
-  "layout",
 ];
 
-// Settings that stay on one device and never sync. Empty for now.
-export const LOCAL_ONLY_SETTINGS = [];
+// Settings that stay on one device and never sync.
+export const LOCAL_ONLY_SETTINGS = ["layout"];
 
 const compareEntries = (t, s) =>
   t.date < s.date
@@ -127,6 +126,16 @@ function mergeEarliest(t, s) {
   return n;
 }
 
+// Device-only settings always come from this device's copy, never the other.
+function localOnly(settings, mine) {
+  let out = { ...settings };
+  LOCAL_ONLY_SETTINGS.forEach((c) => {
+    if (mine[c] !== void 0) out[c] = mine[c];
+    else delete out[c];
+  });
+  return out;
+}
+
 export function mergeStates(t, s) {
   let n = (t.updatedAt || "") >= (s.updatedAt || "");
   let a = n ? t : s;
@@ -194,11 +203,13 @@ export function mergeStates(t, s) {
       c.start + c.id < p.start + p.id ? -1 : 1,
     ),
     startedAt: mergeEarliest(t.startedAt, s.startedAt),
-    settings: {
-      ...look,
-      ...(a.settings || {}),
-      ...h,
-    },
+    settings: localOnly(
+      {
+        ...look,
+        ...(a.settings || {}),
+      },
+      h,
+    ),
     updatedAt:
       (t.updatedAt || "") > (s.updatedAt || "") ? t.updatedAt : s.updatedAt,
     draft: t.draft || null,

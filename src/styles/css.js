@@ -641,7 +641,6 @@ export const CSS = `
 .ll .home-streaks{margin:0}
 .ll.desk .home-cal .cal-title{font-size:28px}
 .ll.desk .home-cal .cal-h{font-size:14px}
-.ll.desk .home-cal .cal-d{font-size:clamp(15px,1.5vw,20px)}
 .ll .home-hero{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .ll .home-ring{--p:0%;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),var(--track) 0)}
 .ll .home-ring.hit{background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(#3FA46A var(--p),var(--track) 0)}
@@ -670,4 +669,6 @@ export const CSS = `
 .ll .home-wb-x span:last-child{text-align:right;direction:rtl}
 .ll .home-hero-s{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-left:1px solid var(--line);padding:4px 0;min-width:0}
 .ll .home-hero-s .disp{font-size:26px;line-height:1}
+.ll.desk .home-cal .cal-grid{row-gap:4px}
+.ll.desk .home-cal .cal-d{width:78%;justify-self:center;font-size:clamp(14px,1.25vw,18px)}
 `;

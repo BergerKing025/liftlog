@@ -48,6 +48,7 @@ import {
 import {
   DEFAULT_SYNC,
   APPEARANCE_SETTINGS,
+  LOCAL_ONLY_SETTINGS,
   SYNC_KEY,
   combinedHash,
   mergeStates,
@@ -592,7 +593,7 @@ export function App() {
       let B = nowISO();
       let V = z.current.S;
       let le = {};
-      APPEARANCE_SETTINGS.forEach((se) => {
+      [...APPEARANCE_SETTINGS, ...LOCAL_ONLY_SETTINGS].forEach((se) => {
         if (se !== "appIcon" && V && V.settings[se] !== void 0) {
           le[se] = V.settings[se];
         }
