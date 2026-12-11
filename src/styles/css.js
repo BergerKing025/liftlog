@@ -714,4 +714,21 @@ export const CSS = `
 .ll .mrow .mb-bar{width:100%;max-width:none;margin:0}
 .ll .mrow-x{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
 @media (max-width:1100px){.ll .md-list{grid-template-columns:1fr}}
+.ll .mbadge.tap{background:none;border:0;border-left:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
+.ll .mbadge.tap:first-child{border-left:0}
+.ll .mbadge.tap:hover{background:var(--track)}
+.ll .mbadge.tap.open{background:var(--track)}
+.ll .mbadge.tap:focus-visible{outline:2px solid var(--hold);outline-offset:-2px}
+.ll .mbadges .mbadge.tap:first-child{border-radius:10px 0 0 10px}.ll .mbadges .mbadge.tap:last-child{border-radius:0 10px 10px 0}
+.ll .mdetail{margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ll .mdetail-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.ll .mdetail-bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:10px 0 6px}
+.ll .mdetail-bar i{display:block;height:100%;border-radius:4px}
+.ll .mdetail-n{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ll .mdetail-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.ll .mdetail-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:8px;position:relative;text-align:center}
+.ll .mdetail-t .md-dot{width:12px;height:12px;border-radius:50%}
+.ll .mdetail-t.got{background:var(--done-bg);border-color:var(--done-line)}
+.ll .mdetail-t.next{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ll .mdetail-ck{position:absolute;top:4px;right:6px;font-size:11px;font-weight:800;color:var(--up)}
 `;
