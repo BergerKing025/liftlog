@@ -1086,6 +1086,32 @@ export function SettingsScreen({
       {Q === "look" && (
         <React.Fragment>
           <section className="card">
+            <h2 className="disp">Layout</h2>
+            <div className="seg" role="group" aria-label="Layout">
+              {[
+                ["mobile", "Mobile"],
+                ["desktop", "Desktop"],
+              ].map(([g, O]) => (
+                <button
+                  key={g}
+                  className={
+                    "segb" +
+                    ((t.settings.layout || "mobile") === g ? " on" : "")
+                  }
+                  aria-pressed={(t.settings.layout || "mobile") === g}
+                  onClick={() =>
+                    update((J) => ({
+                      ...J,
+                      settings: { ...J.settings, layout: g },
+                    }))
+                  }
+                >
+                  {O}
+                </button>
+              ))}
+            </div>
+          </section>
+          <section className="card">
             <h2 className="disp">Theme</h2>
             <div className="seg" role="group" aria-label="Theme">
               {[

@@ -22,6 +22,7 @@ export const APPEARANCE_SETTINGS = [
   "palette",
   "confetti",
   "histRoutines",
+  "layout",
 ];
 
 // Settings that stay on one device and never sync. Empty for now.

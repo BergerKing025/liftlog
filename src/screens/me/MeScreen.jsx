@@ -118,60 +118,66 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
           <span>Medals</span>
         </div>
       </div>
-      <BodyWeightCard S={t} update={update} notify={notify} C={o} />
-      <StepsCard S={t} />
+      <div className="me-pair">
+        <BodyWeightCard S={t} update={update} notify={notify} C={o} />
+        <StepsCard S={t} />
+      </div>
       <section className="card">
         <h2 className="disp">Muscle Fatigue</h2>
-        <MuscleMap
-          wk={D}
-          goals={x}
-          fat={muscleFatigue(t, l)}
-          last={daysSinceTrained(t, l)}
-        />
-        <div className="mm-numbers">
-          <h3 className="disp tbl-h">Sets per Muscle</h3>
-          <p className="muted small">
-            The shaded band is your weekly goal for each muscle. Change the
-            goals in Settings.
-          </p>
-          <div className="bars">
-            {MUSCLES.map((E) => {
-              let I = D[E] || 0;
-              let Z = x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0];
-              let ae = I < Z[0] ? "low" : I <= Z[1] ? "ok" : "high";
-              return (
-                <div className="bar-row" key={E}>
-                  <span className="small bar-l">{E}</span>
-                  <div
-                    className="bar-track"
-                    aria-label={`${E}: ${fmtNum(I)} sets, goal ${Z[0]} to ${Z[1]}`}
-                  >
+        <div className="me-fat">
+          <div className="me-fat-map">
+            <MuscleMap
+              wk={D}
+              goals={x}
+              fat={muscleFatigue(t, l)}
+              last={daysSinceTrained(t, l)}
+            />
+          </div>
+          <div className="mm-numbers">
+            <h3 className="disp tbl-h">Sets per Muscle</h3>
+            <p className="muted small">
+              The shaded band is your weekly goal for each muscle. Change the
+              goals in Settings.
+            </p>
+            <div className="bars">
+              {MUSCLES.map((E) => {
+                let I = D[E] || 0;
+                let Z = x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0];
+                let ae = I < Z[0] ? "low" : I <= Z[1] ? "ok" : "high";
+                return (
+                  <div className="bar-row" key={E}>
+                    <span className="small bar-l">{E}</span>
                     <div
-                      className="band"
-                      style={{
-                        left: (Z[0] / T) * 100 + "%",
-                        width: ((Z[1] - Z[0]) / T) * 100 + "%",
-                      }}
-                    />
-                    <div
-                      className={"bar-fill " + ae}
-                      style={{
-                        width: Math.min(100, (I / T) * 100) + "%",
-                      }}
-                    />
-                  </div>
-                  <span className="small bar-v">
-                    {fmtNum(I)}
-                    <span className="muted goalr">
-                      {" of "}
-                      {Z[0]}
-                      {" to "}
-                      {Z[1]}
+                      className="bar-track"
+                      aria-label={`${E}: ${fmtNum(I)} sets, goal ${Z[0]} to ${Z[1]}`}
+                    >
+                      <div
+                        className="band"
+                        style={{
+                          left: (Z[0] / T) * 100 + "%",
+                          width: ((Z[1] - Z[0]) / T) * 100 + "%",
+                        }}
+                      />
+                      <div
+                        className={"bar-fill " + ae}
+                        style={{
+                          width: Math.min(100, (I / T) * 100) + "%",
+                        }}
+                      />
+                    </div>
+                    <span className="small bar-v">
+                      {fmtNum(I)}
+                      <span className="muted goalr">
+                        {" of "}
+                        {Z[0]}
+                        {" to "}
+                        {Z[1]}
+                      </span>
                     </span>
-                  </span>
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

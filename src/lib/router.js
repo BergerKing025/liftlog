@@ -12,7 +12,15 @@
 //   #/exercise/leg-press    One exercise
 import { useEffect, useState } from "react";
 
-export const TABS = ["today", "exercises", "medals", "log", "me", "settings"];
+export const TABS = [
+  "today",
+  "home",
+  "exercises",
+  "medals",
+  "log",
+  "me",
+  "settings",
+];
 
 export function slugify(name) {
   return String(name)

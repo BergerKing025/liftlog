@@ -27,6 +27,7 @@ import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
+import { HomeScreen } from "./screens/home/HomeScreen.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import { CSS } from "./styles/css.js";
@@ -47,8 +48,24 @@ import {
   stateHash,
   usersHash,
 } from "./sync/sync.js";
-import { ClipboardList, Dumbbell, ListIcon, Medal, User } from "./ui/icons.jsx";
+import {
+  ClipboardList,
+  Dumbbell,
+  ListIcon,
+  Medal,
+  Menu,
+  User,
+} from "./ui/icons.jsx";
 
+const DESK_NAV = [
+  ["home", "Home"],
+  ["today", "Today"],
+  ["exercises", "Exercises"],
+  ["medals", "Medals"],
+  ["log", "Log"],
+  ["me", "Me"],
+];
+const WIDE_TABS = ["home", "today", "me"];
 const NAV_ITEMS = [
   ["exercises", "Exercises", ListIcon],
   ["medals", "Medals", Medal],
@@ -817,6 +834,18 @@ export function App() {
   let X = (t && t.settings.theme) || "light";
   let ee = X === "dark" || (X === "system" && Q);
   let te = (t && t.settings.palette) || "forest";
+  let desk = !!t && t.settings.layout === "desktop";
+  // On the desktop layout, opening the app lands on Home.
+  let landed = useRef(false);
+  useEffect(() => {
+    if (!t || landed.current) return;
+    landed.current = true;
+    if (
+      desk &&
+      (!location.hash || location.hash === "#" || location.hash === "#/")
+    )
+      navigate("#/home", { replace: true });
+  }, [t]);
   let me = paletteVars(te, ee);
   useEffect(() => {
     let M = me["--paper"] || (ee ? "#0F1512" : "#EDF0ED");
@@ -828,9 +857,56 @@ export function App() {
     }
   }, [ee, te]);
   return t ? (
-    <div className={"ll" + (ee ? " dark" : "")} style={me}>
+    <div
+      className={"ll" + (ee ? " dark" : "") + (desk ? " desk" : "")}
+      style={me}
+    >
       <style>{CSS}</style>
-      <main className="page">
+      {desk && (
+        <header className="topbar">
+          <div className="topbar-in">
+            <a
+              className="disp topbar-logo"
+              href="#/home"
+              onClick={(ev) => {
+                ev.preventDefault();
+                navigate("#/home");
+              }}
+            >
+              LiftLog
+            </a>
+            <nav className="topbar-nav" aria-label="Sections">
+              {DESK_NAV.map(([M, P]) => (
+                <a
+                  key={M}
+                  href={hrefFor.tab(M)}
+                  className={"topb" + (navOn === M ? " on" : "")}
+                  aria-current={navOn === M ? "page" : void 0}
+                  onClick={(ev) => {
+                    ev.preventDefault();
+                    navigate(hrefFor.tab(M));
+                    if (window.scrollTo) window.scrollTo(0, 0);
+                  }}
+                >
+                  {P}
+                </a>
+              ))}
+            </nav>
+            <a
+              className="iconbtn"
+              href={hrefFor.tab("settings")}
+              aria-label="Settings"
+              onClick={(ev) => {
+                ev.preventDefault();
+                navigate(hrefFor.tab("settings"));
+              }}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </a>
+          </div>
+        </header>
+      )}
+      <main className={"page" + (desk && WIDE_TABS.includes(n) ? " wide" : "")}>
         <ErrorBoundary
           key={
             n +
@@ -846,6 +922,7 @@ export function App() {
               userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
             />
           )}
+          {n === "home" && <HomeScreen S={t} />}
           {n === "exercises" && <ExercisesScreen S={t} update={v} />}
           {n === "me" && (
             <MeScreen
@@ -917,37 +994,39 @@ export function App() {
           {u}
         </div>
       )}
-      <nav className="nav" aria-label="Sections">
-        {NAV_ITEMS.map(([M, P, Icon]) => (
-          <button
-            key={M}
-            className={
-              "navb" +
-              (navOn === M ? " on" : "") +
-              (M === "today" ? " nav-today" : "")
-            }
-            aria-current={navOn === M ? "page" : void 0}
-            onClick={() => {
-              navigate(hrefFor.tab(M));
-              if (window.scrollTo) {
-                window.scrollTo(0, 0);
+      {!desk && (
+        <nav className="nav" aria-label="Sections">
+          {NAV_ITEMS.map(([M, P, Icon]) => (
+            <button
+              key={M}
+              className={
+                "navb" +
+                (navOn === M ? " on" : "") +
+                (M === "today" ? " nav-today" : "")
               }
-            }}
-          >
-            {M === "today" ? (
-              <span className="nav-disc">
-                <Icon size={22} aria-hidden="true" />
-                <span>{P}</span>
-              </span>
-            ) : (
-              <React.Fragment>
-                <Icon size={20} aria-hidden="true" />
-                <span>{P}</span>
-              </React.Fragment>
-            )}
-          </button>
-        ))}
-      </nav>
+              aria-current={navOn === M ? "page" : void 0}
+              onClick={() => {
+                navigate(hrefFor.tab(M));
+                if (window.scrollTo) {
+                  window.scrollTo(0, 0);
+                }
+              }}
+            >
+              {M === "today" ? (
+                <span className="nav-disc">
+                  <Icon size={22} aria-hidden="true" />
+                  <span>{P}</span>
+                </span>
+              ) : (
+                <React.Fragment>
+                  <Icon size={20} aria-hidden="true" />
+                  <span>{P}</span>
+                </React.Fragment>
+              )}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   ) : (
     <div className="ll">
