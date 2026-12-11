@@ -55,7 +55,8 @@ function MedalDisc({ m, tier, next }) {
   );
 }
 
-function GoalHero({ goal, streak }) {
+function GoalHero({ goal, streak, month }) {
+  let wk = (x) => `${x} ${x === 1 ? "wk" : "wks"}`;
   let have = streak.thisCount;
   let pct = Math.min(1, have / goal) * 100;
   let hit = have >= goal;
@@ -69,11 +70,17 @@ function GoalHero({ goal, streak }) {
       >
         <span className="disp">{`${have}/${goal}`}</span>
       </div>
-      <div className="grow">
-        <div className="home-hero-n disp">
-          {streak.cur}
-          <span>{streak.cur === 1 ? " week streak" : " week streak"}</span>
-        </div>
+      <div className="home-hero-s">
+        <span className="disp">{wk(streak.cur)}</span>
+        <span className="small muted">Current Streak</span>
+      </div>
+      <div className="home-hero-s">
+        <span className="disp">{wk(streak.best)}</span>
+        <span className="small muted">Best Streak</span>
+      </div>
+      <div className="home-hero-s">
+        <span className="disp">{month}</span>
+        <span className="small muted">This Month</span>
       </div>
     </div>
   );
@@ -330,7 +337,15 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       <section className="card home-cal">
         <WorkoutCalendar S={t} update={update} local bare />
         <div className="home-cal-side">
-          <GoalHero goal={wGoal} streak={streak} />
+          <GoalHero
+            goal={wGoal}
+            streak={streak}
+            month={
+              Object.keys(act).filter(
+                (d) => d.slice(0, 7) === n.slice(0, 7) && act[d].lift,
+              ).length
+            }
+          />
           <section className="home-week">
             <h2 className="disp">This Week</h2>
             <div className="home-strip">

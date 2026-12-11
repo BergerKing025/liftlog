@@ -668,4 +668,6 @@ export const CSS = `
 .ll .home-wb-x{display:flex;gap:7px;margin-top:5px}
 .ll .home-wb-x span{flex:1;font-size:11px;color:var(--muted);white-space:nowrap;overflow:visible}
 .ll .home-wb-x span:last-child{text-align:right;direction:rtl}
+.ll .home-hero-s{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-left:1px solid var(--line);padding:4px 0;min-width:0}
+.ll .home-hero-s .disp{font-size:26px;line-height:1}
 `;
