@@ -1,5 +1,5 @@
 import React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   addDays,
   fmtHoldTimes,
@@ -27,6 +27,14 @@ export function WorkoutCalendar({ S: t, update, month }) {
   let [a, l] = useState(
     month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
   );
+  // Back and forward between months change the address, not this screen.
+  useEffect(() => {
+    let m =
+      month && /^\d{4}-\d{2}$/.test(month)
+        ? month + "-01"
+        : n.slice(0, 8) + "01";
+    l(m);
+  }, [month]);
   let i = t.settings.weeklyGoal || 3;
   let r = useMemo(() => activityByDate(t), [t.log]);
   let f = useMemo(

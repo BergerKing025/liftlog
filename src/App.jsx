@@ -828,7 +828,11 @@ export function App() {
       <style>{CSS}</style>
       <main className="page">
         <ErrorBoundary
-          key={n + (route.sub || "") + (n === "settings" ? l : "")}
+          key={
+            n +
+            (n === "log" ? "" : route.sub || "") +
+            (n === "settings" ? l : "")
+          }
         >
           {n === "today" && (
             <TodayScreen
