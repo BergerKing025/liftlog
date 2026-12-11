@@ -49,77 +49,103 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
         <div className="sc">
           <div className="sc-a">
             <span className="sc-n">1</span>
-            <div>
-              <b>Find Health Samples</b>
-              <div className="sc-d">
-                Type <V>is</V> <V>Steps</V>
-                <br />
-                Start Date <V>is in the last</V> <V>14</V> <V>days</V>
-                <br />
-                Group By <V>Day</V> · Fill Missing <V>off</V>
+            <div className="grow">
+              <div className="sc-t">
+                Find <V>Health Samples</V> where <V>All</V> of the following are
+                true
+              </div>
+              <div className="sc-rows">
+                <div>
+                  Type <V>is</V> <V>Steps</V>
+                </div>
+                <div>
+                  Start Date <V>is in the last</V> <V>14</V> <V>days</V>
+                </div>
+                <div className="sc-row">
+                  <span>Unit</span>
+                  <span className="sc-blue">count</span>
+                </div>
+                <div className="sc-row">
+                  <span>Group by</span>
+                  <span className="sc-blue">Day</span>
+                </div>
+                <div className="sc-row">
+                  <span>Fill Missing</span>
+                  <span className="sc-sw on" />
+                </div>
+                <div className="sc-row">
+                  <span>Sort by</span>
+                  <span className="sc-blue">Start Date</span>
+                </div>
+                <div className="sc-row">
+                  <span>Order</span>
+                  <span className="sc-blue">Oldest First</span>
+                </div>
+                <div className="sc-row">
+                  <span>Limit</span>
+                  <span className="sc-sw" />
+                </div>
               </div>
             </div>
           </div>
           <div className="sc-a">
             <span className="sc-n">2</span>
-            <div>
-              <b>Repeat with Each</b>
-              <div className="sc-d">
-                Item in <V>Health Samples</V>
-              </div>
+            <div className="sc-t">
+              Repeat with each item in <V>Health Samples</V>
             </div>
           </div>
           <div className="sc-a sc-in">
             <span className="sc-n">3</span>
-            <div>
-              <b>Text</b>
-              <div className="sc-d">
-                <V>Start Date</V>,<V>Value</V>
+            <div className="grow">
+              <div className="sc-t">Text</div>
+              <div className="sc-box">
+                <V>Start Date</V>,<V>Repeat Item</V>
               </div>
-              <div className="sc-note">See tips A and B</div>
+              <div className="sc-note">See tip B</div>
             </div>
           </div>
           <div className="sc-a sc-end">End Repeat</div>
           <div className="sc-a">
             <span className="sc-n">4</span>
-            <div>
-              <b>Combine Text</b>
-              <div className="sc-d">
-                <V>Repeat Results</V> with <V>New Lines</V>
-              </div>
+            <div className="sc-t">
+              Combine <V>Repeat Results</V> with <V>New Lines</V>
             </div>
           </div>
           <div className="sc-a">
             <span className="sc-n">5</span>
-            <div>
-              <b>Base64 Encode</b>
-              <div className="sc-d">
-                <V>Combined Text</V> · Line Breaks <V>None</V>
+            <div className="grow">
+              <div className="sc-t">
+                <V>Encode</V> <V>Combined Text</V> with base64{" "}
+                <span className="sc-more">›</span>
+              </div>
+              <div className="sc-sub">
+                Tap › and set Line Breaks to <V>None</V>
               </div>
             </div>
           </div>
           <div className="sc-a">
             <span className="sc-n">6</span>
-            <div>
-              <b>Get Contents of URL</b>
-              <div className="sc-d">
-                <span className="sc-url">{url}</span>
+            <div className="grow">
+              <div className="sc-t">
+                Get contents of <span className="sc-url">{url}</span>
                 <V>Current Date</V>
-                <span className="sc-url">.csv</span>
+                <span className="sc-url">.csv</span>{" "}
+                <span className="sc-more">›</span>
               </div>
               <CopyText text={url} notify={notify} label="Copy Address" />
+              <div className="sc-sub">Tap › and set:</div>
               <div className="sc-d sc-kv">
                 <span>Method</span>
                 <span>
                   <V>PUT</V>
                 </span>
-                <span>Header</span>
+                <span>Headers</span>
                 <span>
                   <C>Authorization</C> = <C>Bearer YOUR_TOKEN</C>
                 </span>
-                <span>Body</span>
+                <span>Request Body</span>
                 <span>
-                  JSON with 3 Text fields:
+                  <V>JSON</V>, with 3 Text fields:
                   <br />
                   <C>message</C> = Steps
                   <br />
@@ -128,7 +154,7 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
                   <C>branch</C> = {sync.branch || "main"}
                 </span>
               </div>
-              <div className="sc-note">See tips A and B</div>
+              <div className="sc-note">See tips A, B and C</div>
             </div>
           </div>
         </div>
@@ -147,7 +173,8 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
               In the Text action, insert <B>Repeat Item</B>, tap it, and pick{" "}
               <B>Start Date</B>. Set Date Format to Custom: <C>yyyy-MM-dd</C>.
               Type a comma, insert Repeat Item again, tap it, and pick{" "}
-              <B>Value</B>.
+              <B>Value</B>. That second box still reads Repeat Item afterward,
+              which is fine.
             </li>
             <li>
               In the URL, insert <B>Current Date</B> after <C>steps-</C>, tap

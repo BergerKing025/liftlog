@@ -533,4 +533,15 @@ export const CSS = `
 .ll .sc-tip{font-size:13.5px;background:var(--track);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.45}
 .ll .sc-tip ul{margin:6px 0 0;padding-left:18px}
 .ll .sc-tip li{margin-top:4px}
+.ll .sc-t{font-size:14.5px;line-height:1.6}
+.ll .sc-rows{margin-top:6px;font-size:13.5px;color:#e5e5ea;display:flex;flex-direction:column}
+.ll .sc-rows>div{padding:5px 0;border-top:1px solid #3a3a3c;line-height:1.6}
+.ll .sc-row{display:flex;justify-content:space-between;align-items:center}
+.ll .sc-blue{color:#0A84FF}
+.ll .sc-sw{width:34px;height:20px;border-radius:10px;background:#48484a;position:relative;flex:none}
+.ll .sc-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.ll .sc-sw.on{background:#30D158}.ll .sc-sw.on::after{left:16px}
+.ll .sc-box{margin-top:6px;padding:8px 0 4px;border-top:1px solid #3a3a3c;font-size:13.5px}
+.ll .sc-more{display:inline-flex;width:18px;height:18px;border:1.5px solid #0A84FF;border-radius:50%;color:#0A84FF;align-items:center;justify-content:center;font-size:14px;line-height:1;vertical-align:-3px}
+.ll .sc-sub{font-size:12.5px;color:#98989d;margin-top:6px}
 `;
