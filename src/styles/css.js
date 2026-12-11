@@ -729,7 +729,7 @@ export const CSS = `
 .ll .mdetail-t.t-Bronze{--tc:#9C5F2E}.ll .mdetail-t.t-Silver{--tc:#6A747C}.ll .mdetail-t.t-Gold{--tc:#8F6A0A}.ll .mdetail-t.t-Platinum{--tc:#4F7391}
 .ll.dark .mdetail-t.t-Bronze{--tc:#B87440}.ll.dark .mdetail-t.t-Silver{--tc:#8B959D}.ll.dark .mdetail-t.t-Gold{--tc:#B8890F}.ll.dark .mdetail-t.t-Platinum{--tc:#6C93B5}
 .ll .mdetail-t.got{background:var(--tc);color:#fff;border:1.5px solid transparent}
-.ll .mdetail-t.next{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+
 .ll .mdetail-t:not(.got) .small{color:var(--tc);font-weight:700}
 .ll .mdetail-t:not(.got) b{color:var(--ink)}
 .ll .mdetail-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
