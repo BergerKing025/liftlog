@@ -725,10 +725,15 @@ export const CSS = `
 .ll .mdetail-bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:10px 0 6px}
 .ll .mdetail-bar i{display:block;height:100%;border-radius:4px}
 .ll .mdetail-n{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ll .mdetail-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.ll .mdetail-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:8px;position:relative;text-align:center}
-.ll .mdetail-t .md-dot{width:12px;height:12px;border-radius:50%}
-.ll .mdetail-t.got{background:var(--done-bg);border-color:var(--done-line)}
-.ll .mdetail-t.next{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.ll .mdetail-ck{position:absolute;top:4px;right:6px;font-size:11px;font-weight:800;color:var(--up)}
+.ll .mdetail-t{--tc:#888;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:2px solid var(--tc);border-radius:9px;position:relative;text-align:center;color:var(--ink)}
+.ll .mdetail-t.t-Bronze{--tc:#9C5F2E}.ll .mdetail-t.t-Silver{--tc:#6A747C}.ll .mdetail-t.t-Gold{--tc:#8F6A0A}.ll .mdetail-t.t-Platinum{--tc:#4F7391}
+.ll.dark .mdetail-t.t-Bronze{--tc:#B87440}.ll.dark .mdetail-t.t-Silver{--tc:#8B959D}.ll.dark .mdetail-t.t-Gold{--tc:#B8890F}.ll.dark .mdetail-t.t-Platinum{--tc:#6C93B5}
+.ll .mdetail-t.got{background:var(--tc);color:#fff;border-color:transparent}
+.ll .mdetail-t.next{border-width:3px;padding:8px 3px;background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.ll .mdetail-t:not(.got) .small{color:var(--tc);font-weight:700}
+.ll .mdetail-t:not(.got) b{color:var(--ink)}
+.ll .mdetail-ck{position:absolute;top:-8px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--card);color:var(--up);font-size:11px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--tc)}
+.ll .mdetail-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ll .mdetail-t.got.t-Bronze{background:#9C5F2E}.ll .mdetail-t.got.t-Silver{background:#6A747C}.ll .mdetail-t.got.t-Gold{background:#8F6A0A}.ll .mdetail-t.got.t-Platinum{background:#4F7391}
+.ll .mdetail-t:not(.got) b.small{color:var(--ink)}
 `;

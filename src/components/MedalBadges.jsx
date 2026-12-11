@@ -218,12 +218,12 @@ function MedalDetail({ m, run }) {
           <div
             key={t}
             className={
-              "mdetail-t" +
+              "mdetail-t t-" +
+              t +
               (i < m.level ? " got" : "") +
               (i === m.level ? " next" : "")
             }
           >
-            <span className={"md-dot m-" + t} />
             <span className="small">{t}</span>
             <b className="small">{fmt(m.th[i]) + unit}</b>
             {i < m.level && (
