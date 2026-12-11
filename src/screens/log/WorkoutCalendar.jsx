@@ -205,15 +205,17 @@ export function WorkoutCalendar({ S: t, update, month, local, bare }) {
           </span>
         )}
       </p>
-      <p
-        className="small muted"
-        style={{
-          marginTop: 4,
-        }}
-      >
-        {b} {b === 1 ? "day" : "days"}
-        {" this month"}
-      </p>
+      {!bare && (
+        <p
+          className="small muted"
+          style={{
+            marginTop: 4,
+          }}
+        >
+          {b} {b === 1 ? "day" : "days"}
+          {" this month"}
+        </p>
+      )}
     </section>
   );
 }
