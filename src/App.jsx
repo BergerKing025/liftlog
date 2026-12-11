@@ -1,5 +1,11 @@
 import React from "react";
-import { hrefFor, navigate, navTabOf, useRoute } from "./lib/router.js";
+import {
+  hrefFor,
+  navigate,
+  navTabOf,
+  useRoute,
+  lastPageOutsideSettings,
+} from "./lib/router.js";
 import { DayPage } from "./screens/day/DayPage.jsx";
 import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
 import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
@@ -894,8 +900,11 @@ export function App() {
               aria-label="Settings"
               onClick={(ev) => {
                 ev.preventDefault();
-                navigate(hrefFor.tab("settings"));
+                if (n === "settings")
+                  navigate(lastPageOutsideSettings() || hrefFor.tab("home"));
+                else navigate(hrefFor.tab("settings"));
               }}
+              aria-pressed={n === "settings"}
             >
               <Menu size={20} aria-hidden="true" />
             </a>

@@ -95,6 +95,10 @@ const movedInApp = () => {
   }
 };
 let keepScroll = false;
+// Last page outside Settings, so the menu button can toggle back to it.
+const isSettings = (h) => /^#\/settings(\/|$)/.test(h || "");
+let lastOutside = isSettings(window.location.hash) ? "" : window.location.hash;
+export const lastPageOutsideSettings = () => lastOutside;
 export function goBack(fallback) {
   if (movedInApp()) window.history.back();
   else navigate(fallback);
@@ -107,6 +111,7 @@ export function useRoute() {
       try {
         sessionStorage.setItem(MOVED_KEY, "1");
       } catch {}
+      if (!isSettings(window.location.hash)) lastOutside = window.location.hash;
       setRoute(parseRoute(window.location.hash));
       if (!keepScroll && window.scrollTo) window.scrollTo(0, 0);
       keepScroll = false;
