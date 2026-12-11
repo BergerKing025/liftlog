@@ -65,22 +65,29 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
           </li>
           <li>
             Add <span className="strong">Repeat with Each</span> for the Health
-            Samples. Inside it add:
+            Samples. Inside the repeat, add these four actions in order:
             <ul>
               <li>
-                <span className="strong">Get Details of Health Sample</span>{" "}
-                (Repeat Item) set to Start Date, then{" "}
-                <span className="strong">Format Date</span> with Custom format{" "}
-                <span className="health-path">yyyy-MM-dd</span>
+                <span className="strong">Get Details of Health Sample.</span> It
+                reads Get [Detail] from [Health Sample]. Tap the first blue word
+                and choose Start Date. Tap the second and choose Repeat Item.
+              </li>
+              <li>
+                <span className="strong">Format Date.</span> Set Date Format to
+                Custom and the format to{" "}
+                <span className="health-path">yyyy-MM-dd</span>.
               </li>
               <li>
                 <span className="strong">Get Details of Health Sample</span>{" "}
-                (Repeat Item) set to Value
+                again. Choose Value for the first blue word and Repeat Item for
+                the second.
               </li>
               <li>
-                <span className="strong">Text</span> containing the Formatted
-                Date, a comma, then the Value, like{" "}
-                <span className="health-path">2026-12-09,8123</span>
+                <span className="strong">Text.</span> Tap in the box, insert the
+                Formatted Date variable, type a comma, then insert the Health
+                Sample Details variable (the Value). It should look like{" "}
+                <span className="health-path">2026-12-09,8123</span> when it
+                runs.
               </li>
             </ul>
           </li>
