@@ -23,6 +23,28 @@ function CopyText({ text, notify, label }) {
   );
 }
 
+// Buttons that jump to the matching tip below and flash it.
+function Tips({ ids }) {
+  let go = (L) => {
+    let el = document.getElementById("health-tip-" + L);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  };
+  return (
+    <div className="sc-tips">
+      {ids.map((L) => (
+        <button key={L} className="sc-tipbtn" onClick={() => go(L)}>
+          <span aria-hidden="true">💡</span>
+          {"Tip " + L}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // Steps from Apple Health, sent to GitHub by an iPhone Shortcut.
 export function HealthImportCard({ sync, uid, runSync, notify, first }) {
   useSteps(uid, ""); // re-render when new numbers arrive
@@ -101,7 +123,7 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
               <div className="sc-box">
                 <V>Start Date</V>,<V>Repeat Item</V>
               </div>
-              <div className="sc-note">See tip B</div>
+              <Tips ids={["B"]} />
             </div>
           </div>
           <div className="sc-a sc-end">End Repeat</div>
@@ -154,20 +176,22 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
                   <C>branch</C> = {sync.branch || "main"}
                 </span>
               </div>
-              <div className="sc-note">See tips A, B and C</div>
+              <Tips ids={["A", "B", "C"]} />
             </div>
           </div>
         </div>
 
         <h3 className="sc-h">2. The tricky parts</h3>
-        <div className="sc-tip">
-          <b>A. Adding a blue variable box.</b> Tap where it goes so the
-          keyboard opens. The row just above the keyboard lists variables (swipe
-          it sideways). Tap one to insert it, like Repeat Item or Current Date.
+        <div className="sc-tip" id={"health-tip-A"}>
+          <span className="sc-tipl">💡 Tip A</span>
+          <b>Adding a blue variable box.</b> Tap where it goes so the keyboard
+          opens. The row just above the keyboard lists variables (swipe it
+          sideways). Tap one to insert it, like Repeat Item or Current Date.
         </div>
-        <div className="sc-tip">
-          <b>B. Setting what a variable shows.</b> Tap the blue box after
-          inserting it:
+        <div className="sc-tip" id={"health-tip-B"}>
+          <span className="sc-tipl">💡 Tip B</span>
+          <b>Setting what a variable shows.</b> Tap the blue box after inserting
+          it:
           <ul>
             <li>
               In the Text action, insert <B>Repeat Item</B>, tap it, and pick{" "}
@@ -183,8 +207,9 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
             </li>
           </ul>
         </div>
-        <div className="sc-tip">
-          <b>C. Your token.</b> Use the same GitHub token as above, typed after{" "}
+        <div className="sc-tip" id={"health-tip-C"}>
+          <span className="sc-tipl">💡 Tip C</span>
+          <b>Your token.</b> Use the same GitHub token as above, typed after{" "}
           <C>Bearer</C> and a space.
         </div>
 

@@ -530,7 +530,12 @@ export const CSS = `
 .ll .sc-note{font-size:12px;color:#FF9F0A;margin-top:4px;font-weight:600}
 .ll .sc .copyline{margin-top:6px}
 .ll .sc .btn.ghost{color:#fff;border-color:#48484a}
-.ll .sc-tip{font-size:13.5px;background:var(--track);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.45}
+.ll .sc-tip{font-size:13.5px;background:var(--track);border-left:4px solid #FF9F0A;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.45;scroll-margin:80px}
+.ll .sc-tip.flash{animation:tipflash 1.4s ease-out}
+@keyframes tipflash{0%,30%{background:#FFE3B3}100%{background:var(--track)}}
+.ll .sc-tipl{display:inline-block;font-size:11.5px;font-weight:800;color:#18231E;background:#FFB340;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.ll .sc-tips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ll .sc-tipbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:800;color:#18231E;background:#FFB340;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
 .ll .sc-tip ul{margin:6px 0 0;padding-left:18px}
 .ll .sc-tip li{margin-top:4px}
 .ll .sc-t{font-size:14.5px;line-height:1.6}
