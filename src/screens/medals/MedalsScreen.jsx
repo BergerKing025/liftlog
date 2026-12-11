@@ -25,6 +25,7 @@ const MEDAL_SORTS = [
 export function MedalsScreen({ S: t, update }) {
   let [n, a] = useState("medals");
   let l = getProfile(t);
+  let desk = t.settings.layout === "desktop";
   let o = useMemo(
     () => computeMedals(t),
     [
@@ -166,61 +167,63 @@ export function MedalsScreen({ S: t, update }) {
               {" again to show everything."}
             </p>
           )}
-          <div className="seg">
-            {[
-              ["all", "All"],
-              ["sets", "Sets"],
-              ["vol", "Volume"],
-              ["max", "Max Weight"],
-            ].map(([w, b]) => (
-              <button
-                key={w}
-                className={"segb" + (i === w ? " on" : "")}
-                aria-pressed={i === w}
-                onClick={() => r(w)}
-              >
-                {b}
-              </button>
-            ))}
-          </div>
-          {!(l.ageSet && l.weightSet) ? (
-            <p className="muted small medal-note">
-              Add your age and weight in Settings, Account, Profile for targets
-              that fit you.
-            </p>
-          ) : (
-            <p className="muted small medal-note">
-              {"Targets use strength standards for a "}
-              {l.sex}
-              {", age "}
-              {l.age}
-              {", "}
-              {fmtNum(l.weight)}
-              {" lb lifter. Change that in Settings, Account, Profile."}
-            </p>
-          )}
-          <label className="field sortfield">
-            Sort by
-            <select
-              className="inp"
-              value={c}
-              onChange={(w) =>
-                update((b) => ({
-                  ...b,
-                  settings: {
-                    ...b.settings,
-                    medalSort: w.target.value,
-                  },
-                }))
-              }
-            >
-              {MEDAL_SORTS.map(([w, b]) => (
-                <option key={w} value={w}>
+          <div className="medal-tools">
+            <div className="seg">
+              {[
+                ["all", "All"],
+                ["sets", "Sets"],
+                ["vol", "Volume"],
+                ["max", "Max Weight"],
+              ].map(([w, b]) => (
+                <button
+                  key={w}
+                  className={"segb" + (i === w ? " on" : "")}
+                  aria-pressed={i === w}
+                  onClick={() => r(w)}
+                >
                   {b}
-                </option>
+                </button>
               ))}
-            </select>
-          </label>
+            </div>
+            {!(l.ageSet && l.weightSet) ? (
+              <p className="muted small medal-note">
+                Add your age and weight in Settings, Account, Profile for
+                targets that fit you.
+              </p>
+            ) : (
+              <p className="muted small medal-note">
+                {"Targets use strength standards for a "}
+                {l.sex}
+                {", age "}
+                {l.age}
+                {", "}
+                {fmtNum(l.weight)}
+                {" lb lifter. Change that in Settings, Account, Profile."}
+              </p>
+            )}
+            <label className="field sortfield">
+              Sort by
+              <select
+                className="inp"
+                value={c}
+                onChange={(w) =>
+                  update((b) => ({
+                    ...b,
+                    settings: {
+                      ...b.settings,
+                      medalSort: w.target.value,
+                    },
+                  }))
+                }
+              >
+                {MEDAL_SORTS.map(([w, b]) => (
+                  <option key={w} value={w}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           {v.length === 0 && (
             <p className="muted small emptymsg">
               {f
@@ -228,19 +231,59 @@ export function MedalsScreen({ S: t, update }) {
                 : "No medals to show."}
             </p>
           )}
-          {v.map((w) => (
-            <section className="card" key={w.name}>
-              <div className="medal-head">
-                <h3 className="disp">
-                  <a className="exlink" href={hrefFor.exercise(w.name)}>
-                    {w.name}
-                  </a>
-                </h3>
-                {S(w) && <span className="sorttag small">{S(w)}</span>}
-              </div>
-              <MedalBadges medals={w.rs} run={w.run} detail />
+          {desk && v.length > 0 && (
+            <section
+              className={"card medal-table" + (i === "all" ? " all" : "")}
+            >
+              {i === "all" && (
+                <div className="mt-row mt-head small muted">
+                  <span>Exercise</span>
+                  <span className="mt-cols">
+                    <span>Sets</span>
+                    <span>Volume</span>
+                    <span>Max</span>
+                  </span>
+                </div>
+              )}
+              {v.map((w) => (
+                <div
+                  className={"mt-row" + (i === "all" ? "" : " one")}
+                  key={w.name}
+                >
+                  <div className="mt-name">
+                    <a
+                      className="exlink strong"
+                      href={hrefFor.exercise(w.name)}
+                    >
+                      {w.name}
+                    </a>
+                    {S(w) && <span className="small muted">{S(w)}</span>}
+                  </div>
+                  <MedalBadges
+                    medals={w.rs}
+                    run={w.run}
+                    detail
+                    inline
+                    slots={i === "all" ? ["sets", "vol", "max"] : [i]}
+                  />
+                </div>
+              ))}
             </section>
-          ))}
+          )}
+          {!desk &&
+            v.map((w) => (
+              <section className="card" key={w.name}>
+                <div className="medal-head">
+                  <h3 className="disp">
+                    <a className="exlink" href={hrefFor.exercise(w.name)}>
+                      {w.name}
+                    </a>
+                  </h3>
+                  {S(w) && <span className="sorttag small">{S(w)}</span>}
+                </div>
+                <MedalBadges medals={w.rs} run={w.run} detail />
+              </section>
+            ))}
         </React.Fragment>
       )}
     </div>

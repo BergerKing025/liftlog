@@ -672,4 +672,37 @@ export const CSS = `
 .ll.desk .home-cal .cal-grid{row-gap:4px}
 .ll.desk .home-cal .cal-d{width:92%;justify-self:center;font-size:clamp(14px,1.25vw,18px)}
 .ll.desk .home-cal>.card{padding:0 8%!important}
+.ll .mb-txt{display:contents}
+.ll .mbadge.blank{background:none}
+.ll.desk .medals-wide{}
+.ll.desk .tally{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.ll.desk .medal-tools{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.ll.desk .medal-tools>.seg{flex:1 1 420px;margin:0}
+.ll.desk .medal-tools>.sortfield{flex:0 0 280px;margin:0}
+.ll.desk .medal-tools>.medal-note{order:3;flex-basis:100%;margin:0}
+.ll .medal-table{padding:6px 22px}
+.ll .mt-row{display:grid;grid-template-columns:minmax(200px,1.1fr) 3fr;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ll .mt-row:first-child{border-top:0}
+.ll .mt-head{padding:12px 0 8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.ll .mt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ll .mt-cols>span{padding-left:13px}
+.ll .medal-table.all .mb-label{display:none}
+.ll .mt-row.one{grid-template-columns:minmax(200px,1.1fr) 3fr}
+.ll .mt-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ll .mt-name a{font-size:15px;font-weight:700}
+.ll .mbadges.inline{margin:0;background:none;border:0;border-radius:0}
+.ll .mbadges.inline .mbadge{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;padding:2px 12px;border-left:1px solid var(--line)}
+.ll .mbadges.inline .mbadge:first-child{border-left:1px solid var(--line)}
+.ll .mbadges.inline .mb-disc{width:36px;height:36px;margin:0}
+.ll .mbadges.inline .mb-txt{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:baseline;min-width:0}
+.ll .mbadges.inline .mb-num{font-size:16px}
+.ll .mbadges.inline .mb-label{font-size:12px}
+.ll .mbadges.inline .mb-bar{grid-column:1 / -1;width:100%;max-width:none;margin-top:5px}
+.ll .mbadges.inline .mb-next{grid-column:1 / -1;margin-top:3px}
+.ll .medal-table:not(.all){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+.ll .medal-table:not(.all) .mt-row:nth-child(2){border-top:0}
+.ll .medal-table:not(.all) .mt-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.ll .ach-grid{display:flex;flex-direction:column;gap:12px}
+.ll.desk .ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ll.desk .ach-grid>.card{margin:0}
 `;

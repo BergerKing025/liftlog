@@ -88,9 +88,11 @@ export function AchievementsList({ S }) {
           </button>
         ))}
       </div>
-      {p.map((C) => (
-        <AchievementCard key={C.id} a={C} />
-      ))}
+      <div className="ach-grid">
+        {p.map((C) => (
+          <AchievementCard key={C.id} a={C} />
+        ))}
+      </div>
     </React.Fragment>
   );
 }

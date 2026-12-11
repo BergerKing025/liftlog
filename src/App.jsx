@@ -68,7 +68,7 @@ const DESK_NAV = [
   ["home", "Dashboard"],
   ["exercises", "Exercises"],
 ];
-const WIDE_TABS = ["home", "today", "me"];
+const WIDE_TABS = ["home", "today", "me", "medals"];
 const NAV_ITEMS = [
   ["exercises", "Exercises", ListIcon],
   ["medals", "Medals", Medal],

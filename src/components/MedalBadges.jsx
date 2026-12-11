@@ -24,13 +24,20 @@ export function iconFor(cat, run, timed) {
 
 // The three medals for one exercise side by side, each with its
 // progress toward the next tier as a number.
-export function MedalBadges({ medals, run, detail }) {
+// `slots` (desktop table) keeps one cell per category, blank when filtered out.
+export function MedalBadges({ medals, run, detail, inline, slots }) {
+  let cells = slots
+    ? slots.map(
+        (c) => medals.find((m) => m.cat === c) || { key: c, blank: true },
+      )
+    : medals;
   return (
     <div
-      className="mbadges"
-      style={{ gridTemplateColumns: `repeat(${medals.length}, 1fr)` }}
+      className={"mbadges" + (inline ? " inline" : "")}
+      style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0,1fr))` }}
     >
-      {medals.map((b) => {
+      {cells.map((b) => {
+        if (b.blank) return <div className="mbadge blank" key={b.key} />;
         let Icon = iconFor(b.cat, run, b.timed);
         let label = NAMES[b.cat](run, b.timed);
         return (
@@ -42,45 +49,47 @@ export function MedalBadges({ medals, run, detail }) {
             >
               <Icon size={20} />
             </span>
-            <span
-              className="mb-num"
-              aria-label={
-                b.next == null
-                  ? `${label}: ${short(b.total)}, top tier reached`
-                  : `${label}: ${short(b.total)}, ${short(b.next)} for ${MEDAL_TIERS[b.level]}`
-              }
-            >
-              {b.timed && b.cat !== "sets"
-                ? fmtDuration(b.total)
-                : short(b.total)}
+            <span className="mb-txt">
+              <span
+                className="mb-num"
+                aria-label={
+                  b.next == null
+                    ? `${label}: ${short(b.total)}, top tier reached`
+                    : `${label}: ${short(b.total)}, ${short(b.next)} for ${MEDAL_TIERS[b.level]}`
+                }
+              >
+                {b.timed && b.cat !== "sets"
+                  ? fmtDuration(b.total)
+                  : short(b.total)}
+              </span>
+              <span className="mb-label">{label}</span>
+              {detail && (
+                <React.Fragment>
+                  <span
+                    className="mb-bar"
+                    role="progressbar"
+                    aria-label={label + " progress"}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(Math.min(1, b.progress) * 100)}
+                  >
+                    <i
+                      className={
+                        b.next == null
+                          ? "m-" + b.tier
+                          : "m-" + MEDAL_TIERS[b.level]
+                      }
+                      style={{ width: Math.min(100, b.progress * 100) + "%" }}
+                    />
+                  </span>
+                  <span className="mb-next">
+                    {b.next == null
+                      ? "Top tier"
+                      : `${b.timed && b.cat !== "sets" ? fmtDuration(b.next) : short(b.next)} for ${MEDAL_TIERS[b.level]}`}
+                  </span>
+                </React.Fragment>
+              )}
             </span>
-            <span className="mb-label">{label}</span>
-            {detail && (
-              <React.Fragment>
-                <span
-                  className="mb-bar"
-                  role="progressbar"
-                  aria-label={label + " progress"}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(Math.min(1, b.progress) * 100)}
-                >
-                  <i
-                    className={
-                      b.next == null
-                        ? "m-" + b.tier
-                        : "m-" + MEDAL_TIERS[b.level]
-                    }
-                    style={{ width: Math.min(100, b.progress * 100) + "%" }}
-                  />
-                </span>
-                <span className="mb-next">
-                  {b.next == null
-                    ? "Top tier"
-                    : `${b.timed && b.cat !== "sets" ? fmtDuration(b.next) : short(b.next)} for ${MEDAL_TIERS[b.level]}`}
-                </span>
-              </React.Fragment>
-            )}
           </div>
         );
       })}
