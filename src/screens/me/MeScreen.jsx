@@ -120,13 +120,15 @@ export function MeScreen({
               <b>{workouts}</b>
               <span>Workouts</span>
             </div>
-            <div className="me-stat">
-              <b>
-                {thisWeek}
-                <small>/{goal}</small>
-              </b>
-              <span>This Week</span>
-            </div>
+            {!part && (
+              <div className="me-stat">
+                <b>
+                  {thisWeek}
+                  <small>/{goal}</small>
+                </b>
+                <span>This Week</span>
+              </div>
+            )}
             <div className="me-stat">
               <b>{medals}</b>
               <span>Medals</span>
