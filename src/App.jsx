@@ -67,6 +67,7 @@ import {
 const DESK_NAV = [
   ["home", "Dashboard"],
   ["exercises", "Exercises"],
+  ["medals", "Medals"],
 ];
 const WIDE_TABS = ["home", "today", "me", "medals"];
 const NAV_ITEMS = [
