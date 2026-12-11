@@ -120,18 +120,22 @@ export function DayPage({ date, S: t, update, notify }) {
                         ? "Today"
                         : "Rest Day"}
             </h1>
-            {weighIn && (
-              <p className="day-steps">
-                <Scale size={15} aria-hidden="true" />
-                {`${fmtNum(weighIn.w)} lb`}
-              </p>
-            )}
-            {steps != null && (
-              <p className="day-steps">
-                <Footprints size={15} aria-hidden="true" />
-                {`${steps.toLocaleString("en-US")} ${steps === 1 ? "step" : "steps"}`}
-              </p>
-            )}
+            <p
+              className="day-steps"
+              aria-label={weighIn ? undefined : "No weigh-in"}
+            >
+              <Scale size={15} aria-hidden="true" />
+              {weighIn ? `${fmtNum(weighIn.w)} lb` : "\u2013"}
+            </p>
+            <p
+              className="day-steps"
+              aria-label={steps != null ? undefined : "No steps"}
+            >
+              <Footprints size={15} aria-hidden="true" />
+              {steps != null
+                ? `${steps.toLocaleString("en-US")} ${steps === 1 ? "step" : "steps"}`
+                : "\u2013"}
+            </p>
           </div>
           <button
             className="btn ghost sm"
