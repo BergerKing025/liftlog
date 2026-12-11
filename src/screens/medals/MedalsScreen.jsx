@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { MedalRow } from "../../components/MedalRow.jsx";
+import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { hrefFor } from "../../lib/router.js";
 import { MEDAL_TIERS } from "../../constants.js";
 import {
@@ -238,14 +238,7 @@ export function MedalsScreen({ S: t, update }) {
                 </h3>
                 {S(w) && <span className="sorttag small">{S(w)}</span>}
               </div>
-              {w.rs.map((b) => (
-                <MedalRow
-                  key={b.key}
-                  medal={b}
-                  run={w.run}
-                  maxDumbbell={t.settings.maxDumbbell}
-                />
-              ))}
+              <MedalBadges medals={w.rs} run={w.run} detail />
             </section>
           ))}
         </React.Fragment>

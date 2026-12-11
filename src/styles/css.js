@@ -484,4 +484,8 @@ export const CSS = `
 .ll .sheet-foot{margin-top:12px}
 .ll .sheet .ex-search{flex:none}
 .ll .card>.newex:first-child{border-top:0;padding-top:0;margin-top:0}
+.ll .mb-bar{display:block;width:78%;max-width:96px;height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:6px}
+.ll .mb-bar i{display:block;height:100%;border-radius:3px}
+.ll .mb-next{font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.ll .medal-head+.mbadges{margin-top:8px}
 `;

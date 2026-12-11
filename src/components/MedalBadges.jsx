@@ -24,7 +24,7 @@ function iconFor(cat, run, timed) {
 
 // The three medals for one exercise side by side, each with its
 // progress toward the next tier as a number.
-export function MedalBadges({ medals, run }) {
+export function MedalBadges({ medals, run, detail }) {
   return (
     <div
       className="mbadges"
@@ -55,6 +55,32 @@ export function MedalBadges({ medals, run }) {
                 : short(b.total)}
             </span>
             <span className="mb-label">{label}</span>
+            {detail && (
+              <React.Fragment>
+                <span
+                  className="mb-bar"
+                  role="progressbar"
+                  aria-label={label + " progress"}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(Math.min(1, b.progress) * 100)}
+                >
+                  <i
+                    className={
+                      b.next == null
+                        ? "m-" + b.tier
+                        : "m-" + MEDAL_TIERS[b.level]
+                    }
+                    style={{ width: Math.min(100, b.progress * 100) + "%" }}
+                  />
+                </span>
+                <span className="mb-next">
+                  {b.next == null
+                    ? "Top tier"
+                    : `${b.timed && b.cat !== "sets" ? fmtDuration(b.next) : short(b.next)} for ${MEDAL_TIERS[b.level]}`}
+                </span>
+              </React.Fragment>
+            )}
           </div>
         );
       })}
