@@ -1,4 +1,5 @@
-import { addDays, daysBetween } from "../lib/format.js";
+import { addDays, daysBetween, nowISO } from "../lib/format.js";
+import { newId } from "./state.js";
 import { entriesFor, getExerciseConfig } from "./exercises.js";
 import { avgWeight } from "./progression.js";
 
@@ -53,4 +54,21 @@ export function weightChangeOver(t, s) {
 export function bmi(lb, inches) {
   if (!(lb > 0) || !(inches > 0)) return null;
   return Math.round(((703 * lb) / (inches * inches)) * 10) / 10;
+}
+
+// Save a weigh-in, replacing any other one on the same day.
+export function addWeighIn(X, date, w) {
+  return {
+    ...X,
+    weights: [
+      ...(X.weights || []).filter((ee) => ee.date !== date),
+      { id: newId(), date, w: +(+w).toFixed(1), mt: nowISO() },
+    ],
+    deleted: [
+      ...(X.deleted || []),
+      ...(X.weights || [])
+        .filter((ee) => ee.date === date)
+        .map((ee) => ({ id: ee.id, at: nowISO() })),
+    ],
+  };
 }

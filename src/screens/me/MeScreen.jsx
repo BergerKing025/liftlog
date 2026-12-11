@@ -20,7 +20,16 @@ import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
 
 // The Me tab: who you are, your body numbers and how recovered you are.
-export function MeScreen({ S: t, dark, update, notify, U, part }) {
+export function MeScreen({
+  S: t,
+  dark,
+  update,
+  notify,
+  U,
+  part,
+  extraStats,
+  headAction,
+}) {
   let show = (k) => !part || part === k;
   let l = today();
   let o = dark
@@ -122,12 +131,28 @@ export function MeScreen({ S: t, dark, update, notify, U, part }) {
               <b>{medals}</b>
               <span>Medals</span>
             </div>
+            {(extraStats || []).map((x) => (
+              <div className="me-stat" key={x.label}>
+                <b>
+                  {x.v}
+                  {x.small && <small>{x.small}</small>}
+                </b>
+                <span>{x.label}</span>
+              </div>
+            ))}
           </div>
+          {headAction}
         </div>
       )}
       {show("body") && (
         <div className="me-pair">
-          <BodyWeightCard S={t} update={update} notify={notify} C={o} />
+          <BodyWeightCard
+            S={t}
+            update={update}
+            notify={notify}
+            C={o}
+            hideAdd={!!part}
+          />
           <StepsCard S={t} />
         </div>
       )}

@@ -1,4 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { addWeighIn } from "../../logic/bodyweight.js";
+import { Plus } from "../../ui/icons.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { ACHIEVEMENTS } from "../../data/achievements.js";
 import { computeAchievements } from "../../logic/achievements.js";
@@ -51,6 +53,9 @@ function topWeights(t, name) {
 // The desktop landing page: today's workout first, then progress widgets.
 export function HomeScreen({ S: t, dark, update, notify, U }) {
   let n = today();
+  let [wOpen, setWOpen] = useState(false);
+  let [wVal, setWVal] = useState("");
+  let [wDate, setWDate] = useState(n);
   let draft = t.draft;
   let items = (draft && draft.items) || [];
   let setCount = items.reduce((a, i) => a + (i.sets || []).length, 0);
@@ -94,7 +99,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
         best = Math.max(best, s.w);
       });
     });
-    return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5);
+    return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
   }, [t.log, names]);
   let attention = useMemo(() => {
     let active = new Set(rotationOf(t).flatMap((r) => t.plan[r] || []));
@@ -175,16 +180,94 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     .reduce((s2, x) => s2 + (ACH_PTS[x.id] || 0), 0);
   let achN = ach.filter((x) => x.unlocked).length;
   let me = { S: t, dark, update, notify, U };
+  let saveW = () => {
+    let w = parseFloat(wVal);
+    if (!(w >= 50 && w <= 700) || !wDate)
+      return notify("Enter a weight between 50 and 700 lb.");
+    update((X) => addWeighIn(X, wDate, w));
+    setWVal("");
+    setWOpen(false);
+    notify("Weigh-in saved.");
+  };
   return (
     <div className="home">
       <h1 className="sr-only">Dashboard</h1>
-      <MeScreen {...me} part="head" />
+      <MeScreen
+        {...me}
+        part="head"
+        extraStats={[
+          { v: achN, small: "/" + ach.length, label: "Achievements" },
+          { v: achPts, small: "/1000", label: "Points" },
+        ]}
+        headAction={
+          <button
+            className="btn home-wbtn"
+            aria-expanded={wOpen}
+            onClick={() => setWOpen(!wOpen)}
+          >
+            <Plus size={16} aria-hidden="true" />
+            Add Weigh-In
+          </button>
+        }
+      />
+      {wOpen && (
+        <section className="card home-wform">
+          <label className="field">
+            Weight (lb)
+            <input
+              className="inp"
+              inputMode="decimal"
+              autoFocus
+              value={wVal}
+              onChange={(e) => setWVal(e.target.value.replace(/[^\d.]/g, ""))}
+              onKeyDown={(e) => e.key === "Enter" && saveW()}
+            />
+          </label>
+          <label className="field">
+            Date
+            <input
+              className="inp"
+              type="date"
+              value={wDate}
+              max={n}
+              onChange={(e) => setWDate(e.target.value)}
+            />
+          </label>
+          <button className="btn" onClick={saveW}>
+            Save
+          </button>
+          <button className="btn ghost" onClick={() => setWOpen(false)}>
+            Cancel
+          </button>
+        </section>
+      )}
       <MeScreen {...me} part="body" />
-      <div className="home-row home-pair">
+      <section className="card home-cal">
         <WorkoutCalendar S={t} update={update} local />
-        <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} fill />
-      </div>
-      <div className="home-row home-mid">
+        <div className="home-cal-side">
+          <section className="home-week">
+            <h2 className="disp">This Week</h2>
+            {week.map((w) => (
+              <a
+                key={w.d}
+                className="home-wk"
+                href={hrefFor.day(w.d)}
+                onClick={go(hrefFor.day(w.d))}
+              >
+                <span className="home-wk-d">{w.label}</span>
+                <span className={"grow" + (w.tag === "today" ? " strong" : "")}>
+                  {w.what}
+                </span>
+                {w.tag && (
+                  <span className={"home-tag t-" + w.tag}>{TAG[w.tag]}</span>
+                )}
+              </a>
+            ))}
+          </section>
+          <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} />
+        </div>
+      </section>
+      <div className="home-row home-pair">
         <section className="card home-closest">
           <div className="card-head">
             <h2 className="disp">Closest Medals</h2>
@@ -221,55 +304,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
             </p>
           )}
         </section>
-        <section className="card home-week">
-          <h2 className="disp">This Week</h2>
-          {week.map((w) => (
-            <a
-              key={w.d}
-              className="home-wk"
-              href={hrefFor.day(w.d)}
-              onClick={go(hrefFor.day(w.d))}
-            >
-              <span className="home-wk-d">{w.label}</span>
-              <span className={"grow" + (w.tag === "today" ? " strong" : "")}>
-                {w.what}
-              </span>
-              {w.tag && (
-                <span className={"home-tag t-" + w.tag}>{TAG[w.tag]}</span>
-              )}
-            </a>
-          ))}
-        </section>
-      </div>
-
-      <section className="card">
-        <h2 className="disp">Medals</h2>
-        <div className="home-spread">
-          {["No Medal", ...MEDAL_TIERS].map((name, i) => (
-            <div
-              key={name}
-              className={"home-sp" + (i ? " m-" + name : " none")}
-            >
-              <span className="disp">{spread[i]}</span>
-              <span>{name}</span>
-            </div>
-          ))}
-          <a
-            className="home-sp home-ach"
-            href={hrefFor.tab("medals")}
-            onClick={go(hrefFor.tab("medals"))}
-          >
-            <span className="disp">
-              {achPts}
-              <small>/1000</small>
-            </span>
-            <span>{`Achievements \u00B7 ${achN} of ${ach.length}`}</span>
-          </a>
-        </div>
-      </section>
-
-      <MeScreen {...me} part="fatigue" />
-      <div className="home-row home-pair">
         <section className="card">
           <h2 className="disp">Recent Records</h2>
           {records.length ? (
@@ -293,28 +327,45 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
             <p className="muted small">No records yet.</p>
           )}
         </section>
-        <section className="card">
-          <h2 className="disp">Needs Attention</h2>
-          {attention.length ? (
-            attention.map((a) => (
-              <a
-                key={a.ex}
-                className="home-li"
-                href={hrefFor.exercise(a.ex)}
-                onClick={go(hrefFor.exercise(a.ex))}
-              >
-                <span>
-                  <span className="strong">{a.ex}</span>
-                  <span className="muted">{" · " + a.what}</span>
-                </span>
-                <span className="home-tag t-warn">{a.tag}</span>
-              </a>
-            ))
-          ) : (
-            <p className="muted small">Nothing needs attention right now.</p>
-          )}
-        </section>
       </div>
+
+      <section className="card">
+        <h2 className="disp">Medals</h2>
+        <div className="home-spread">
+          {["No Medal", ...MEDAL_TIERS].map((name, i) => (
+            <div
+              key={name}
+              className={"home-sp" + (i ? " m-" + name : " none")}
+            >
+              <span className="disp">{spread[i]}</span>
+              <span>{name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <MeScreen {...me} part="fatigue" />
+      <section className="card">
+        <h2 className="disp">Needs Attention</h2>
+        {attention.length ? (
+          attention.map((a) => (
+            <a
+              key={a.ex}
+              className="home-li"
+              href={hrefFor.exercise(a.ex)}
+              onClick={go(hrefFor.exercise(a.ex))}
+            >
+              <span>
+                <span className="strong">{a.ex}</span>
+                <span className="muted">{" · " + a.what}</span>
+              </span>
+              <span className="home-tag t-warn">{a.tag}</span>
+            </a>
+          ))
+        ) : (
+          <p className="muted small">Nothing needs attention right now.</p>
+        )}
+      </section>
     </div>
   );
 }

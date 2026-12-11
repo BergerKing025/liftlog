@@ -9,7 +9,11 @@ import {
   parseDate,
   today,
 } from "../../lib/format.js";
-import { weightChangeOver, weightTrend } from "../../logic/bodyweight.js";
+import {
+  addWeighIn,
+  weightChangeOver,
+  weightTrend,
+} from "../../logic/bodyweight.js";
 import { newId } from "../../logic/state.js";
 import {
   CartesianGrid,
@@ -22,7 +26,7 @@ import {
 } from "../../ui/charts.jsx";
 import { Pencil, Plus, Trash2 } from "../../ui/icons.jsx";
 
-export function BodyWeightCard({ S: t, update, notify, C: a }) {
+export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
   let l = today();
   let o = t.weights || [];
   let [u, i] = useState("28");
@@ -53,27 +57,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
       notify("Enter a weight between 50 and 700 lb.");
       return;
     }
-    update((X) => ({
-      ...X,
-      weights: [
-        ...(X.weights || []).filter((ee) => ee.date !== r),
-        {
-          id: newId(),
-          date: r,
-          w: +j.toFixed(1),
-          mt: nowISO(),
-        },
-      ],
-      deleted: [
-        ...(X.deleted || []),
-        ...(X.weights || [])
-          .filter((ee) => ee.date === r)
-          .map((ee) => ({
-            id: ee.id,
-            at: nowISO(),
-          })),
-      ],
-    }));
+    update((X) => addWeighIn(X, r, j));
     c("");
     setAddOpen(false);
     notify("Weigh-in saved.");
@@ -262,14 +246,16 @@ export function BodyWeightCard({ S: t, update, notify, C: a }) {
         </React.Fragment>
       )}
       <div className="row wbtns">
-        <button
-          className={"btn ghost sm" + (addOpen ? " on" : "")}
-          aria-expanded={addOpen}
-          onClick={() => setAddOpen(!addOpen)}
-        >
-          <Plus size={14} aria-hidden="true" />
-          Add Weigh-In
-        </button>
+        {!hideAdd && (
+          <button
+            className={"btn ghost sm" + (addOpen ? " on" : "")}
+            aria-expanded={addOpen}
+            onClick={() => setAddOpen(!addOpen)}
+          >
+            <Plus size={14} aria-hidden="true" />
+            Add Weigh-In
+          </button>
+        )}
         {F.length > 0 && (
           <button
             className={"btn ghost sm" + (listOpen ? " on" : "")}

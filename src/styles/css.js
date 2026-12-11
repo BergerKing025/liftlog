@@ -615,7 +615,7 @@ export const CSS = `
 .ll .me-headrow{display:contents}
 .ll.desk .home .me-headrow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .ll.desk .home .me-headrow .me-head{flex:1 1 320px}
-.ll.desk .home .me-headrow .me-stats{flex:0 1 520px}
+.ll.desk .home .me-headrow .me-stats{flex:0 1 auto;grid-template-columns:repeat(5,minmax(104px,auto))}
 .ll .fillcard{display:flex;flex-direction:column}
 .ll .wpw-chart{position:relative}
 .ll .wpw-in{position:absolute;inset:0}
@@ -624,4 +624,12 @@ export const CSS = `
 .ll .home-ach{background:var(--solid);color:var(--on-solid);text-decoration:none}
 .ll .home-ach small{font-size:16px;opacity:.7}
 .ll .home .stack{gap:20px}
+.ll .home-cal{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.ll .home-cal>.card,.ll .home-cal-side>.card{border:0;box-shadow:none;background:none;padding:0;margin:0}
+.ll .home-cal-side{display:flex;flex-direction:column;gap:18px}
+.ll .home-week h2{margin-top:0}
+.ll .home-wbtn{display:inline-flex;align-items:center;gap:6px;flex:none}
+.ll .home-wform{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0}
+.ll .home-wform .field{margin:0;min-width:160px}
+@media (max-width:900px){.ll .home-cal{grid-template-columns:1fr}}
 `;
