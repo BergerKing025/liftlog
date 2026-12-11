@@ -639,4 +639,7 @@ export const CSS = `
 .ll .home-md.none{background:var(--track);color:var(--muted)}
 .ll .home-md.next{width:24px;height:24px;opacity:.9}
 .ll .home-streaks{margin:0}
+.ll.desk .home-cal .cal-title{font-size:28px}
+.ll.desk .home-cal .cal-h{font-size:14px}
+.ll.desk .home-cal .cal-d{font-size:clamp(15px,1.5vw,20px)}
 `;
