@@ -226,11 +226,6 @@ function MedalDetail({ m, run }) {
           >
             <span className="small">{t}</span>
             <b className="small">{fmt(m.th[i]) + unit}</b>
-            {i < m.level && (
-              <span className="mdetail-ck" aria-label="Earned">
-                ✓
-              </span>
-            )}
           </div>
         ))}
       </div>
