@@ -670,5 +670,6 @@ export const CSS = `
 .ll .home-hero-s{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-left:1px solid var(--line);padding:4px 0;min-width:0}
 .ll .home-hero-s .disp{font-size:26px;line-height:1}
 .ll.desk .home-cal .cal-grid{row-gap:4px}
-.ll.desk .home-cal .cal-d{width:78%;justify-self:center;font-size:clamp(14px,1.25vw,18px)}
+.ll.desk .home-cal .cal-d{width:92%;justify-self:center;font-size:clamp(14px,1.25vw,18px)}
+.ll.desk .home-cal>.card{padding:0 8%!important}
 `;
