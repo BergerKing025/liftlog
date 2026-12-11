@@ -155,7 +155,10 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       } else if (vac.has(d)) {
         what = "Vacation";
         tag = "rest";
-      } else if (d >= n) {
+      } else if (d === n) {
+        what = "\u2013";
+        tag = "today";
+      } else if (d > n) {
         what = "–";
         tag = "";
       } else {
