@@ -20,7 +20,6 @@ import { Trophy } from "../../ui/icons.jsx";
 const MEDAL_SORTS = [
   ["closest", "Closest to Next Medal"],
   ["highest", "Highest Medal"],
-  ["gain", "Biggest Strength Gain"],
   ["name", "Name (A to Z)"],
   ["sets", "Most Sets"],
   ["volume", "Most Volume"],
@@ -53,7 +52,9 @@ export function MedalsScreen({ S: t, update }) {
   }, [t.log]);
   let [i, r] = useState("all");
   let [f, h] = useState(null);
-  let c = t.settings.medalSort || "closest";
+  let c = MEDAL_SORTS.some(([k]) => k === t.settings.medalSort)
+    ? t.settings.medalSort
+    : "closest";
   let p = (w) => i === "all" || w.cat === i;
   let C = MEDAL_TIERS.map((w) => o.filter((b) => p(b) && b.tier === w).length);
   let k = {};
@@ -84,7 +85,6 @@ export function MedalsScreen({ S: t, update }) {
           (U.length ? Math.min(0.99, U[0].progress) : 0),
         sets: z.total,
         vol: H.total,
-        gain: W ? W.gain : -9,
         run: w === "Run",
         timed: !!(H && H.timed),
         last: u[w] || "",
@@ -94,7 +94,6 @@ export function MedalsScreen({ S: t, update }) {
   let N = {
     closest: (w, b) => b.closest - w.closest,
     highest: (w, b) => b.score - w.score,
-    gain: (w, b) => b.gain - w.gain,
     name: () => 0,
     sets: (w, b) => b.sets - w.sets,
     volume: (w, b) => b.vol - w.vol,
@@ -110,21 +109,17 @@ export function MedalsScreen({ S: t, update }) {
         ? w.maxLevel
           ? MEDAL_TIERS[w.maxLevel - 1]
           : "No medal yet"
-        : c === "gain"
-          ? w.gain > -9
-            ? `${w.gain >= 0 ? "+" : ""}${Math.round(w.gain * 100)}% since start`
-            : ""
-          : c === "sets"
-            ? `${fmtThousands(w.sets)} ${w.run ? "runs" : "sets"}`
-            : c === "volume"
-              ? w.run
-                ? `${fmtNum(+w.vol.toFixed(1))} mi`
-                : w.timed
-                  ? fmtDuration(w.vol)
-                  : `${fmtThousands(Math.round(w.vol))} lb`
-              : c === "recent" && w.last
-                ? formatShortDate(w.last)
-                : "";
+        : c === "sets"
+          ? `${fmtThousands(w.sets)} ${w.run ? "runs" : "sets"}`
+          : c === "volume"
+            ? w.run
+              ? `${fmtNum(+w.vol.toFixed(1))} mi`
+              : w.timed
+                ? fmtDuration(w.vol)
+                : `${fmtThousands(Math.round(w.vol))} lb`
+            : c === "recent" && w.last
+              ? formatShortDate(w.last)
+              : "";
   if (desk) {
     let none = o.filter((w) => p(w) && !w.tier).length;
     let earned = o.filter((w) => w.tier).length;
