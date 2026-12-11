@@ -1,9 +1,11 @@
 import React from "react";
 import { useEffect, useMemo, useState } from "react";
+import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import {
   addDays,
   fmtHoldTimes,
   fmtNum,
+  fmtThousands,
   formatShortDate,
   pad2,
   parseDate,
@@ -35,6 +37,9 @@ export function WorkoutCalendar({ S: t, update, month }) {
         : n.slice(0, 8) + "01";
     l(m);
   }, [month]);
+  let stepMap = useAllSteps(t.uid);
+  let stepGoal = stepGoalOf(t);
+  let hasSteps = Object.keys(stepMap).length > 0;
   let i = t.settings.weeklyGoal || 3;
   let r = useMemo(() => activityByDate(t), [t.log]);
   let f = useMemo(
@@ -161,11 +166,12 @@ export function WorkoutCalendar({ S: t, update, month }) {
                 (F === n ? " today" : "") +
                 (F > n ? " future" : "")
               }
-              aria-label={`${formatShortDate(F)}${!r[F] && h.has(F) ? ", vacation" : ""}${r[F] ? (r[F].lift && r[F].run ? ", trained and ran" : r[F].lift ? ", trained" : ", ran") : ""}`}
+              aria-label={`${formatShortDate(F)}${!r[F] && h.has(F) ? ", vacation" : ""}${r[F] ? (r[F].lift && r[F].run ? ", trained and ran" : r[F].lift ? ", trained" : ", ran") : ""}${stepMap[F] >= stepGoal ? ", step goal hit" : ""}`}
               disabled={F > n}
               onClick={() => navigate(hrefFor.day(F))}
             >
               {+F.slice(8)}
+              {stepMap[F] >= stepGoal && <span className="cal-steps" />}
             </button>
           ) : (
             <span key={"b" + z} />
@@ -189,6 +195,12 @@ export function WorkoutCalendar({ S: t, update, month }) {
           <i className="dot-vac" />
           Vacation
         </span>
+        {hasSteps && (
+          <span>
+            <i className="dot-steps" />
+            {fmtThousands(stepGoal) + "+ steps"}
+          </span>
+        )}
       </p>
       <p
         className="small muted"

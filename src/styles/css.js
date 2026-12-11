@@ -497,4 +497,21 @@ export const CSS = `
 .ll .day-top{display:flex;justify-content:space-between;align-items:center}
 .ll .day-arrows{display:flex;gap:8px}
 .ll .iconbtn.off{opacity:.35}
+.ll .stp-chart{margin-top:12px}
+.ll .stp-bars{position:relative;height:120px;display:flex;gap:8px}
+.ll .stp-chart.dense .stp-bars,.ll .stp-chart.dense .stp-x{gap:2px}
+.ll .stp-col{flex:1;display:flex;justify-content:center;min-width:0}
+.ll .stp-slot{width:100%;max-width:40px;height:100%;display:flex;align-items:flex-end}
+.ll .stp-bar{width:100%;border-radius:3px 3px 0 0;background:var(--field-line);min-height:2px}
+.ll .stp-bar.hit{background:#2E7B4E}
+.ll.dark .stp-bar.hit{background:#3FA46A}
+.ll .stp-bar.partial{background:repeating-linear-gradient(135deg,var(--field-line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--field-line)}
+.ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
+.ll .stp-x{display:flex;gap:8px;margin-top:4px}
+.ll .stp-x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
+.ll .stp-x span:last-child{text-align:right;direction:rtl}
+.ll .stp-foot{margin:8px 0 0}
+.ll .cal-d{position:relative}
+.ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:#3FA46A;pointer-events:none}
+.ll .legend i.dot-steps{width:12px;height:3px;border-radius:2px;background:#3FA46A;vertical-align:3px}
 `;

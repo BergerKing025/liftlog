@@ -78,7 +78,7 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
 import { HealthImportCard } from "./HealthImportCard.jsx";
-import { firstWorkoutDate } from "../../logic/health.js";
+import { firstWorkoutDate, stepGoalOf } from "../../logic/health.js";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
 import { Stepper } from "../../components/controls.jsx";
 
@@ -1459,6 +1459,27 @@ export function SettingsScreen({
                   update((q) => ({
                     ...q,
                     settings: { ...q.settings, weeklyGoal: v },
+                  }))
+                }
+              />
+            </div>
+          </section>
+          <section className="card">
+            <h2 className="disp">Steps</h2>
+            <div className="goal-wk">
+              <span>Steps per day</span>
+              <Stepper
+                label="Steps per day"
+                hideLabel
+                value={stepGoalOf(t)}
+                min={1000}
+                max={30000}
+                step={500}
+                show={(v) => v.toLocaleString("en-US")}
+                onChange={(v) =>
+                  update((q) => ({
+                    ...q,
+                    settings: { ...q.settings, stepGoal: v },
                   }))
                 }
               />

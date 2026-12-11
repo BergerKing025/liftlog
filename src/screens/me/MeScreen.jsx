@@ -16,6 +16,7 @@ import {
 } from "../../logic/schedule.js";
 import { Menu } from "../../ui/icons.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
+import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
 
 // The Me tab: who you are, your body numbers and how recovered you are.
@@ -118,6 +119,7 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
         </div>
       </div>
       <BodyWeightCard S={t} update={update} notify={notify} C={o} />
+      <StepsCard S={t} />
       <section className="card">
         <h2 className="disp">Muscle Fatigue</h2>
         <MuscleMap

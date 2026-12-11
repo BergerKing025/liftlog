@@ -102,3 +102,22 @@ export async function pullHealth(sync, uid, from) {
     } catch {}
   }
 }
+
+export const DEFAULT_STEP_GOAL = 8000;
+export const stepGoalOf = (t) =>
+  (t.settings && t.settings.stepGoal) || DEFAULT_STEP_GOAL;
+
+// All imported daily steps for a user, kept up to date.
+export function useAllSteps(uid) {
+  let read = () => (uid ? loadHealth(uid).steps : {});
+  let [v, setV] = useState(read);
+  useEffect(() => {
+    setV(read());
+    let on = (e) => {
+      if (!e.detail || e.detail === uid) setV(read());
+    };
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, [uid]);
+  return v;
+}
