@@ -572,7 +572,7 @@ export const CSS = `
 .ll .home-q+.home-q{border-left:1px solid var(--line);padding-left:18px}
 .ll .home-q .btn{margin-top:auto;text-decoration:none}
 .ll .home .card{margin:0}
-.ll .home-cm{display:grid;grid-template-columns:minmax(0,1.4fr) 96px minmax(0,2fr) 128px;gap:12px;align-items:center;font-size:14px;padding:6px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.ll .home-cm{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1.5fr) 78px 24px;gap:12px;align-items:center;font-size:14px;padding:7px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
 .ll .home-cm-n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .home-cm-v{text-align:right;font-weight:700;white-space:nowrap}
 .ll .home-bar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
@@ -611,7 +611,7 @@ export const CSS = `
 .ll.desk .me-fat .mm-numbers{margin-top:0}
 .ll .topbar-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .ll .topb{white-space:nowrap}
-@media (max-width:700px){.ll .topbar-in{padding:8px 14px;gap:8px;flex-wrap:nowrap}.ll .topbar-logo{font-size:20px}.ll .home-cm{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.ll .home-cm>.muted{display:none}.ll .home-bar{grid-column:1 / -1}.ll .home-quick{grid-template-columns:1fr}.ll .home-q+.home-q{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}.ll.desk .page{padding:18px 14px 110px}}
+@media (max-width:700px){.ll .topbar-in{padding:8px 14px;gap:8px;flex-wrap:nowrap}.ll .topbar-logo{font-size:20px}.ll .home-cm{grid-template-columns:34px minmax(0,1fr) auto;row-gap:4px}.ll .home-cm>.home-md.next{display:none}.ll .home-bar{grid-column:2 / -1}.ll .home-quick{grid-template-columns:1fr}.ll .home-q+.home-q{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}.ll.desk .page{padding:18px 14px 110px}}
 .ll .me-headrow{display:contents}
 .ll.desk .home .me-headrow{display:flex;align-items:stretch;gap:12px 24px;flex-wrap:wrap}
 .ll.desk .home .me-headrow .me-head{align-self:center}
@@ -634,4 +634,9 @@ export const CSS = `
 .ll .home-wform{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0}
 .ll .home-wform .field{margin:0;min-width:160px}
 @media (max-width:900px){.ll .home-cal{grid-template-columns:1fr}}
+.ll .home-cm-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ll .home-md{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.ll .home-md.none{background:var(--track);color:var(--muted)}
+.ll .home-md.next{width:24px;height:24px;opacity:.9}
+.ll .home-streaks{margin:0}
 `;

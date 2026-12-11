@@ -24,7 +24,7 @@ import {
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
 import { hrefFor, navigate } from "../../lib/router.js";
 
-export function WorkoutCalendar({ S: t, update, month, local }) {
+export function WorkoutCalendar({ S: t, update, month, local, bare }) {
   let n = today();
   let [a, l] = useState(
     month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
@@ -89,29 +89,31 @@ export function WorkoutCalendar({ S: t, update, month, local }) {
   let b = v.filter((F) => F && r[F]).length;
   return (
     <section className="card">
-      <h2 className="disp">Workout Calendar</h2>
-      <div className="stats">
-        <div className="stat">
-          <span className="disp stat-n">
-            {f.thisCount}
-            {" of "}
-            {i}
-          </span>
-          <span className="small muted">This Week</span>
+      {!bare && <h2 className="disp">Workout Calendar</h2>}
+      {!bare && (
+        <div className="stats">
+          <div className="stat">
+            <span className="disp stat-n">
+              {f.thisCount}
+              {" of "}
+              {i}
+            </span>
+            <span className="small muted">This Week</span>
+          </div>
+          <div className="stat">
+            <span className="disp stat-n">
+              {f.cur} {f.cur === 1 ? "wk" : "wks"}
+            </span>
+            <span className="small muted">Current Streak</span>
+          </div>
+          <div className="stat">
+            <span className="disp stat-n">
+              {f.best} {f.best === 1 ? "wk" : "wks"}
+            </span>
+            <span className="small muted">Best Streak</span>
+          </div>
         </div>
-        <div className="stat">
-          <span className="disp stat-n">
-            {f.cur} {f.cur === 1 ? "wk" : "wks"}
-          </span>
-          <span className="small muted">Current Streak</span>
-        </div>
-        <div className="stat">
-          <span className="disp stat-n">
-            {f.best} {f.best === 1 ? "wk" : "wks"}
-          </span>
-          <span className="small muted">Best Streak</span>
-        </div>
-      </div>
+      )}
       {c && (
         <p className="small muted vacnote">
           {"There is a vacation day this week, so it can't break your streak."}

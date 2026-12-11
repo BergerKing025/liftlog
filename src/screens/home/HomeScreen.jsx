@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { addWeighIn } from "../../logic/bodyweight.js";
 import { Plus } from "../../ui/icons.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
+import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { ACHIEVEMENTS } from "../../data/achievements.js";
 import { computeAchievements } from "../../logic/achievements.js";
 import { WeeklyWorkoutsCard } from "../log/LogScreen.jsx";
@@ -24,6 +25,7 @@ import {
   vacationDays,
   weekStartDay,
   weekStartOf,
+  weeklyStreaks,
 } from "../../logic/schedule.js";
 
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -37,6 +39,21 @@ const go = (href) => (ev) => {
   navigate(href);
   if (window.scrollTo) window.scrollTo(0, 0);
 };
+
+function MedalDisc({ m, tier, next }) {
+  let Icon = iconFor(m.cat, m.name === "Run", m.timed);
+  return (
+    <span
+      className={
+        "home-md" + (tier ? " m-" + tier : " none") + (next ? " next" : "")
+      }
+      role="img"
+      aria-label={next ? "Next: " + tier : tier || "No medal yet"}
+    >
+      <Icon size={next ? 13 : 16} aria-hidden="true" />
+    </span>
+  );
+}
 
 // Heaviest set of each session, oldest first.
 function topWeights(t, name) {
@@ -182,6 +199,11 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     .reduce((s2, x) => s2 + (ACH_PTS[x.id] || 0), 0);
   let achN = ach.filter((x) => x.unlocked).length;
   let me = { S: t, dark, update, notify, U };
+  let wGoal = t.settings.weeklyGoal || 3;
+  let streak = useMemo(
+    () => weeklyStreaks(t, wGoal, n),
+    [t.log, wGoal, t.vacations, t.settings.weekStart],
+  );
   let saveW = () => {
     let w = parseFloat(wVal);
     if (!(w >= 50 && w <= 700) || !wDate)
@@ -199,7 +221,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
         part="head"
         extraStats={[
           { v: achN, small: "/" + ach.length, label: "Achievements" },
-          { v: achPts, small: "/1000", label: "Points" },
         ]}
         headAction={
           <button
@@ -245,7 +266,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       )}
       <MeScreen {...me} part="body" />
       <section className="card home-cal">
-        <WorkoutCalendar S={t} update={update} local />
+        <WorkoutCalendar S={t} update={update} local bare />
         <div className="home-cal-side">
           <section className="home-week">
             <h2 className="disp">This Week</h2>
@@ -266,6 +287,20 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
               </a>
             ))}
           </section>
+          <div className="stats home-streaks">
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.thisCount} of ${wGoal}`}</span>
+              <span className="small muted">This Week</span>
+            </div>
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.cur} ${streak.cur === 1 ? "wk" : "wks"}`}</span>
+              <span className="small muted">Current Streak</span>
+            </div>
+            <div className="stat">
+              <span className="disp stat-n">{`${streak.best} ${streak.best === 1 ? "wk" : "wks"}`}</span>
+              <span className="small muted">Best Streak</span>
+            </div>
+          </div>
           <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} />
         </div>
       </section>
@@ -289,15 +324,25 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
                 href={hrefFor.exercise(m.name)}
                 onClick={go(hrefFor.exercise(m.name))}
               >
-                <span className="home-cm-n">{m.name}</span>
-                <span className="muted">{m.label}</span>
+                <MedalDisc m={m} tier={m.tier} />
+                <span className="home-cm-t">
+                  <span className="home-cm-n">{m.name}</span>
+                  <span className="small muted">
+                    {m.cat === "max"
+                      ? m.timed
+                        ? "Longest Hold"
+                        : "Max Weight"
+                      : NAMES[m.cat](m.name === "Run", m.timed)}
+                  </span>
+                </span>
                 <span className="home-bar">
                   <i
                     className={"m-" + MEDAL_TIERS[m.level]}
                     style={{ width: Math.min(100, m.progress * 100) + "%" }}
                   />
                 </span>
-                <span className="home-cm-v">{`${short(m.total)}/${short(m.next)} · ${MEDAL_TIERS[m.level]}`}</span>
+                <span className="home-cm-v">{`${short(m.total)}/${short(m.next)}`}</span>
+                <MedalDisc m={m} tier={MEDAL_TIERS[m.level]} next />
               </a>
             ))
           ) : (
