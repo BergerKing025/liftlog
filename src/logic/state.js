@@ -198,6 +198,9 @@ function normalizeState(t, s) {
   };
 }
 
+// Look kept from the one-time reset, applied when a profile starts fresh.
+export const RESET_LOOK_KEY = "liftlog-reset-look";
+
 export async function loadState(t) {
   let s = null;
   let n = false;
@@ -224,6 +227,12 @@ export async function loadState(t) {
     } else {
       s = blankState();
     }
+  }
+  if (!n) {
+    try {
+      let look = JSON.parse(localStorage.getItem(RESET_LOOK_KEY) || "null");
+      if (look) s = { ...s, settings: { ...(s.settings || {}), ...look } };
+    } catch {}
   }
   return {
     state: normalizeState(s, t),
