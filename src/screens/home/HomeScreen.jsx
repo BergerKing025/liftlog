@@ -131,41 +131,40 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
   let act = activityByDate(t);
   let vac = vacationDays(t);
   let start = weekStartOf(n, weekStartDay(t));
-  let week = [0, 1, 2, 3, 4, 5, 6].map((i) => {
-    let d = addDays(start, i);
-    let a = act[d];
-    let routines = (t.workouts || [])
-      .filter((w) => w.date === d)
-      .map((w) => w.day);
-    let runs = t.log.filter((e) => e.date === d && e.ex === "Run");
-    let what, tag;
-    if (a) {
-      let parts = [];
-      if (a.lift)
-        parts.push(routines.length ? routines.join(" + ") : "Workout");
-      if (a.run)
-        parts.push(
-          runs[0] && runs[0].sets[0]
-            ? `Run, ${fmtNum(runs[0].sets[0].w)} mi`
-            : "Run",
-        );
-      what = parts.join(" · ");
-      tag = d === n ? "today" : "done";
-    } else if (vac.has(d)) {
-      what = "Vacation";
-      tag = "rest";
-    } else if (d === n) {
-      what = draft ? draft.day : "Today";
-      tag = "today";
-    } else if (d > n) {
-      what = "–";
-      tag = "";
-    } else {
-      what = "Rest";
-      tag = "rest";
-    }
-    return { d, label: dow(d), what, tag };
-  });
+  let week = [0, 1, 2, 3, 4, 5, 6]
+    .map((i) => {
+      let d = addDays(start, i);
+      let a = act[d];
+      let routines = (t.workouts || [])
+        .filter((w) => w.date === d)
+        .map((w) => w.day);
+      let runs = t.log.filter((e) => e.date === d && e.ex === "Run");
+      let what, tag;
+      if (a) {
+        let parts = [];
+        if (a.lift)
+          parts.push(routines.length ? routines.join(" + ") : "Workout");
+        if (a.run)
+          parts.push(
+            runs[0] && runs[0].sets[0]
+              ? `Run, ${fmtNum(runs[0].sets[0].w)} mi`
+              : "Run",
+          );
+        what = parts.join(" · ");
+        tag = d === n ? "today" : "done";
+      } else if (vac.has(d)) {
+        what = "Vacation";
+        tag = "rest";
+      } else if (d >= n) {
+        what = "–";
+        tag = "";
+      } else {
+        what = "Rest";
+        tag = "rest";
+      }
+      return { d, label: dow(d), what, tag };
+    })
+    .reverse();
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
     lastRun && lastRun.sets[0].w > 0
