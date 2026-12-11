@@ -117,9 +117,7 @@ function WeekBars({ t, n, goal }) {
         <div
           className="home-wb-goal"
           style={{ bottom: (goal / max) * 100 + "%" }}
-        >
-          <span>{`Goal ${goal}`}</span>
-        </div>
+        ></div>
         {data.map((d, i) => {
           let cur = i === data.length - 1;
           return (
