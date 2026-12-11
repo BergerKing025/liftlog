@@ -279,9 +279,16 @@ export function SettingsScreen({
     <div className="stack">
       {Q === null ? (
         <React.Fragment>
-          <button className="back" onClick={() => navigate(hrefFor.tab("me"))}>
+          <button
+            className="back"
+            onClick={() =>
+              navigate(
+                hrefFor.tab(t.settings.layout === "desktop" ? "home" : "me"),
+              )
+            }
+          >
             <ChevronLeft size={20} aria-hidden="true" />
-            Me
+            {t.settings.layout === "desktop" ? "Dashboard" : "Me"}
           </button>
           <h1 className="sr-only">Settings</h1>
           <h2 className="disp cat-title" aria-hidden="true">

@@ -133,23 +133,12 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
     <section className="card">
       <div className="card-head">
         <h2 className="disp">Weight</h2>
-        {de && (
-          <span
-            className={
-              "wbadge " + (de.delta > 0 ? "up" : de.delta < 0 ? "down" : "")
-            }
-          >
-            {de.delta > 0 ? "+" : de.delta < 0 ? "\u2212" : ""}
-            {fmtNum(Math.abs(de.delta))}
-            {" lb"}
-          </span>
-        )}
       </div>
       {F.length === 0 ? (
         <p className="muted small">No weigh-ins yet.</p>
       ) : (
         <React.Fragment>
-          <div className="stats two">
+          <div className={"stats" + (de ? "" : " two")}>
             <div className="stat">
               <span className="disp stat-n">
                 {fmtNum($.w)}
@@ -164,6 +153,18 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
               </span>
               <span className="small muted">Trend</span>
             </div>
+            {de && (
+              <div className="stat">
+                <span className="disp stat-n">
+                  {de.delta > 0 ? "+" : de.delta < 0 ? "\u2212" : ""}
+                  {fmtNum(Math.abs(de.delta))}
+                  <span className="stat-unit">lb</span>
+                </span>
+                <span className="small muted">
+                  {"Change, " + PERIODS.find((p) => p[0] === u)[1]}
+                </span>
+              </div>
+            )}
           </div>
           <div className="seg" role="group" aria-label="Time period">
             {PERIODS.map(([j, X]) => (
