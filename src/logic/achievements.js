@@ -13,6 +13,7 @@ import {
 } from "./exercises.js";
 import { computeMedals, firstDateAtLevel } from "./medals.js";
 import { mostCommonWeight } from "./progression.js";
+import { runMinutes } from "./runs.js";
 import {
   vacationDays,
   weeklySetsByMuscle,
@@ -323,7 +324,7 @@ export function computeAchievements(t, s) {
   // Runs
   let runs = n
     .filter((m) => m.ex === "Run" && m.sets && m.sets[0])
-    .map((m) => ({ d: m.date, mi: m.sets[0].w, min: m.sets[0].r }))
+    .map((m) => ({ d: m.date, mi: m.sets[0].w, min: runMinutes(m.sets[0]) }))
     .sort((m, A) => (m.d < A.d ? -1 : m.d > A.d ? 1 : 0));
   let tenK = runs.find((m) => m.mi >= 6.2);
   let fast = runs.find((m) => m.mi >= 1 && m.min > 0 && m.min / m.mi <= 8);
