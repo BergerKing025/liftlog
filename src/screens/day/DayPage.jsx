@@ -22,6 +22,7 @@ import {
   ChevronRight,
   Footprints,
   Pencil,
+  Scale,
 } from "../../ui/icons.jsx";
 import { LogEditor } from "../settings/LogEditor.jsx";
 
@@ -122,6 +123,12 @@ export function DayPage({ date, S: t, update, notify }) {
                 ) : null}
               </p>
             )}
+            {weighIn && (
+              <p className="day-steps">
+                <Scale size={15} aria-hidden="true" />
+                {`${fmtNum(weighIn.w)} lb`}
+              </p>
+            )}
             {steps != null && (
               <p className="day-steps">
                 <Footprints size={15} aria-hidden="true" />
@@ -188,11 +195,6 @@ export function DayPage({ date, S: t, update, notify }) {
               <ChevronRight size={16} aria-hidden="true" />
             </a>
           ))}
-        {weighIn && (
-          <p className="small muted day-weigh">
-            {`Weighed in at ${fmtNum(weighIn.w)} lb.`}
-          </p>
-        )}
       </section>
       {editing && (
         <LogEditor S={t} update={update} notify={notify} date={date} />
