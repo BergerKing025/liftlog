@@ -111,7 +111,7 @@ export function StepsCard({ S: t }) {
           {bars.map((b) => (
             <div className="stp-col" key={b.key}>
               <div className="stp-slot">
-                {b.v != null && (
+                {b.v != null && (b.v > 0 || !b.partial) && (
                   <div
                     className={
                       "stp-bar" +
