@@ -4,9 +4,10 @@ import { today } from "../../lib/format.js";
 import { computeAchievements } from "../../logic/achievements.js";
 import { AchievementCard } from "./AchievementCard.jsx";
 
-export function AchievementsList({ S, desk }) {
+export function AchievementsList({ S, desk, filter }) {
   let s = today();
-  let [n, a] = useState("all");
+  let [own, a] = useState("all");
+  let n = filter || own;
   let l = useMemo(
     () => computeAchievements(S, s),
     [
@@ -74,22 +75,24 @@ export function AchievementsList({ S, desk }) {
           </div>
         </section>
       )}
-      <div className="seg" role="group" aria-label="Filter achievements">
-        {[
-          ["all", "All"],
-          ["unlocked", "Unlocked"],
-          ["locked", "Locked"],
-        ].map(([C, k]) => (
-          <button
-            key={C}
-            className={"segb" + (n === C ? " on" : "")}
-            aria-pressed={n === C}
-            onClick={() => a(C)}
-          >
-            {k}
-          </button>
-        ))}
-      </div>
+      {!desk && (
+        <div className="seg" role="group" aria-label="Filter achievements">
+          {[
+            ["all", "All"],
+            ["unlocked", "Unlocked"],
+            ["locked", "Locked"],
+          ].map(([C, k]) => (
+            <button
+              key={C}
+              className={"segb" + (n === C ? " on" : "")}
+              aria-pressed={n === C}
+              onClick={() => a(C)}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="ach-grid">
         {p.map((C) => (
           <AchievementCard key={C.id} a={C} />

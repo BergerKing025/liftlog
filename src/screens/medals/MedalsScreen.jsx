@@ -294,6 +294,7 @@ function DeskMedals(props) {
     ],
   );
   let got = ach.filter((x) => x.unlocked);
+  let [achF, setAchF] = useState("all");
   let pts = got.reduce(
     (s, x) => s + ((ACHIEVEMENTS.find((a) => a.id === x.id) || {}).pts || 0),
     0,
@@ -335,6 +336,26 @@ function DeskMedals(props) {
             <i style={{ width: (pts / TOTAL_PTS) * 100 + "%" }} />
           </span>
         </button>
+        {view === "achievements" && (
+          <div>
+            <h4 className="md-h">Show</h4>
+            {[
+              ["all", "All", ach.length],
+              ["unlocked", "Unlocked", got.length],
+              ["locked", "Locked", ach.length - got.length],
+            ].map(([w, b, k]) => (
+              <button
+                key={w}
+                className={"md-opt" + (achF === w ? " sel" : "")}
+                aria-pressed={achF === w}
+                onClick={() => setAchF(w)}
+              >
+                {b}
+                <b>{k}</b>
+              </button>
+            ))}
+          </div>
+        )}
         {view === "medals" && (
           <React.Fragment>
             <div>
@@ -408,7 +429,7 @@ function DeskMedals(props) {
       </aside>
       <div className="md-main">
         {view === "achievements" ? (
-          <AchievementsList S={t} desk />
+          <AchievementsList S={t} desk filter={achF} />
         ) : list.length === 0 ? (
           <p className="muted small emptymsg">
             {tier
