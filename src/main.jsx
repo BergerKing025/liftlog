@@ -17,7 +17,7 @@ import { RESET_LOOK_KEY } from "./logic/state.js";
 
 // One-time wipe (Dec 2026) for devices that never connected GitHub sync:
 // clears every profile's history, keeps the look (theme, layout, etc.).
-const RESET_FLAG = "liftlog-reset-2026-12";
+const RESET_FLAG = "liftlog-reset-2026-12b";
 try {
   if (!localStorage.getItem(RESET_FLAG)) {
     let cfg = JSON.parse(localStorage.getItem(SYNC_KEY) || "null");
