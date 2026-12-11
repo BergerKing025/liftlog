@@ -249,10 +249,12 @@ export const CSS = `
 .ll .cal-d.lift{background:var(--solid);color:var(--on-solid)}
 .ll .cal-d.run{border:0;background:radial-gradient(circle closest-side at center,transparent calc(100% - 2px),var(--solid) calc(100% - 2px),var(--solid) calc(100% - 0.2px),transparent 100%)}
 .ll .cal-d.future{opacity:.35}
-.ll .cal-d.vac{background:#DCE8EF;color:#26404F}
-.ll.dark .cal-d.vac{background:#25363F;color:#B9D2E0}
-.ll .legend i.dot-vac{background:#DCE8EF;border:1px solid #9DB8C8}
-.ll.dark .legend i.dot-vac{background:#25363F;border-color:#5C7A8A}
+.ll{--vac:#7FA3B8;--vac-h:#C9DAE4}
+.ll.dark{--vac:#5C7A8A;--vac-h:#33495A}
+.ll .cal-d.vac{background:repeating-linear-gradient(135deg,var(--vac-h) 0 2px,transparent 2px 6px);border-color:var(--vac);color:var(--ink);font-weight:800}
+
+.ll .legend i.dot-vac{background:repeating-linear-gradient(135deg,var(--vac) 0 1.5px,transparent 1.5px 4px);border:1.5px solid var(--vac)}
+
 .ll .vacnote{margin:6px 0 0}
 .ll .wchange{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .ll .wchange .field{margin:0 0 6px}

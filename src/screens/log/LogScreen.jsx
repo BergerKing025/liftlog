@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { today } from "../../lib/format.js";
 import { weeklyWorkoutCounts } from "../../logic/schedule.js";
 import { chartColors } from "../../styles/theme.js";
@@ -15,7 +15,10 @@ import { WorkoutCalendar } from "./WorkoutCalendar.jsx";
 
 export function LogScreen({ S, update, dark, month }) {
   let a = chartColors(dark);
-  let l = weeklyWorkoutCounts(S, today(), 8);
+  let l = useMemo(
+    () => weeklyWorkoutCounts(S, today(), 8),
+    [S.log, S.vacations, S.settings.weekStart],
+  );
   return (
     <div className="stack">
       <h1 className="sr-only">Log</h1>
@@ -68,6 +71,7 @@ export function LogScreen({ S, update, dark, month }) {
                 name="Workouts"
                 fill={a.bar}
                 radius={[3, 3, 0, 0]}
+                isAnimationActive={false}
               />
             </BarChart>
           </ResponsiveContainer>
