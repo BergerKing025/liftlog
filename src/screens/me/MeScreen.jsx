@@ -20,7 +20,8 @@ import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
 
 // The Me tab: who you are, your body numbers and how recovered you are.
-export function MeScreen({ S: t, dark, update, notify, U }) {
+export function MeScreen({ S: t, dark, update, notify, U, part }) {
+  let show = (k) => !part || part === k;
   let l = today();
   let o = dark
     ? {
@@ -72,115 +73,125 @@ export function MeScreen({ S: t, dark, update, notify, U }) {
     ) * 1.2;
   return (
     <div className="stack">
-      <div className="me-top">
-        <h1 className="sr-only">Me</h1>
-        <button
-          className="iconbtn"
-          aria-label="Settings"
-          onClick={() => navigate(hrefFor.settings())}
-        >
-          <Menu size={20} aria-hidden="true" />
-        </button>
-      </div>
-      <div className="me-head">
-        <img
-          className="me-avatar"
-          src={svgDataUrl(appIconSvg(me.icon))}
-          alt=""
-          width="64"
-          height="64"
-        />
-        <div className="grow">
-          <h2 className="disp me-name">{me.name}</h2>
-          <div className="me-chips">
-            {chips.map((c) => (
-              <span key={c} className="me-chip">
-                {c}
-              </span>
-            ))}
-          </div>
+      {!part && (
+        <div className="me-top">
+          <h1 className="sr-only">Me</h1>
+          <button
+            className="iconbtn"
+            aria-label="Settings"
+            onClick={() => navigate(hrefFor.settings())}
+          >
+            <Menu size={20} aria-hidden="true" />
+          </button>
         </div>
-      </div>
-      <div className="me-stats">
-        <div className="me-stat">
-          <b>{workouts}</b>
-          <span>Workouts</span>
-        </div>
-        <div className="me-stat">
-          <b>
-            {thisWeek}
-            <small>/{goal}</small>
-          </b>
-          <span>This Week</span>
-        </div>
-        <div className="me-stat">
-          <b>{medals}</b>
-          <span>Medals</span>
-        </div>
-      </div>
-      <div className="me-pair">
-        <BodyWeightCard S={t} update={update} notify={notify} C={o} />
-        <StepsCard S={t} />
-      </div>
-      <section className="card">
-        <h2 className="disp">Muscle Fatigue</h2>
-        <div className="me-fat">
-          <div className="me-fat-map">
-            <MuscleMap
-              wk={D}
-              goals={x}
-              fat={muscleFatigue(t, l)}
-              last={daysSinceTrained(t, l)}
+      )}
+      {show("head") && (
+        <div className="me-headrow">
+          <div className="me-head">
+            <img
+              className="me-avatar"
+              src={svgDataUrl(appIconSvg(me.icon))}
+              alt=""
+              width="64"
+              height="64"
             />
+            <div className="grow">
+              <h2 className="disp me-name">{me.name}</h2>
+              <div className="me-chips">
+                {chips.map((c) => (
+                  <span key={c} className="me-chip">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="mm-numbers">
-            <h3 className="disp tbl-h">Sets per Muscle</h3>
-            <p className="muted small">
-              The shaded band is your weekly goal for each muscle. Change the
-              goals in Settings.
-            </p>
-            <div className="bars">
-              {MUSCLES.map((E) => {
-                let I = D[E] || 0;
-                let Z = x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0];
-                let ae = I < Z[0] ? "low" : I <= Z[1] ? "ok" : "high";
-                return (
-                  <div className="bar-row" key={E}>
-                    <span className="small bar-l">{E}</span>
-                    <div
-                      className="bar-track"
-                      aria-label={`${E}: ${fmtNum(I)} sets, goal ${Z[0]} to ${Z[1]}`}
-                    >
-                      <div
-                        className="band"
-                        style={{
-                          left: (Z[0] / T) * 100 + "%",
-                          width: ((Z[1] - Z[0]) / T) * 100 + "%",
-                        }}
-                      />
-                      <div
-                        className={"bar-fill " + ae}
-                        style={{
-                          width: Math.min(100, (I / T) * 100) + "%",
-                        }}
-                      />
-                    </div>
-                    <span className="small bar-v">
-                      {fmtNum(I)}
-                      <span className="muted goalr">
-                        {" of "}
-                        {Z[0]}
-                        {" to "}
-                        {Z[1]}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
+          <div className="me-stats">
+            <div className="me-stat">
+              <b>{workouts}</b>
+              <span>Workouts</span>
+            </div>
+            <div className="me-stat">
+              <b>
+                {thisWeek}
+                <small>/{goal}</small>
+              </b>
+              <span>This Week</span>
+            </div>
+            <div className="me-stat">
+              <b>{medals}</b>
+              <span>Medals</span>
             </div>
           </div>
         </div>
-      </section>
+      )}
+      {show("body") && (
+        <div className="me-pair">
+          <BodyWeightCard S={t} update={update} notify={notify} C={o} />
+          <StepsCard S={t} />
+        </div>
+      )}
+      {show("fatigue") && (
+        <section className="card">
+          <h2 className="disp">Muscle Fatigue</h2>
+          <div className="me-fat">
+            <div className="me-fat-map">
+              <MuscleMap
+                wk={D}
+                goals={x}
+                fat={muscleFatigue(t, l)}
+                last={daysSinceTrained(t, l)}
+              />
+            </div>
+            <div className="mm-numbers">
+              <h3 className="disp tbl-h">Sets per Muscle</h3>
+              <p className="muted small">
+                The shaded band is your weekly goal for each muscle. Change the
+                goals in Settings.
+              </p>
+              <div className="bars">
+                {MUSCLES.map((E) => {
+                  let I = D[E] || 0;
+                  let Z = x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0];
+                  let ae = I < Z[0] ? "low" : I <= Z[1] ? "ok" : "high";
+                  return (
+                    <div className="bar-row" key={E}>
+                      <span className="small bar-l">{E}</span>
+                      <div
+                        className="bar-track"
+                        aria-label={`${E}: ${fmtNum(I)} sets, goal ${Z[0]} to ${Z[1]}`}
+                      >
+                        <div
+                          className="band"
+                          style={{
+                            left: (Z[0] / T) * 100 + "%",
+                            width: ((Z[1] - Z[0]) / T) * 100 + "%",
+                          }}
+                        />
+                        <div
+                          className={"bar-fill " + ae}
+                          style={{
+                            width: Math.min(100, (I / T) * 100) + "%",
+                          }}
+                        />
+                      </div>
+                      <span className="small bar-v">
+                        {fmtNum(I)}
+                        <span className="muted goalr">
+                          {" of "}
+                          {Z[0]}
+                          {" to "}
+                          {Z[1]}
+                        </span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -24,7 +24,7 @@ import {
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
 import { hrefFor, navigate } from "../../lib/router.js";
 
-export function WorkoutCalendar({ S: t, update, month }) {
+export function WorkoutCalendar({ S: t, update, month, local }) {
   let n = today();
   let [a, l] = useState(
     month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
@@ -78,6 +78,7 @@ export function WorkoutCalendar({ S: t, update, month }) {
     z.setMonth(z.getMonth() + F);
     let m = toISODate(z).slice(0, 8) + "01";
     l(m);
+    if (local) return;
     navigate(
       m === n.slice(0, 8) + "01"
         ? hrefFor.tab("log")

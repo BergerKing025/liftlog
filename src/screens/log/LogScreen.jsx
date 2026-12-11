@@ -14,23 +14,32 @@ import {
 import { WorkoutCalendar } from "./WorkoutCalendar.jsx";
 
 export function LogScreen({ S, update, dark, month }) {
-  let a = chartColors(dark);
-  let l = useMemo(
-    () => weeklyWorkoutCounts(S, today(), 8),
-    [S.log, S.vacations, S.settings.weekStart],
-  );
   return (
     <div className="stack">
       <h1 className="sr-only">Log</h1>
       <WorkoutCalendar S={S} update={update} month={month} />
-      <section className="card">
-        <h2 className="disp">Workouts per Week</h2>
-        <div
-          style={{
-            width: "100%",
-            height: 150,
-          }}
-        >
+      <WeeklyWorkoutsCard S={S} dark={dark} />
+    </div>
+  );
+}
+
+export function WeeklyWorkoutsCard({ S, dark, weeks = 8, fill }) {
+  let a = chartColors(dark);
+  let l = useMemo(
+    () => weeklyWorkoutCounts(S, today(), weeks),
+    [S.log, S.vacations, S.settings.weekStart, weeks],
+  );
+  return (
+    <section className={"card" + (fill ? " fillcard" : "")}>
+      <h2 className="disp">Workouts per Week</h2>
+      <div
+        className="wpw-chart"
+        style={{
+          width: "100%",
+          height: fill ? "auto" : 150,
+        }}
+      >
+        <div className="wpw-in">
           <ResponsiveContainer>
             <BarChart
               data={l}
@@ -71,12 +80,13 @@ export function LogScreen({ S, update, dark, month }) {
                 name="Workouts"
                 fill={a.bar}
                 radius={[3, 3, 0, 0]}
+                maxBarSize={28}
                 isAnimationActive={false}
               />
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

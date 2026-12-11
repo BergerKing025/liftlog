@@ -1,5 +1,12 @@
 import React, { useMemo } from "react";
 import { MEDAL_TIERS } from "../../constants.js";
+import { ACHIEVEMENTS } from "../../data/achievements.js";
+import { computeAchievements } from "../../logic/achievements.js";
+import { WeeklyWorkoutsCard } from "../log/LogScreen.jsx";
+import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { MeScreen } from "../me/MeScreen.jsx";
+
+const ACH_PTS = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a.pts]));
 import { addDays, fmtNum, formatShortDate, today } from "../../lib/format.js";
 import { hrefFor, navigate } from "../../lib/router.js";
 import {
@@ -42,7 +49,7 @@ function topWeights(t, name) {
 }
 
 // The desktop landing page: today's workout first, then progress widgets.
-export function HomeScreen({ S: t }) {
+export function HomeScreen({ S: t, dark, update, notify, U }) {
   let n = today();
   let draft = t.draft;
   let items = (draft && draft.items) || [];
@@ -66,7 +73,7 @@ export function HomeScreen({ S: t }) {
   let closest = medals
     .filter((m) => m.next != null && m.total > 0)
     .sort((a, b) => b.progress - a.progress)
-    .slice(0, 5);
+    .slice(0, 7);
   let spread = [0, 1, 2, 3, 4].map(
     (l) => medals.filter((m) => m.level === l).length,
   );
@@ -159,68 +166,24 @@ export function HomeScreen({ S: t }) {
     lastRun && lastRun.sets[0].w > 0
       ? runMinutes(lastRun.sets[0]) / lastRun.sets[0].w
       : 0;
+  let ach = useMemo(
+    () => computeAchievements(t, n),
+    [t.log, t.workouts, t.weights, t.settings],
+  );
+  let achPts = ach
+    .filter((x) => x.unlocked)
+    .reduce((s2, x) => s2 + (ACH_PTS[x.id] || 0), 0);
+  let achN = ach.filter((x) => x.unlocked).length;
+  let me = { S: t, dark, update, notify, U };
   return (
     <div className="home">
-      <h1 className="sr-only">Home</h1>
-      <div className="home-row home-tiles">
-        <a className="home-today" href="#/" onClick={go("#/")}>
-          <span className="home-tl">
-            <span className="home-k">Today's Workout</span>
-            <span className="disp home-big">{draft ? draft.day : "Today"}</span>
-            <span className="home-sub">
-              {`${items.length} ${items.length === 1 ? "exercise" : "exercises"} · ${doneSets ? `${doneSets} of ${setCount}` : setCount} sets`}
-            </span>
-            <span className="home-chips">
-              {items.slice(0, 3).map((i) => (
-                <span key={i.name} className="home-chip">
-                  {i.name}
-                </span>
-              ))}
-              {items.length > 3 && (
-                <span className="home-chip">{`+${items.length - 3} more`}</span>
-              )}
-            </span>
-          </span>
-          <span className="home-start">{doneSets ? "Continue" : "Start"}</span>
-        </a>
-        <div className="card home-quick">
-          <div className="home-q">
-            <span className="home-k">Weigh-In</span>
-            <span className="disp home-big2">
-              {lw ? fmtNum(lw.w) : "–"}
-              {lw && <span className="stat-unit">lb</span>}
-            </span>
-            <span className="small muted">
-              {lw
-                ? "Last logged " + formatShortDate(lw.date)
-                : "No weigh-ins yet"}
-            </span>
-            <a
-              className="btn ghost sm"
-              href={hrefFor.tab("me")}
-              onClick={go(hrefFor.tab("me"))}
-            >
-              Add Weigh-In
-            </a>
-          </div>
-          <div className="home-q">
-            <span className="home-k">Run</span>
-            <span className="disp home-big2">
-              {lastRun ? fmtNum(lastRun.sets[0].w) : "–"}
-              {lastRun && <span className="stat-unit">mi</span>}
-            </span>
-            <span className="small muted">
-              {lastRun
-                ? `Last run ${formatShortDate(lastRun.date)}${runPace ? ` · ${fmtPace(runPace)} pace` : ""}`
-                : "No runs yet"}
-            </span>
-            <a className="btn ghost sm" href="#/" onClick={go("#/")}>
-              Log a Run
-            </a>
-          </div>
-        </div>
+      <h1 className="sr-only">Dashboard</h1>
+      <MeScreen {...me} part="head" />
+      <MeScreen {...me} part="body" />
+      <div className="home-row home-pair">
+        <WorkoutCalendar S={t} update={update} local />
+        <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} fill />
       </div>
-
       <div className="home-row home-mid">
         <section className="card home-closest">
           <div className="card-head">
@@ -280,7 +243,7 @@ export function HomeScreen({ S: t }) {
       </div>
 
       <section className="card">
-        <h2 className="disp">Medal Spread</h2>
+        <h2 className="disp">Medals</h2>
         <div className="home-spread">
           {["No Medal", ...MEDAL_TIERS].map((name, i) => (
             <div
@@ -291,9 +254,21 @@ export function HomeScreen({ S: t }) {
               <span>{name}</span>
             </div>
           ))}
+          <a
+            className="home-sp home-ach"
+            href={hrefFor.tab("medals")}
+            onClick={go(hrefFor.tab("medals"))}
+          >
+            <span className="disp">
+              {achPts}
+              <small>/1000</small>
+            </span>
+            <span>{`Achievements \u00B7 ${achN} of ${ach.length}`}</span>
+          </a>
         </div>
       </section>
 
+      <MeScreen {...me} part="fatigue" />
       <div className="home-row home-pair">
         <section className="card">
           <h2 className="disp">Recent Records</h2>

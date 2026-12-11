@@ -58,12 +58,8 @@ import {
 } from "./ui/icons.jsx";
 
 const DESK_NAV = [
-  ["home", "Home"],
-  ["today", "Today"],
+  ["home", "Dashboard"],
   ["exercises", "Exercises"],
-  ["medals", "Medals"],
-  ["log", "Log"],
-  ["me", "Me"],
 ];
 const WIDE_TABS = ["home", "today", "me"];
 const NAV_ITEMS = [
@@ -842,7 +838,7 @@ export function App() {
     landed.current = true;
     if (
       desk &&
-      (!location.hash || location.hash === "#" || location.hash === "#/")
+      ["", "#", "#/", "#/today", "#/me", "#/log"].includes(location.hash)
     )
       navigate("#/home", { replace: true });
   }, [t]);
@@ -922,7 +918,20 @@ export function App() {
               userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
             />
           )}
-          {n === "home" && <HomeScreen S={t} />}
+          {n === "home" && (
+            <HomeScreen
+              S={t}
+              dark={ee}
+              update={v}
+              notify={N}
+              U={{
+                users: liveUsers(f.users),
+                current: f.current,
+                switchTo: x,
+                busy: p,
+              }}
+            />
+          )}
           {n === "exercises" && <ExercisesScreen S={t} update={v} />}
           {n === "me" && (
             <MeScreen
