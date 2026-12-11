@@ -38,9 +38,6 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
           ? `${days.length} days imported, latest ${formatShortDate(days[days.length - 1])}. Steps show on each day's page in the Log.`
           : "An iPhone Shortcut sends your daily steps to GitHub, and LiftLog picks them up when it syncs. Steps show on each day's page in the Log."}
       </p>
-      <button className="btn ghost sm" onClick={() => runSync(true)}>
-        Sync Now
-      </button>
       <details className="setup-help">
         <summary className="strong">How to set up the Shortcut</summary>
         <p className="small muted">
@@ -121,8 +118,8 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
             </ul>
           </li>
           <li>
-            Tap the play button to run it, then tap Sync Now above. The count
-            here should update.
+            Tap the play button to run it, then tap Sync Now in the GitHub Sync
+            card. The count here should update.
           </li>
           <li>
             To run it every night, open the <B>Automation</B> tab in Shortcuts,
