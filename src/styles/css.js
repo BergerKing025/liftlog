@@ -82,7 +82,8 @@ export const CSS = `
 .ll .page-title{font-size:26px;line-height:1.15;margin-bottom:4px}
 .ll .day-head{display:flex;align-items:flex-start;gap:10px}
 .ll .day-head .grow{flex:1;min-width:0}
-.ll .day-date{font-weight:600;letter-spacing:.02em;margin-bottom:2px}
+.ll .day-date{font-weight:600;letter-spacing:.02em;margin-bottom:2px;display:flex;align-items:center;flex-wrap:wrap;gap:0 2px}
+.ll .day-date .tag{margin-left:6px;letter-spacing:0}
 .ll .day-tags .tag{margin-left:0;margin-right:5px}
 .ll .dayrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .ll .dayrow:last-of-type{border-bottom:0}

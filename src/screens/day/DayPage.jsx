@@ -98,7 +98,15 @@ export function DayPage({ date, S: t, update, notify }) {
       <section className="card">
         <div className="day-head">
           <div className="grow">
-            <p className="small muted day-date">{shortDate}</p>
+            <p className="small muted day-date">
+              {shortDate}
+              {routines.some((w) => w.deload) && (
+                <span className="tag tag-deload">Deload</span>
+              )}
+              {onVacation && (routines.length || entries.length) ? (
+                <span className="tag tag-deload">Vacation</span>
+              ) : null}
+            </p>
             <h1 className="disp page-title">
               {routines.length
                 ? routines.map((w) => w.day).join(" + ")
@@ -112,17 +120,6 @@ export function DayPage({ date, S: t, update, notify }) {
                         ? "Today"
                         : "Rest Day"}
             </h1>
-            {(routines.some((w) => w.deload) ||
-              (onVacation && (routines.length || entries.length))) && (
-              <p className="day-tags">
-                {routines.some((w) => w.deload) && (
-                  <span className="tag tag-deload">Deload</span>
-                )}
-                {onVacation && (routines.length || entries.length) ? (
-                  <span className="tag tag-deload">Vacation</span>
-                ) : null}
-              </p>
-            )}
             {weighIn && (
               <p className="day-steps">
                 <Scale size={15} aria-hidden="true" />
