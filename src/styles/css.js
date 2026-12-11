@@ -642,4 +642,30 @@ export const CSS = `
 .ll.desk .home-cal .cal-title{font-size:28px}
 .ll.desk .home-cal .cal-h{font-size:14px}
 .ll.desk .home-cal .cal-d{font-size:clamp(15px,1.5vw,20px)}
+.ll .home-hero{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ll .home-ring{--p:0%;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),var(--track) 0)}
+.ll .home-ring.hit{background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(#3FA46A var(--p),var(--track) 0)}
+.ll .home-ring span{font-size:22px}
+.ll .home-hero-n{font-size:34px;line-height:1;margin-bottom:6px}
+.ll .home-hero-n span{font-size:16px;color:var(--muted);font-family:var(--body-font,inherit);font-weight:600}
+.ll .home-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ll .home-sd{border:1px solid var(--line);border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);text-decoration:none;min-width:0}
+.ll .home-sd b{font-size:15px;color:var(--ink)}
+.ll .home-sd-w{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ll .home-sd.done{background:var(--done-bg);border-color:var(--done-line)}
+.ll .home-sd.done .home-sd-w{font-weight:700;color:var(--ink)}
+.ll .home-sd.today{border-color:var(--tape);box-shadow:inset 0 0 0 1px var(--tape)}
+.ll .home-sd.fut{opacity:.6}
+.ll .home-sd:hover{border-color:var(--knob)}
+.ll .home-wpw h2{margin-top:0}
+.ll .home-wb-bars{position:relative;height:120px;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid var(--line)}
+.ll .home-wb-col{flex:1;height:100%;display:flex;align-items:flex-end}
+.ll .home-wb-col i{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+.ll .home-wb-col i.lo{background:var(--knob)}
+.ll .home-wb-col i.cur{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ll .home-wb-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--tape);z-index:1;pointer-events:none}
+.ll .home-wb-goal span{position:absolute;right:0;top:-17px;font-size:11px;font-weight:700;color:var(--tape);background:var(--card);padding:0 0 0 4px}
+.ll .home-wb-x{display:flex;gap:7px;margin-top:5px}
+.ll .home-wb-x span{flex:1;font-size:11px;color:var(--muted);white-space:nowrap;overflow:visible}
+.ll .home-wb-x span:last-child{text-align:right;direction:rtl}
 `;

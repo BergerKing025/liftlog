@@ -5,7 +5,6 @@ import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { ACHIEVEMENTS } from "../../data/achievements.js";
 import { computeAchievements } from "../../logic/achievements.js";
-import { WeeklyWorkoutsCard } from "../log/LogScreen.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
 
@@ -26,6 +25,7 @@ import {
   weekStartDay,
   weekStartOf,
   weeklyStreaks,
+  weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
 
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -52,6 +52,98 @@ function MedalDisc({ m, tier, next }) {
     >
       <Icon size={next ? 13 : 16} aria-hidden="true" />
     </span>
+  );
+}
+
+function GoalHero({ t, n, goal, streak, week }) {
+  let have = streak.thisCount;
+  let pct = Math.min(1, have / goal) * 100;
+  let left = goal - have;
+  let last = week[week.length - 1];
+  let todayDone = week.some((w) => w.d === n && w.lift);
+  let daysLeft = week.filter(
+    (w) => w.d > n || (w.d === n && !todayDone),
+  ).length;
+  let vac = vacationDays(t);
+  let vacWeek = week.some((w) => vac.has(w.d));
+  let wk = (x) => `${x} ${x === 1 ? "week" : "weeks"}`;
+  let msg;
+  if (left <= 0) msg = "Weekly goal hit. Nice work.";
+  else if (vacWeek) msg = "Vacation week, so your streak is safe.";
+  else if (left > daysLeft)
+    msg = "Not enough days left to hit the goal this week.";
+  else
+    msg = `${left} more ${left === 1 ? "workout" : "workouts"} by ${last.label === "Sat" ? "Saturday" : DAY_FULL[last.label]} ${streak.cur ? "keeps it alive" : "starts a new streak"}.`;
+  return (
+    <div className="home-hero">
+      <div
+        className={"home-ring" + (left <= 0 ? " hit" : "")}
+        style={{ "--p": pct + "%" }}
+        role="img"
+        aria-label={`${have} of ${goal} workouts this week`}
+      >
+        <span className="disp">{`${have}/${goal}`}</span>
+      </div>
+      <div className="grow">
+        <div className="home-hero-n disp">
+          {streak.cur}
+          <span>{streak.cur === 1 ? " week streak" : " week streak"}</span>
+        </div>
+        <div className="small muted">{`${msg} Best ${wk(streak.best)}.`}</div>
+      </div>
+    </div>
+  );
+}
+
+const DAY_FULL = {
+  Sun: "Sunday",
+  Mon: "Monday",
+  Tue: "Tuesday",
+  Wed: "Wednesday",
+  Thu: "Thursday",
+  Fri: "Friday",
+  Sat: "Saturday",
+};
+
+function WeekBars({ t, n, goal }) {
+  let data = useMemo(
+    () => weeklyWorkoutCounts(t, n, 12),
+    [t.log, t.vacations, t.settings.weekStart, n],
+  );
+  let max = Math.max(goal + 1, ...data.map((d) => d.sessions));
+  return (
+    <div className="home-wb">
+      <div className="home-wb-bars">
+        <div
+          className="home-wb-goal"
+          style={{ bottom: (goal / max) * 100 + "%" }}
+        >
+          <span>{`Goal ${goal}`}</span>
+        </div>
+        {data.map((d, i) => {
+          let cur = i === data.length - 1;
+          return (
+            <div
+              key={d.week}
+              className="home-wb-col"
+              title={`Week of ${d.week}: ${d.sessions} ${d.sessions === 1 ? "workout" : "workouts"}`}
+            >
+              <i
+                className={cur ? "cur" : d.sessions < goal ? "lo" : ""}
+                style={{ height: (d.sessions / max) * 100 + "%" }}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div className="home-wb-x">
+        {data.map((d, i) => (
+          <span key={d.week}>
+            {i === data.length - 1 ? "This wk" : i % 4 === 0 ? d.week : ""}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -148,43 +240,41 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
   let act = activityByDate(t);
   let vac = vacationDays(t);
   let start = weekStartOf(n, weekStartDay(t));
-  let week = [0, 1, 2, 3, 4, 5, 6]
-    .map((i) => {
-      let d = addDays(start, i);
-      let a = act[d];
-      let routines = (t.workouts || [])
-        .filter((w) => w.date === d)
-        .map((w) => w.day);
-      let runs = t.log.filter((e) => e.date === d && e.ex === "Run");
-      let what, tag;
-      if (a) {
-        let parts = [];
-        if (a.lift)
-          parts.push(routines.length ? routines.join(" + ") : "Workout");
-        if (a.run)
-          parts.push(
-            runs[0] && runs[0].sets[0]
-              ? `Run, ${fmtNum(runs[0].sets[0].w)} mi`
-              : "Run",
-          );
-        what = parts.join(" · ");
-        tag = d === n ? "today" : "done";
-      } else if (vac.has(d)) {
-        what = "Vacation";
-        tag = "rest";
-      } else if (d === n) {
-        what = "\u2013";
-        tag = "today";
-      } else if (d > n) {
-        what = "–";
-        tag = "";
-      } else {
-        what = "Rest";
-        tag = "rest";
-      }
-      return { d, label: dow(d), what, tag };
-    })
-    .reverse();
+  let week = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+    let d = addDays(start, i);
+    let a = act[d];
+    let routines = (t.workouts || [])
+      .filter((w) => w.date === d)
+      .map((w) => w.day);
+    let runs = t.log.filter((e) => e.date === d && e.ex === "Run");
+    let what, tag;
+    if (a) {
+      let parts = [];
+      if (a.lift)
+        parts.push(routines.length ? routines.join(" + ") : "Workout");
+      if (a.run)
+        parts.push(
+          runs[0] && runs[0].sets[0]
+            ? `Run, ${fmtNum(runs[0].sets[0].w)} mi`
+            : "Run",
+        );
+      what = parts.join(" · ");
+      tag = d === n ? "today" : "done";
+    } else if (vac.has(d)) {
+      what = "Vacation";
+      tag = "rest";
+    } else if (d === n) {
+      what = "\u2013";
+      tag = "today";
+    } else if (d > n) {
+      what = "–";
+      tag = "";
+    } else {
+      what = "Rest";
+      tag = "rest";
+    }
+    return { d, label: dow(d), what, tag, lift: a && a.lift };
+  });
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
     lastRun && lastRun.sets[0].w > 0
@@ -268,40 +358,41 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       <section className="card home-cal">
         <WorkoutCalendar S={t} update={update} local bare />
         <div className="home-cal-side">
-          <div className="stats home-streaks">
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.thisCount} of ${wGoal}`}</span>
-              <span className="small muted">This Week</span>
-            </div>
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.cur} ${streak.cur === 1 ? "wk" : "wks"}`}</span>
-              <span className="small muted">Current Streak</span>
-            </div>
-            <div className="stat">
-              <span className="disp stat-n">{`${streak.best} ${streak.best === 1 ? "wk" : "wks"}`}</span>
-              <span className="small muted">Best Streak</span>
-            </div>
-          </div>
+          <GoalHero t={t} n={n} goal={wGoal} streak={streak} week={week} />
           <section className="home-week">
             <h2 className="disp">This Week</h2>
-            {week.map((w) => (
-              <a
-                key={w.d}
-                className="home-wk"
-                href={hrefFor.day(w.d)}
-                onClick={go(hrefFor.day(w.d))}
-              >
-                <span className="home-wk-d">{w.label}</span>
-                <span className={"grow" + (w.tag === "today" ? " strong" : "")}>
-                  {w.what}
-                </span>
-                {w.tag && (
-                  <span className={"home-tag t-" + w.tag}>{TAG[w.tag]}</span>
-                )}
-              </a>
-            ))}
+            <div className="home-strip">
+              {week.map((w) => (
+                <a
+                  key={w.d}
+                  className={
+                    "home-sd" +
+                    (w.tag === "done" ||
+                    (w.tag === "today" && w.what !== "\u2013")
+                      ? " done"
+                      : "") +
+                    (w.d === n ? " today" : "") +
+                    (w.d > n ? " fut" : "")
+                  }
+                  href={hrefFor.day(w.d)}
+                  onClick={go(hrefFor.day(w.d))}
+                  title={w.what}
+                >
+                  <span className="small">{w.label}</span>
+                  <b>{+w.d.slice(8)}</b>
+                  {w.d === n ? (
+                    <span className="home-tag t-today">Today</span>
+                  ) : (
+                    <span className="home-sd-w">{w.what}</span>
+                  )}
+                </a>
+              ))}
+            </div>
           </section>
-          <WeeklyWorkoutsCard S={t} dark={dark} weeks={12} />
+          <section className="home-wpw">
+            <h2 className="disp">Workouts per Week</h2>
+            <WeekBars t={t} n={n} goal={wGoal} />
+          </section>
         </div>
       </section>
       <div className="home-row home-pair">
