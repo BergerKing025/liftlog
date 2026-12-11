@@ -726,7 +726,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),Si.default.createElement("b
 @media (max-width:1100px){.ll .md-list{grid-template-columns:1fr}}
 .ll .mbadge.tap{background:none;border:0;border-left:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
 .ll .mbadge.tap:first-child{border-left:0}
-.ll .mbadge.tap:hover{background:var(--track)}
+
 .ll .mbadge.tap.open{background:var(--track)}
 .ll .mbadge.tap:focus-visible{outline:2px solid var(--hold);outline-offset:-2px}
 .ll .mbadges .mbadge.tap:first-child{border-radius:10px 0 0 10px}.ll .mbadges .mbadge.tap:last-child{border-radius:0 10px 10px 0}
