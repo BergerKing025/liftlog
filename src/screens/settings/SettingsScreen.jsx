@@ -77,6 +77,7 @@ import {
 } from "../../ui/icons.jsx";
 import { Confetti } from "../today/Confetti.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
+import { HealthImportCard } from "./HealthImportCard.jsx";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
 import { Stepper } from "../../components/controls.jsx";
 
@@ -1430,6 +1431,14 @@ export function SettingsScreen({
           runSync={runSync}
           notify={notify}
           isDemo={t.uid === DEMO_USER_ID}
+        />
+      )}
+      {Q === "sync" && t.uid !== DEMO_USER_ID && sync.repo && sync.token && (
+        <HealthImportCard
+          sync={sync}
+          uid={t.uid}
+          runSync={runSync}
+          notify={notify}
         />
       )}
       {Q === "goals" && (

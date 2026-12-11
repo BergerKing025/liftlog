@@ -12,7 +12,7 @@ export const DEMO_USER_ID = "demo";
 export const stateKeyFor = (t) =>
   t === DEFAULT_USER_ID ? STATE_KEY : STATE_KEY + "-" + t;
 
-const dirOf = (t) =>
+export const dirOf = (t) =>
   t.includes("/") ? t.slice(0, t.lastIndexOf("/") + 1) : "";
 
 export const syncPathFor = (t, s) =>

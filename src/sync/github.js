@@ -176,3 +176,40 @@ export async function githubWriteUsers(t, s, n) {
     throw await githubError(l);
   }
 }
+
+// A plain text file: { text, sha, etag }, null if it isn't there, or
+// { notModified: true } when it matches `etag`.
+export async function githubReadText(t, etag) {
+  let h = githubHeaders(t);
+  if (etag) h["If-None-Match"] = etag;
+  let n = await fetch(
+    githubContentsUrl(t, `?ref=${encodeURIComponent(t.branch)}`),
+    {
+      headers: h,
+      cache: "no-store",
+    },
+  );
+  if (n.status === 304) return { notModified: true };
+  if (n.status === 404) return null;
+  if (!n.ok) throw await githubError(n);
+  let a = await n.json();
+  return {
+    text: a.content ? fromBase64(a.content) : "",
+    sha: a.sha,
+    etag: n.headers.get("ETag") || "",
+  };
+}
+
+export async function githubCreateText(t, text, message) {
+  let n = await fetch(githubContentsUrl(t), {
+    method: "PUT",
+    headers: { ...githubHeaders(t), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message,
+      content: toBase64(text),
+      branch: t.branch,
+    }),
+  });
+  if (!n.ok) throw await githubError(n);
+  return true;
+}

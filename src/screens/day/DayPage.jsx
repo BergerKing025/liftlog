@@ -1,3 +1,4 @@
+import { useSteps } from "../../logic/health.js";
 import React, { useMemo, useState } from "react";
 import {
   fmtHoldTimes,
@@ -16,11 +17,17 @@ import {
 } from "../../logic/exercises.js";
 import { fmtPace, runMinutes } from "../../logic/runs.js";
 import { activityByDate, vacationDays } from "../../logic/schedule.js";
-import { ChevronLeft, ChevronRight, Pencil } from "../../ui/icons.jsx";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Footprints,
+  Pencil,
+} from "../../ui/icons.jsx";
 import { LogEditor } from "../settings/LogEditor.jsx";
 
 // One day from the Log calendar: what you did, plus links to each exercise.
 export function DayPage({ date, S: t, update, notify }) {
+  let steps = useSteps(t.uid, date);
   let [editing, setEditing] = useState(false);
   let isToday = date === today();
   let shortDate = parseDate(date).toLocaleDateString("en-US", {
@@ -86,6 +93,12 @@ export function DayPage({ date, S: t, update, notify }) {
                 {onVacation && (routines.length || entries.length) ? (
                   <span className="tag tag-deload">Vacation</span>
                 ) : null}
+              </p>
+            )}
+            {steps != null && (
+              <p className="day-steps">
+                <Footprints size={15} aria-hidden="true" />
+                {`${steps.toLocaleString("en-US")} ${steps === 1 ? "step" : "steps"}`}
               </p>
             )}
           </div>
