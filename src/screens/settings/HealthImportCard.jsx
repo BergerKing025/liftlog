@@ -2,10 +2,10 @@ import React from "react";
 import { formatLongDate, formatShortDate } from "../../lib/format.js";
 import { healthDirFor, loadHealth, useSteps } from "../../logic/health.js";
 
-function CopyText({ text, notify }) {
+function CopyText({ text, notify, label }) {
   return (
     <span className="copyline">
-      <span className="health-path">{text}</span>
+      {!label && <span className="health-path">{text}</span>}
       <button
         className="btn ghost sm"
         onClick={async () => {
@@ -17,7 +17,7 @@ function CopyText({ text, notify }) {
           }
         }}
       >
-        Copy
+        {label || "Copy"}
       </button>
     </span>
   );
@@ -30,6 +30,7 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
   let days = Object.keys(loadHealth(uid).steps).sort();
   let B = ({ children }) => <span className="strong">{children}</span>;
   let C = ({ children }) => <span className="health-path">{children}</span>;
+  let V = ({ children }) => <span className="sc-v">{children}</span>;
   return (
     <section className="card">
       <h2 className="disp">Steps from Apple Health</h2>
@@ -40,102 +41,144 @@ export function HealthImportCard({ sync, uid, runSync, notify, first }) {
       </p>
       <details className="setup-help">
         <summary className="strong">How to set up the Shortcut</summary>
+        <h3 className="sc-h">1. Build this in the Shortcuts app</h3>
         <p className="small muted">
-          The finished shortcut has 6 actions. Blue words in Shortcuts are
-          things you tap to change.
+          Make a new shortcut named LiftLog Steps and add these actions, top to
+          bottom. Blue boxes are things you tap and set.
         </p>
-        <ol className="small setup-steps">
-          <li>
-            In the Shortcuts app, tap <B>+</B> and name the new shortcut{" "}
-            <B>LiftLog Steps</B>.
-          </li>
-          <li>
-            Add <B>Find Health Samples</B>. Set the type to <B>Steps</B>, tap
-            Add Filter and make it <B>Start Date is in the last 14 days</B>, and
-            set <B>Group By</B> to <B>Day</B>.
-          </li>
-          <li>
-            Add <B>Repeat with Each</B>. It picks up the Health Samples on its
-            own.
-          </li>
-          <li>
-            Inside the repeat, add one <B>Text</B> action and nothing else. In
-            its box:
-            <ul>
-              <li>
-                Tap the box, then tap <B>Repeat Item</B> in the bar above the
-                keyboard.
-              </li>
-              <li>
-                Tap the blue Repeat Item you just added. Choose{" "}
-                <B>Start Date</B>, set Date Format to <B>Custom</B>, and type{" "}
-                <C>yyyy-MM-dd</C>. Tap Done.
-              </li>
-              <li>Type a comma.</li>
-              <li>
-                Add <B>Repeat Item</B> again, tap it, and choose <B>Value</B>.
-              </li>
-            </ul>
-          </li>
-          <li>
-            After End Repeat, add <B>Combine Text</B>. Set it to Repeat Results
-            with <B>New Lines</B>.
-          </li>
-          <li>
-            Add <B>Base64 Encode</B>. Tap the arrow on it and set Line Breaks to{" "}
-            <B>None</B>.
-          </li>
-          <li>
-            Add <B>Get Contents of URL</B>. For the URL:
-            <ul>
-              <li>
-                Paste this address: <CopyText text={url} notify={notify} />
-              </li>
-              <li>
-                Right after it, add the <B>Current Date</B> variable. Tap it,
-                set Date Format to Custom, and type <C>yyyyMMdd-HHmmss</C>.
-              </li>
-              <li>
-                Then type <C>.csv</C> at the end.
-              </li>
-            </ul>
-            Tap the arrow on the action and set:
-            <ul>
-              <li>
-                <B>Method:</B> PUT
-              </li>
-              <li>
-                <B>Headers:</B> add one with the key <C>Authorization</C> and
-                the value <C>Bearer YOUR_TOKEN</C>, using the same token as
-                GitHub Sync above.
-              </li>
-              <li>
-                <B>Request Body:</B> JSON, with three Text fields:{" "}
-                <C>message</C> set to Steps, <C>content</C> set to the Base64
-                Encoded variable, and <C>branch</C> set to{" "}
-                {sync.branch || "main"}.
-              </li>
-            </ul>
-          </li>
-          <li>
-            Tap the play button to run it, then tap Sync Now in the GitHub Sync
-            card. The count here should update.
-          </li>
-          <li>
-            To run it every night, open the <B>Automation</B> tab in Shortcuts,
-            add a <B>Time of Day</B> automation for late evening, choose{" "}
-            <B>Run Immediately</B>, and pick LiftLog Steps.
-          </li>
-        </ol>
+        <div className="sc">
+          <div className="sc-a">
+            <span className="sc-n">1</span>
+            <div>
+              <b>Find Health Samples</b>
+              <div className="sc-d">
+                Type <V>is</V> <V>Steps</V>
+                <br />
+                Start Date <V>is in the last</V> <V>14</V> <V>days</V>
+                <br />
+                Group By <V>Day</V> · Fill Missing <V>off</V>
+              </div>
+            </div>
+          </div>
+          <div className="sc-a">
+            <span className="sc-n">2</span>
+            <div>
+              <b>Repeat with Each</b>
+              <div className="sc-d">
+                Item in <V>Health Samples</V>
+              </div>
+            </div>
+          </div>
+          <div className="sc-a sc-in">
+            <span className="sc-n">3</span>
+            <div>
+              <b>Text</b>
+              <div className="sc-d">
+                <V>Start Date</V>,<V>Value</V>
+              </div>
+              <div className="sc-note">See tips A and B</div>
+            </div>
+          </div>
+          <div className="sc-a sc-end">End Repeat</div>
+          <div className="sc-a">
+            <span className="sc-n">4</span>
+            <div>
+              <b>Combine Text</b>
+              <div className="sc-d">
+                <V>Repeat Results</V> with <V>New Lines</V>
+              </div>
+            </div>
+          </div>
+          <div className="sc-a">
+            <span className="sc-n">5</span>
+            <div>
+              <b>Base64 Encode</b>
+              <div className="sc-d">
+                <V>Combined Text</V> · Line Breaks <V>None</V>
+              </div>
+            </div>
+          </div>
+          <div className="sc-a">
+            <span className="sc-n">6</span>
+            <div>
+              <b>Get Contents of URL</b>
+              <div className="sc-d">
+                <span className="sc-url">{url}</span>
+                <V>Current Date</V>
+                <span className="sc-url">.csv</span>
+              </div>
+              <CopyText text={url} notify={notify} label="Copy Address" />
+              <div className="sc-d sc-kv">
+                <span>Method</span>
+                <span>
+                  <V>PUT</V>
+                </span>
+                <span>Header</span>
+                <span>
+                  <C>Authorization</C> = <C>Bearer YOUR_TOKEN</C>
+                </span>
+                <span>Body</span>
+                <span>
+                  JSON with 3 Text fields:
+                  <br />
+                  <C>message</C> = Steps
+                  <br />
+                  <C>content</C> = <V>Base64 Encoded</V>
+                  <br />
+                  <C>branch</C> = {sync.branch || "main"}
+                </span>
+              </div>
+              <div className="sc-note">See tips A and B</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="sc-h">2. The tricky parts</h3>
+        <div className="sc-tip">
+          <b>A. Adding a blue variable box.</b> Tap where it goes so the
+          keyboard opens. The row just above the keyboard lists variables (swipe
+          it sideways). Tap one to insert it, like Repeat Item or Current Date.
+        </div>
+        <div className="sc-tip">
+          <b>B. Setting what a variable shows.</b> Tap the blue box after
+          inserting it:
+          <ul>
+            <li>
+              In the Text action, insert <B>Repeat Item</B>, tap it, and pick{" "}
+              <B>Start Date</B>. Set Date Format to Custom: <C>yyyy-MM-dd</C>.
+              Type a comma, insert Repeat Item again, tap it, and pick{" "}
+              <B>Value</B>.
+            </li>
+            <li>
+              In the URL, insert <B>Current Date</B> after <C>steps-</C>, tap
+              it, and set Date Format to Custom: <C>yyyyMMdd-HHmmss</C>. Then
+              type <C>.csv</C>.
+            </li>
+          </ul>
+        </div>
+        <div className="sc-tip">
+          <b>C. Your token.</b> Use the same GitHub token as above, typed after{" "}
+          <C>Bearer</C> and a space.
+        </div>
+
+        <h3 className="sc-h">3. Test it</h3>
+        <p className="small">
+          Tap ▶ in Shortcuts, then Sync Now in the GitHub Sync card. The line at
+          the top of this card should say how many days were imported.
+        </p>
+
+        <h3 className="sc-h">4. Run it every night</h3>
+        <p className="small">
+          In Shortcuts, open Automation, add a <B>Time of Day</B> automation for
+          late evening, choose <B>Run Immediately</B>, and pick LiftLog Steps.
+        </p>
         <p className="muted small">
-          Each run sends the last 14 days, so a missed night fills in the next
-          time. LiftLog removes old copies from GitHub after reading them.
+          Each run sends the last 14 days, so a missed night fills in. LiftLog
+          removes old copies from GitHub after reading them.
+          {first
+            ? ` To bring in earlier days, change the filter once to Start Date is after ${formatLongDate(first)} (your first workout), run it, then change it back.`
+            : ""}
         </p>
-        {first && (
-          <p className="muted small">
-            {`To bring in earlier days, change the filter once to Start Date is after ${formatLongDate(first)} (your first workout), run it, then change it back. Days before your first workout are never imported.`}
-          </p>
-        )}
       </details>
     </section>
   );
