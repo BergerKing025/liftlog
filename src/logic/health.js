@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
+import { githubDelete, githubList, githubReadText } from "../sync/github.js";
 import { DEFAULT_USER_ID, dirOf } from "./users.js";
 
-// Daily numbers from Apple Health. An iPhone Shortcut writes a small CSV
-// file ("2026-12-09,8123" per line) next to the sync file on GitHub, and
-// each sync reads it into this device's storage. Kept out of the synced
-// state, since GitHub already holds it.
+// Daily numbers from Apple Health. Each run of an iPhone Shortcut adds a
+// small CSV file ("2026-12-09,8123" per line) to a folder next to the sync
+// file on GitHub. Each sync reads any new files into this device's storage
+// and deletes the old ones. Kept out of the synced state, since GitHub
+// already holds it.
 
 const KEY = "liftlog-health-v1-";
 const EVENT = "liftlog-health";
 
-export const healthPathFor = (sync, uid) =>
-  dirOf(sync.path) +
-  (uid === DEFAULT_USER_ID ? "health.csv" : "health-" + uid + ".csv");
+export const healthDirFor = (sync, uid) =>
+  dirOf(sync.path) + (uid === DEFAULT_USER_ID ? "health" : "health-" + uid);
 
 export function parseHealthCsv(text) {
   let steps = {};
@@ -52,7 +53,7 @@ export function mergeSteps(uid, steps, etag, from) {
   Object.keys(all).forEach((d) => {
     if (!from || d >= from) kept[d] = all[d];
   });
-  saveHealth(uid, { steps: kept, etag: etag || "" });
+  saveHealth(uid, { ...h, steps: kept, etag: etag || "" });
 }
 
 export const firstWorkoutDate = (t) =>
@@ -72,4 +73,32 @@ export function useSteps(uid, date) {
     return () => window.removeEventListener(EVENT, on);
   }, [uid, date]);
   return v;
+}
+
+// Read new Shortcut files from GitHub, newest last, then delete all but
+// the newest so the folder stays small.
+export async function pullHealth(sync, uid, from) {
+  let dir = healthDirFor(sync, uid);
+  let h = loadHealth(uid);
+  let list = await githubList({ ...sync, path: dir }, h.etag);
+  if (!list) return;
+  let files = list
+    .filter((f) => /\.(csv|txt)$/i.test(f.name))
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+  let steps = {};
+  for (let f of files) {
+    if (h.seen && h.seen[f.sha]) continue;
+    let text = await githubReadText({ ...sync, path: f.path });
+    Object.assign(steps, parseHealthCsv(text));
+  }
+  mergeSteps(uid, steps, list.etag, from);
+  let keep = files[files.length - 1];
+  let seen = keep ? { [keep.sha]: 1 } : {};
+  let after = loadHealth(uid);
+  saveHealth(uid, { ...after, seen });
+  for (let f of files.slice(0, -1)) {
+    try {
+      await githubDelete({ ...sync, path: f.path }, f.sha);
+    } catch {}
+  }
 }

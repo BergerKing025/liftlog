@@ -490,4 +490,7 @@ export const CSS = `
 .ll .medal-head+.mbadges{margin-top:8px}
 .ll .day-steps{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:700;color:var(--muted)}
 .ll .health-path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--track);padding:1px 5px;border-radius:4px;word-break:break-all}
+.ll .copyline{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.ll .setup-steps ul{margin:4px 0 0;padding-left:18px}
+.ll .setup-steps ul li{margin-top:3px}
 `;

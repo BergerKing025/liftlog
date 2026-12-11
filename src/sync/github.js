@@ -177,9 +177,9 @@ export async function githubWriteUsers(t, s, n) {
   }
 }
 
-// A plain text file: { text, sha, etag }, null if it isn't there, or
-// { notModified: true } when it matches `etag`.
-export async function githubReadText(t, etag) {
+// Files in a folder: [{ name, path, sha }], [] if the folder isn't there,
+// or null when it matches `etag`. The new ETag is on the array.
+export async function githubList(t, etag) {
   let h = githubHeaders(t);
   if (etag) h["If-None-Match"] = etag;
   let n = await fetch(
@@ -189,27 +189,29 @@ export async function githubReadText(t, etag) {
       cache: "no-store",
     },
   );
-  if (n.status === 304) return { notModified: true };
+  if (n.status === 304) return null;
+  if (n.status === 404) return [];
+  if (!n.ok) throw await githubError(n);
+  let a = await n.json();
+  let list = Array.isArray(a)
+    ? a
+        .filter((f) => f.type === "file")
+        .map((f) => ({ name: f.name, path: f.path, sha: f.sha }))
+    : [];
+  list.etag = n.headers.get("ETag") || "";
+  return list;
+}
+
+export async function githubReadText(t) {
+  let n = await fetch(
+    githubContentsUrl(t, `?ref=${encodeURIComponent(t.branch)}`),
+    {
+      headers: githubHeaders(t),
+      cache: "no-store",
+    },
+  );
   if (n.status === 404) return null;
   if (!n.ok) throw await githubError(n);
   let a = await n.json();
-  return {
-    text: a.content ? fromBase64(a.content) : "",
-    sha: a.sha,
-    etag: n.headers.get("ETag") || "",
-  };
-}
-
-export async function githubCreateText(t, text, message) {
-  let n = await fetch(githubContentsUrl(t), {
-    method: "PUT",
-    headers: { ...githubHeaders(t), "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message,
-      content: toBase64(text),
-      branch: t.branch,
-    }),
-  });
-  if (!n.ok) throw await githubError(n);
-  return true;
+  return a.content ? fromBase64(a.content) : "";
 }

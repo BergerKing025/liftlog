@@ -1,133 +1,138 @@
-import React, { useState } from "react";
+import React from "react";
 import { formatLongDate, formatShortDate } from "../../lib/format.js";
-import { healthPathFor, useSteps, loadHealth } from "../../logic/health.js";
-import {
-  GitHubError,
-  githubCreateText,
-  githubReadText,
-} from "../../sync/github.js";
+import { healthDirFor, loadHealth, useSteps } from "../../logic/health.js";
 
-// Steps from Apple Health, written to GitHub by an iPhone Shortcut.
+function CopyText({ text, notify }) {
+  return (
+    <span className="copyline">
+      <span className="health-path">{text}</span>
+      <button
+        className="btn ghost sm"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            notify("Copied.");
+          } catch {
+            notify("Couldn't copy. Select the text instead.");
+          }
+        }}
+      >
+        Copy
+      </button>
+    </span>
+  );
+}
+
+// Steps from Apple Health, sent to GitHub by an iPhone Shortcut.
 export function HealthImportCard({ sync, uid, runSync, notify, first }) {
-  let [busy, setBusy] = useState(false);
   useSteps(uid, ""); // re-render when new numbers arrive
-  let path = healthPathFor(sync, uid);
-  let url = `https://api.github.com/repos/${sync.repo}/contents/${path}`;
+  let url = `https://api.github.com/repos/${sync.repo}/contents/${healthDirFor(sync, uid)}/steps-`;
   let days = Object.keys(loadHealth(uid).steps).sort();
-  let create = async () => {
-    setBusy(true);
-    try {
-      let conf = { ...sync, path };
-      let f = await githubReadText(conf);
-      if (f) {
-        notify("The steps file is already on GitHub.");
-      } else {
-        await githubCreateText(conf, "", "Create LiftLog steps file");
-        notify("Steps file created on GitHub.");
-      }
-    } catch (e) {
-      notify(e instanceof GitHubError ? e.message : "Couldn't reach GitHub.");
-    }
-    setBusy(false);
-  };
+  let B = ({ children }) => <span className="strong">{children}</span>;
+  let C = ({ children }) => <span className="health-path">{children}</span>;
   return (
     <section className="card">
       <h2 className="disp">Steps from Apple Health</h2>
       <p className="small muted">
         {days.length
           ? `${days.length} days imported, latest ${formatShortDate(days[days.length - 1])}. Steps show on each day's page in the Log.`
-          : "An iPhone Shortcut copies your daily steps to GitHub, and LiftLog picks them up when it syncs. Steps show on each day's page in the Log."}
+          : "An iPhone Shortcut sends your daily steps to GitHub, and LiftLog picks them up when it syncs. Steps show on each day's page in the Log."}
       </p>
-      <div className="row">
-        <button className="btn sm" disabled={busy} onClick={create}>
-          Create Steps File
-        </button>
-        <button className="btn ghost sm" onClick={() => runSync(true)}>
-          Sync Now
-        </button>
-      </div>
+      <button className="btn ghost sm" onClick={() => runSync(true)}>
+        Sync Now
+      </button>
       <details className="setup-help">
         <summary className="strong">How to set up the Shortcut</summary>
+        <p className="small muted">
+          The finished shortcut has 6 actions. Blue words in Shortcuts are
+          things you tap to change.
+        </p>
         <ol className="small setup-steps">
           <li>
-            Tap <span className="strong">Create Steps File</span> above. You
-            only need to do this once. It makes{" "}
-            <span className="health-path">{path}</span> in your repository.
+            In the Shortcuts app, tap <B>+</B> and name the new shortcut{" "}
+            <B>LiftLog Steps</B>.
           </li>
           <li>
-            In the Shortcuts app, make a new shortcut named{" "}
-            <span className="strong">LiftLog Steps</span>.
+            Add <B>Find Health Samples</B>. Set the type to <B>Steps</B>, tap
+            Add Filter and make it <B>Start Date is in the last 14 days</B>, and
+            set <B>Group By</B> to <B>Day</B>.
           </li>
           <li>
-            Add <span className="strong">Find Health Samples</span>. Set Type to
-            Steps, add the filter Start Date is in the last 14 days, set Group
-            By to Day, and Sort by Start Date.
+            Add <B>Repeat with Each</B>. It picks up the Health Samples on its
+            own.
           </li>
           <li>
-            Add <span className="strong">Repeat with Each</span> for the Health
-            Samples. Inside the repeat, add these four actions in order:
+            Inside the repeat, add one <B>Text</B> action and nothing else. In
+            its box:
             <ul>
               <li>
-                <span className="strong">Get Details of Health Sample.</span> It
-                reads Get [Detail] from [Health Sample]. Tap the first blue word
-                and choose Start Date. Tap the second and choose Repeat Item.
+                Tap the box, then tap <B>Repeat Item</B> in the bar above the
+                keyboard.
               </li>
               <li>
-                <span className="strong">Format Date.</span> Set Date Format to
-                Custom and the format to{" "}
-                <span className="health-path">yyyy-MM-dd</span>.
+                Tap the blue Repeat Item you just added. Choose{" "}
+                <B>Start Date</B>, set Date Format to <B>Custom</B>, and type{" "}
+                <C>yyyy-MM-dd</C>. Tap Done.
               </li>
+              <li>Type a comma.</li>
               <li>
-                <span className="strong">Get Details of Health Sample</span>{" "}
-                again. Choose Value for the first blue word and Repeat Item for
-                the second.
-              </li>
-              <li>
-                <span className="strong">Text.</span> Tap in the box, insert the
-                Formatted Date variable, type a comma, then insert the Health
-                Sample Details variable (the Value). It should look like{" "}
-                <span className="health-path">2026-12-09,8123</span> when it
-                runs.
+                Add <B>Repeat Item</B> again, tap it, and choose <B>Value</B>.
               </li>
             </ul>
           </li>
           <li>
-            After the repeat, add <span className="strong">Combine Text</span>{" "}
-            (Repeat Results) with New Lines, then{" "}
-            <span className="strong">Base64 Encode</span> with Line Breaks set
-            to None.
+            After End Repeat, add <B>Combine Text</B>. Set it to Repeat Results
+            with <B>New Lines</B>.
           </li>
           <li>
-            Add <span className="strong">Get Contents of URL</span> with{" "}
-            <span className="health-path">{url}</span>. Method GET, and a header
-            named Authorization with the value{" "}
-            <span className="health-path">Bearer YOUR_TOKEN</span> (the same
-            token as above). Then add{" "}
-            <span className="strong">Get Dictionary Value</span> for the key{" "}
-            <span className="health-path">sha</span>.
+            Add <B>Base64 Encode</B>. Tap the arrow on it and set Line Breaks to{" "}
+            <B>None</B>.
           </li>
           <li>
-            Add another <span className="strong">Get Contents of URL</span> with
-            the same address and header, Method PUT, and Request Body JSON with
-            four text fields: <span className="health-path">message</span> set
-            to Steps, <span className="health-path">content</span> set to the
-            Base64 Encoded result, <span className="health-path">branch</span>{" "}
-            set to {sync.branch || "main"}, and{" "}
-            <span className="health-path">sha</span> set to the Dictionary
-            Value.
+            Add <B>Get Contents of URL</B>. For the URL:
+            <ul>
+              <li>
+                Paste this address: <CopyText text={url} notify={notify} />
+              </li>
+              <li>
+                Right after it, add the <B>Current Date</B> variable. Tap it,
+                set Date Format to Custom, and type <C>yyyyMMdd-HHmmss</C>.
+              </li>
+              <li>
+                Then type <C>.csv</C> at the end.
+              </li>
+            </ul>
+            Tap the arrow on the action and set:
+            <ul>
+              <li>
+                <B>Method:</B> PUT
+              </li>
+              <li>
+                <B>Headers:</B> add one with the key <C>Authorization</C> and
+                the value <C>Bearer YOUR_TOKEN</C>, using the same token as
+                GitHub Sync above.
+              </li>
+              <li>
+                <B>Request Body:</B> JSON, with three Text fields:{" "}
+                <C>message</C> set to Steps, <C>content</C> set to the Base64
+                Encoded variable, and <C>branch</C> set to{" "}
+                {sync.branch || "main"}.
+              </li>
+            </ul>
           </li>
           <li>
-            Run it once, then tap Sync Now. Your steps should appear here.
+            Tap the play button to run it, then tap Sync Now above. The count
+            here should update.
           </li>
           <li>
-            To run it daily, open Automation in Shortcuts, add a Time of Day
-            automation for late evening, choose Run Immediately, and pick
-            LiftLog Steps.
+            To run it every night, open the <B>Automation</B> tab in Shortcuts,
+            add a <B>Time of Day</B> automation for late evening, choose{" "}
+            <B>Run Immediately</B>, and pick LiftLog Steps.
           </li>
         </ol>
         <p className="muted small">
-          Each run sends the last 14 days, so a missed day fills in the next
-          time it runs.
+          Each run sends the last 14 days, so a missed night fills in the next
+          time. LiftLog removes old copies from GitHub after reading them.
         </p>
         {first && (
           <p className="muted small">

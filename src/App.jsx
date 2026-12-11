@@ -4,13 +4,7 @@ import { DayPage } from "./screens/day/DayPage.jsx";
 import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
 import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
 import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
-import {
-  firstWorkoutDate,
-  healthPathFor,
-  loadHealth,
-  mergeSteps,
-  parseHealthCsv,
-} from "./logic/health.js";
+import { firstWorkoutDate, pullHealth } from "./logic/health.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
@@ -41,7 +35,6 @@ import {
   GitHubError,
   githubDelete,
   githubRead,
-  githubReadText,
   githubWriteState,
   githubWriteUsers,
 } from "./sync/github.js";
@@ -442,10 +435,7 @@ export function App() {
             });
       });
       try {
-        let hp = { ...y, path: healthPathFor(y, A) };
-        let hf = await githubReadText(hp, loadHealth(A).etag);
-        if (hf && !hf.notModified)
-          mergeSteps(A, parseHealthCsv(hf.text), hf.etag, firstWorkoutDate(ue));
+        await pullHealth(y, A, firstWorkoutDate(ue));
       } catch {}
       P.lastHash = combinedHash(ue, V);
       P.toasted = false;
