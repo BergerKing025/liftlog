@@ -68,7 +68,7 @@ function GoalHero({ t, n, goal, streak, week }) {
   let vacWeek = week.some((w) => vac.has(w.d));
   let wk = (x) => `${x} ${x === 1 ? "week" : "weeks"}`;
   let msg;
-  if (left <= 0) msg = "Weekly goal hit. Nice work.";
+  if (left <= 0) msg = "";
   else if (vacWeek) msg = "Vacation week, so your streak is safe.";
   else if (left > daysLeft)
     msg = "Not enough days left to hit the goal this week.";
@@ -89,7 +89,9 @@ function GoalHero({ t, n, goal, streak, week }) {
           {streak.cur}
           <span>{streak.cur === 1 ? " week streak" : " week streak"}</span>
         </div>
-        <div className="small muted">{`${msg} Best ${wk(streak.best)}.`}</div>
+        {msg && (
+          <div className="small muted">{`${msg} Best ${wk(streak.best)}.`}</div>
+        )}
       </div>
     </div>
   );
