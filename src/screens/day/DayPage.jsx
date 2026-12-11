@@ -60,13 +60,40 @@ export function DayPage({ date, S: t, update, notify }) {
   );
   return (
     <div className="stack">
-      <button
-        className="back"
-        onClick={() => goBack(hrefFor.month(date.slice(0, 7)))}
-      >
-        <ChevronLeft size={20} aria-hidden="true" />
-        Log
-      </button>
+      <div className="day-top">
+        <button
+          className="back"
+          onClick={() => goBack(hrefFor.month(date.slice(0, 7)))}
+        >
+          <ChevronLeft size={20} aria-hidden="true" />
+          Log
+        </button>
+        <div className="day-arrows">
+          {[
+            [prev, "Previous day", ChevronLeft],
+            [next, "Next day", ChevronRight],
+          ].map(([d, label, Icon]) =>
+            d ? (
+              <a
+                key={label}
+                className="iconbtn"
+                href={hrefFor.day(d)}
+                aria-label={label}
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate(hrefFor.day(d), { replace: true });
+                }}
+              >
+                <Icon size={20} aria-hidden="true" />
+              </a>
+            ) : (
+              <span key={label} className="iconbtn off" aria-hidden="true">
+                <Icon size={20} />
+              </span>
+            ),
+          )}
+        </div>
+      </div>
       <section className="card">
         <div className="day-head">
           <div className="grow">
@@ -170,38 +197,6 @@ export function DayPage({ date, S: t, update, notify }) {
       {editing && (
         <LogEditor S={t} update={update} notify={notify} date={date} />
       )}
-      <div className="day-nav">
-        {prev ? (
-          <a
-            className="btn ghost sm"
-            href={hrefFor.day(prev)}
-            onClick={(ev) => {
-              ev.preventDefault();
-              navigate(hrefFor.day(prev), { replace: true });
-            }}
-          >
-            <ChevronLeft size={16} aria-hidden="true" />
-            Previous
-          </a>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <a
-            className="btn ghost sm"
-            href={hrefFor.day(next)}
-            onClick={(ev) => {
-              ev.preventDefault();
-              navigate(hrefFor.day(next), { replace: true });
-            }}
-          >
-            Next
-            <ChevronRight size={16} aria-hidden="true" />
-          </a>
-        ) : (
-          <span />
-        )}
-      </div>
     </div>
   );
 }

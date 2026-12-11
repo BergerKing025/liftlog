@@ -493,4 +493,7 @@ export const CSS = `
 .ll .copyline{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
 .ll .setup-steps ul{margin:4px 0 0;padding-left:18px}
 .ll .setup-steps ul li{margin-top:3px}
+.ll .day-top{display:flex;justify-content:space-between;align-items:center}
+.ll .day-arrows{display:flex;gap:8px}
+.ll .iconbtn.off{opacity:.35}
 `;
