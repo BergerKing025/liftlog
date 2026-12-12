@@ -783,4 +783,5 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll.desk .home .me-headrow .home-ring{width:72px;height:72px}
 .ll.desk .home .me-headrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:center}
 .ll.desk .home .me-headrow .home-hero{margin:0}
+.ll .wtbl .stp-up{color:var(--tag-good);font-weight:700}
 `;

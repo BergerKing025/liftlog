@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Modal } from "../../components/Modal.jsx";
 import { addDays, formatShortDate, today } from "../../lib/format.js";
 import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 
@@ -16,6 +17,8 @@ const dow = (d) => DOW[new Date(d + "T12:00:00").getDay()];
 export function StepsCard({ S: t }) {
   let steps = useAllSteps(t.uid);
   let [period, setPeriod] = useState("1w");
+  let [listOpen, setListOpen] = useState(false);
+  let desk = t.settings.layout === "desktop";
   let dates = Object.keys(steps).sort();
   if (!dates.length) return null;
   let n = today();
@@ -137,6 +140,68 @@ export function StepsCard({ S: t }) {
         <p className="small muted stp-foot">
           {`Goal hit on ${hit} of the last ${counted.length} ${counted.length === 1 ? "day" : "days"}.`}
         </p>
+      )}
+      <div className="row wbtns">
+        <button
+          className={"btn ghost full" + (listOpen && !desk ? " on" : "")}
+          aria-expanded={listOpen}
+          onClick={() => setListOpen(!listOpen)}
+        >
+          {listOpen && !desk ? "Hide Data" : "See Data"}
+        </button>
+      </div>
+      {listOpen && !desk && (
+        <React.Fragment>
+          <h3 className="disp tbl-h">{`Days (${dates.length})`}</h3>
+          {[...dates].reverse().map((d) => (
+            <div className="logrow" key={d}>
+              <div className="grow">
+                <p className="small strong">{`${fmt(steps[d])} steps`}</p>
+                <p className="small muted">
+                  {d === n
+                    ? "Today so far"
+                    : `${dow(d)}, ${formatShortDate(d)}`}
+                </p>
+              </div>
+              {steps[d] >= goal && d !== n && (
+                <span className="tag tag-good">Goal</span>
+              )}
+            </div>
+          ))}
+        </React.Fragment>
+      )}
+      {listOpen && desk && (
+        <Modal
+          title={`Steps (${dates.length} days)`}
+          onClose={() => setListOpen(false)}
+        >
+          <table className="wtbl">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th className="num">Steps</th>
+                <th className="num">vs Goal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...dates].reverse().map((d) => {
+                let diff = steps[d] - goal;
+                return (
+                  <tr key={d}>
+                    <td>
+                      {`${dow(d)}, ${formatShortDate(d)}`}
+                      {d === n && <span className="muted"> (so far)</span>}
+                    </td>
+                    <td className="num strong">{fmt(steps[d])}</td>
+                    <td className={"num " + (diff >= 0 ? "stp-up" : "muted")}>
+                      {(diff >= 0 ? "+" : "\u2212") + fmt(Math.abs(diff))}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </Modal>
       )}
     </section>
   );
