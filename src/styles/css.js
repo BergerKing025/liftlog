@@ -824,6 +824,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;min-width:0}
 .ll .act-c{display:block;aspect-ratio:1;width:100%;border-radius:50%;background:var(--track);border:0;padding:0;position:relative;cursor:pointer}
 .ll .act-c.out{background:none;cursor:default}
+.ll .act-c.future{cursor:default;opacity:.55}
 .ll .act-c.lift{background:var(--ink)}
 .ll .act-c.run{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
 .ll .act-c.both{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px var(--card)}

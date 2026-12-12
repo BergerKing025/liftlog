@@ -99,7 +99,8 @@ export function ActivityYear({ S: t, onDay }) {
     }
     let x = info.days[d];
     let kind = "";
-    if (!inRange(d) || d > n) kind = "out";
+    if (!inRange(d) || (range === "past" && d > n)) kind = "out";
+    else if (d > n) kind = "future";
     else if (x && x.lift && x.run) kind = "both";
     else if (x && x.lift) kind = "lift";
     else if (x && x.run) kind = "run";
@@ -168,8 +169,8 @@ export function ActivityYear({ S: t, onDay }) {
           aria-label={`Activity, ${label}`}
         >
           {cells.map((c) =>
-            c.kind === "out" ? (
-              <span key={c.d} className="act-c out" />
+            c.kind === "out" || c.kind === "future" ? (
+              <span key={c.d} className={"act-c " + c.kind} />
             ) : (
               <button
                 key={c.d}
