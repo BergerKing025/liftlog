@@ -770,4 +770,12 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .plusbtn.open{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .ll .plusbtn.open svg{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.ll .plusbtn svg{transition:none}}
+.ll .wtbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.ll .wtbl th{text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper)}
+.ll .wtbl td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.ll .wtbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.ll .wtbl tbody tr:hover td{background:var(--card)}
+.ll .wtbl .acts{text-align:right;white-space:nowrap;width:1%}
+.ll .wtbl .acts .link{margin-left:10px}
+.ll .wtbl .logrow.editw{border:0;padding:4px 0}
 `;

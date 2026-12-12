@@ -1,0 +1,44 @@
+import React, { useEffect } from "react";
+import { X } from "../ui/icons.jsx";
+
+// Centered dialog over the page (desktop). Closes on ×, Esc or a click
+// outside the box.
+export function Modal({ title, onClose, children, wide }) {
+  useEffect(() => {
+    let k = (ev) => {
+      if (ev.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", k);
+    let prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", k);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+  return (
+    <div
+      className="set-modal-bg"
+      onMouseDown={(ev) => {
+        if (ev.target === ev.currentTarget) onClose();
+      }}
+    >
+      <div
+        className={"set-modal" + (wide ? " wide" : "")}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
+        <button
+          className="set-modal-x iconbtn"
+          aria-label="Close"
+          onClick={onClose}
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <h2 className="disp cat-title">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}

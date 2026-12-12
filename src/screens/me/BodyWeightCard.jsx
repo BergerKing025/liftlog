@@ -1,3 +1,4 @@
+import { Modal } from "../../components/Modal.jsx";
 import React, { useMemo, useState } from "react";
 import {
   addDays,
@@ -27,6 +28,7 @@ import {
 import { Pencil, Plus, Trash2 } from "../../ui/icons.jsx";
 
 export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
+  let desk = t.settings.layout === "desktop";
   let l = today();
   let o = t.weights || [];
   let [u, i] = useState("28");
@@ -294,11 +296,11 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
             aria-expanded={listOpen}
             onClick={() => setListOpen(!listOpen)}
           >
-            {listOpen ? "Hide Data" : "See Data"}
+            {listOpen && !desk ? "Hide Data" : "See Data"}
           </button>
         )}
       </div>
-      {listOpen && F.length > 0 && (
+      {listOpen && F.length > 0 && !desk && (
         <React.Fragment>
           <h3 className="disp tbl-h">
             Weigh-Ins ({F.length}
@@ -391,6 +393,132 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
             ),
           )}
         </React.Fragment>
+      )}
+      {listOpen && F.length > 0 && desk && (
+        <Modal
+          title={`Weigh-Ins (${F.length})`}
+          onClose={() => setListOpen(false)}
+        >
+          <table className="wtbl">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th className="num">Weight</th>
+                <th className="num">Trend</th>
+                <th className="num">Change</th>
+                <th aria-label="Actions" />
+              </tr>
+            </thead>
+            <tbody>
+              {be.map((j, i) => {
+                if (w === j.id)
+                  return (
+                    <tr key={j.id}>
+                      <td colSpan={5}>
+                        <div className="logrow editw" key={j.id}>
+                          <div className="grow">
+                            <div className="run-fields">
+                              <label className="field grow">
+                                Date
+                                <input
+                                  className="inp"
+                                  type="date"
+                                  value={L.date}
+                                  max={l}
+                                  onChange={(X) =>
+                                    U({
+                                      ...L,
+                                      date: X.target.value,
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label className="field grow">
+                                Weight (lb)
+                                <input
+                                  className="inp"
+                                  inputMode="decimal"
+                                  value={L.w}
+                                  onChange={(X) =>
+                                    U({
+                                      ...L,
+                                      w: X.target.value,
+                                    })
+                                  }
+                                />
+                              </label>
+                            </div>
+                            <div
+                              className="row"
+                              style={{
+                                marginTop: 6,
+                              }}
+                            >
+                              <button className="btn sm" onClick={ae}>
+                                Save
+                              </button>
+                              <button
+                                className="btn sm ghost"
+                                onClick={() => b(null)}
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                let prev = be[i + 1];
+                let ch = prev ? j.w - prev.w : null;
+                return (
+                  <tr key={j.id}>
+                    <td>
+                      {parseDate(j.date).toLocaleDateString("en-US", {
+                        weekday: "short",
+                        month: "short",
+                        day: "numeric",
+                        ...(j.date.slice(0, 4) === l.slice(0, 4)
+                          ? {}
+                          : { year: "numeric" }),
+                      })}
+                    </td>
+                    <td className="num strong">{fmtNum(j.w) + " lb"}</td>
+                    <td className="num muted">{fmtNum(j.trend)}</td>
+                    <td className="num muted">
+                      {ch == null
+                        ? "\u2013"
+                        : (ch > 0 ? "+" : ch < 0 ? "\u2212" : "") +
+                          Math.abs(ch).toFixed(1)}
+                    </td>
+                    <td className="acts">
+                      <button
+                        className="link"
+                        onClick={() => Z(j)}
+                        aria-label={
+                          "Edit weigh-in from " + formatShortDate(j.date)
+                        }
+                      >
+                        <Pencil size={16} />
+                      </button>
+                      <button
+                        className={
+                          "link danger" + (k === j.id ? " confirm" : "")
+                        }
+                        onClick={() => I(j.id)}
+                        aria-label={
+                          "Delete weigh-in from " + formatShortDate(j.date)
+                        }
+                      >
+                        {k === j.id ? "Confirm" : <Trash2 size={16} />}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </Modal>
       )}
     </section>
   );

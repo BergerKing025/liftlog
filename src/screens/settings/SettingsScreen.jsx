@@ -1134,7 +1134,7 @@ export function SettingsScreen({
               {[
                 ["light", "Light"],
                 ["dark", "Dark"],
-                ["system", "Match My Phone"],
+                ["system", "Match My Device"],
               ].map(([g, O]) => (
                 <button
                   key={g}
@@ -1160,7 +1160,7 @@ export function SettingsScreen({
           <section className="card">
             <h2 className="disp">Color Palette</h2>
             <p className="muted small">
-              Pick a color scheme. It works with Light, Dark, or Match My Phone
+              Pick a color scheme. It works with Light, Dark, or Match My Device
               above. Each swatch shows the light and dark versions.
             </p>
             <div className="pals" role="group" aria-label="Color palette">
