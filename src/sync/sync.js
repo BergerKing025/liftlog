@@ -25,6 +25,26 @@ export const APPEARANCE_SETTINGS = [
 // Settings that stay on one device and never sync.
 export const LOCAL_ONLY_SETTINGS = ["layout", "theme", "palette"];
 
+// This device's own copy of those settings, shared by every profile on it.
+// It wins over whatever a profile's saved data or a sync says.
+const DEVICE_KEY = "liftlog-device-v1";
+export function deviceSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(DEVICE_KEY) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+export function saveDeviceSettings(settings) {
+  let d = { ...deviceSettings() };
+  LOCAL_ONLY_SETTINGS.forEach((k) => {
+    if (settings && settings[k] !== void 0) d[k] = settings[k];
+  });
+  try {
+    localStorage.setItem(DEVICE_KEY, JSON.stringify(d));
+  } catch {}
+}
+
 const compareEntries = (t, s) =>
   t.date < s.date
     ? -1
@@ -126,6 +146,7 @@ function mergeEarliest(t, s) {
 
 // Device-only settings always come from this device's copy, never the other.
 function localOnly(settings, mine) {
+  mine = { ...mine, ...deviceSettings() };
   let out = { ...settings };
   LOCAL_ONLY_SETTINGS.forEach((c) => {
     if (mine[c] !== void 0) out[c] = mine[c];

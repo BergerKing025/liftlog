@@ -10,7 +10,11 @@ import {
   migrateFromV1,
   seedState,
 } from "../data/seed.js";
-import { APPEARANCE_SETTINGS, LOCAL_ONLY_SETTINGS } from "../sync/sync.js";
+import {
+  APPEARANCE_SETTINGS,
+  LOCAL_ONLY_SETTINGS,
+  deviceSettings,
+} from "../sync/sync.js";
 import { today } from "../lib/format.js";
 import { computeAchievements } from "./achievements.js";
 import { buildDraftItem, draftHasProgress, ensureDraft } from "./draft.js";
@@ -110,6 +114,7 @@ function normalizeState(t, s) {
         ...((t.settings || {}).goals || {}),
       },
       profile: blankProfile(t),
+      ...deviceSettings(),
     }),
     (t = applyIdFixes(t)),
     (t.planV || 1) < PLAN_VERSION &&

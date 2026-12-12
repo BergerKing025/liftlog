@@ -1139,9 +1139,9 @@ export function SettingsScreen({
                 <button
                   key={g}
                   className={
-                    "segb" + ((t.settings.theme || "light") === g ? " on" : "")
+                    "segb" + ((t.settings.theme || "system") === g ? " on" : "")
                   }
-                  aria-pressed={(t.settings.theme || "light") === g}
+                  aria-pressed={(t.settings.theme || "system") === g}
                   onClick={() =>
                     update((J) => ({
                       ...J,

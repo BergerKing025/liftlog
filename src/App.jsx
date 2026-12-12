@@ -53,6 +53,7 @@ import {
   DEFAULT_SYNC,
   APPEARANCE_SETTINGS,
   LOCAL_ONLY_SETTINGS,
+  saveDeviceSettings,
   SYNC_KEY,
   combinedHash,
   mergeStates,
@@ -842,7 +843,12 @@ export function App() {
       } catch {}
     }
   }, [j]);
-  let X = (t && t.settings.theme) || "light";
+  let X = (t && t.settings.theme) || "system";
+  // Remember this device's look outside any profile, so neither a sync nor
+  // switching profiles can change it.
+  useEffect(() => {
+    if (t) saveDeviceSettings(t.settings);
+  }, [t && t.settings.theme, t && t.settings.layout, t && t.settings.palette]);
   let ee = X === "dark" || (X === "system" && Q);
   let te = (t && t.settings.palette) || "forest";
   let desk = !!t && t.settings.layout === "desktop";
