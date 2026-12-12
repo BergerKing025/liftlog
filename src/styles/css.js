@@ -923,5 +923,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .exd-md{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .ll .exd-md.none{background:var(--track);color:var(--muted)}
 .ll .exd-chev{color:var(--muted)}
+.ll .md-side{scrollbar-width:none;overscroll-behavior:contain;padding:2px;margin:-2px}
+.ll .md-side::-webkit-scrollbar{display:none}
 `;
 
