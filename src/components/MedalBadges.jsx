@@ -27,7 +27,7 @@ export function iconFor(cat, run, timed) {
 // `slots` (desktop table) keeps one cell per category, blank when filtered out.
 export function MedalBadges({ medals, run, detail, inline, slots }) {
   let [open, setOpen] = useState(null);
-  let canOpen = !detail;
+  let canOpen = !inline;
   let shown = canOpen && medals.find((m) => m.key === open);
   let cells = slots
     ? slots.map(
