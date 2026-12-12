@@ -16,6 +16,7 @@ import {
 import { computeMedals } from "../../logic/medals.js";
 import { chartColors } from "../../styles/theme.js";
 import { ChevronLeft, Lock, Pencil, Settings } from "../../ui/icons.jsx";
+import { Modal } from "../../components/Modal.jsx";
 import { ExerciseNote, NoteText } from "../today/ExerciseNote.jsx";
 import { ExerciseHistory } from "./ExerciseHistory.jsx";
 
@@ -27,6 +28,7 @@ export const findExerciseBySlug = (t, slug) =>
 // Everything about one exercise: history, medals and its settings.
 export function ExercisePage({ slug, S: t, update, notify, dark }) {
   let [editing, setEditing] = useState(false);
+  let desk = t.settings.layout === "desktop";
   let name = findExerciseBySlug(t, slug);
   let medals = useMemo(
     () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
@@ -131,7 +133,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
               onClick={() => setEditing(!editing)}
             >
               <Settings size={14} aria-hidden="true" />
-              {editing ? "Done" : "Edit"}
+              {editing && !desk ? "Done" : "Edit"}
             </button>
           </div>
         )}
@@ -143,18 +145,18 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
               onClick={() => setEditing(!editing)}
             >
               <Settings size={14} aria-hidden="true" />
-              {editing ? "Done" : "Edit Goals"}
+              {editing && !desk ? "Done" : "Edit Goals"}
             </button>
           </div>
         )}
       </section>
-      {editing && run && (
+      {editing && run && !desk && (
         <section className="card">
           <h2 className="disp">Run Goals</h2>
           <RunGoalsPanel S={t} update={update} />
         </section>
       )}
-      {editing && !run && (
+      {editing && !run && !desk && (
         <section className="card">
           <h2 className="disp">Settings</h2>
           <ExerciseSettingsPanel
@@ -166,6 +168,27 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             onRenamed={(n) => navigate(hrefFor.exercise(n), { replace: true })}
           />
         </section>
+      )}
+      {editing && desk && (
+        <Modal
+          title={run ? "Run Goals" : `Edit ${name}`}
+          onClose={() => setEditing(false)}
+        >
+          {run ? (
+            <RunGoalsPanel S={t} update={update} />
+          ) : (
+            <ExerciseSettingsPanel
+              hideQuick
+              name={name}
+              S={t}
+              update={update}
+              notify={notify}
+              onRenamed={(n) =>
+                navigate(hrefFor.exercise(n), { replace: true })
+              }
+            />
+          )}
+        </Modal>
       )}
       {sessions.length > 0 && (
         <section className="card">
