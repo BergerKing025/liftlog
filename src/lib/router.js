@@ -105,6 +105,7 @@ const SETTINGS_LISTS = ["", "account", "training", "data-and-sync", "app"];
 export const isSettingsDialogPage = (sub) =>
   !SETTINGS_LISTS.includes(sub || "");
 const isDialogHash = (h) => {
+  if (/^#\/exercises\/new(\/|$)/.test(h || "")) return true;
   let m = /^#\/settings(?:\/([^/?#]*))?/.exec(h || "");
   return !!m && isSettingsDialogPage(m[1] || "");
 };

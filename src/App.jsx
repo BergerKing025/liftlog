@@ -16,6 +16,7 @@ import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { firstWorkoutDate, pullHealth } from "./logic/health.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DeskMenu } from "./components/DeskMenu.jsx";
+import { Modal } from "./components/Modal.jsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
 import { nowISO, today } from "./lib/format.js";
@@ -857,8 +858,17 @@ export function App() {
     desk && n === "settings" && isSettingsDialogPage(route.sub || "");
   let closeSettings = () =>
     navigate(lastPageBehindDialog() || hrefFor.tab("home"));
-  let pr = setModal ? parseRoute(lastPageBehindDialog() || "#/home") : route;
-  if (setModal && pr.tab === "settings" && isSettingsDialogPage(pr.sub || ""))
+  // New Exercise also opens as a dialog on desktop.
+  let exModal = desk && n === "newexercise";
+  let pr =
+    setModal || exModal
+      ? parseRoute(lastPageBehindDialog() || "#/home")
+      : route;
+  if (
+    (setModal || exModal) &&
+    ((pr.tab === "settings" && isSettingsDialogPage(pr.sub || "")) ||
+      pr.tab === "newexercise")
+  )
     pr = parseRoute("#/home");
   let pn = pr.tab;
   let navOn = navTabOf(pr);
@@ -1004,6 +1014,18 @@ export function App() {
           )}
           {pn === "newexercise" && (
             <NewExercisePage routineSlug={pr.sub} S={t} update={v} notify={N} />
+          )}
+          {exModal && (
+            <Modal title="New Exercise" onClose={closeSettings}>
+              <NewExercisePage
+                routineSlug={route.sub}
+                S={t}
+                update={v}
+                notify={N}
+                modal
+                onClose={closeSettings}
+              />
+            </Modal>
           )}
           {pn === "exercise" && (
             <ExercisePage slug={pr.sub} S={t} update={v} notify={N} dark={ee} />

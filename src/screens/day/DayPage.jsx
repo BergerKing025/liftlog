@@ -2,6 +2,7 @@ import { useSteps } from "../../logic/health.js";
 import React, { useMemo, useState } from "react";
 import {
   addDays,
+  formatShortDate,
   fmtHoldTimes,
   fmtNum,
   fmtThousands,
@@ -26,6 +27,7 @@ import {
   Scale,
 } from "../../ui/icons.jsx";
 import { LogEditor } from "../settings/LogEditor.jsx";
+import { Modal } from "../../components/Modal.jsx";
 
 // One day from the Log calendar: what you did, plus links to each exercise.
 export function DayPage({ date, S: t, update, notify, onDate }) {
@@ -155,7 +157,7 @@ export function DayPage({ date, S: t, update, notify, onDate }) {
             aria-pressed={editing}
             onClick={() => setEditing(!editing)}
           >
-            {editing ? (
+            {editing && !(desk && !onDate) ? (
               "Done"
             ) : (
               <React.Fragment>
@@ -210,8 +212,16 @@ export function DayPage({ date, S: t, update, notify, onDate }) {
             </a>
           ))}
       </section>
-      {editing && (
+      {editing && !(desk && !onDate) && (
         <LogEditor S={t} update={update} notify={notify} date={date} />
+      )}
+      {editing && desk && !onDate && (
+        <Modal
+          title={`Edit ${formatShortDate(date)}`}
+          onClose={() => setEditing(false)}
+        >
+          <LogEditor S={t} update={update} notify={notify} date={date} />
+        </Modal>
       )}
     </div>
   );
