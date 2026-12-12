@@ -118,7 +118,8 @@ export function StepsCard({ S: t }) {
                   <div
                     className={
                       "stp-bar" +
-                      (b.partial ? " partial" : b.v >= goal ? " hit" : "")
+                      (b.partial ? " partial" : "") +
+                      (b.v >= goal ? " hit" : "")
                     }
                     style={{ height: `${(b.v / max) * 100}%` }}
                     title={`${b.label}: ${fmt(b.v)}`}

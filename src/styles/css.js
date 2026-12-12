@@ -508,6 +508,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-bar.hit{background:#2E7B4E}
 .ll.dark .stp-bar.hit{background:#3FA46A}
 .ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--knob) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
+.ll .stp-bar.partial.hit{background:linear-gradient(90deg,var(--up) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--up) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--up) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--up) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
 .ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
 .ll .stp-x{display:flex;gap:8px;margin-top:4px}
 .ll .stp-x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
