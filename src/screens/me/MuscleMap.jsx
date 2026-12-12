@@ -175,7 +175,40 @@ export function MuscleMap({ wk, goals, fat, last, S, n, sel, onSel, slot }) {
           </span>
         ))}
       </div>
-      <div className="mm-info" aria-live="polite" hidden={!!(l && slot)}>
+      {l &&
+        slot &&
+        createPortal(
+          <div className="mm-detail">
+            {" "}
+            <React.Fragment>
+              <p>
+                <span className="strong">{l}</span>
+                <span
+                  className="mm-lvl"
+                  style={{
+                    background: r(l),
+                    color: u[l].level >= 4 ? "#fff" : "#18231E",
+                  }}
+                >
+                  {u[l].label}
+                </span>
+              </p>
+              <p className="small">
+                {fmtNum(u[l].sets)}
+                {" sets in the last 7 days. Your weekly goal is "}
+                {u[l].band[0]}
+                {" to "}
+                {u[l].band[1]}
+                {". "}
+                {f(l)}
+                {c(l)}
+              </p>
+              {S && <MuscleSources S={S} muscle={l} n={n} />}
+            </React.Fragment>
+          </div>,
+          slot,
+        )}
+      <div className="mm-info" aria-live="polite">
         {l && !slot ? (
           <React.Fragment>
             <p>
@@ -202,38 +235,6 @@ export function MuscleMap({ wk, goals, fat, last, S, n, sel, onSel, slot }) {
             </p>
             {S && <MuscleSources S={S} muscle={l} n={n} />}
           </React.Fragment>
-        ) : l && slot ? (
-          createPortal(
-            <div className="mm-detail">
-              {" "}
-              <React.Fragment>
-                <p>
-                  <span className="strong">{l}</span>
-                  <span
-                    className="mm-lvl"
-                    style={{
-                      background: r(l),
-                      color: u[l].level >= 4 ? "#fff" : "#18231E",
-                    }}
-                  >
-                    {u[l].label}
-                  </span>
-                </p>
-                <p className="small">
-                  {fmtNum(u[l].sets)}
-                  {" sets in the last 7 days. Your weekly goal is "}
-                  {u[l].band[0]}
-                  {" to "}
-                  {u[l].band[1]}
-                  {". "}
-                  {f(l)}
-                  {c(l)}
-                </p>
-                {S && <MuscleSources S={S} muscle={l} n={n} />}
-              </React.Fragment>
-            </div>,
-            slot,
-          )
         ) : (
           <React.Fragment>
             {i.tired.length > 0 && (
