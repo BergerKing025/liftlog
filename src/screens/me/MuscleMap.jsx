@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { BODY_PATHS } from "../../data/bodyPaths.js";
-import { fmtNum } from "../../lib/format.js";
+import { addDays, fmtNum, formatShortDate } from "../../lib/format.js";
+import { hrefFor } from "../../lib/router.js";
+import { muscleSetSources } from "../../logic/schedule.js";
 import {
   FATIGUE_LABELS,
   fatigueLevel,
@@ -105,7 +107,7 @@ function BodyFigure({ view, info, sel, onSel }) {
   );
 }
 
-export function MuscleMap({ wk, goals, fat, last }) {
+export function MuscleMap({ wk, goals, fat, last, S, n }) {
   let [l, o] = useState(null);
   let u = useMemo(() => {
     let p = {};
@@ -193,9 +195,7 @@ export function MuscleMap({ wk, goals, fat, last }) {
               {f(l)}
               {c(l)}
             </p>
-            <button className="link" onClick={() => o(null)}>
-              Show summary
-            </button>
+            {S && <MuscleSources S={S} muscle={l} n={n} />}
           </React.Fragment>
         ) : (
           <React.Fragment>
@@ -221,5 +221,65 @@ export function MuscleMap({ wk, goals, fat, last }) {
         )}
       </div>
     </React.Fragment>
+  );
+}
+
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// The workouts from the last 7 days that count toward the selected muscle.
+function MuscleSources({ S: t, muscle, n }) {
+  let rows = muscleSetSources(t, muscle, n);
+  if (!rows.length) return null;
+  let day = (d) =>
+    d === n
+      ? "Today"
+      : d === addDays(n, -1)
+        ? "Yesterday"
+        : `${DOW[new Date(d + "T12:00:00").getDay()]}, ${formatShortDate(d)}`;
+  return (
+    <table className="wtbl mm-src">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Exercise</th>
+          <th className="num">Sets</th>
+          <th className="num">Counts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.id}>
+            <td className="muted">{day(r.date)}</td>
+            <td>
+              <a className="exlink" href={hrefFor.exercise(r.ex)}>
+                {r.ex}
+              </a>
+            </td>
+            <td className="num">{r.sets}</td>
+            <td
+              className="num strong"
+              title={
+                r.primary
+                  ? "Main muscle: every set counts"
+                  : "Helper muscle: sets count half"
+              }
+            >
+              {fmtNum(r.credit)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={3} className="muted small">
+            Sets count in full where this is the main muscle and half where it
+            helps.
+          </td>
+          <td className="num strong">
+            {fmtNum(rows.reduce((a, r) => a + r.credit, 0))}
+          </td>
+        </tr>
+      </tfoot>
+    </table>
   );
 }

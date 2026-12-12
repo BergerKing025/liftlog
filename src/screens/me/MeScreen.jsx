@@ -170,6 +170,8 @@ export function MeScreen({
                 goals={x}
                 fat={muscleFatigue(t, l)}
                 last={daysSinceTrained(t, l)}
+                S={t}
+                n={l}
               />
             </div>
             <div className="mm-numbers">

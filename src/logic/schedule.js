@@ -26,6 +26,31 @@ export function weeklySetsByMuscle(t, s) {
   return a;
 }
 
+// The logged exercises behind one muscle's count in weeklySetsByMuscle,
+// newest first: primary muscle counts each set, others count half.
+export function muscleSetSources(t, muscle, s) {
+  let n = addDays(s, -6);
+  let out = [];
+  t.log.forEach((l) => {
+    if (l.date < n || l.date > s) return;
+    let i = getExerciseConfig(l.ex, t).muscles.indexOf(muscle);
+    if (i < 0) return;
+    let sets = realSets(l.sets).length;
+    if (!sets) return;
+    out.push({
+      id: l.id,
+      date: l.date,
+      ex: l.ex,
+      sets,
+      primary: i === 0,
+      credit: i === 0 ? sets : sets / 2,
+    });
+  });
+  return out.sort((a, b) =>
+    a.date < b.date ? 1 : a.date > b.date ? -1 : a.ex < b.ex ? -1 : 1,
+  );
+}
+
 export const weekStartOf = (t, s) => {
   let n = parseDate(t);
   n.setDate(n.getDate() - ((n.getDay() - s + 7) % 7));
