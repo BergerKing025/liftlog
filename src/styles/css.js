@@ -798,4 +798,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .mm-detail>p:first-child{font-size:20px;margin-top:8px}
 .ll .mm-rt2{display:none}
 @media (max-width:700px){.ll .mm-src .mm-rt{display:none}}
+.ll .me-pair>section.card{display:flex;flex-direction:column}
+.ll .me-pair>section.card>.wbtns{margin-top:auto;padding-top:12px}
+.ll .me-pair .card-head{min-height:34px;align-items:center}
 `;
