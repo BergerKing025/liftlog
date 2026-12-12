@@ -29,6 +29,7 @@ export const findExerciseBySlug = (t, slug) =>
 export function ExercisePage({ slug, S: t, update, notify, dark }) {
   let [editing, setEditing] = useState(false);
   let desk = t.settings.layout === "desktop";
+  let [renameTick, setRenameTick] = useState(0);
   let name = findExerciseBySlug(t, slug);
   let medals = useMemo(
     () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
@@ -171,13 +172,28 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
       )}
       {editing && desk && (
         <Modal
-          title={run ? "Run Goals" : `Edit ${name}`}
+          title={run ? "Run Goals" : name}
+          heading={
+            run ? undefined : (
+              <span className="ttl-edit">
+                {name}
+                <button
+                  className="iconbtn sm"
+                  aria-label={"Rename " + name}
+                  onClick={() => setRenameTick((x) => x + 1)}
+                >
+                  <Pencil size={16} aria-hidden="true" />
+                </button>
+              </span>
+            )
+          }
           onClose={() => setEditing(false)}
         >
           {run ? (
             <RunGoalsPanel S={t} update={update} />
           ) : (
             <ExerciseSettingsPanel
+              renameTick={renameTick}
               hideQuick
               name={name}
               S={t}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CommitField, NumberField } from "../../components/inputs.jsx";
 import { DEFAULT_REP_GOAL, MUSCLES } from "../../constants.js";
 import {
@@ -453,8 +453,13 @@ export function ExerciseSettingsPanel({
   update,
   notify,
   onRenamed,
+  renameTick,
 }) {
   let [f, h] = useState(null);
+  // A pencil outside the panel (the dialog title) can open the rename box.
+  useEffect(() => {
+    if (renameTick) h({ from: D, text: D });
+  }, [renameTick]);
   let x = getExerciseConfig(D, t);
   let T = Object.keys(t.plan).filter((r) => t.plan[r].includes(D));
   let U = (d, D) =>
@@ -549,6 +554,7 @@ export function ExerciseSettingsPanel({
                   }
                 }}
                 aria-label="New exercise name"
+                autoFocus={renameTick !== undefined}
               />
               <button className="btn sm" onClick={W}>
                 Save
@@ -565,7 +571,7 @@ export function ExerciseSettingsPanel({
                 : ""}
             </p>
           </React.Fragment>
-        ) : (
+        ) : renameTick !== undefined ? null : (
           <button
             className="link"
             onClick={() =>

@@ -807,4 +807,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .set-modal .cat-title+.page-title,.ll .set-modal .cat-title~* .page-title{display:none}
 .ll .set-modal .dup-title{display:none}
 .ll .set-modal .dup-title+*{border-top:0;padding-top:0}
+.ll .ttl-edit{display:inline-flex;align-items:center;gap:10px}
+.ll .iconbtn.sm{width:32px;height:32px;border-radius:8px}
 `;
