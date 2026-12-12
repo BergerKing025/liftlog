@@ -31,6 +31,10 @@ export function weeklySetsByMuscle(t, s) {
 export function muscleSetSources(t, muscle, s) {
   let n = addDays(s, -6);
   let out = [];
+  let dayOf = {};
+  (t.workouts || []).forEach((w) => {
+    if (w.date >= n && w.day) dayOf[w.date] = w.day;
+  });
   t.log.forEach((l) => {
     if (l.date < n || l.date > s) return;
     let i = getExerciseConfig(l.ex, t).muscles.indexOf(muscle);
@@ -41,6 +45,7 @@ export function muscleSetSources(t, muscle, s) {
       id: l.id,
       date: l.date,
       ex: l.ex,
+      routine: l.rt || dayOf[l.date] || (l.ex === "Run" ? "Run" : ""),
       sets,
       primary: i === 0,
       credit: i === 0 ? sets : sets / 2,

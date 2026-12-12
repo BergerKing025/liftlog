@@ -279,6 +279,7 @@ function MuscleSources({ S: t, muscle, n }) {
       <thead>
         <tr>
           <th>Day</th>
+          <th className="mm-rt">Routine</th>
           <th>Exercise</th>
           <th className="num">Sets</th>
           <th className="num">Counts</th>
@@ -287,7 +288,11 @@ function MuscleSources({ S: t, muscle, n }) {
       <tbody>
         {rows.map((r) => (
           <tr key={r.id}>
-            <td className="muted">{day(r.date)}</td>
+            <td className="muted">
+              {day(r.date)}
+              {r.routine && <span className="mm-rt2">{r.routine}</span>}
+            </td>
+            <td className="muted mm-rt">{r.routine || "\u2013"}</td>
             <td>
               <a className="exlink" href={hrefFor.exercise(r.ex)}>
                 {r.ex}
@@ -313,6 +318,7 @@ function MuscleSources({ S: t, muscle, n }) {
             Sets count in full where this is the main muscle and half where it
             helps.
           </td>
+          <td className="mm-rt" />
           <td className="num strong">
             {fmtNum(rows.reduce((a, r) => a + r.credit, 0))}
           </td>
