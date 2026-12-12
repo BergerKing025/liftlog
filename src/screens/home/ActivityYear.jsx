@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { addDays, today } from "../../lib/format.js";
 import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import { vacationDays, weekStartDay } from "../../logic/schedule.js";
@@ -40,6 +40,19 @@ export function ActivityYear({ S: t, onDay }) {
   let [ri, setRi] = useState(ranges.length - 1);
   let range = ranges[Math.min(ri, ranges.length - 1)];
   let [hover, setHover] = useState(null);
+  // Month highlight: hover a month label, or click it to keep it.
+  let [hovMonth, setHovMonth] = useState(null);
+  let [pinMonth, setPinMonth] = useState(null);
+  let month = hovMonth || pinMonth;
+  useEffect(() => {
+    if (!pinMonth) return;
+    let off = (ev) => {
+      if (!ev.target.closest || !ev.target.closest(".act-mon"))
+        setPinMonth(null);
+    };
+    document.addEventListener("click", off);
+    return () => document.removeEventListener("click", off);
+  }, [pinMonth]);
 
   let info = useMemo(() => {
     let m = {};
@@ -87,13 +100,14 @@ export function ActivityYear({ S: t, onDay }) {
   let col = -1;
   let lastMonth = -1;
   let totals = { w: 0, r: 0, v: 0 };
+  let byMonth = {};
   for (let d = start; d <= end; d = addDays(d, 1)) {
     if (dow(d) === ws) {
       col++;
       // Label a month on the first week that starts inside it.
       let mo = dt(d).getMonth();
       if (mo !== lastMonth && inRange(d)) {
-        months.push({ col, label: MONTHS[mo] });
+        months.push({ col, label: MONTHS[mo], ym: d.slice(0, 7) });
         lastMonth = mo;
       }
     }
@@ -108,6 +122,18 @@ export function ActivityYear({ S: t, onDay }) {
     if (kind === "lift" || kind === "both") totals.w++;
     if (kind === "run" || kind === "both") totals.r++;
     if (kind === "vac") totals.v++;
+    if (kind !== "out" && kind !== "future") {
+      let b = (byMonth[d.slice(0, 7)] = byMonth[d.slice(0, 7)] || {
+        w: 0,
+        r: 0,
+        v: 0,
+        s: 0,
+      });
+      if (kind === "lift" || kind === "both") b.w++;
+      if (kind === "run" || kind === "both") b.r++;
+      if (kind === "vac") b.v++;
+      if ((steps[d] || 0) >= stepGoal) b.s++;
+    }
     cells.push({
       d,
       kind,
@@ -148,12 +174,17 @@ export function ActivityYear({ S: t, onDay }) {
       <div className="act-grid" style={{ "--cols": cols }}>
         <div className="act-months">
           {months.map((m) => (
-            <span
+            <button
               key={m.col + m.label}
+              className={"act-mon" + (month === m.ym ? " on" : "")}
               style={{ left: `calc(${m.col} * 100% / ${cols})` }}
+              aria-pressed={pinMonth === m.ym}
+              onMouseEnter={() => setHovMonth(m.ym)}
+              onMouseLeave={() => setHovMonth(null)}
+              onClick={() => setPinMonth(pinMonth === m.ym ? null : m.ym)}
             >
               {m.label}
-            </span>
+            </button>
           ))}
         </div>
         <div className="act-dows" aria-hidden="true">
@@ -170,7 +201,16 @@ export function ActivityYear({ S: t, onDay }) {
         >
           {cells.map((c) =>
             c.kind === "out" || c.kind === "future" ? (
-              <span key={c.d} className={"act-c " + c.kind} />
+              <span
+                key={c.d}
+                className={
+                  "act-c " +
+                  c.kind +
+                  (c.kind === "future" && month === c.d.slice(0, 7)
+                    ? " inmon"
+                    : "")
+                }
+              />
             ) : (
               <button
                 key={c.d}
@@ -178,7 +218,8 @@ export function ActivityYear({ S: t, onDay }) {
                   "act-c" +
                   (c.kind ? " " + c.kind : "") +
                   (c.step ? " stepgoal" : "") +
-                  (hover === c.d ? " hov" : "")
+                  (hover === c.d ? " hov" : "") +
+                  (month === c.d.slice(0, 7) ? " inmon" : "")
                 }
                 aria-label={fmtDate(c.d)}
                 onMouseEnter={() => setHover(c.d)}
@@ -220,6 +261,24 @@ export function ActivityYear({ S: t, onDay }) {
                   ? `${info.weights[hover]} lb`
                   : "–"}
               </b>
+            </span>
+          </React.Fragment>
+        ) : month ? (
+          <React.Fragment>
+            <span className="act-t">
+              {`${MONTHS[+month.slice(5) - 1]} ${month.slice(0, 4)}`}
+            </span>
+            <span className="act-f1">
+              Workouts <b>{(byMonth[month] || {}).w || 0}</b>
+            </span>
+            <span className="act-f2">
+              Runs <b>{(byMonth[month] || {}).r || 0}</b>
+            </span>
+            <span className="act-f3">
+              Step goal <b>{(byMonth[month] || {}).s || 0}</b>
+            </span>
+            <span className="act-f4">
+              Vacation <b>{(byMonth[month] || {}).v || 0}</b>
             </span>
           </React.Fragment>
         ) : (

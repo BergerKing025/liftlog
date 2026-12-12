@@ -930,5 +930,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rx-actions{align-items:center}.ll .rx-actions .btn{height:34px;padding-top:0;padding-bottom:0}
 .ll .set-modal.wide{width:min(920px,100%)}
 .ll .set-modal.wide>.stack>.card:first-child{margin-top:0}
+.ll .act-mon{position:absolute;top:-2px;background:none;border:0;padding:1px 4px;margin-left:-4px;border-radius:5px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.ll .act-mon:hover,.ll .act-mon.on{color:var(--ink);font-weight:700}
+.ll .act-mon[aria-pressed="true"]{background:var(--track)}
+.ll .act-c.inmon{outline:1.5px solid var(--tape);outline-offset:1px}
+.ll .act-months{height:18px}
 `;
 
