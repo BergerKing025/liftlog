@@ -27,7 +27,7 @@ import {
 import { LogEditor } from "../settings/LogEditor.jsx";
 
 // One day from the Log calendar: what you did, plus links to each exercise.
-export function DayPage({ date, S: t, update, notify }) {
+export function DayPage({ date, S: t, update, notify, onDate }) {
   let steps = useSteps(t.uid, date);
   let desk = t.settings.layout === "desktop";
   let [editing, setEditing] = useState(false);
@@ -63,17 +63,21 @@ export function DayPage({ date, S: t, update, notify }) {
   return (
     <div className="stack">
       <div className="day-top">
-        <button
-          className="back"
-          onClick={() =>
-            desk
-              ? navigate(hrefFor.tab("home"))
-              : goBack(hrefFor.month(date.slice(0, 7)))
-          }
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-          {desk ? "Dashboard" : "Log"}
-        </button>
+        {onDate ? (
+          <span />
+        ) : (
+          <button
+            className="back"
+            onClick={() =>
+              desk
+                ? navigate(hrefFor.tab("home"))
+                : goBack(hrefFor.month(date.slice(0, 7)))
+            }
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+            {desk ? "Dashboard" : "Log"}
+          </button>
+        )}
         <div className="day-arrows">
           {[
             [prev, "Previous day", ChevronLeft],
@@ -87,7 +91,8 @@ export function DayPage({ date, S: t, update, notify }) {
                 aria-label={label}
                 onClick={(ev) => {
                   ev.preventDefault();
-                  navigate(hrefFor.day(d), { replace: true });
+                  if (onDate) onDate(d);
+                  else navigate(hrefFor.day(d), { replace: true });
                 }}
               >
                 <Icon size={20} aria-hidden="true" />

@@ -1,4 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { Modal } from "../../components/Modal.jsx";
+import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
@@ -225,6 +227,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       ? runMinutes(lastRun.sets[0]) / lastRun.sets[0].w
       : 0;
   let me = { S: t, dark, update, notify, U };
+  let [dayOpen, setDayOpen] = useState(null);
   let wGoal = t.settings.weeklyGoal || 3;
   let streak = useMemo(
     () => weeklyStreaks(t, wGoal, n),
@@ -250,7 +253,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       />
       <MeScreen {...me} part="body" />
       <section className="card home-cal">
-        <WorkoutCalendar S={t} update={update} local bare />
+        <WorkoutCalendar S={t} update={update} local bare onDay={setDayOpen} />
         <div className="home-cal-side">
           <section className="home-week">
             <h2 className="disp">This Week</h2>
@@ -268,7 +271,10 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
                     (w.d > n ? " fut" : "")
                   }
                   href={hrefFor.day(w.d)}
-                  onClick={go(hrefFor.day(w.d))}
+                  onClick={(ev) => {
+                    ev.preventDefault();
+                    setDayOpen(w.d);
+                  }}
                   title={w.what}
                 >
                   <span className="small">{w.label}</span>
@@ -376,6 +382,18 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       </section>
 
       <MeScreen {...me} part="fatigue" />
+      {dayOpen && (
+        <Modal title={dayOpen} hideTitle onClose={() => setDayOpen(null)}>
+          <DayPage
+            key={dayOpen}
+            date={dayOpen}
+            S={t}
+            update={update}
+            notify={notify}
+            onDate={setDayOpen}
+          />
+        </Modal>
+      )}
     </div>
   );
 }

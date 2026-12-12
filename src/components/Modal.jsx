@@ -3,7 +3,7 @@ import { X } from "../ui/icons.jsx";
 
 // Centered dialog over the page (desktop). Closes on ×, Esc or a click
 // outside the box.
-export function Modal({ title, onClose, children, wide }) {
+export function Modal({ title, onClose, children, wide, hideTitle }) {
   useEffect(() => {
     let k = (ev) => {
       if (ev.key === "Escape") onClose();
@@ -36,7 +36,7 @@ export function Modal({ title, onClose, children, wide }) {
         >
           <X size={20} aria-hidden="true" />
         </button>
-        <h2 className="disp cat-title">{title}</h2>
+        {!hideTitle && <h2 className="disp cat-title">{title}</h2>}
         {children}
       </div>
     </div>

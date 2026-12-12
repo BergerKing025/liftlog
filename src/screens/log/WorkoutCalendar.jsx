@@ -24,7 +24,7 @@ import {
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
 import { hrefFor, navigate } from "../../lib/router.js";
 
-export function WorkoutCalendar({ S: t, update, month, local, bare }) {
+export function WorkoutCalendar({ S: t, update, month, local, bare, onDay }) {
   let n = today();
   let [a, l] = useState(
     month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
@@ -171,7 +171,7 @@ export function WorkoutCalendar({ S: t, update, month, local, bare }) {
               }
               aria-label={`${formatShortDate(F)}${!r[F] && h.has(F) ? ", vacation" : ""}${r[F] ? (r[F].lift && r[F].run ? ", trained and ran" : r[F].lift ? ", trained" : ", ran") : ""}${stepMap[F] >= stepGoal ? ", step goal hit" : ""}`}
               disabled={F > n}
-              onClick={() => navigate(hrefFor.day(F))}
+              onClick={() => (onDay ? onDay(F) : navigate(hrefFor.day(F)))}
             >
               {+F.slice(8)}
               {stepMap[F] >= stepGoal && <span className="cal-steps" />}
