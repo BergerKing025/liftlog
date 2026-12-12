@@ -11,7 +11,7 @@ import {
   realSets,
   withoutDeloads,
 } from "./exercises.js";
-import { computeMedals, firstDateAtLevel } from "./medals.js";
+import { computeMedals, firstDateAtLevel, firstDateWhen } from "./medals.js";
 import { mostCommonWeight } from "./progression.js";
 import { runMinutes } from "./runs.js";
 import {
@@ -362,8 +362,32 @@ export function computeAchievements(t, s) {
       silver ? firstDateAtLevel(t, 2) : null,
       silver,
     ),
-    P("medal-collector", earned, 25, null, earned >= 25),
-    P("gold-rush", goldPlus, 10, null, goldPlus >= 10),
+    P(
+      "medal-collector",
+      earned,
+      25,
+      earned >= 25
+        ? firstDateWhen(
+            t,
+            "n25",
+            (m) => m.filter((i) => i.level > 0).length >= 25,
+          )
+        : null,
+      earned >= 25,
+    ),
+    P(
+      "gold-rush",
+      goldPlus,
+      10,
+      goldPlus >= 10
+        ? firstDateWhen(
+            t,
+            "g10",
+            (m) => m.filter((i) => i.level >= 3).length >= 10,
+          )
+        : null,
+      goldPlus >= 10,
+    ),
     P("recharged", deloads.length, 5, deloads[4]),
     P("daily-weigh", wBest, 7, wWeek),
     P("scale-regular", E.length, 50, E[49]),

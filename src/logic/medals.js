@@ -299,9 +299,15 @@ export function computeBaselines(t) {
 const medalDateCache = new Map();
 
 export function firstDateAtLevel(t, s) {
+  return firstDateWhen(t, "lvl" + s, (m) => m.some((i) => i.level >= s));
+}
+
+// First workout date on which `test(medals)` held, judging medals from the
+// history up to that day. `key` names the test for caching.
+export function firstDateWhen(t, key, test) {
   let n = [...new Set(t.log.map((u) => u.date))].sort();
   let a =
-    s +
+    key +
     "|" +
     t.log.length +
     "|" +
@@ -314,10 +320,12 @@ export function firstDateAtLevel(t, s) {
     return medalDateCache.get(a);
   }
   let l = (u) =>
-    computeMedals({
-      ...t,
-      log: t.log.filter((i) => i.date <= u),
-    }).some((i) => i.level >= s);
+    test(
+      computeMedals({
+        ...t,
+        log: t.log.filter((i) => i.date <= u),
+      }),
+    );
   let o = null;
   if (n.length && l(n[n.length - 1])) {
     let u = 0;
