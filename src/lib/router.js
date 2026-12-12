@@ -17,6 +17,7 @@ export const TABS = [
   "home",
   "exercises",
   "medals",
+  "routines",
   "log",
   "me",
   "settings",

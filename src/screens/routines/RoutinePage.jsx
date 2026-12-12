@@ -33,7 +33,7 @@ import {
 } from "../../ui/icons.jsx";
 
 // Ask for a second tap within a few seconds.
-function useConfirm() {
+export function useConfirm() {
   let [ask, setAsk] = useState(null);
   useEffect(() => {
     if (ask == null) return;
@@ -43,7 +43,7 @@ function useConfirm() {
   return [ask, setAsk];
 }
 
-const goalText = (c) =>
+export const goalText = (c) =>
   `${c.sets} × ${c.mode === "time" ? fmtDuration(c.goal) : c.goal}`;
 
 function ExerciseRow({
@@ -58,14 +58,6 @@ function ExerciseRow({
 }) {
   let def = getExerciseConfig(name, t);
   let cfg = getExerciseConfig(name, t, routine);
-  let custom = !!((t.routineOv || {})[routine] || {})[name];
-  let timed = cfg.mode === "time";
-  let [ask, setAsk] = useConfirm();
-  let set = (patch) =>
-    update((y) => ({
-      ...y,
-      routineOv: setRoutineOverride(y, routine, name, patch),
-    }));
   return (
     <div
       ref={drag.rowRef(name)}
@@ -94,106 +86,128 @@ function ExerciseRow({
         </button>
       </div>
       {open && (
-        <div className="rx-body">
-          <div className="g3">
-            <Stepper
-              label="Sets"
-              value={cfg.sets}
-              min={1}
-              max={10}
-              onChange={(v) => set({ sets: v })}
-            />
-            {timed ? (
-              <Stepper
-                label="Time (sec)"
-                value={cfg.goal}
-                min={5}
-                max={600}
-                step={5}
-                onChange={(v) => set({ goal: v })}
-              />
-            ) : (
-              <Stepper
-                label="Reps"
-                value={cfg.goal}
-                min={1}
-                max={50}
-                onChange={(v) => set({ goal: v })}
-              />
-            )}
-            {timed ? (
-              <Stepper
-                label="Jump (sec)"
-                value={cfg.inc}
-                min={1}
-                max={60}
-                onChange={(v) => set({ inc: v })}
-              />
-            ) : (
-              <Stepper
-                label="Jump (lb)"
-                value={cfg.inc}
-                min={0.5}
-                max={50}
-                step={2.5}
-                onChange={(v) => set({ inc: v })}
-              />
-            )}
-          </div>
-          {custom && (
-            <p className="small muted rx-note">
-              {`Custom for ${routine}. Default is ${goalText(def)}. `}
-              <button
-                className="link"
-                onClick={() =>
-                  update((y) => ({
-                    ...y,
-                    routineOv: clearRoutineOverride(y, routine, name),
-                  }))
-                }
-              >
-                Reset
-              </button>
-            </p>
-          )}
-          <SwitchRow
-            label={timed ? "Freeze target" : "Freeze weight"}
-            on={!!def.frozen}
-            onChange={() => update((y) => toggleFreeze(y, name))}
-          />
-          <div className="row rx-actions">
-            <button
-              className="btn ghost sm"
-              onClick={() => navigate(hrefFor.exercise(name))}
-            >
-              Exercise Page
-            </button>
-            <button
-              className={"btn ghost sm danger" + (ask ? " confirm" : "")}
-              onClick={() => {
-                if (!ask) return setAsk(true);
-                setAsk(null);
-                update((y) =>
-                  setRoutineList(
-                    y,
-                    routine,
-                    y.plan[routine].filter((n) => n !== name),
-                  ),
-                );
-                notify(`${name} removed from ${routine}.`);
-              }}
-            >
-              <XIcon size={14} aria-hidden="true" />
-              {ask ? "Confirm Remove" : "Remove"}
-            </button>
-          </div>
-        </div>
+        <ExerciseEditor
+          name={name}
+          routine={routine}
+          S={t}
+          update={update}
+          notify={notify}
+        />
       )}
     </div>
   );
 }
 
-function AddSheet({ S: t, routine, update, onClose }) {
+export function ExerciseEditor({ name, routine, S: t, update, notify }) {
+  let def = getExerciseConfig(name, t);
+  let cfg = getExerciseConfig(name, t, routine);
+  let custom = !!((t.routineOv || {})[routine] || {})[name];
+  let timed = cfg.mode === "time";
+  let [ask, setAsk] = useConfirm();
+  let set = (patch) =>
+    update((y) => ({
+      ...y,
+      routineOv: setRoutineOverride(y, routine, name, patch),
+    }));
+  return (
+    <div className="rx-body">
+      <div className="g3">
+        <Stepper
+          label="Sets"
+          value={cfg.sets}
+          min={1}
+          max={10}
+          onChange={(v) => set({ sets: v })}
+        />
+        {timed ? (
+          <Stepper
+            label="Time (sec)"
+            value={cfg.goal}
+            min={5}
+            max={600}
+            step={5}
+            onChange={(v) => set({ goal: v })}
+          />
+        ) : (
+          <Stepper
+            label="Reps"
+            value={cfg.goal}
+            min={1}
+            max={50}
+            onChange={(v) => set({ goal: v })}
+          />
+        )}
+        {timed ? (
+          <Stepper
+            label="Jump (sec)"
+            value={cfg.inc}
+            min={1}
+            max={60}
+            onChange={(v) => set({ inc: v })}
+          />
+        ) : (
+          <Stepper
+            label="Jump (lb)"
+            value={cfg.inc}
+            min={0.5}
+            max={50}
+            step={2.5}
+            onChange={(v) => set({ inc: v })}
+          />
+        )}
+      </div>
+      {custom && (
+        <p className="small muted rx-note">
+          {`Custom for ${routine}. Default is ${goalText(def)}. `}
+          <button
+            className="link"
+            onClick={() =>
+              update((y) => ({
+                ...y,
+                routineOv: clearRoutineOverride(y, routine, name),
+              }))
+            }
+          >
+            Reset
+          </button>
+        </p>
+      )}
+      <SwitchRow
+        label={timed ? "Freeze target" : "Freeze weight"}
+        on={!!def.frozen}
+        onChange={() => update((y) => toggleFreeze(y, name))}
+      />
+      <div className="row rx-actions">
+        <button
+          className="btn ghost sm"
+          onClick={() => navigate(hrefFor.exercise(name))}
+        >
+          Exercise Page
+        </button>
+        <button
+          className={"btn ghost sm danger" + (ask ? " confirm" : "")}
+          onClick={() => {
+            if (!ask) return setAsk(true);
+            setAsk(null);
+            update((y) =>
+              setRoutineList(
+                y,
+                routine,
+                y.plan[routine].filter((n) => n !== name),
+              ),
+            );
+            notify(`${name} removed from ${routine}.`);
+          }}
+        >
+          <XIcon size={14} aria-hidden="true" />
+          {ask ? "Confirm Remove" : "Remove"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function AddSheet({ S: t, routine, update, onClose }) {
   let [q, setQ] = useState("");
   let [muscle, setMuscle] = useState("All");
   let [added, setAdded] = useState([]);

@@ -37,10 +37,12 @@ export function DeskMenu({ S: t, user, users, openSlug }) {
       document.removeEventListener("keydown", key);
     };
   }, [open]);
+  let hrefOf = (slug) =>
+    slug === "routines" ? "#/routines" : hrefFor.settings(slug);
   let go = (slug) => (ev) => {
     ev.preventDefault();
     setOpen(false);
-    navigate(hrefFor.settings(slug));
+    navigate(hrefOf(slug));
   };
   let icon = svgDataUrl(appIconSvg((user && user.icon) || "tape"));
   let name = (user && user.name) || "Me";
@@ -50,7 +52,7 @@ export function DeskMenu({ S: t, user, users, openSlug }) {
       className={
         "dm-item" + (cls ? " " + cls : "") + (openSlug === slug ? " on" : "")
       }
-      href={hrefFor.settings(slug)}
+      href={hrefOf(slug)}
       onClick={go(slug)}
     >
       {label}

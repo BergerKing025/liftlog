@@ -13,6 +13,8 @@ import { DayPage } from "./screens/day/DayPage.jsx";
 import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
 import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
 import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
+import { RoutinesDesk } from "./screens/routines/RoutinesDesk.jsx";
+import { RoutinesList } from "./screens/routines/RoutinesList.jsx";
 import { firstWorkoutDate, pullHealth } from "./logic/health.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DeskMenu } from "./components/DeskMenu.jsx";
@@ -73,10 +75,11 @@ import {
 
 const DESK_NAV = [
   ["home", "Dashboard"],
+  ["routines", "Routines"],
   ["exercises", "Exercises"],
   ["medals", "Medals"],
 ];
-const WIDE_TABS = ["home", "today", "me", "medals"];
+const WIDE_TABS = ["home", "today", "me", "medals", "routines", "routine"];
 const NAV_ITEMS = [
   ["exercises", "Exercises", ListIcon],
   ["medals", "Medals", Medal],
@@ -871,7 +874,7 @@ export function App() {
   )
     pr = parseRoute("#/home");
   let pn = pr.tab;
-  let navOn = navTabOf(pr);
+  let navOn = desk && pr.tab === "routine" ? "routines" : navTabOf(pr);
   let setModalRef = useRef(null);
   useEffect(() => {
     if (!setModal) return;
@@ -1009,7 +1012,18 @@ export function App() {
           {pn === "day" && (
             <DayPage date={pr.sub} S={t} update={v} notify={N} />
           )}
-          {pn === "routine" && (
+          {desk && (pn === "routine" || pn === "routines") && (
+            <RoutinesDesk
+              slug={pn === "routine" ? pr.sub : null}
+              S={t}
+              update={v}
+              notify={N}
+            />
+          )}
+          {!desk && pn === "routines" && (
+            <RoutinesList S={t} update={v} notify={N} />
+          )}
+          {!desk && pn === "routine" && (
             <RoutinePage slug={pr.sub} S={t} update={v} notify={N} />
           )}
           {pn === "newexercise" && (
