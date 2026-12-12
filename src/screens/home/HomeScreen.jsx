@@ -1,14 +1,9 @@
-import React, { useMemo, useState } from "react";
-import { addWeighIn } from "../../logic/bodyweight.js";
-import { Plus } from "../../ui/icons.jsx";
+import React, { useMemo } from "react";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
-import { ACHIEVEMENTS } from "../../data/achievements.js";
-import { computeAchievements } from "../../logic/achievements.js";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
 
-const ACH_PTS = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a.pts]));
 import { addDays, fmtNum, formatShortDate, today } from "../../lib/format.js";
 import { hrefFor, navigate } from "../../lib/router.js";
 import {
@@ -141,9 +136,6 @@ function topWeights(t, name) {
 // The desktop landing page: today's workout first, then progress widgets.
 export function HomeScreen({ S: t, dark, update, notify, U }) {
   let n = today();
-  let [wOpen, setWOpen] = useState(false);
-  let [wVal, setWVal] = useState("");
-  let [wDate, setWDate] = useState(n);
   let draft = t.draft;
   let items = (draft && draft.items) || [];
   let setCount = items.reduce((a, i) => a + (i.sets || []).length, 0);
@@ -232,84 +224,19 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     lastRun && lastRun.sets[0].w > 0
       ? runMinutes(lastRun.sets[0]) / lastRun.sets[0].w
       : 0;
-  let ach = useMemo(
-    () => computeAchievements(t, n),
-    [t.log, t.workouts, t.weights, t.settings],
-  );
-  let achPts = ach
-    .filter((x) => x.unlocked)
-    .reduce((s2, x) => s2 + (ACH_PTS[x.id] || 0), 0);
-  let achN = ach.filter((x) => x.unlocked).length;
   let me = { S: t, dark, update, notify, U };
   let wGoal = t.settings.weeklyGoal || 3;
   let streak = useMemo(
     () => weeklyStreaks(t, wGoal, n),
     [t.log, wGoal, t.vacations, t.settings.weekStart],
   );
-  let saveW = () => {
-    let w = parseFloat(wVal);
-    if (!(w >= 50 && w <= 700) || !wDate)
-      return notify("Enter a weight between 50 and 700 lb.");
-    update((X) => addWeighIn(X, wDate, w));
-    setWVal("");
-    setWOpen(false);
-    notify("Weigh-in saved.");
-  };
   return (
     <div className="home">
       <h1 className="sr-only">Dashboard</h1>
       <MeScreen
         {...me}
         part="head"
-        extraStats={[
-          { v: achN, small: "/" + ach.length, label: "Achievements" },
-        ]}
         headAction={
-          <button
-            className="btn home-wbtn"
-            aria-expanded={wOpen}
-            onClick={() => setWOpen(!wOpen)}
-          >
-            <Plus size={16} aria-hidden="true" />
-            Add Weigh-In
-          </button>
-        }
-      />
-      {wOpen && (
-        <section className="card home-wform">
-          <label className="field">
-            Weight (lb)
-            <input
-              className="inp"
-              inputMode="decimal"
-              autoFocus
-              value={wVal}
-              onChange={(e) => setWVal(e.target.value.replace(/[^\d.]/g, ""))}
-              onKeyDown={(e) => e.key === "Enter" && saveW()}
-            />
-          </label>
-          <label className="field">
-            Date
-            <input
-              className="inp"
-              type="date"
-              value={wDate}
-              max={n}
-              onChange={(e) => setWDate(e.target.value)}
-            />
-          </label>
-          <button className="btn" onClick={saveW}>
-            Save
-          </button>
-          <button className="btn ghost" onClick={() => setWOpen(false)}>
-            Cancel
-          </button>
-        </section>
-      )}
-      <MeScreen {...me} part="body" />
-      <section className="card home-cal">
-        <WorkoutCalendar S={t} update={update} local bare />
-        <div className="home-cal-side">
           <GoalHero
             goal={wGoal}
             streak={streak}
@@ -319,6 +246,12 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
               ).length
             }
           />
+        }
+      />
+      <MeScreen {...me} part="body" />
+      <section className="card home-cal">
+        <WorkoutCalendar S={t} update={update} local bare />
+        <div className="home-cal-side">
           <section className="home-week">
             <h2 className="disp">This Week</h2>
             <div className="home-strip">

@@ -658,7 +658,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-sd.fut{opacity:.6}
 .ll .home-sd:hover{border-color:var(--knob)}
 .ll .home-wpw h2{margin-top:0}
-.ll .home-wb-bars{position:relative;height:120px;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid var(--line)}
+.ll .home-wb-bars{position:relative;height:210px;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid var(--line)}
 .ll .home-wb-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .ll .home-wb-col i{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 .ll .home-wb-col i.lo{background:var(--knob)}
@@ -778,4 +778,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .wtbl .acts{text-align:right;white-space:nowrap;width:1%}
 .ll .wtbl .acts .link{margin-left:10px}
 .ll .wtbl .logrow.editw{border:0;padding:4px 0}
+.ll.desk .home .me-headrow .home-hero{flex:0 1 640px;margin-left:auto;padding:12px 18px}
+.ll.desk .home .me-headrow .home-ring{width:72px;height:72px}
 `;

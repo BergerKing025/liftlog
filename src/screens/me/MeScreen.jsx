@@ -115,34 +115,36 @@ export function MeScreen({
               </div>
             </div>
           </div>
-          <div className="me-stats">
-            <div className="me-stat">
-              <b>{workouts}</b>
-              <span>Workouts</span>
-            </div>
-            {!part && (
+          {!part && (
+            <div className="me-stats">
               <div className="me-stat">
-                <b>
-                  {thisWeek}
-                  <small>/{goal}</small>
-                </b>
-                <span>This Week</span>
+                <b>{workouts}</b>
+                <span>Workouts</span>
               </div>
-            )}
-            <div className="me-stat">
-              <b>{medals}</b>
-              <span>Medals</span>
+              {!part && (
+                <div className="me-stat">
+                  <b>
+                    {thisWeek}
+                    <small>/{goal}</small>
+                  </b>
+                  <span>This Week</span>
+                </div>
+              )}
+              <div className="me-stat">
+                <b>{medals}</b>
+                <span>Medals</span>
+              </div>
+              {(extraStats || []).map((x) => (
+                <div className="me-stat" key={x.label}>
+                  <b>
+                    {x.v}
+                    {x.small && <small>{x.small}</small>}
+                  </b>
+                  <span>{x.label}</span>
+                </div>
+              ))}
             </div>
-            {(extraStats || []).map((x) => (
-              <div className="me-stat" key={x.label}>
-                <b>
-                  {x.v}
-                  {x.small && <small>{x.small}</small>}
-                </b>
-                <span>{x.label}</span>
-              </div>
-            ))}
-          </div>
+          )}
           {headAction}
         </div>
       )}
@@ -153,7 +155,7 @@ export function MeScreen({
             update={update}
             notify={notify}
             C={o}
-            hideAdd={!!part}
+            hideAdd={false}
           />
           <StepsCard S={t} />
         </div>
