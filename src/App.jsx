@@ -5,6 +5,7 @@ import {
   navTabOf,
   useRoute,
   lastPageOutsideSettings,
+  parseRoute,
 } from "./lib/router.js";
 import { DayPage } from "./screens/day/DayPage.jsx";
 import { ExercisePage } from "./screens/exercise/ExercisePage.jsx";
@@ -62,6 +63,7 @@ import {
   Medal,
   Menu,
   User,
+  X as XIcon,
 } from "./ui/icons.jsx";
 
 const DESK_NAV = [
@@ -82,7 +84,6 @@ export function App() {
   let [t, s] = useState(null);
   let route = useRoute();
   let n = route.tab;
-  let navOn = navTabOf(route);
   let [l, o] = useState(0);
   let [u, i] = useState("");
   let r = useRef(null);
@@ -839,6 +840,31 @@ export function App() {
   let ee = X === "dark" || (X === "system" && Q);
   let te = (t && t.settings.palette) || "forest";
   let desk = !!t && t.settings.layout === "desktop";
+  // Desktop shows Settings as a dialog over the page you came from.
+  let setModal = desk && n === "settings";
+  let closeSettings = () =>
+    navigate(lastPageOutsideSettings() || hrefFor.tab("home"));
+  let pr = setModal ? parseRoute(lastPageOutsideSettings() || "#/home") : route;
+  if (pr.tab === "settings" && setModal) pr = parseRoute("#/home");
+  let pn = pr.tab;
+  let navOn = navTabOf(pr);
+  let setModalRef = useRef(null);
+  useEffect(() => {
+    if (!setModal) return;
+    let k = (ev) => {
+      if (ev.key === "Escape") closeSettings();
+    };
+    document.addEventListener("keydown", k);
+    let prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", k);
+      document.body.style.overflow = prev;
+    };
+  }, [setModal]);
+  useEffect(() => {
+    if (setModal && setModalRef.current) setModalRef.current.scrollTop = 0;
+  }, [setModal, route.sub]);
   // On the desktop layout, opening the app lands on Home.
   let landed = useRef(false);
   useEffect(() => {
@@ -902,8 +928,7 @@ export function App() {
               aria-label="Settings"
               onClick={(ev) => {
                 ev.preventDefault();
-                if (n === "settings")
-                  navigate(lastPageOutsideSettings() || hrefFor.tab("home"));
+                if (n === "settings") closeSettings();
                 else navigate(hrefFor.tab("settings"));
               }}
               aria-pressed={n === "settings"}
@@ -913,15 +938,17 @@ export function App() {
           </div>
         </header>
       )}
-      <main className={"page" + (desk && WIDE_TABS.includes(n) ? " wide" : "")}>
+      <main
+        className={"page" + (desk && WIDE_TABS.includes(pn) ? " wide" : "")}
+      >
         <ErrorBoundary
           key={
-            n +
-            (n === "log" ? "" : route.sub || "") +
-            (n === "settings" ? l : "")
+            pn +
+            (pn === "log" ? "" : pr.sub || "") +
+            (pn === "settings" ? l : "")
           }
         >
-          {n === "today" && (
+          {pn === "today" && (
             <TodayScreen
               S={t}
               update={v}
@@ -929,7 +956,7 @@ export function App() {
               userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
             />
           )}
-          {n === "home" && (
+          {pn === "home" && (
             <HomeScreen
               S={t}
               dark={ee}
@@ -943,8 +970,8 @@ export function App() {
               }}
             />
           )}
-          {n === "exercises" && <ExercisesScreen S={t} update={v} />}
-          {n === "me" && (
+          {pn === "exercises" && <ExercisesScreen S={t} update={v} />}
+          {pn === "me" && (
             <MeScreen
               S={t}
               dark={ee}
@@ -958,34 +985,23 @@ export function App() {
               }}
             />
           )}
-          {n === "medals" && <MedalsScreen S={t} update={v} />}
-          {n === "log" && (
-            <LogScreen S={t} update={v} dark={ee} month={route.sub} />
+          {pn === "medals" && <MedalsScreen S={t} update={v} />}
+          {pn === "log" && (
+            <LogScreen S={t} update={v} dark={ee} month={pr.sub} />
           )}
-          {n === "day" && (
-            <DayPage date={route.sub} S={t} update={v} notify={N} />
+          {pn === "day" && (
+            <DayPage date={pr.sub} S={t} update={v} notify={N} />
           )}
-          {n === "routine" && (
-            <RoutinePage slug={route.sub} S={t} update={v} notify={N} />
+          {pn === "routine" && (
+            <RoutinePage slug={pr.sub} S={t} update={v} notify={N} />
           )}
-          {n === "newexercise" && (
-            <NewExercisePage
-              routineSlug={route.sub}
-              S={t}
-              update={v}
-              notify={N}
-            />
+          {pn === "newexercise" && (
+            <NewExercisePage routineSlug={pr.sub} S={t} update={v} notify={N} />
           )}
-          {n === "exercise" && (
-            <ExercisePage
-              slug={route.sub}
-              S={t}
-              update={v}
-              notify={N}
-              dark={ee}
-            />
+          {pn === "exercise" && (
+            <ExercisePage slug={pr.sub} S={t} update={v} notify={N} dark={ee} />
           )}
-          {n === "settings" && (
+          {pn === "settings" && !setModal && (
             <SettingsScreen
               key={l}
               page={route.sub}
@@ -1009,6 +1025,54 @@ export function App() {
           )}
         </ErrorBoundary>
       </main>
+      {setModal && (
+        <div
+          className="set-modal-bg"
+          onMouseDown={(ev) => {
+            if (ev.target === ev.currentTarget) closeSettings();
+          }}
+        >
+          <div
+            className="set-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Settings"
+            ref={setModalRef}
+          >
+            <button
+              className="set-modal-x iconbtn"
+              aria-label="Close settings"
+              onClick={closeSettings}
+            >
+              <XIcon size={20} aria-hidden="true" />
+            </button>
+            <ErrorBoundary key={"settings" + (route.sub || "") + l}>
+              <SettingsScreen
+                key={l}
+                page={route.sub}
+                modal
+                onClose={closeSettings}
+                S={t}
+                update={v}
+                notify={N}
+                U={{
+                  users: liveUsers(f.users),
+                  current: f.current,
+                  switchTo: x,
+                  add: T,
+                  edit: E,
+                  remove: I,
+                  busy: p,
+                }}
+                sync={S}
+                saveSync={d}
+                syncState={U}
+                runSync={D}
+              />
+            </ErrorBoundary>
+          </div>
+        </div>
+      )}
       {u && (
         <div className="toast" role="status">
           {u}
