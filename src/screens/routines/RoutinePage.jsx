@@ -172,18 +172,29 @@ export function ExerciseEditor({ name, routine, S: t, update, notify }) {
           </button>
         </p>
       )}
-      <SwitchRow
-        label={timed ? "Freeze target" : "Freeze weight"}
-        on={!!def.frozen}
-        onChange={() => update((y) => toggleFreeze(y, name))}
-      />
       <div className="row rx-actions">
-        <button
-          className="btn ghost sm"
-          onClick={() => navigate(hrefFor.exercise(name))}
-        >
-          Exercise Page
-        </button>
+        <div className="row rx-left">
+          <button
+            className="btn ghost sm"
+            onClick={() => navigate(hrefFor.exercise(name))}
+          >
+            Exercise Page
+          </button>
+          <button
+            className={"btn sm" + (def.frozen ? " frz-on" : " ghost")}
+            aria-pressed={!!def.frozen}
+            onClick={() => update((y) => toggleFreeze(y, name))}
+          >
+            <Lock size={14} aria-hidden="true" />
+            {def.frozen
+              ? timed
+                ? "Target Frozen"
+                : "Weight Frozen"
+              : timed
+                ? "Freeze Target"
+                : "Freeze Weight"}
+          </button>
+        </div>
         <button
           className={"btn ghost sm danger" + (ask ? " confirm" : "")}
           onClick={() => {

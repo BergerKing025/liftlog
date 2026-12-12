@@ -925,5 +925,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .exd-chev{color:var(--muted)}
 .ll .md-side{scrollbar-width:none;overscroll-behavior:contain;padding:2px;margin:-2px}
 .ll .md-side::-webkit-scrollbar{display:none}
+.ll .rx-left{gap:8px}
+.ll .btn.frz-on{background:var(--hold);border-color:var(--hold);color:var(--paper)}
+.ll .rx-actions{align-items:center}.ll .rx-actions .btn{height:34px;padding-top:0;padding-bottom:0}
 `;
 
