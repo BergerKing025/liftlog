@@ -515,8 +515,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-chart.dense .stp-x span:last-child{text-align:right;direction:rtl}
 .ll .stp-foot{margin:8px 0 0}
 .ll .cal-d{position:relative}
-.ll .cal-steps{position:absolute;inset:21%;border-radius:50%;background:#3FA46A;pointer-events:none}.ll .cal-n{position:relative}.ll .cal-steps+.cal-n{color:#fff}
-.ll .legend i.dot-steps{width:9px;height:9px;border-radius:50%;background:#3FA46A;vertical-align:0}
+.ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:#3FA46A;pointer-events:none}.ll .cal-n{position:relative}
+.ll .legend i.dot-steps{width:12px;height:3px;border-radius:2px;background:#3FA46A;vertical-align:3px}
 .ll h3.sc-h{font-size:16px;line-height:1.25;font-weight:800;margin:18px 0 4px}
 .ll .sc{background:#1C1C1E;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:8px;color:#fff}
 .ll .sc-a{background:#2C2C2E;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
