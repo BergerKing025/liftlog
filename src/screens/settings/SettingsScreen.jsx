@@ -1668,6 +1668,11 @@ export function SettingsScreen({
                 }
               </li>
               <li>
+                {y.ageSet && y.weightSet
+                  ? `Strength standards use the sex, age and body weight in Profile. Right now that's a ${y.sex}, age ${y.age}, ${fmtNum(y.weight)} lb lifter.`
+                  : "Strength standards use the sex, age and body weight in Profile. Add yours there for targets that fit you."}
+              </li>
+              <li>
                 {
                   "Achievements reward showing up, streaks and running. Streaks use your weekly goal, and vacations never break them."
                 }
