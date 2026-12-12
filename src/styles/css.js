@@ -847,6 +847,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-f2{min-width:104px}
 .ll .act-f3{min-width:112px}
 .ll .act-f4{min-width:130px}
-.ll .home-spread.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 14px}.ll .home-spread.sm .home-sp{padding:10px 12px;font-size:13px}.ll .home-spread.sm .home-sp .disp{font-size:28px}.ll .home-cm-h{margin:0 0 6px;font-size:13px;font-family:inherit;font-weight:600;text-transform:none;letter-spacing:0}
+.ll .home-spread.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 14px}.ll .home-spread.sm .home-sp{padding:10px 12px;font-size:13px}.ll .home-spread.sm .home-sp .disp{font-size:28px}.ll .card h3.home-cm-h{margin:0 0 6px;font-size:13px;font-family:inherit;font-weight:600;text-transform:none;letter-spacing:0}
 `;
 
