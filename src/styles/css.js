@@ -738,7 +738,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .mdetail-t:not(.got) b.small{color:var(--ink)}
 .ll .set-modal-bg{position:fixed;inset:0;z-index:60;background:rgba(8,12,10,.55);display:flex;align-items:flex-start;justify-content:center;padding:72px 24px 24px;animation:setfade .12s ease-out}
 .ll .set-modal{position:relative;width:min(640px,100%);max-height:calc(100vh - 96px);overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px 24px 26px;overscroll-behavior:contain}
-.ll .set-modal-x{position:sticky;top:0;float:right;z-index:2;margin:-6px -8px 0 0;background:var(--paper)}
+.ll .set-modal-x{position:sticky;top:0;float:right;z-index:2;margin:-6px -8px 0 8px;background:var(--paper)}
+
 .ll .set-modal .cat-title{margin-top:0}
 @keyframes setfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ll .set-modal-bg{animation:none}}
