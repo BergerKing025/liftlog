@@ -506,11 +506,11 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-bar{width:100%;border-radius:3px 3px 0 0;background:var(--field-line);min-height:2px}
 .ll .stp-bar.hit{background:#2E7B4E}
 .ll.dark .stp-bar.hit{background:#3FA46A}
-.ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
+.ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--knob) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
 .ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
 .ll .stp-x{display:flex;gap:8px;margin-top:4px}
 .ll .stp-x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
-.ll .stp-x span:last-child{text-align:right;direction:rtl}
+.ll .stp-chart.dense .stp-x span:last-child{text-align:right;direction:rtl}
 .ll .stp-foot{margin:8px 0 0}
 .ll .cal-d{position:relative}
 .ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:#3FA46A;pointer-events:none}
@@ -662,7 +662,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-wb-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .ll .home-wb-col i{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 .ll .home-wb-col i.lo{background:var(--knob)}
-.ll .home-wb-col i.cur{background:linear-gradient(90deg,var(--ink) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(0deg,var(--ink) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--ink) 60%,transparent 0) top right/1.5px 10px repeat-y;border-radius:4px 4px 0 0}
+.ll .home-wb-col i.cur{background:linear-gradient(90deg,var(--ink) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--ink) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--ink) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--ink) 60%,transparent 0) top right/1.5px 10px repeat-y;border-radius:4px 4px 0 0}
 .ll .home-wb-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;z-index:1;pointer-events:none}
 .ll .home-wb-goal span{position:absolute;right:0;top:-17px;font-size:11px;font-weight:700;color:var(--tape);background:var(--card);padding:0 0 0 4px}
 .ll .home-wb-x{display:flex;gap:7px;margin-top:5px}
