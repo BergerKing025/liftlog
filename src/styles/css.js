@@ -515,8 +515,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-chart.dense .stp-x span:last-child{text-align:right;direction:rtl}
 .ll .stp-foot{margin:8px 0 0}
 .ll .cal-d{position:relative}
-.ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:#3FA46A;pointer-events:none}
-.ll .legend i.dot-steps{width:12px;height:3px;border-radius:2px;background:#3FA46A;vertical-align:3px}
+.ll .cal-steps{position:absolute;left:50%;bottom:13%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#3FA46A;pointer-events:none}
+.ll .legend i.dot-steps{width:7px;height:7px;border-radius:50%;background:#3FA46A;vertical-align:1px}
 .ll h3.sc-h{font-size:16px;line-height:1.25;font-weight:800;margin:18px 0 4px}
 .ll .sc{background:#1C1C1E;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:8px;color:#fff}
 .ll .sc-a{background:#2C2C2E;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
@@ -830,7 +830,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-c.both{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px var(--card)}
 .ll .act-c.vac{background:none}
 .ll .act-c.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
-.ll .act-c.stepgoal::after{content:"";position:absolute;left:30%;right:30%;bottom:17%;height:2px;border-radius:1px;background:#3FA46A}
+.ll .act-c.stepgoal::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#3FA46A}
 .ll .act-c.hov::before,.ll .act-c.hov.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1.5px var(--tape)}
 .ll .act-c:focus-visible{outline:2px solid var(--tape);outline-offset:1px}
 .ll .act-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
@@ -840,7 +840,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-legend span{display:inline-flex;align-items:center;gap:5px}
 .ll .act-legend .act-c{width:11px;height:11px;cursor:default}
 .ll .act-legend .act-c.both{box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 2.5px var(--card)}
-.ll .act-stepkey{display:inline-block;width:11px;height:2px;border-radius:1px;background:#3FA46A}
+.ll .act-stepkey{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FA46A}
 .ll .act-foot{font-variant-numeric:tabular-nums}
 .ll .act-foot .act-t{min-width:178px}
 .ll .act-f1{min-width:118px}
