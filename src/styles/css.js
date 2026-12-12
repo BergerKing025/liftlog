@@ -741,4 +741,27 @@ export const CSS = `
 .ll .set-modal .cat-title{margin-top:0}
 @keyframes setfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ll .set-modal-bg{animation:none}}
+.ll .dm{position:relative;margin-left:auto}
+.ll .dm-btn{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;line-height:0}
+.ll .dm-btn img{width:38px;height:38px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.ll .dm-btn.open img,.ll .dm-btn:focus-visible img{box-shadow:0 0 0 2px var(--ink)}
+.ll .dm-btn:focus-visible{outline:none}
+.ll .dm-panel{position:absolute;right:0;top:calc(100% + 12px);z-index:70;width:340px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.3);padding:18px 18px 12px;animation:setfade .1s ease-out}
+.ll .dm-panel::before{content:"";position:absolute;top:-7px;right:13px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.ll .dm-head{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ll .dm-head img{width:56px;height:56px;border-radius:14px;flex:none;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.ll .dm-head-t{min-width:0}
+.ll .dm-head-t b{display:block;font-size:20px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll .dm-stats{display:flex;font-size:13px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.ll .dm-stats span+span{border-left:1px solid var(--line);margin-left:10px;padding-left:10px}
+.ll .dm-sec{padding:10px 0}
+.ll .dm-item{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.ll .dm-item:hover{background:var(--track)}
+.ll .dm-item.on{font-weight:700}
+.ll .dm-label{padding:12px 10px 4px;font-size:13px;color:var(--muted)}
+.ll .dm-sub{margin-left:10px;padding-left:8px;border-left:1px solid var(--line)}
+.ll .dm-sub .dm-item{font-size:14px;padding:6px 10px}
+.ll .dm-foot{border-top:1px solid var(--line);padding-top:10px;display:flex}
+.ll .dm-foot a{flex:1;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--muted);text-decoration:none}
+.ll .dm-foot a:hover{background:var(--track);color:var(--ink)}
 `;

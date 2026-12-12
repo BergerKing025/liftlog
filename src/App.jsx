@@ -13,6 +13,7 @@ import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
 import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { firstWorkoutDate, pullHealth } from "./logic/health.js";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DeskMenu } from "./components/DeskMenu.jsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
 import { nowISO, today } from "./lib/format.js";
@@ -922,19 +923,12 @@ export function App() {
                 </a>
               ))}
             </nav>
-            <a
-              className="iconbtn"
-              href={hrefFor.tab("settings")}
-              aria-label="Settings"
-              onClick={(ev) => {
-                ev.preventDefault();
-                if (n === "settings") closeSettings();
-                else navigate(hrefFor.tab("settings"));
-              }}
-              aria-pressed={n === "settings"}
-            >
-              <Menu size={20} aria-hidden="true" />
-            </a>
+            <DeskMenu
+              S={t}
+              user={be}
+              users={f ? liveUsers(f.users).length : 1}
+              openSlug={n === "settings" ? route.sub || "" : null}
+            />
           </div>
         </header>
       )}
