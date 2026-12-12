@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { appIconSvg, svgDataUrl } from "../../data/appIcons.js";
 import { fmtNum, today } from "../../lib/format.js";
@@ -14,7 +14,7 @@ import {
   weeklySetsByMuscle,
   weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
-import { Menu } from "../../ui/icons.jsx";
+import { ChevronLeft, Menu } from "../../ui/icons.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
@@ -32,6 +32,9 @@ export function MeScreen({
 }) {
   let show = (k) => !part || part === k;
   let l = today();
+  let desk = t.settings.layout === "desktop";
+  let [mSel, setMSel] = useState(null);
+  let [slotEl, setSlotEl] = useState(null);
   let o = dark
     ? {
         grid: "#2C3832",
@@ -172,9 +175,21 @@ export function MeScreen({
                 last={daysSinceTrained(t, l)}
                 S={t}
                 n={l}
+                sel={desk ? mSel : undefined}
+                onSel={desk ? setMSel : undefined}
+                slot={desk && mSel ? slotEl : null}
               />
             </div>
-            <div className="mm-numbers">
+            {desk && mSel && (
+              <div className="mm-numbers">
+                <button className="link mm-back" onClick={() => setMSel(null)}>
+                  <ChevronLeft size={16} aria-hidden="true" />
+                  All Muscles
+                </button>
+                <div ref={setSlotEl} />
+              </div>
+            )}
+            <div className="mm-numbers" hidden={!!(desk && mSel)}>
               <h3 className="disp tbl-h">Sets per Muscle</h3>
               <p className="muted small">
                 The shaded band is your weekly goal for each muscle. Change the
@@ -186,7 +201,23 @@ export function MeScreen({
                   let Z = x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0];
                   let ae = I < Z[0] ? "low" : I <= Z[1] ? "ok" : "high";
                   return (
-                    <div className="bar-row" key={E}>
+                    <div
+                      className={"bar-row" + (desk ? " tap" : "")}
+                      key={E}
+                      {...(desk
+                        ? {
+                            role: "button",
+                            tabIndex: 0,
+                            onClick: () => setMSel(E),
+                            onKeyDown: (ev) => {
+                              if (ev.key === "Enter" || ev.key === " ") {
+                                ev.preventDefault();
+                                setMSel(E);
+                              }
+                            },
+                          }
+                        : {})}
+                    >
                       <span className="small bar-l">{E}</span>
                       <div
                         className="bar-track"

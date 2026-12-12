@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { BODY_PATHS } from "../../data/bodyPaths.js";
 import { addDays, fmtNum, formatShortDate } from "../../lib/format.js";
@@ -107,8 +108,12 @@ function BodyFigure({ view, info, sel, onSel }) {
   );
 }
 
-export function MuscleMap({ wk, goals, fat, last, S, n }) {
-  let [l, o] = useState(null);
+// `sel`/`onSel` let the parent own the selection; `slot` (a DOM node) moves
+// the selected muscle's details there instead of under the figures.
+export function MuscleMap({ wk, goals, fat, last, S, n, sel, onSel, slot }) {
+  let [own, setOwn] = useState(null);
+  let l = onSel ? sel : own;
+  let o = onSel || setOwn;
   let u = useMemo(() => {
     let p = {};
     MUSCLES.forEach((C) => {
@@ -170,8 +175,8 @@ export function MuscleMap({ wk, goals, fat, last, S, n }) {
           </span>
         ))}
       </div>
-      <div className="mm-info" aria-live="polite">
-        {l ? (
+      <div className="mm-info" aria-live="polite" hidden={!!(l && slot)}>
+        {l && !slot ? (
           <React.Fragment>
             <p>
               <span className="strong">{l}</span>
@@ -197,6 +202,38 @@ export function MuscleMap({ wk, goals, fat, last, S, n }) {
             </p>
             {S && <MuscleSources S={S} muscle={l} n={n} />}
           </React.Fragment>
+        ) : l && slot ? (
+          createPortal(
+            <div className="mm-detail">
+              {" "}
+              <React.Fragment>
+                <p>
+                  <span className="strong">{l}</span>
+                  <span
+                    className="mm-lvl"
+                    style={{
+                      background: r(l),
+                      color: u[l].level >= 4 ? "#fff" : "#18231E",
+                    }}
+                  >
+                    {u[l].label}
+                  </span>
+                </p>
+                <p className="small">
+                  {fmtNum(u[l].sets)}
+                  {" sets in the last 7 days. Your weekly goal is "}
+                  {u[l].band[0]}
+                  {" to "}
+                  {u[l].band[1]}
+                  {". "}
+                  {f(l)}
+                  {c(l)}
+                </p>
+                {S && <MuscleSources S={S} muscle={l} n={n} />}
+              </React.Fragment>
+            </div>,
+            slot,
+          )
         ) : (
           <React.Fragment>
             {i.tired.length > 0 && (
