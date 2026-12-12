@@ -1,6 +1,7 @@
 import { useSteps } from "../../logic/health.js";
 import React, { useMemo, useState } from "react";
 import {
+  addDays,
   fmtHoldTimes,
   fmtNum,
   fmtThousands,
@@ -46,8 +47,10 @@ export function DayPage({ date, S: t, update, notify, onDate }) {
   let weighIn = (t.weights || []).find((w) => w.date === date);
   let onVacation = vacationDays(t).has(date);
   let days = useMemo(() => Object.keys(activityByDate(t)).sort(), [t.log]);
-  let prev = [...days].reverse().find((d) => d < date);
-  let next = days.find((d) => d > date && d <= today());
+  // Step one calendar day at a time, rest days included, from the first
+  // logged day up to today.
+  let prev = days.length && date > days[0] ? addDays(date, -1) : null;
+  let next = date < today() ? addDays(date, 1) : null;
   let setsText = (e) =>
     getExerciseConfig(e.ex, t).mode === "time"
       ? fmtTimedSets(e.sets)
