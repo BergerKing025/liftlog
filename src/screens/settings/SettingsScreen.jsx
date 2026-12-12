@@ -333,11 +333,17 @@ export function SettingsScreen({
         </React.Fragment>
       ) : (
         <React.Fragment>
-          <button className="back" onClick={() => be(me)}>
-            <ChevronLeft size={20} aria-hidden="true" />
-            {M}
-          </button>
-          <h1 className="sr-only">{j[Q]}</h1>
+          {modal ? (
+            <h1 className="disp cat-title">{j[Q]}</h1>
+          ) : (
+            <React.Fragment>
+              <button className="back" onClick={() => be(me)}>
+                <ChevronLeft size={20} aria-hidden="true" />
+                {M}
+              </button>
+              <h1 className="sr-only">{j[Q]}</h1>
+            </React.Fragment>
+          )}
         </React.Fragment>
       )}
       {Q === "vacations" &&
