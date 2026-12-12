@@ -94,6 +94,16 @@ export function SettingsScreen({
   runSync,
   modal,
 }) {
+  // In the dialog the page title shows above the cards, so a first card
+  // titled the same (Profile, Danger Zone, …) drops its own heading.
+  let titleRef = useRef(null);
+  useEffect(() => {
+    let h = titleRef.current;
+    if (!h) return;
+    let next = h.parentElement && h.parentElement.querySelector(".card h2");
+    if (next && next.textContent.trim() === h.textContent.trim())
+      next.classList.add("dup-title");
+  });
   let [r, f] = useState(() => ({
     start: today(),
     end: today(),
@@ -335,7 +345,9 @@ export function SettingsScreen({
       ) : (
         <React.Fragment>
           {modal ? (
-            <h1 className="disp cat-title">{j[Q]}</h1>
+            <h1 className="disp cat-title" ref={titleRef}>
+              {j[Q]}
+            </h1>
           ) : (
             <React.Fragment>
               <button className="back" onClick={() => be(me)}>

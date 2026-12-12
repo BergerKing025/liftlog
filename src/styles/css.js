@@ -805,4 +805,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .modal-head .cat-title{margin:0}
 .ll .modal-head.bare{position:sticky;top:0;float:right;margin:-6px -8px 0 8px;padding:0;background:var(--paper)}
 .ll .set-modal .cat-title+.page-title,.ll .set-modal .cat-title~* .page-title{display:none}
+.ll .set-modal .dup-title{display:none}
+.ll .set-modal .dup-title+*{border-top:0;padding-top:0}
 `;
