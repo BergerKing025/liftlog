@@ -105,8 +105,14 @@ export const lastPageOutsideSettings = () => lastOutside;
 const SETTINGS_LISTS = ["", "account", "training", "data-and-sync", "app"];
 export const isSettingsDialogPage = (sub) =>
   !SETTINGS_LISTS.includes(sub || "");
+// Desktop shows exercise pages as dialogs too.
+let dialogExercises = false;
+export const setExerciseDialogs = (on) => {
+  dialogExercises = on;
+};
 const isDialogHash = (h) => {
   if (/^#\/exercises\/new(\/|$)/.test(h || "")) return true;
+  if (/^#\/exercise\/[^/]/.test(h || "") && dialogExercises) return true;
   let m = /^#\/settings(?:\/([^/?#]*))?/.exec(h || "");
   return !!m && isSettingsDialogPage(m[1] || "");
 };

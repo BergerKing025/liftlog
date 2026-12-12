@@ -7,6 +7,7 @@ import {
   lastPageOutsideSettings,
   lastPageBehindDialog,
   isSettingsDialogPage,
+  setExerciseDialogs,
   parseRoute,
 } from "./lib/router.js";
 import { DayPage } from "./screens/day/DayPage.jsx";
@@ -871,14 +872,18 @@ export function App() {
     navigate(lastPageBehindDialog() || hrefFor.tab("home"));
   // New Exercise also opens as a dialog on desktop.
   let exModal = desk && n === "newexercise";
+  // So do exercise pages.
+  setExerciseDialogs(desk);
+  let exPage = desk && n === "exercise";
   let pr =
-    setModal || exModal
+    setModal || exModal || exPage
       ? parseRoute(lastPageBehindDialog() || "#/home")
       : route;
   if (
-    (setModal || exModal) &&
+    (setModal || exModal || exPage) &&
     ((pr.tab === "settings" && isSettingsDialogPage(pr.sub || "")) ||
-      pr.tab === "newexercise")
+      pr.tab === "newexercise" ||
+      pr.tab === "exercise")
   )
     pr = parseRoute("#/home");
   let pn = pr.tab;
@@ -1051,6 +1056,17 @@ export function App() {
           )}
           {pn === "exercise" && (
             <ExercisePage slug={pr.sub} S={t} update={v} notify={N} dark={ee} />
+          )}
+          {exPage && (
+            <ExercisePage
+              key={route.sub}
+              slug={route.sub}
+              S={t}
+              update={v}
+              notify={N}
+              dark={ee}
+              onClose={closeSettings}
+            />
           )}
           {pn === "settings" && (
             <SettingsScreen

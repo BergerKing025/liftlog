@@ -28,9 +28,10 @@ export const findExerciseBySlug = (t, slug) =>
   ) || null;
 
 // Everything about one exercise: history, medals and its settings.
-export function ExercisePage({ slug, S: t, update, notify, dark }) {
+export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
   let [editing, setEditing] = useState(false);
-  let desk = t.settings.layout === "desktop";
+  let modal = !!onClose;
+  let desk = t.settings.layout === "desktop" && !modal;
   let name = findExerciseBySlug(t, slug);
   let medals = useMemo(
     () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
@@ -50,6 +51,18 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
     </button>
   );
   if (!name) {
+    let body = (
+      <section className="card">
+        <h1 className="disp page-title">Exercise not found</h1>
+        <p className="muted small">It may have been renamed or deleted.</p>
+      </section>
+    );
+    if (modal)
+      return (
+        <Modal title="Exercise" onClose={onClose} wide>
+          {body}
+        </Modal>
+      );
     return (
       <div className="stack">
         {back}
@@ -67,11 +80,11 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
   let routines = Object.keys(t.plan || {}).filter((r) =>
     t.plan[r].includes(name),
   );
-  return (
+  let page = (
     <div className="stack">
-      {back}
+      {!modal && back}
       <section className="card">
-        <h1 className="disp page-title">{name}</h1>
+        {!modal && <h1 className="disp page-title">{name}</h1>}
         {!run && (
           <p className="muted small">
             {cfg.muscles.join(", ") || "Custom"}
@@ -162,6 +175,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
         <section className="card">
           <h2 className="disp">Settings</h2>
           <ExerciseSettingsPanel
+            renameTick={modal ? 0 : undefined}
             hideQuick
             name={name}
             S={t}
@@ -219,6 +233,27 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
         </section>
       )}
     </div>
+  );
+  if (!modal) return page;
+  return (
+    <Modal
+      title={name}
+      wide
+      onClose={onClose}
+      heading={
+        run ? undefined : (
+          <EditableName
+            name={name}
+            S={t}
+            update={update}
+            notify={notify}
+            onRenamed={(n) => navigate(hrefFor.exercise(n), { replace: true })}
+          />
+        )
+      }
+    >
+      {page}
+    </Modal>
   );
 }
 

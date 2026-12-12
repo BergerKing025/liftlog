@@ -928,5 +928,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rx-left{gap:8px}
 .ll .btn.frz-on{background:var(--hold);border-color:var(--hold);color:var(--paper)}
 .ll .rx-actions{align-items:center}.ll .rx-actions .btn{height:34px;padding-top:0;padding-bottom:0}
+.ll .set-modal.wide{width:min(920px,100%)}
+.ll .set-modal.wide>.stack>.card:first-child{margin-top:0}
 `;
 
