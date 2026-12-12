@@ -253,9 +253,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .cal-d.future{opacity:.35}
 .ll{--vac:#7FA3B8;--vac-h:#C9DAE4}
 .ll.dark{--vac:#5C7A8A;--vac-h:#33495A}
-.ll .cal-d.vac{background:none;border:2px dashed var(--vac);color:var(--ink);font-weight:800}
+.ll .cal-d.vac{background:none;border:2px dashed var(--muted);color:var(--ink);font-weight:800}
 
-.ll .legend i.dot-vac{background:none;border:1.5px dashed var(--vac)}
+.ll .legend i.dot-vac{background:none;border:1.5px dashed var(--muted)}
 
 .ll .vacnote{margin:6px 0 0}
 .ll .wchange{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
