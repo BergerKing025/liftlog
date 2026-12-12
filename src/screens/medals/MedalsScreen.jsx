@@ -189,23 +189,6 @@ export function MedalsScreen({ S: t, update }) {
             </p>
           )}
           <div className="medal-tools">
-            <div className="seg">
-              {[
-                ["all", "All"],
-                ["sets", "Sets"],
-                ["vol", "Volume"],
-                ["max", "Max Weight"],
-              ].map(([w, b]) => (
-                <button
-                  key={w}
-                  className={"segb" + (i === w ? " on" : "")}
-                  aria-pressed={i === w}
-                  onClick={() => r(w)}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
             {!(l.ageSet && l.weightSet) ? (
               <p className="muted small medal-note">
                 Add your age and weight in Settings, Account, Profile for
