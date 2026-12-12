@@ -515,8 +515,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-chart.dense .stp-x span:last-child{text-align:right;direction:rtl}
 .ll .stp-foot{margin:8px 0 0}
 .ll .cal-d{position:relative}
-.ll .cal-steps{position:absolute;left:50%;bottom:13%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#3FA46A;pointer-events:none}
-.ll .legend i.dot-steps{width:7px;height:7px;border-radius:50%;background:#3FA46A;vertical-align:1px}
+.ll .cal-steps{position:absolute;inset:19%;border-radius:50%;border:2px solid #3FA46A;pointer-events:none}
+.ll .legend i.dot-steps{width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:2px solid #3FA46A;background:none;vertical-align:0}
 .ll h3.sc-h{font-size:16px;line-height:1.25;font-weight:800;margin:18px 0 4px}
 .ll .sc{background:#1C1C1E;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:8px;color:#fff}
 .ll .sc-a{background:#2C2C2E;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
