@@ -32,10 +32,11 @@ export function MeScreen({
 }) {
   let show = (k) => !part || part === k;
   let l = today();
-  let desk = t.settings.layout === "desktop";
+  // Selecting a muscle swaps Sets per Muscle for that muscle's details.
+  let desk = true;
   let [mSel, setMSel] = useState(null);
   let [slotEl, setSlotEl] = useState(null);
-  // On desktop, clicking anywhere except a muscle, a bar or the muscle's own
+  // Clicking anywhere except a muscle, a bar or the muscle's own
   // details goes back to the full Sets per Muscle list.
   useEffect(() => {
     if (!desk || !mSel) return;
