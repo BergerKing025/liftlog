@@ -4,7 +4,13 @@ import {
   LEGACY_STATE_KEY,
 } from "../constants.js";
 import { DEFAULT_PLAN, PLAN_VERSION } from "../data/exercises.js";
-import { applyIdFixes, migrateFromV1, seedState } from "../data/seed.js";
+import {
+  DEMO_VERSION,
+  applyIdFixes,
+  migrateFromV1,
+  seedState,
+} from "../data/seed.js";
+import { APPEARANCE_SETTINGS, LOCAL_ONLY_SETTINGS } from "../sync/sync.js";
 import { today } from "../lib/format.js";
 import { computeAchievements } from "./achievements.js";
 import { buildDraftItem, draftHasProgress, ensureDraft } from "./draft.js";
@@ -212,6 +218,15 @@ export async function loadState(t) {
     }
   } catch {
     s = null;
+  }
+  // An older copy of the demo data is replaced, keeping its look.
+  if (s && t === DEMO_USER_ID && s.demoV !== DEMO_VERSION) {
+    let look = {};
+    [...APPEARANCE_SETTINGS, ...LOCAL_ONLY_SETTINGS].forEach((k) => {
+      if (s.settings && s.settings[k] !== void 0) look[k] = s.settings[k];
+    });
+    s = seedState();
+    s = { ...s, settings: { ...s.settings, ...look } };
   }
   if (!s) {
     if (t === DEMO_USER_ID) {

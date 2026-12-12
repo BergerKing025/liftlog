@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { githubDelete, githubList, githubReadText } from "../sync/github.js";
-import { DEFAULT_USER_ID, dirOf } from "./users.js";
+import { DEFAULT_USER_ID, DEMO_USER_ID, dirOf } from "./users.js";
+import DEMO_STEPS from "../data/demo-steps.json";
 
 // Daily numbers from Apple Health. Each run of an iPhone Shortcut adds a
 // small CSV file ("2026-12-09,8123" per line) to a folder next to the sync
@@ -32,6 +33,8 @@ export function loadHealth(uid) {
     let h = JSON.parse(localStorage.getItem(KEY + uid) || "null");
     if (h && h.steps) return h;
   } catch {}
+  // Demo starts with real step counts from the export it was made from.
+  if (uid === DEMO_USER_ID) return { steps: { ...DEMO_STEPS }, etag: "" };
   return { steps: {}, etag: "" };
 }
 

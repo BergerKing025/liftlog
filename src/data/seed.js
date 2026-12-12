@@ -8,8 +8,12 @@ import DEMO_STATE from "./demo-state.json";
 // Starting data for the built-in "Demo" user (the one used when no sync
 // token is set up). It's a LiftLog backup's `state`, exported 2026-12-08.
 // To refresh it, replace demo-state.json with a newer export's `state`.
+// Bump when demo-state.json changes so existing Demo profiles refresh.
+export const DEMO_VERSION = 2;
+
 export function seedState() {
   let s = JSON.parse(JSON.stringify(DEMO_STATE));
+  s.demoV = DEMO_VERSION;
   // Count everything the demo has already earned as seen, so opening it
   // doesn't pop up a pile of achievements.
   s = checkAchievements(s, today()).state;
