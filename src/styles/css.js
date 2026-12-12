@@ -253,9 +253,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .cal-d.future{opacity:.35}
 .ll{--vac:#7FA3B8;--vac-h:#C9DAE4}
 .ll.dark{--vac:#5C7A8A;--vac-h:#33495A}
-.ll .cal-d.vac{background:none;border:2px dashed var(--muted);color:var(--ink);font-weight:800}
+.ll .cal-d.vac{background:none;border-color:transparent;color:var(--ink);font-weight:800}
+.ll .cal-d.vac::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));pointer-events:none}
 
-.ll .legend i.dot-vac{background:none;border:1.5px dashed var(--muted)}
+.ll .legend i.dot-vac{background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));border:0}
 
 .ll .vacnote{margin:6px 0 0}
 .ll .wchange{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
