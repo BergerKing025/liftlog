@@ -99,6 +99,17 @@ let keepScroll = false;
 const isSettings = (h) => /^#\/settings(\/|$)/.test(h || "");
 let lastOutside = isSettings(window.location.hash) ? "" : window.location.hash;
 export const lastPageOutsideSettings = () => lastOutside;
+// Settings pages (not the Settings list or its sections) open as a dialog on
+// desktop; this is the page shown behind that dialog.
+const SETTINGS_LISTS = ["", "account", "training", "data-and-sync", "app"];
+export const isSettingsDialogPage = (sub) =>
+  !SETTINGS_LISTS.includes(sub || "");
+const isDialogHash = (h) => {
+  let m = /^#\/settings(?:\/([^/?#]*))?/.exec(h || "");
+  return !!m && isSettingsDialogPage(m[1] || "");
+};
+let lastBehind = isDialogHash(window.location.hash) ? "" : window.location.hash;
+export const lastPageBehindDialog = () => lastBehind;
 export function goBack(fallback) {
   if (movedInApp()) window.history.back();
   else navigate(fallback);
@@ -112,6 +123,8 @@ export function useRoute() {
         sessionStorage.setItem(MOVED_KEY, "1");
       } catch {}
       if (!isSettings(window.location.hash)) lastOutside = window.location.hash;
+      if (!isDialogHash(window.location.hash))
+        lastBehind = window.location.hash;
       setRoute(parseRoute(window.location.hash));
       if (!keepScroll && window.scrollTo) window.scrollTo(0, 0);
       keepScroll = false;

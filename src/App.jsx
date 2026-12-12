@@ -5,6 +5,8 @@ import {
   navTabOf,
   useRoute,
   lastPageOutsideSettings,
+  lastPageBehindDialog,
+  isSettingsDialogPage,
   parseRoute,
 } from "./lib/router.js";
 import { DayPage } from "./screens/day/DayPage.jsx";
@@ -842,11 +844,13 @@ export function App() {
   let te = (t && t.settings.palette) || "forest";
   let desk = !!t && t.settings.layout === "desktop";
   // Desktop shows Settings as a dialog over the page you came from.
-  let setModal = desk && n === "settings";
+  let setModal =
+    desk && n === "settings" && isSettingsDialogPage(route.sub || "");
   let closeSettings = () =>
-    navigate(lastPageOutsideSettings() || hrefFor.tab("home"));
-  let pr = setModal ? parseRoute(lastPageOutsideSettings() || "#/home") : route;
-  if (pr.tab === "settings" && setModal) pr = parseRoute("#/home");
+    navigate(lastPageBehindDialog() || hrefFor.tab("home"));
+  let pr = setModal ? parseRoute(lastPageBehindDialog() || "#/home") : route;
+  if (setModal && pr.tab === "settings" && isSettingsDialogPage(pr.sub || ""))
+    pr = parseRoute("#/home");
   let pn = pr.tab;
   let navOn = navTabOf(pr);
   let setModalRef = useRef(null);
@@ -995,10 +999,10 @@ export function App() {
           {pn === "exercise" && (
             <ExercisePage slug={pr.sub} S={t} update={v} notify={N} dark={ee} />
           )}
-          {pn === "settings" && !setModal && (
+          {pn === "settings" && (
             <SettingsScreen
               key={l}
-              page={route.sub}
+              page={pr.sub}
               S={t}
               update={v}
               notify={N}
