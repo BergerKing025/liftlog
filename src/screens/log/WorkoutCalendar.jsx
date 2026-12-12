@@ -95,9 +95,7 @@ export function WorkoutCalendar({ S: t, update, month, local, bare, onDay }) {
           <div className="stat">
             <span className="disp stat-n">{b}</span>
             <span className="small muted">
-              {S
-                ? "This Month"
-                : parseDate(a).toLocaleDateString("en-US", { month: "long" })}
+              {b === 1 ? "Workout" : "Workouts"}
             </span>
           </div>
           <div className="stat">
