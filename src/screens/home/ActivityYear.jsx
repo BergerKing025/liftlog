@@ -193,7 +193,7 @@ export function ActivityYear({ S: t, onDay }) {
         {hover ? (
           <React.Fragment>
             <span className="act-t">{fmtDate(hover)}</span>
-            <span>
+            <span className="act-f1">
               <b>
                 {h && h.lift
                   ? h.rt || "Workout"
@@ -202,10 +202,10 @@ export function ActivityYear({ S: t, onDay }) {
                     : "Rest day"}
               </b>
             </span>
-            <span>
+            <span className="act-f2">
               Run <b>{h && h.run ? `${+h.run.toFixed(2)} mi` : "–"}</b>
             </span>
-            <span>
+            <span className="act-f3">
               Steps{" "}
               <b>
                 {steps[hover] != null
@@ -213,7 +213,7 @@ export function ActivityYear({ S: t, onDay }) {
                   : "–"}
               </b>
             </span>
-            <span>
+            <span className="act-f4">
               Weight{" "}
               <b>
                 {info.weights[hover] != null
@@ -225,13 +225,13 @@ export function ActivityYear({ S: t, onDay }) {
         ) : (
           <React.Fragment>
             <span className="act-t">{label}</span>
-            <span>
+            <span className="act-f1">
               Workouts <b>{totals.w}</b>
             </span>
-            <span>
+            <span className="act-f2">
               Runs <b>{totals.r}</b>
             </span>
-            <span>
+            <span className="act-f3">
               Vacation days <b>{totals.v}</b>
             </span>
           </React.Fragment>

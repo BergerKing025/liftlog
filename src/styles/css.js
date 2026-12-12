@@ -841,4 +841,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-legend .act-c{width:11px;height:11px;cursor:default}
 .ll .act-legend .act-c.both{box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 2.5px var(--card)}
 .ll .act-stepkey{display:inline-block;width:11px;height:2px;border-radius:1px;background:#3FA46A}
+.ll .act-foot{font-variant-numeric:tabular-nums}
+.ll .act-foot .act-t{min-width:178px}
+.ll .act-f1{min-width:118px}
+.ll .act-f2{min-width:104px}
+.ll .act-f3{min-width:112px}
+.ll .act-f4{min-width:130px}
 `;
