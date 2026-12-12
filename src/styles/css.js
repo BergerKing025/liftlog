@@ -795,5 +795,5 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .bar-row.tap:hover .bar-l{text-decoration:underline}
 .ll .mm-detail>p:first-child{font-size:20px;margin-top:8px}
 .ll .mm-rt2{display:none}
-@media (max-width:700px){.ll .mm-src .mm-rt{display:none}.ll .mm-rt2{display:block;font-size:12px}.ll .mm-src tbody td:first-child{white-space:nowrap}}
+@media (max-width:700px){.ll .mm-src .mm-rt{display:none}}
 `;

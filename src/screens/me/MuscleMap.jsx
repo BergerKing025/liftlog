@@ -288,10 +288,7 @@ function MuscleSources({ S: t, muscle, n }) {
       <tbody>
         {rows.map((r) => (
           <tr key={r.id}>
-            <td className="muted">
-              {day(r.date)}
-              {r.routine && <span className="mm-rt2">{r.routine}</span>}
-            </td>
+            <td className="muted">{day(r.date)}</td>
             <td className="muted mm-rt">{r.routine || "\u2013"}</td>
             <td>
               <a className="exlink" href={hrefFor.exercise(r.ex)}>
