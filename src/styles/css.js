@@ -765,4 +765,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .dm-foot{border-top:1px solid var(--line);padding-top:10px;display:flex}
 .ll .dm-foot a{flex:1;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--muted);text-decoration:none}
 .ll .dm-foot a:hover{background:var(--track);color:var(--ink)}
+.ll .plusbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.ll .plusbtn svg{transition:transform .15s ease}
+.ll .plusbtn.open{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ll .plusbtn.open svg{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ll .plusbtn svg{transition:none}}
 `;

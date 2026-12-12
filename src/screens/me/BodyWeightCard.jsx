@@ -133,7 +133,49 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
     <section className="card">
       <div className="card-head">
         <h2 className="disp">Weight</h2>
+        {!hideAdd && (
+          <button
+            className={"plusbtn" + (addOpen ? " open" : "")}
+            aria-label={addOpen ? "Close weigh-in form" : "Add weigh-in"}
+            aria-expanded={addOpen}
+            onClick={() => setAddOpen(!addOpen)}
+          >
+            <Plus size={18} aria-hidden="true" />
+          </button>
+        )}
       </div>
+      {addOpen && (
+        <React.Fragment>
+          <div
+            className="run-fields"
+            style={{
+              marginTop: 2,
+            }}
+          >
+            <label className="field grow">
+              Date
+              <input
+                className="inp"
+                type="date"
+                value={r}
+                onChange={(j) => f(j.target.value)}
+              />
+            </label>
+            <label className="field grow">
+              Weight (lb)
+              <input
+                className="inp"
+                inputMode="decimal"
+                value={h}
+                onChange={(j) => c(j.target.value)}
+              />
+            </label>
+          </div>
+          <button className="btn full" onClick={E} style={{ marginBottom: 14 }}>
+            Save Weigh-In
+          </button>
+        </React.Fragment>
+      )}
       {F.length === 0 ? (
         <p className="muted small">No weigh-ins yet.</p>
       ) : (
@@ -247,16 +289,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
         </React.Fragment>
       )}
       <div className="row wbtns">
-        {!hideAdd && (
-          <button
-            className={"btn ghost sm" + (addOpen ? " on" : "")}
-            aria-expanded={addOpen}
-            onClick={() => setAddOpen(!addOpen)}
-          >
-            <Plus size={14} aria-hidden="true" />
-            Add Weigh-In
-          </button>
-        )}
         {F.length > 0 && (
           <button
             className={"btn ghost sm" + (listOpen ? " on" : "")}
@@ -267,38 +299,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
           </button>
         )}
       </div>
-      {addOpen && (
-        <React.Fragment>
-          <div
-            className="run-fields"
-            style={{
-              marginTop: 10,
-            }}
-          >
-            <label className="field grow">
-              Date
-              <input
-                className="inp"
-                type="date"
-                value={r}
-                onChange={(j) => f(j.target.value)}
-              />
-            </label>
-            <label className="field grow">
-              Weight (lb)
-              <input
-                className="inp"
-                inputMode="decimal"
-                value={h}
-                onChange={(j) => c(j.target.value)}
-              />
-            </label>
-          </div>
-          <button className="btn full" onClick={E}>
-            Save Weigh-In
-          </button>
-        </React.Fragment>
-      )}
       {listOpen && F.length > 0 && (
         <React.Fragment>
           <h3 className="disp tbl-h">
