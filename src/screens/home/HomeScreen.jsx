@@ -4,6 +4,7 @@ import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
 
 import { addDays, fmtNum, formatShortDate, today } from "../../lib/format.js";
@@ -294,6 +295,8 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
           </section>
         </div>
       </section>
+
+      <ActivityYear S={t} onDay={setDayOpen} />
       <div className="home-row home-pair">
         <section className="card home-closest">
           <div className="card-head">
