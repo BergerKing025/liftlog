@@ -297,10 +297,11 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       </section>
 
       <ActivityYear S={t} onDay={setDayOpen} />
+      <MeScreen {...me} part="fatigue" />
       <div className="home-row home-pair">
         <section className="card home-closest">
           <div className="card-head">
-            <h2 className="disp">Closest Medals</h2>
+            <h2 className="disp">Medals</h2>
             <a
               href={hrefFor.tab("medals")}
               onClick={go(hrefFor.tab("medals"))}
@@ -309,6 +310,22 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
               All Medals
             </a>
           </div>
+          <div className="home-spread sm">
+            {["No Medal", ...MEDAL_TIERS].map((name, i) => (
+              <a
+                key={name}
+                className={"home-sp" + (i ? " m-" + name : " none")}
+                href={"#/medals/" + (i ? name.toLowerCase() : "none")}
+                onClick={go("#/medals/" + (i ? name.toLowerCase() : "none"))}
+              >
+                <span className="disp">{spread[i]}</span>
+                <span>{name}</span>
+              </a>
+            ))}
+          </div>
+          {closest.length > 0 && (
+            <h3 className="small muted home-cm-h">Closest to Next Medal</h3>
+          )}
           {closest.length ? (
             closest.map((m) => (
               <a
@@ -369,24 +386,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
         </section>
       </div>
 
-      <section className="card">
-        <h2 className="disp">Medals</h2>
-        <div className="home-spread">
-          {["No Medal", ...MEDAL_TIERS].map((name, i) => (
-            <a
-              key={name}
-              className={"home-sp" + (i ? " m-" + name : " none")}
-              href={"#/medals/" + (i ? name.toLowerCase() : "none")}
-              onClick={go("#/medals/" + (i ? name.toLowerCase() : "none"))}
-            >
-              <span className="disp">{spread[i]}</span>
-              <span>{name}</span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <MeScreen {...me} part="fatigue" />
       {dayOpen && (
         <Modal title={dayOpen} hideTitle onClose={() => setDayOpen(null)}>
           <DayPage
