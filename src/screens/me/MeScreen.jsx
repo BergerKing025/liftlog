@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { appIconSvg, svgDataUrl } from "../../data/appIcons.js";
 import { fmtNum, today } from "../../lib/format.js";
@@ -14,7 +14,7 @@ import {
   weeklySetsByMuscle,
   weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
-import { ChevronLeft, Menu } from "../../ui/icons.jsx";
+import { Menu } from "../../ui/icons.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
@@ -35,6 +35,17 @@ export function MeScreen({
   let desk = t.settings.layout === "desktop";
   let [mSel, setMSel] = useState(null);
   let [slotEl, setSlotEl] = useState(null);
+  // On desktop, clicking anywhere except a muscle, a bar or the muscle's own
+  // details goes back to the full Sets per Muscle list.
+  useEffect(() => {
+    if (!desk || !mSel) return;
+    let off = (ev) => {
+      if (!ev.target.closest('.mm-fig [role="button"], .bar-row, .mm-detail'))
+        setMSel(null);
+    };
+    document.addEventListener("click", off);
+    return () => document.removeEventListener("click", off);
+  }, [desk, mSel]);
   let o = dark
     ? {
         grid: "#2C3832",
@@ -182,10 +193,6 @@ export function MeScreen({
             </div>
             {desk && mSel && (
               <div className="mm-numbers">
-                <button className="link mm-back" onClick={() => setMSel(null)}>
-                  <ChevronLeft size={16} aria-hidden="true" />
-                  All Muscles
-                </button>
                 <div ref={setSlotEl} />
               </div>
             )}
