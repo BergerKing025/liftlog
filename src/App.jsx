@@ -829,7 +829,10 @@ export function App() {
     };
   }, []);
   let be = f ? f.users.find((M) => M.id === f.current) : null;
-  let j = be ? be.icon || "tape" : null;
+  // Home Screen / tab icon: its own setting, falling back to the user's icon.
+  let j = t
+    ? (t.settings && t.settings.appIcon) || (be && be.icon) || "tape"
+    : null;
   useEffect(() => {
     if (j) {
       try {

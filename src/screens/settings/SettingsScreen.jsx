@@ -177,6 +177,7 @@ export function SettingsScreen({
     </p>
   );
   let y = getProfile(t);
+  let curAppIcon = t.settings.appIcon || (meUser && meUser.icon) || "tape";
   let m = (g) =>
     update((O) => ({
       ...O,
@@ -1297,95 +1298,95 @@ export function SettingsScreen({
             </button>
             {D && <Confetti key={D.id} count={D.count} />}
           </section>
-          <section className="card">
-            <h2 className="disp">
-              {"App Icon for "}
-              {(a.users.find((g) => g.id === a.current) || a.users[0]).name}
-            </h2>
-            <p className="muted small">
-              Each user has their own icon. It shows next to their name and is
-              what you get when you add LiftLog to the Home Screen for them.
-            </p>
-            <div className="icons" role="group" aria-label="App icon">
-              {APP_ICONS.map((g) => (
+          {t.settings.layout !== "desktop" && (
+            <section className="card">
+              <h2 className="disp">App Icon</h2>
+              <p className="muted small">
+                The icon you get when you add LiftLog to the Home Screen. Your
+                profile picture is set in Profile.
+              </p>
+              <div className="icons" role="group" aria-label="App icon">
+                {APP_ICONS.map((g) => (
+                  <button
+                    key={g.id}
+                    className={"iconopt" + (curAppIcon === g.id ? " on" : "")}
+                    aria-pressed={curAppIcon === g.id}
+                    onClick={() => {
+                      update((O) => ({
+                        ...O,
+                        settings: { ...O.settings, appIcon: g.id },
+                      }));
+                      applyAppIcon(g.id);
+                      d("");
+                    }}
+                  >
+                    <img
+                      src={svgDataUrl(g.svg)}
+                      alt=""
+                      width="64"
+                      height="64"
+                    />
+                    <span className="small strong">{g.label}</span>
+                  </button>
+                ))}
+              </div>
+              <details className="small">
+                <summary>How to Change the Home Screen Icon</summary>
+                <p className="muted">
+                  {
+                    "iPhone only reads an app's icon when it is added to the Home Screen, so a new icon means adding LiftLog again."
+                  }
+                </p>
+                <ol className="steps">
+                  <li>Copy a Full Backup in Your Data and keep it.</li>
+                  <li>Tap Copy Icon Link below and paste it into Safari.</li>
+                  <li>Tap Share, then Add to Home Screen.</li>
+                  <li>
+                    Open the new icon and use Restore from Backup in Your Data.
+                  </li>
+                  <li>Delete the old LiftLog icon.</li>
+                  <li>
+                    {"The link also opens LiftLog as "}
+                    {
+                      (a.users.find((g) => g.id === a.current) || a.users[0])
+                        .name
+                    }
+                    {", so you can add a separate icon for each user."}
+                  </li>
+                </ol>
                 <button
-                  key={g.id}
-                  className={
-                    "iconopt" +
-                    ((a.users.find((O) => O.id === a.current) || a.users[0])
-                      .icon === g.id
-                      ? " on"
-                      : "")
-                  }
-                  aria-pressed={
-                    (a.users.find((O) => O.id === a.current) || a.users[0])
-                      .icon === g.id
-                  }
-                  onClick={() => {
-                    a.edit(a.current, {
-                      icon: g.id,
-                    });
-                    applyAppIcon(g.id);
-                    d("");
+                  className="btn sm"
+                  onClick={async () => {
+                    let g =
+                      a.users.find((J) => J.id === a.current) || a.users[0];
+                    let O = `${window.location.origin}${window.location.pathname}?icon=${g.icon || "tape"}&user=${encodeURIComponent(g.id)}`;
+                    try {
+                      await navigator.clipboard.writeText(O);
+                      notify("Icon link copied.");
+                      d("");
+                    } catch {
+                      d(O);
+                      notify("Select the link below and copy it.");
+                    }
                   }}
                 >
-                  <img src={svgDataUrl(g.svg)} alt="" width="64" height="64" />
-                  <span className="small strong">{g.label}</span>
+                  Copy Icon Link
                 </button>
-              ))}
-            </div>
-            <details className="small">
-              <summary>How to Change the Home Screen Icon</summary>
-              <p className="muted">
-                {
-                  "iPhone only reads an app's icon when it is added to the Home Screen, so a new icon means adding LiftLog again."
-                }
-              </p>
-              <ol className="steps">
-                <li>Copy a Full Backup in Your Data and keep it.</li>
-                <li>Tap Copy Icon Link below and paste it into Safari.</li>
-                <li>Tap Share, then Add to Home Screen.</li>
-                <li>
-                  Open the new icon and use Restore from Backup in Your Data.
-                </li>
-                <li>Delete the old LiftLog icon.</li>
-                <li>
-                  {"The link also opens LiftLog as "}
-                  {(a.users.find((g) => g.id === a.current) || a.users[0]).name}
-                  {", so you can add a separate icon for each user."}
-                </li>
-              </ol>
-              <button
-                className="btn sm"
-                onClick={async () => {
-                  let g = a.users.find((J) => J.id === a.current) || a.users[0];
-                  let O = `${window.location.origin}${window.location.pathname}?icon=${g.icon || "tape"}&user=${encodeURIComponent(g.id)}`;
-                  try {
-                    await navigator.clipboard.writeText(O);
-                    notify("Icon link copied.");
-                    d("");
-                  } catch {
-                    d(O);
-                    notify("Select the link below and copy it.");
-                  }
-                }}
-              >
-                Copy Icon Link
-              </button>
-              {$ && (
-                <input
-                  className="inp"
-                  readOnly={true}
-                  value={$}
-                  aria-label="Icon link"
-                  style={{
-                    marginTop: 8,
-                  }}
-                  onFocus={(g) => g.target.select()}
-                />
-              )}
-            </details>
-          </section>
+                {$ && (
+                  <input
+                    className="inp"
+                    readOnly={true}
+                    value={$}
+                    aria-label="Icon link"
+                    style={{
+                      marginTop: 8,
+                    }}
+                    onFocus={(g) => g.target.select()}
+                  />
+                )}
+              </details>
+            </section>
+          )}
         </React.Fragment>
       )}
       {Q === "equip" && (
