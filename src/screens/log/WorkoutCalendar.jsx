@@ -173,8 +173,8 @@ export function WorkoutCalendar({ S: t, update, month, local, bare, onDay }) {
               disabled={F > n}
               onClick={() => (onDay ? onDay(F) : navigate(hrefFor.day(F)))}
             >
-              {+F.slice(8)}
               {stepMap[F] >= stepGoal && <span className="cal-steps" />}
+              <span className="cal-n">{+F.slice(8)}</span>
             </button>
           ) : (
             <span key={"b" + z} />
