@@ -31,12 +31,11 @@ export const svgDataUrl = (t) =>
 
 export function applyAppIcon(t) {
   if (!(typeof document > "u")) {
-    ["apple-touch-icon", "icon"].forEach((s) => {
-      let n = document.querySelector(`link[rel="${s}"]`);
-      if (n) {
-        n.setAttribute("href", `icon-${t}-180.png`);
-      }
-    });
+    let touch = document.querySelector('link[rel="apple-touch-icon"]');
+    if (touch) touch.setAttribute("href", `icon-${t}-180.png`);
+    // Browser tab icon: same art with rounded corners.
+    let tab = document.querySelector('link[rel="icon"]');
+    if (tab) tab.setAttribute("href", `icon-${t}-fav.png`);
   }
 }
 
