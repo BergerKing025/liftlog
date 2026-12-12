@@ -14,7 +14,6 @@ export const DEFAULT_SYNC = {
 // used so a new user starts with the current look, and so data synced
 // before these settings were included doesn't wipe a device's look.
 export const APPEARANCE_SETTINGS = [
-  "theme",
   "weightLook",
   "tapeColor",
   "appIcon",
@@ -25,7 +24,7 @@ export const APPEARANCE_SETTINGS = [
 ];
 
 // Settings that stay on one device and never sync.
-export const LOCAL_ONLY_SETTINGS = ["layout"];
+export const LOCAL_ONLY_SETTINGS = ["layout", "theme"];
 
 const compareEntries = (t, s) =>
   t.date < s.date
