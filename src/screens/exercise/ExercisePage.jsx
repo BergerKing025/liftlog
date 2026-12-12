@@ -17,6 +17,8 @@ import { computeMedals } from "../../logic/medals.js";
 import { chartColors } from "../../styles/theme.js";
 import { ChevronLeft, Lock, Pencil, Settings } from "../../ui/icons.jsx";
 import { Modal } from "../../components/Modal.jsx";
+import { ensureDraft } from "../../logic/draft.js";
+import { renameExercise } from "../../logic/exercises.js";
 import { ExerciseNote, NoteText } from "../today/ExerciseNote.jsx";
 import { ExerciseHistory } from "./ExerciseHistory.jsx";
 
@@ -29,7 +31,6 @@ export const findExerciseBySlug = (t, slug) =>
 export function ExercisePage({ slug, S: t, update, notify, dark }) {
   let [editing, setEditing] = useState(false);
   let desk = t.settings.layout === "desktop";
-  let [renameTick, setRenameTick] = useState(0);
   let name = findExerciseBySlug(t, slug);
   let medals = useMemo(
     () => (name ? computeMedals(t).filter((m) => m.name === name) : []),
@@ -175,16 +176,15 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
           title={run ? "Run Goals" : name}
           heading={
             run ? undefined : (
-              <span className="ttl-edit">
-                {name}
-                <button
-                  className="iconbtn sm"
-                  aria-label={"Rename " + name}
-                  onClick={() => setRenameTick((x) => x + 1)}
-                >
-                  <Pencil size={16} aria-hidden="true" />
-                </button>
-              </span>
+              <EditableName
+                name={name}
+                S={t}
+                update={update}
+                notify={notify}
+                onRenamed={(n) =>
+                  navigate(hrefFor.exercise(n), { replace: true })
+                }
+              />
             )
           }
           onClose={() => setEditing(false)}
@@ -193,7 +193,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
             <RunGoalsPanel S={t} update={update} />
           ) : (
             <ExerciseSettingsPanel
-              renameTick={renameTick}
+              renameTick={0}
               hideQuick
               name={name}
               S={t}
@@ -219,5 +219,59 @@ export function ExercisePage({ slug, S: t, update, notify, dark }) {
         </section>
       )}
     </div>
+  );
+}
+
+// Dialog title that turns into a text box for renaming the exercise.
+function EditableName({ name, S: t, update, notify, onRenamed }) {
+  let [text, setText] = useState(null);
+  let save = () => {
+    if (text == null) return;
+    let r = renameExercise(t, name, text);
+    if (r.error) {
+      notify(r.error);
+      return;
+    }
+    setText(null);
+    if (r.same) return;
+    update((st) => {
+      let x = renameExercise(st, name, text);
+      return x.error ? st : ensureDraft(x.state);
+    });
+    onRenamed(r.name);
+    notify(`Renamed to ${r.name}.`);
+  };
+  if (text == null)
+    return (
+      <span className="ttl-edit">
+        {name}
+        <button
+          className="iconbtn sm"
+          aria-label={"Rename " + name}
+          onClick={() => setText(name)}
+        >
+          <Pencil size={16} aria-hidden="true" />
+        </button>
+      </span>
+    );
+  return (
+    <input
+      className="ttl-inp disp"
+      value={text}
+      maxLength={40}
+      autoFocus
+      aria-label="Exercise name"
+      onChange={(e) => setText(e.target.value)}
+      onFocus={(e) => e.target.select()}
+      onBlur={save}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") save();
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          e.nativeEvent.stopImmediatePropagation();
+          setText(null);
+        }
+      }}
+    />
   );
 }

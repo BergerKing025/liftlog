@@ -809,4 +809,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .set-modal .dup-title+*{border-top:0;padding-top:0}
 .ll .ttl-edit{display:inline-flex;align-items:center;gap:10px}
 .ll .iconbtn.sm{width:32px;height:32px;border-radius:8px}
+.ll .ttl-inp{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:0 8px;margin:-3px -10px;width:calc(100% + 20px);max-width:100%;letter-spacing:inherit}
+.ll .ttl-inp:focus{outline:none;border-color:var(--ink)}
+.ll .modal-head .cat-title{flex:1;min-width:0}
 `;
