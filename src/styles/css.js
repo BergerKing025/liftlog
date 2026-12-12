@@ -662,7 +662,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-wb-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .ll .home-wb-col i{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 .ll .home-wb-col i.lo{background:var(--knob)}
-.ll .home-wb-col i.cur{background:none;border:1.5px dashed var(--ink);border-bottom:0;box-sizing:border-box}
+.ll .home-wb-col i.cur{background:linear-gradient(90deg,var(--ink) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(0deg,var(--ink) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--ink) 60%,transparent 0) top right/1.5px 10px repeat-y;border-radius:4px 4px 0 0}
 .ll .home-wb-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;z-index:1;pointer-events:none}
 .ll .home-wb-goal span{position:absolute;right:0;top:-17px;font-size:11px;font-weight:700;color:var(--tape);background:var(--card);padding:0 0 0 4px}
 .ll .home-wb-x{display:flex;gap:7px;margin-top:5px}
