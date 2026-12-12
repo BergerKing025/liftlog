@@ -992,7 +992,7 @@ export function App() {
               }}
             />
           )}
-          {pn === "medals" && <MedalsScreen S={t} update={v} />}
+          {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
           {pn === "log" && (
             <LogScreen S={t} update={v} dark={ee} month={pr.sub} />
           )}

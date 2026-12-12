@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { hrefFor } from "../../lib/router.js";
 import { MEDAL_TIERS } from "../../constants.js";
@@ -26,7 +26,16 @@ const MEDAL_SORTS = [
   ["recent", "Last Trained"],
 ];
 
-export function MedalsScreen({ S: t, update }) {
+// `tier` (from #/medals/<tier>) opens the page filtered to that tier;
+// "none" means exercises with no medal yet.
+const tierFromRoute = (x) =>
+  !x
+    ? null
+    : x === "none"
+      ? "none"
+      : MEDAL_TIERS.find((m) => m.toLowerCase() === x.toLowerCase()) || null;
+
+export function MedalsScreen({ S: t, update, tier: routeTier }) {
   let [n, a] = useState("medals");
   let l = getProfile(t);
   let desk = t.settings.layout === "desktop";
@@ -51,7 +60,11 @@ export function MedalsScreen({ S: t, update }) {
     return w;
   }, [t.log]);
   let [i, r] = useState("all");
-  let [f, h] = useState(null);
+  let [f, h] = useState(() => tierFromRoute(routeTier));
+  useEffect(() => {
+    h(tierFromRoute(routeTier));
+    if (routeTier) a("medals");
+  }, [routeTier]);
   let c = MEDAL_SORTS.some(([k]) => k === t.settings.medalSort)
     ? t.settings.medalSort
     : "closest";

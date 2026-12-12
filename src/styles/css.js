@@ -588,7 +588,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-tag.t-rest{background:var(--track);color:var(--muted)}
 .ll .home-tag.t-warn{background:var(--warn-bg);color:#8A2E1F}
 .ll .home-spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
-.ll .home-sp{border-radius:12px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;font-weight:700}
+.ll .home-sp{border-radius:12px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;font-weight:700;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.ll .home-sp:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){.ll .home-sp{transition:none}.ll .home-sp:hover{transform:none}}
 .ll .home-sp.none{background:var(--track);color:var(--ink)}
 .ll .home-sp .disp{font-size:38px;line-height:1}
 .ll .home-link{color:var(--hold);text-decoration:none}

@@ -370,13 +370,15 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
         <h2 className="disp">Medals</h2>
         <div className="home-spread">
           {["No Medal", ...MEDAL_TIERS].map((name, i) => (
-            <div
+            <a
               key={name}
               className={"home-sp" + (i ? " m-" + name : " none")}
+              href={"#/medals/" + (i ? name.toLowerCase() : "none")}
+              onClick={go("#/medals/" + (i ? name.toLowerCase() : "none"))}
             >
               <span className="disp">{spread[i]}</span>
               <span>{name}</span>
-            </div>
+            </a>
           ))}
         </div>
       </section>
