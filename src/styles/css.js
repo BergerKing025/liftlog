@@ -877,7 +877,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rt-grid>.card,.ll .rt-aside>.card{margin:0}
 .ll .rt-aside{display:flex;flex-direction:column;gap:20px}
 .ll .rt-excard .card-head{margin-bottom:8px}
-.ll .rt-cols,.ll .rt-exbtn{display:grid;grid-template-columns:minmax(0,1.8fr) 78px minmax(0,1.25fr) minmax(0,1.05fr) 20px;gap:14px;align-items:center}
+.ll .rt-cols,.ll .rt-exbtn{display:grid;grid-template-columns:minmax(0,1.8fr) 84px minmax(0,1.25fr) minmax(0,1.05fr) 20px;gap:14px;align-items:center}
 .ll .rt-cols{padding:0 12px 6px 38px;font-weight:600;font-size:12px}
 .ll .rt-exlist{border:1px solid var(--line);border-radius:12px}
 .ll .rt-ex{border-top:1px solid var(--line);background:var(--card);position:relative}
@@ -890,7 +890,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rt-exbtn{flex:1;padding:11px 12px 11px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit;font-size:14px;min-width:0}
 .ll .rt-exbtn>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ll .rt-c-nm b{font-size:15px}
-.ll .rt-c-goal{align-items:flex-start}
+.ll .rt-c-goal{align-items:flex-start}.ll .rt-c-goal .goalchip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ll .rt-chev{color:var(--muted);transition:transform .15s}
 .ll .rt-ex.open .rt-chev{transform:rotate(180deg)}
 .ll .rt-ex.open .rt-exrow{border-bottom:1px solid var(--line)}
@@ -902,5 +902,26 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rt-mbar i{display:block;height:100%;background:var(--ink);border-radius:4px}
 .ll.desk .sheet{top:7vh;bottom:7vh;border-radius:18px;padding-bottom:0;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 @media (max-width:1100px){.ll .rt-grid{grid-template-columns:1fr}.ll .rt-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ll .exd-wrap{grid-template-columns:260px minmax(0,1fr)}
+.ll .exd-wrap .md-side>div{display:flex;flex-direction:column}
+.ll .exd-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ll .exd-card{margin:0}
+.ll .exd-card .card-head{margin-bottom:8px;align-items:baseline}
+.ll .exd-cols,.ll .exd-row{display:grid;grid-template-columns:minmax(0,1.7fr) 96px minmax(0,1.1fr) minmax(0,1.4fr) 92px 16px;gap:14px;align-items:center}
+.ll .exd-cols{padding:0 14px 6px;font-weight:600;font-size:12px}
+.ll .exd-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ll .exd-row{padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+.ll .exd-row:first-child{border-top:0}
+.ll .exd-row:hover{background:var(--track)}
+.ll .exd-row>span{min-width:0}
+.ll .exd-nm,.ll .exd-last{display:flex;flex-direction:column;gap:2px}
+.ll .exd-nm b{font-size:15px}
+.ll .exd-rts{display:flex;flex-wrap:wrap;gap:4px}
+.ll .exd-chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--track);white-space:nowrap}
+.ll .exd-row:hover .exd-chip{background:var(--card)}
+.ll .exd-meds{display:flex;gap:5px}
+.ll .exd-md{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ll .exd-md.none{background:var(--track);color:var(--muted)}
+.ll .exd-chev{color:var(--muted)}
 `;
 

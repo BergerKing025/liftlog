@@ -227,7 +227,9 @@ function ExRow({ name, routine, t, update, notify, open, onToggle, drag }) {
             </span>
           </span>
           <span className="rt-c-goal">
-            <span className="goalchip">{goalText(cfg)}</span>
+            <span className="goalchip">
+              {goalText(cfg).replace(/ min$/, "")}
+            </span>
           </span>
           <span className="rt-c-last">
             {last ? (

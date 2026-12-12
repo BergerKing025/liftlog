@@ -160,8 +160,14 @@ export function SettingsScreen({
     {
       id: "cat:training",
       title: "Training",
-      blurb: "Routines, goals, equipment and vacations",
-      pages: ["plan", "goals", "equip", "vacations"],
+      blurb:
+        t.settings.layout === "desktop"
+          ? "Goals, equipment and vacations"
+          : "Routines, goals, equipment and vacations",
+      pages:
+        t.settings.layout === "desktop"
+          ? ["goals", "equip", "vacations"]
+          : ["plan", "goals", "equip", "vacations"],
     },
     {
       id: "cat:data",

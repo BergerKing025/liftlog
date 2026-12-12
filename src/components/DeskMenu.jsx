@@ -9,7 +9,6 @@ import { hrefFor, navigate } from "../lib/router.js";
 // Each item opens the Settings dialog on that page.
 const SETTINGS_ITEMS = [
   ["appearance", "Appearance"],
-  ["routines", "Routines"],
   ["goals", "Weekly Goals"],
   ["equipment", "Equipment and Rest"],
   ["vacations", "Vacations"],
