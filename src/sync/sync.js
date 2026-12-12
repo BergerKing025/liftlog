@@ -18,13 +18,12 @@ export const APPEARANCE_SETTINGS = [
   "tapeColor",
   "appIcon",
   "medalSort",
-  "palette",
   "confetti",
   "histRoutines",
 ];
 
 // Settings that stay on one device and never sync.
-export const LOCAL_ONLY_SETTINGS = ["layout", "theme"];
+export const LOCAL_ONLY_SETTINGS = ["layout", "theme", "palette"];
 
 const compareEntries = (t, s) =>
   t.date < s.date
