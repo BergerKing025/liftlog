@@ -29,14 +29,12 @@ export function Modal({ title, onClose, children, wide, hideTitle }) {
         aria-modal="true"
         aria-label={title}
       >
-        <button
-          className="set-modal-x iconbtn"
-          aria-label="Close"
-          onClick={onClose}
-        >
-          <X size={20} aria-hidden="true" />
-        </button>
-        {!hideTitle && <h2 className="disp cat-title">{title}</h2>}
+        <div className={"modal-head" + (hideTitle ? " bare" : "")}>
+          {!hideTitle && <h2 className="disp cat-title">{title}</h2>}
+          <button className="iconbtn" aria-label="Close" onClick={onClose}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
         {children}
       </div>
     </div>

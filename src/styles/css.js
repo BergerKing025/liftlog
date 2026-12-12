@@ -801,4 +801,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .me-pair>section.card{display:flex;flex-direction:column}
 .ll .me-pair>section.card>.wbtns{margin-top:auto;padding-top:12px}
 .ll .me-pair .card-head{min-height:34px;align-items:center}
+.ll .modal-head{position:sticky;top:-22px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);margin:-22px -24px 10px;padding:16px 24px 10px}
+.ll .modal-head .cat-title{margin:0}
+.ll .modal-head.bare{position:sticky;top:0;float:right;margin:-6px -8px 0 8px;padding:0;background:var(--paper)}
+.ll .set-modal .cat-title+.page-title,.ll .set-modal .cat-title~* .page-title{display:none}
 `;
