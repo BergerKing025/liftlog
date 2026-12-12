@@ -66,7 +66,10 @@ export function StepsCard({ S: t }) {
     }));
   }
   let max = Math.max(goal * 1.25, ...bars.map((b) => b.v || 0));
-  let counted = days.filter((d) => d < n && steps[d] != null);
+  // Finished days count; today joins once it has already reached the goal.
+  let counted = days.filter(
+    (d) => steps[d] != null && (d < n || steps[d] >= goal),
+  );
   let hit = counted.filter((d) => steps[d] >= goal).length;
   let labelEvery = weekly
     ? Math.ceil(bars.length / 4)
