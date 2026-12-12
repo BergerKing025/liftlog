@@ -189,33 +189,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     });
     return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
   }, [t.log, names]);
-  let attention = useMemo(() => {
-    let active = new Set(rotationOf(t).flatMap((r) => t.plan[r] || []));
-    let out = [];
-    [...active].forEach((x) => {
-      if (x === "Run" || getExerciseConfig(x, t).mode === "time") return;
-      let tw = topWeights(t, x);
-      if (!tw.length) return;
-      let last = tw[tw.length - 1];
-      let gap = Math.round((Date.parse(n) - Date.parse(last.date)) / 864e5);
-      let recent = tw.slice(-4);
-      if (gap >= 14)
-        out.push({
-          ex: x,
-          what: `not trained in ${gap} days`,
-          tag: "Overdue",
-          sort: gap,
-        });
-      else if (recent.length === 4 && recent.every((s) => s.w === recent[0].w))
-        out.push({
-          ex: x,
-          what: `same weight for ${recent.length} sessions`,
-          tag: "Stalled",
-          sort: 10,
-        });
-    });
-    return out.sort((a, b) => b.sort - a.sort).slice(0, 5);
-  }, [t.log, t.plan, t.rotation]);
   let act = activityByDate(t);
   let vac = vacationDays(t);
   let start = weekStartOf(n, weekStartDay(t));
@@ -470,27 +443,6 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       </section>
 
       <MeScreen {...me} part="fatigue" />
-      <section className="card">
-        <h2 className="disp">Needs Attention</h2>
-        {attention.length ? (
-          attention.map((a) => (
-            <a
-              key={a.ex}
-              className="home-li"
-              href={hrefFor.exercise(a.ex)}
-              onClick={go(hrefFor.exercise(a.ex))}
-            >
-              <span>
-                <span className="strong">{a.ex}</span>
-                <span className="muted">{" · " + a.what}</span>
-              </span>
-              <span className="home-tag t-warn">{a.tag}</span>
-            </a>
-          ))
-        ) : (
-          <p className="muted small">Nothing needs attention right now.</p>
-        )}
-      </section>
     </div>
   );
 }
