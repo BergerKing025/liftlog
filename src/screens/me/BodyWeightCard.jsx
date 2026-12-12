@@ -32,7 +32,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
   let [u, i] = useState("28");
   let [r, f] = useState(l);
   let [h, c] = useState("");
-  let [p, C] = useState(false);
   let [addOpen, setAddOpen] = useState(false);
   let [listOpen, setListOpen] = useState(false);
   let [k, v] = useState(null);
@@ -128,7 +127,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
     ["all", "All"],
   ];
   let de = weightChangeOver(F, u === "all" ? null : Number(u));
-  let be = [...F].reverse().slice(0, p ? void 0 : 5);
+  let be = [...F].reverse();
   return (
     <section className="card">
       <div className="card-head">
@@ -291,11 +290,11 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
       <div className="row wbtns">
         {F.length > 0 && (
           <button
-            className={"btn ghost sm" + (listOpen ? " on" : "")}
+            className={"btn ghost full" + (listOpen ? " on" : "")}
             aria-expanded={listOpen}
             onClick={() => setListOpen(!listOpen)}
           >
-            All Weigh-Ins
+            {listOpen ? "Hide Data" : "See Data"}
           </button>
         )}
       </div>
@@ -390,11 +389,6 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                 </button>
               </div>
             ),
-          )}
-          {F.length > 5 && (
-            <button className="btn ghost sm more-btn" onClick={() => C(!p)}>
-              {p ? "Show Fewer" : "Show All Weigh-Ins"}
-            </button>
           )}
         </React.Fragment>
       )}
