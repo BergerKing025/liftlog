@@ -933,7 +933,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-mon{position:absolute;top:-2px;background:none;border:0;padding:1px 4px;margin-left:-4px;border-radius:5px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .ll .act-mon:hover,.ll .act-mon.on{color:var(--ink);font-weight:700}
 .ll .act-mon[aria-pressed="true"]{background:var(--track)}
-.ll .act-c.inmon{outline:1.5px solid var(--tape);outline-offset:1px}
+.ll .act-c.inmon{outline:1.5px solid var(--tape);outline-offset:-1.5px}
 .ll .act-months{height:18px}
 .ll .cal-d.vac.today{box-shadow:none}.ll .cal-d.vac.today::before{background:repeating-conic-gradient(from -14deg,var(--tape) 0 28deg,transparent 28deg 45deg)}
 `;
