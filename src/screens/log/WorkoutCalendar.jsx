@@ -123,7 +123,6 @@ export function WorkoutCalendar({
             </span>
           </div>
           <div className="stat">
-            {c && <VacMark corner />}
             <span className="disp stat-n">
               {f.cur} {f.cur === 1 ? "wk" : "wks"}
             </span>
