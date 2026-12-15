@@ -4,6 +4,7 @@ import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
 
@@ -80,6 +81,107 @@ function GoalHero({ goal, streak, month }) {
         <span className="small muted">This Month</span>
       </div>
     </div>
+  );
+}
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+// Totals for the month the calendar is showing, next to last month's.
+function MonthSummary({ t, month, n }) {
+  let steps = useAllSteps(t.uid);
+  let goal = stepGoalOf(t);
+  let vac = useMemo(() => vacationDays(t), [t.vacations]);
+  let prevOf = (m) => {
+    let y = +m.slice(0, 4);
+    let mo = +m.slice(5);
+    return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`;
+  };
+  let totals = (m) => {
+    let o = { w: new Set(), sets: 0, runs: 0, mi: 0, vac: 0, sg: 0, sd: 0 };
+    t.log.forEach((e) => {
+      if (e.date.slice(0, 7) !== m) return;
+      if (e.ex === "Run") {
+        o.runs++;
+        o.mi += (e.sets[0] && e.sets[0].w) || 0;
+      } else {
+        o.w.add(e.date);
+        o.sets += realSets(e.sets).length;
+      }
+    });
+    let days = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
+    for (let i = 1; i <= days; i++) {
+      let d = `${m}-${String(i).padStart(2, "0")}`;
+      if (d > n) break;
+      if (vac.has(d) && !o.w.has(d)) o.vac++;
+      if (steps[d] != null) {
+        o.sd++;
+        if (steps[d] >= goal) o.sg++;
+      }
+    }
+    o.w = o.w.size;
+    return o;
+  };
+  let cur = useMemo(() => totals(month), [month, t.log, steps, vac, n]);
+  let pm = prevOf(month);
+  let prev = useMemo(() => totals(pm), [pm, t.log, steps, vac, n]);
+  let pName = MONTH_NAMES[+pm.slice(5) - 1].slice(0, 3);
+  let vs = (b) => (
+    <span className="small muted">{`${pName}: ${fmtNum(b)}`}</span>
+  );
+  let tile = (label, value, sub) => (
+    <div className="home-ms-t">
+      <span className="small muted">{label}</span>
+      <b className="disp">{value}</b>
+      {sub}
+    </div>
+  );
+  return (
+    <section className="home-ms">
+      <div className="home-ms-h">
+        <h2 className="disp">
+          {MONTH_NAMES[+month.slice(5) - 1] +
+            (month.slice(0, 4) !== n.slice(0, 4)
+              ? " " + month.slice(0, 4)
+              : "")}
+        </h2>
+        {cur.vac > 0 && (
+          <span className="small muted">
+            {`${cur.vac} vacation ${cur.vac === 1 ? "day" : "days"}`}
+          </span>
+        )}
+      </div>
+      <div className="home-ms-grid">
+        {tile("Workouts", cur.w, vs(prev.w))}
+        {tile("Sets", fmtNum(cur.sets), vs(prev.sets))}
+        {tile(
+          "Runs",
+          cur.runs,
+          <span className="small muted">
+            {cur.runs ? `${+cur.mi.toFixed(1)} mi` : "\u2013"}
+          </span>,
+        )}
+        {tile(
+          "Step Goal",
+          cur.sg,
+          <span className="small muted">
+            {cur.sd ? `of ${cur.sd} days` : "No data"}
+          </span>,
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -183,56 +285,20 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     });
     return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
   }, [t.log, names]);
-  let act = activityByDate(t);
-  let vac = vacationDays(t);
-  let start = weekStartOf(n, weekStartDay(t));
-  let week = [0, 1, 2, 3, 4, 5, 6].map((i) => {
-    let d = addDays(start, i);
-    let a = act[d];
-    let routines = (t.workouts || [])
-      .filter((w) => w.date === d)
-      .map((w) => w.day);
-    let runs = t.log.filter((e) => e.date === d && e.ex === "Run");
-    let what, tag;
-    if (a) {
-      let parts = [];
-      if (a.lift)
-        parts.push(routines.length ? routines.join(" + ") : "Workout");
-      if (a.run)
-        parts.push(
-          runs[0] && runs[0].sets[0]
-            ? `Run, ${fmtNum(runs[0].sets[0].w)} mi`
-            : "Run",
-        );
-      what = parts.join(" · ");
-      tag = d === n ? "today" : "done";
-    } else if (vac.has(d)) {
-      what = "Vacation";
-      tag = "rest";
-    } else if (d === n) {
-      what = "\u2013";
-      tag = "today";
-    } else if (d > n) {
-      what = "–";
-      tag = "";
-    } else {
-      what = "Rest";
-      tag = "rest";
-    }
-    return { d, label: dow(d), what, tag, lift: a && a.lift };
-  });
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
     lastRun && lastRun.sets[0].w > 0
       ? runMinutes(lastRun.sets[0]) / lastRun.sets[0].w
       : 0;
   let me = { S: t, dark, update, notify, U };
+  let [calMonth, setCalMonth] = useState(today().slice(0, 7));
   let [dayOpen, setDayOpen] = useState(null);
   let wGoal = t.settings.weeklyGoal || 3;
   let streak = useMemo(
     () => weeklyStreaks(t, wGoal, n),
     [t.log, wGoal, t.vacations, t.settings.weekStart],
   );
+  let act = activityByDate(t);
   return (
     <div className="home">
       <h1 className="sr-only">Dashboard</h1>
@@ -253,41 +319,16 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       />
       <MeScreen {...me} part="body" />
       <section className="card home-cal">
-        <WorkoutCalendar S={t} update={update} local bare onDay={setDayOpen} />
+        <WorkoutCalendar
+          S={t}
+          update={update}
+          local
+          bare
+          onDay={setDayOpen}
+          onMonth={setCalMonth}
+        />
         <div className="home-cal-side">
-          <section className="home-week">
-            <h2 className="disp">This Week</h2>
-            <div className="home-strip">
-              {week.map((w) => (
-                <a
-                  key={w.d}
-                  className={
-                    "home-sd" +
-                    (w.tag === "done" ||
-                    (w.tag === "today" && w.what !== "\u2013")
-                      ? " done"
-                      : "") +
-                    (w.d === n ? " today" : "") +
-                    (w.d > n ? " fut" : "")
-                  }
-                  href={hrefFor.day(w.d)}
-                  onClick={(ev) => {
-                    ev.preventDefault();
-                    setDayOpen(w.d);
-                  }}
-                  title={w.what}
-                >
-                  <span className="small">{w.label}</span>
-                  <b>{+w.d.slice(8)}</b>
-                  {w.d === n ? (
-                    <span className="home-tag t-today">Today</span>
-                  ) : (
-                    <span className="home-sd-w">{w.what}</span>
-                  )}
-                </a>
-              ))}
-            </div>
-          </section>
+          <MonthSummary t={t} month={calMonth} n={n} />
           <section className="home-wpw">
             <h2 className="disp">Workouts per Week</h2>
             <WeekBars t={t} n={n} goal={wGoal} />

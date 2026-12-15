@@ -936,5 +936,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 
 .ll .act-months{height:18px}
 .ll .cal-d.vac.today{box-shadow:none}.ll .cal-d.vac.today::before{background:repeating-conic-gradient(from -14deg,var(--tape) 0 28deg,transparent 28deg 45deg)}
+.ll .home-ms h2{margin-top:0}
+.ll .home-ms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ll .home-ms-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.ll .home-ms-h h2{margin-top:0}
+.ll .home-ms-t{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ll .home-ms-t b{font-size:26px;line-height:1.1}
+.ll .home-ms-t .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 `;
 

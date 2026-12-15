@@ -24,7 +24,15 @@ import {
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
 import { hrefFor, navigate } from "../../lib/router.js";
 
-export function WorkoutCalendar({ S: t, update, month, local, bare, onDay }) {
+export function WorkoutCalendar({
+  S: t,
+  update,
+  month,
+  local,
+  bare,
+  onDay,
+  onMonth,
+}) {
   let n = today();
   let [a, l] = useState(
     month && /^\d{4}-\d{2}$/.test(month) ? month + "-01" : n.slice(0, 8) + "01",
@@ -37,6 +45,9 @@ export function WorkoutCalendar({ S: t, update, month, local, bare, onDay }) {
         : n.slice(0, 8) + "01";
     l(m);
   }, [month]);
+  useEffect(() => {
+    if (onMonth) onMonth(a.slice(0, 7));
+  }, [a]);
   let stepMap = useAllSteps(t.uid);
   let stepGoal = stepGoalOf(t);
   let hasSteps = Object.keys(stepMap).length > 0;
