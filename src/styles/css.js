@@ -394,7 +394,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .btn.danger.confirm{background:var(--down);border-color:var(--down);color:#fff}
 .ll .nav-today{position:relative;border-top-color:transparent!important;padding-top:0;justify-content:flex-start}
 .ll .nav-disc{width:64px;height:64px;margin-top:-22px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:800;border:4px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.ll .nav-today.on .nav-disc{background:var(--tape);color:#18231E}
+.ll .nav-today.on .nav-disc{background:var(--tape);color:var(--on-tape,#18231E)}
 .ll .iconbtn{width:42px;height:42px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ll .ex-top{display:flex;gap:8px;align-items:center}
 .ll .ex-search{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--field-line);background:var(--field);border-radius:8px;padding:0 10px;color:var(--muted)}
@@ -506,9 +506,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-slot{width:100%;max-width:40px;height:100%;display:flex;align-items:flex-end}
 .ll .stp-bar{width:100%;border-radius:3px 3px 0 0;background:var(--stp-bar,var(--field-line));min-height:2px}
 .ll .stp-bar.hit{background:var(--steps-bar,#2E7B4E)}
-.ll.dark .stp-bar.hit{background:var(--steps,#3FA46A)}
+.ll.dark .stp-bar.hit{background:var(--steps-bar,#3FA46A)}
 .ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--knob) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
-.ll .stp-bar.partial.hit{background:linear-gradient(90deg,var(--up) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--up) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--up) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--up) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
+.ll .stp-bar.partial.hit{background:linear-gradient(90deg,var(--steps-bar,var(--up)) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--steps-bar,var(--up)) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--steps-bar,var(--up)) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--steps-bar,var(--up)) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
 .ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
 .ll .stp-x{display:flex;gap:8px;margin-top:4px}
 .ll .stp-x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
@@ -569,7 +569,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-sub{opacity:.75}
 .ll .home-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .ll .home-chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.12)}
-.ll .home-start{align-self:center;flex:none;padding:14px 26px;border-radius:12px;background:var(--tape);color:#18231E;font-weight:800;font-size:18px}
+.ll .home-start{align-self:center;flex:none;padding:14px 26px;border-radius:12px;background:var(--tape);color:var(--on-tape,#18231E);font-weight:800;font-size:18px}
 .ll .home-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px 24px;margin:0}
 .ll .home-q{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .ll .home-q+.home-q{border-left:1px solid var(--line);padding-left:18px}
@@ -584,7 +584,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-wk-d{width:36px;color:var(--muted);font-weight:700}
 .ll .home-tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;flex:none}
 .ll .home-tag.t-done{background:var(--tag-good-bg);color:var(--tag-good)}
-.ll .home-tag.t-today{background:var(--tape);color:#18231E}
+.ll .home-tag.t-today{background:var(--tape);color:var(--on-tape,#18231E)}
 .ll .home-tag.t-rest{background:var(--track);color:var(--muted)}
 .ll .home-tag.t-warn{background:var(--warn-bg);color:var(--down)}
 .ll .home-spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
