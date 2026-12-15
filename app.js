@@ -933,7 +933,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),Yi.default.createElement("b
 .ll .exd-md{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .ll .exd-md.none{background:var(--track);color:var(--muted)}
 .ll .exd-chev{color:var(--muted)}
-.ll .md-side{scrollbar-width:none;overscroll-behavior:contain;padding:2px;margin:-2px}
+.ll .md-side{scrollbar-width:none;overscroll-behavior:contain;padding:2px;margin:-2px;overflow-x:hidden}
 .ll .md-side::-webkit-scrollbar{display:none}
 .ll .rx-left{gap:8px}
 .ll .btn.frz-on{background:var(--hold);border-color:var(--hold);color:var(--paper)}
