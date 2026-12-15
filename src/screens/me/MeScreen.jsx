@@ -1,3 +1,4 @@
+import { chartColors } from "../../styles/theme.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { appIconSvg, svgDataUrl } from "../../data/appIcons.js";
@@ -47,23 +48,7 @@ export function MeScreen({
     document.addEventListener("click", off);
     return () => document.removeEventListener("click", off);
   }, [desk, mSel]);
-  let o = dark
-    ? {
-        grid: "#2C3832",
-        tick: "#9AA8A0",
-        bar: "#E9EEEA",
-        line: "#7DB6EA",
-        cursor: "#232E28",
-        dot: "#5F7384",
-      }
-    : {
-        grid: "#D3DAD4",
-        tick: "#5C6A62",
-        bar: "#18231E",
-        line: "#2F5E8C",
-        cursor: "#E3E8E3",
-        dot: "#8FA0AE",
-      };
+  let o = chartColors(dark);
   let me = U.users.find((u) => u.id === U.current) || U.users[0];
   let y = getProfile(t);
   let lw = latestWeighIn(t);

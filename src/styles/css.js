@@ -332,8 +332,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .userrow img{border-radius:10px;flex-shrink:0}
 .ll .userrow .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ll .errbox{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;max-height:220px;overflow:auto;margin:8px 0}
-.ll .mm-figs,.ll .mm-legend,.ll .mm-info,.ll .mm-detail{--mm-body:#EDF0EE;--mm-static:#DCE1DE;--mm-fresh:#C9CFCB;--mm-l1:#EFC77F;--mm-l2:#EE9E6C;--mm-l3:#DE6450;--mm-l4:#A83245}
-.ll.dark .mm-figs,.ll.dark .mm-legend,.ll.dark .mm-info,.ll.dark .mm-detail{--mm-body:#2A352F;--mm-static:#323E38;--mm-fresh:#3B4741;--mm-l1:#F0CC88;--mm-l2:#F0A878;--mm-l3:#E2725B;--mm-l4:#C2475A}
+.ll .mm-figs,.ll .mm-legend,.ll .mm-info,.ll .mm-detail{--mm-body:var(--pm-body,#EDF0EE);--mm-static:var(--pm-static,#DCE1DE);--mm-fresh:var(--pm-fresh,#C9CFCB);--mm-l1:#EFC77F;--mm-l2:#EE9E6C;--mm-l3:#DE6450;--mm-l4:#A83245}
+.ll.dark .mm-figs,.ll.dark .mm-legend,.ll.dark .mm-info,.ll.dark .mm-detail{--mm-body:var(--pm-body,#2A352F);--mm-static:var(--pm-static,#323E38);--mm-fresh:var(--pm-fresh,#3B4741);--mm-l1:#F0CC88;--mm-l2:#F0A878;--mm-l3:#E2725B;--mm-l4:#C2475A}
 .ll .mm-figs{display:flex;justify-content:center;gap:2px;margin:6px 0 2px}
 .ll .mm-figure{margin:0;flex:1;max-width:190px;text-align:center}
 .ll .mm-fig{width:100%;height:auto;display:block}
@@ -352,15 +352,15 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .ach-n{font-size:48px;line-height:1}
 .ll .ach{display:flex;gap:12px;align-items:flex-start}
 .ll .ach-badge{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--track);color:var(--muted)}
-.ll .ach.on .ach-badge{background:var(--tape);color:#18231E}
+.ll .ach.on .ach-badge{background:var(--accent,var(--tape));color:var(--on-accent,#18231E)}
 .ll .ach-body{flex:1;min-width:0}
 .ll .ach-body p{margin:4px 0 0}
 .ll .ach-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ll .ach-title{font-size:18px}
 .ll .ach:not(.on) .ach-title{color:var(--muted)}
 .ll .ach-pts{border:1px solid var(--line);border-radius:999px;padding:0 9px;white-space:nowrap}
-.ll .ach.on .ach-pts{background:var(--tape);color:#18231E;border-color:var(--tape)}
-.ll .achchip{display:inline-flex;align-items:center;gap:5px;background:var(--tape);color:#18231E;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.ll .ach.on .ach-pts{background:var(--accent,var(--tape));color:var(--on-accent,#18231E);border-color:var(--accent,var(--tape))}
+.ll .achchip{display:inline-flex;align-items:center;gap:5px;background:var(--accent,var(--tape));color:var(--on-accent,#18231E);border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
 .ll .run-week{margin:6px 0 0}
 .ll .run-goals p{margin:4px 0}
 .ll .plan-goal{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0 4px}
@@ -506,7 +506,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-slot{width:100%;max-width:40px;height:100%;display:flex;align-items:flex-end}
 .ll .stp-bar{width:100%;border-radius:3px 3px 0 0;background:var(--field-line);min-height:2px}
 .ll .stp-bar.hit{background:#2E7B4E}
-.ll.dark .stp-bar.hit{background:#3FA46A}
+.ll.dark .stp-bar.hit{background:var(--steps,#3FA46A)}
 .ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--knob) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
 .ll .stp-bar.partial.hit{background:linear-gradient(90deg,var(--up) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--up) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--up) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--up) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
 .ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
@@ -515,8 +515,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-chart.dense .stp-x span:last-child{text-align:right;direction:rtl}
 .ll .stp-foot{margin:8px 0 0}
 .ll .cal-d{position:relative}
-.ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:#3FA46A;pointer-events:none}.ll .cal-n{position:relative}
-.ll .legend i.dot-steps{width:12px;height:3px;border-radius:2px;background:#3FA46A;vertical-align:3px}
+.ll .cal-steps{position:absolute;left:39%;right:39%;bottom:16%;height:3px;border-radius:2px;background:var(--steps,#3FA46A);pointer-events:none}.ll .cal-n{position:relative}
+.ll .legend i.dot-steps{width:12px;height:3px;border-radius:2px;background:var(--steps,#3FA46A);vertical-align:3px}
 .ll h3.sc-h{font-size:16px;line-height:1.25;font-weight:800;margin:18px 0 4px}
 .ll .sc{background:#1C1C1E;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:8px;color:#fff}
 .ll .sc-a{background:#2C2C2E;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
@@ -648,7 +648,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll.desk .home-cal .cal-h{font-size:14px}
 .ll .home-hero{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .ll .home-ring{--p:0%;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),var(--track) 0)}
-.ll .home-ring.hit{background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(#3FA46A var(--p),var(--track) 0)}
+.ll .home-ring.hit{background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--steps,#3FA46A) var(--p),var(--track) 0)}
 .ll .home-ring span{font-size:22px}
 .ll .home-hero-n{font-size:34px;line-height:1}
 .ll .home-hero-n span{font-size:16px;color:var(--muted);font-family:var(--body-font,inherit);font-weight:600}
@@ -688,14 +688,14 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .md-view{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;width:100%}
 .ll .md-view.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ll .md-view-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--track);color:var(--ink)}
-.ll .md-view-ic.gold{background:var(--tape);color:#18231E}
+.ll .md-view-ic.gold{background:var(--accent,var(--tape));color:var(--on-accent,#18231E)}
 .ll .md-view-t{display:flex;flex-direction:column;min-width:0}
 .ll .md-view-t b{font-size:18px;line-height:1.15}
 .ll .md-view.ach{grid-template-columns:40px 1fr auto}
 .ll .md-pts{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
 .ll .md-pts b{font-size:24px}
 .ll .md-pbar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
-.ll .md-pbar i{display:block;height:100%;background:var(--tape);border-radius:3px}
+.ll .md-pbar i{display:block;height:100%;background:var(--accent,var(--tape));border-radius:3px}
 .ll .md-h{display:block;margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .ll .md-opt{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border-radius:8px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
 .ll .md-opt.muted{color:var(--muted)}
@@ -830,7 +830,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-c.both{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px var(--card)}
 .ll .act-c.vac{background:none}
 .ll .act-c.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
-.ll .act-c.stepgoal::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#3FA46A}
+.ll .act-c.stepgoal::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--steps,#3FA46A)}
 .ll .act-c.hov::before,.ll .act-c.hov.vac::before,.ll .act-c.inmon::before,.ll .act-c.inmon.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1.5px var(--tape)}
 .ll .act-c:focus-visible{outline:2px solid var(--tape);outline-offset:1px}
 .ll .act-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
@@ -840,7 +840,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-legend span{display:inline-flex;align-items:center;gap:5px}
 .ll .act-legend .act-c{width:11px;height:11px;cursor:default}
 .ll .act-legend .act-c.both{box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 2.5px var(--card)}
-.ll .act-stepkey{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FA46A}
+.ll .act-stepkey{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--steps,#3FA46A)}
 .ll .act-foot{font-variant-numeric:tabular-nums}
 .ll .act-foot .act-t{min-width:178px}
 .ll .act-f1{min-width:118px}

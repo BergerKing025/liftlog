@@ -349,6 +349,20 @@ export function paletteVars(t, s) {
       : mixColor(a.hold, a.ink, 0.25),
     "--rest-bg": s ? mixColor(a.paper, a.ink, 0.16) : a.ink,
     "--rest-fg": "#FFFFFF",
+    // Charts, step marks, muscle figures and achievement badges follow the
+    // palette instead of the Forest colours.
+    "--chart-grid": a.line,
+    "--chart-tick": a.muted,
+    "--chart-bar": a.ink,
+    "--chart-line": a.hold,
+    "--chart-cursor": mixColor(a.paper, a.line, 0.6),
+    "--chart-dot": mixColor(a.line, a.ink, 0.35),
+    "--steps": a.up,
+    "--accent": a.solid,
+    "--on-accent": a.onSolid,
+    "--pm-body": mixColor(a.card, a.paper, 0.3),
+    "--pm-static": mixColor(a.paper, a.line, 0.5),
+    "--pm-fresh": mixColor(a.line, a.ink, s ? 0.18 : 0.12),
   };
   if (n.disp) {
     l["--disp-font"] = n.disp;
@@ -372,21 +386,27 @@ export const paletteSwatches = (t) => [
   t.D.solid,
 ];
 
-export const chartColors = (t) =>
-  t
-    ? {
-        grid: "#2C3832",
-        tick: "#9AA8A0",
-        bar: "#E9EEEA",
-        line: "#7DB6EA",
-        cursor: "#232E28",
-        dot: "#5F7384",
-      }
-    : {
-        grid: "#D3DAD4",
-        tick: "#5C6A62",
-        bar: "#18231E",
-        line: "#2F5E8C",
-        cursor: "#E3E8E3",
-        dot: "#8FA0AE",
-      };
+const CHART_DARK = {
+  grid: "#2C3832",
+  tick: "#9AA8A0",
+  bar: "#E9EEEA",
+  line: "#7DB6EA",
+  cursor: "#232E28",
+  dot: "#5F7384",
+};
+const CHART_LIGHT = {
+  grid: "#D3DAD4",
+  tick: "#5C6A62",
+  bar: "#18231E",
+  line: "#2F5E8C",
+  cursor: "#E3E8E3",
+  dot: "#8FA0AE",
+};
+// Chart colours as CSS variables, so a palette can restyle them; Forest
+// falls back to these.
+export const chartColors = (t) => {
+  let c = t ? CHART_DARK : CHART_LIGHT;
+  let o = {};
+  Object.keys(c).forEach((k) => (o[k] = `var(--chart-${k}, ${c[k]})`));
+  return o;
+};
