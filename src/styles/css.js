@@ -956,5 +956,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-ms-vac{margin:6px 2px 0;text-align:right}
 .ll .setrow>.muted{white-space:nowrap}
 .ll .vac-mark{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.08em;border-radius:50%;background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.ll .stat{position:relative}
+.ll .vac-mark.corner{position:absolute;top:8px;right:8px;margin:0;width:11px;height:11px}
 `;
 

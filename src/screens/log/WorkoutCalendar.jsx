@@ -26,10 +26,10 @@ import { hrefFor, navigate } from "../../lib/router.js";
 
 // Shown next to the streak in a week with a vacation day: the streak
 // can't break this week.
-export function VacMark() {
+export function VacMark({ corner }) {
   return (
     <span
-      className="vac-mark"
+      className={"vac-mark" + (corner ? " corner" : "")}
       role="img"
       aria-label="Vacation this week, streak is safe"
       title="Vacation this week. Your streak is safe."
@@ -123,9 +123,9 @@ export function WorkoutCalendar({
             </span>
           </div>
           <div className="stat">
+            {c && <VacMark corner />}
             <span className="disp stat-n">
               {f.cur} {f.cur === 1 ? "wk" : "wks"}
-              {c && <VacMark />}
             </span>
             <span className="small muted">Current Streak</span>
           </div>
