@@ -3,7 +3,7 @@ import { Modal } from "../../components/Modal.jsx";
 import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
-import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { VacMark, WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
@@ -52,7 +52,7 @@ function MedalDisc({ m, tier, next }) {
   );
 }
 
-function GoalHero({ goal, streak, month }) {
+function GoalHero({ goal, streak, month, vacWeek }) {
   let wk = (x) => `${x} ${x === 1 ? "wk" : "wks"}`;
   let have = streak.thisCount;
   let pct = Math.min(1, have / goal) * 100;
@@ -68,7 +68,10 @@ function GoalHero({ goal, streak, month }) {
         <span className="disp">{`${have}/${goal}`}</span>
       </div>
       <div className="home-hero-s">
-        <span className="disp">{wk(streak.cur)}</span>
+        <span className="disp">
+          {wk(streak.cur)}
+          {vacWeek && <VacMark />}
+        </span>
         <span className="small muted">Current Streak</span>
       </div>
       <div className="home-hero-s">
@@ -311,6 +314,9 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
         part="head"
         headAction={
           <GoalHero
+            vacWeek={[0, 1, 2, 3, 4, 5, 6].some((i) =>
+              vacationDays(t).has(addDays(weekStartOf(n, weekStartDay(t)), i)),
+            )}
             goal={wGoal}
             streak={streak}
             month={

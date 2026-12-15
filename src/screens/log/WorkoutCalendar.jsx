@@ -24,6 +24,19 @@ import {
 import { ChevronLeft, ChevronRight, Minus, Plus } from "../../ui/icons.jsx";
 import { hrefFor, navigate } from "../../lib/router.js";
 
+// Shown next to the streak in a week with a vacation day: the streak
+// can't break this week.
+export function VacMark() {
+  return (
+    <span
+      className="vac-mark"
+      role="img"
+      aria-label="Vacation this week, streak is safe"
+      title="Vacation this week. Your streak is safe."
+    />
+  );
+}
+
 export function WorkoutCalendar({
   S: t,
   update,
@@ -112,6 +125,7 @@ export function WorkoutCalendar({
           <div className="stat">
             <span className="disp stat-n">
               {f.cur} {f.cur === 1 ? "wk" : "wks"}
+              {c && <VacMark />}
             </span>
             <span className="small muted">Current Streak</span>
           </div>
@@ -122,11 +136,6 @@ export function WorkoutCalendar({
             <span className="small muted">Best Streak</span>
           </div>
         </div>
-      )}
-      {c && (
-        <p className="small muted vacnote">
-          {"There is a vacation day this week, so it can't break your streak."}
-        </p>
       )}
       <div className="cal-head">
         <button
