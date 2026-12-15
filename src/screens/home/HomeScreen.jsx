@@ -103,11 +103,6 @@ function MonthSummary({ t, month, n }) {
   let steps = useAllSteps(t.uid);
   let goal = stepGoalOf(t);
   let vac = useMemo(() => vacationDays(t), [t.vacations]);
-  let prevOf = (m) => {
-    let y = +m.slice(0, 4);
-    let mo = +m.slice(5);
-    return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`;
-  };
   let totals = (m) => {
     let o = { w: new Set(), sets: 0, runs: 0, mi: 0, vac: 0, sg: 0, sd: 0 };
     t.log.forEach((e) => {
@@ -134,12 +129,6 @@ function MonthSummary({ t, month, n }) {
     return o;
   };
   let cur = useMemo(() => totals(month), [month, t.log, steps, vac, n]);
-  let pm = prevOf(month);
-  let prev = useMemo(() => totals(pm), [pm, t.log, steps, vac, n]);
-  let pName = MONTH_NAMES[+pm.slice(5) - 1].slice(0, 3);
-  let vs = (b) => (
-    <span className="small muted">{`${pName}: ${fmtNum(b)}`}</span>
-  );
   let tile = (label, value, sub) => (
     <div className="home-ms-t">
       <span className="small muted">{label}</span>
@@ -150,21 +139,25 @@ function MonthSummary({ t, month, n }) {
   return (
     <section className="home-ms">
       <div className="home-ms-grid">
-        {tile("Workouts", cur.w, vs(prev.w))}
-        {tile("Sets", fmtNum(cur.sets), vs(prev.sets))}
+        {tile("Workouts", cur.w)}
+        {tile("Sets", fmtNum(cur.sets))}
         {tile(
-          "Runs",
-          cur.runs,
-          <span className="small muted">
-            {cur.runs ? `${+cur.mi.toFixed(1)} mi` : "\u2013"}
-          </span>,
+          "Distance",
+          <React.Fragment>
+            {+cur.mi.toFixed(1)}
+            <span className="stat-unit">mi</span>
+          </React.Fragment>,
         )}
         {tile(
-          "Step Goal",
-          cur.sg,
-          <span className="small muted">
-            {cur.sd ? `of ${cur.sd} days` : "No data"}
-          </span>,
+          "Step Goal Days",
+          cur.sd ? (
+            <React.Fragment>
+              {cur.sg}
+              <span className="stat-unit">{`of ${cur.sd}`}</span>
+            </React.Fragment>
+          ) : (
+            "\u2013"
+          ),
         )}
       </div>
       <p className="small muted home-ms-vac">
