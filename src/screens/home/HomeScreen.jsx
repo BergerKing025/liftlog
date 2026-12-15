@@ -35,7 +35,6 @@ const short = (n) =>
 const go = (href) => (ev) => {
   if (ev) ev.preventDefault();
   navigate(href);
-  if (window.scrollTo) window.scrollTo(0, 0);
 };
 
 function MedalDisc({ m, tier, next }) {

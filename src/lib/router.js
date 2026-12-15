@@ -118,6 +118,7 @@ const isDialogHash = (h) => {
 };
 let lastBehind = isDialogHash(window.location.hash) ? "" : window.location.hash;
 export const lastPageBehindDialog = () => lastBehind;
+let prevHash = window.location.hash;
 export function goBack(fallback) {
   if (movedInApp()) window.history.back();
   else navigate(fallback);
@@ -131,10 +132,15 @@ export function useRoute() {
         sessionStorage.setItem(MOVED_KEY, "1");
       } catch {}
       if (!isSettings(window.location.hash)) lastOutside = window.location.hash;
-      if (!isDialogHash(window.location.hash))
-        lastBehind = window.location.hash;
-      setRoute(parseRoute(window.location.hash));
-      if (!keepScroll && window.scrollTo) window.scrollTo(0, 0);
+      let h = window.location.hash;
+      // Opening, switching or closing a dialog keeps the page behind it
+      // where it was.
+      let dialog =
+        isDialogHash(h) || (isDialogHash(prevHash) && h === lastBehind);
+      prevHash = h;
+      if (!isDialogHash(h)) lastBehind = h;
+      setRoute(parseRoute(h));
+      if (!keepScroll && !dialog && window.scrollTo) window.scrollTo(0, 0);
       keepScroll = false;
     };
     window.addEventListener("hashchange", on);
