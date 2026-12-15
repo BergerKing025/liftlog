@@ -345,16 +345,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       <MeScreen {...me} part="fatigue" />
       <div className="home-row home-pair">
         <section className="card home-closest">
-          <div className="card-head">
-            <h2 className="disp">Medals</h2>
-            <a
-              href={hrefFor.tab("medals")}
-              onClick={go(hrefFor.tab("medals"))}
-              className="small strong home-link"
-            >
-              All Medals
-            </a>
-          </div>
+          <h2 className="disp">Medals</h2>
           <div className="home-spread sm">
             {["No Medal", ...MEDAL_TIERS].map((name, i) => (
               <a
