@@ -145,7 +145,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
           </button>
         )}
       </div>
-      {addOpen && (
+      {addOpen && !desk && (
         <React.Fragment>
           <div
             className="run-fields"
@@ -168,7 +168,9 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                 className="inp"
                 inputMode="decimal"
                 value={h}
+                autoFocus={desk}
                 onChange={(j) => c(j.target.value)}
+                onKeyDown={(j) => j.key === "Enter" && E()}
               />
             </label>
           </div>
@@ -176,6 +178,44 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
             Save Weigh-In
           </button>
         </React.Fragment>
+      )}
+      {addOpen && desk && (
+        <Modal title="Add Weigh-In" onClose={() => setAddOpen(false)}>
+          <React.Fragment>
+            <div
+              className="run-fields"
+              style={{
+                marginTop: 2,
+              }}
+            >
+              <label className="field grow">
+                Date
+                <input
+                  className="inp"
+                  type="date"
+                  value={r}
+                  onChange={(j) => f(j.target.value)}
+                />
+              </label>
+              <label className="field grow">
+                Weight (lb)
+                <input
+                  className="inp"
+                  inputMode="decimal"
+                  value={h}
+                  onChange={(j) => c(j.target.value)}
+                />
+              </label>
+            </div>
+            <button
+              className="btn full"
+              onClick={E}
+              style={{ marginBottom: 14 }}
+            >
+              Save Weigh-In
+            </button>
+          </React.Fragment>
+        </Modal>
       )}
       {F.length === 0 ? (
         <p className="muted small">No weigh-ins yet.</p>
