@@ -831,7 +831,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-c.vac{background:none}
 .ll .act-c.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -14deg,var(--muted) 0 28deg,transparent 28deg 45deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
 .ll .act-c.stepgoal::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#3FA46A}
-.ll .act-c.hov::before,.ll .act-c.hov.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1.5px var(--tape)}
+.ll .act-c.hov::before,.ll .act-c.hov.vac::before,.ll .act-c.inmon::before,.ll .act-c.inmon.vac::before{content:"";position:absolute;inset:0;border-radius:50%;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1.5px var(--tape)}
 .ll .act-c:focus-visible{outline:2px solid var(--tape);outline-offset:1px}
 .ll .act-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
 .ll .act-foot b{color:var(--ink)}
@@ -933,7 +933,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .act-mon{position:absolute;top:-2px;background:none;border:0;padding:1px 4px;margin-left:-4px;border-radius:5px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .ll .act-mon:hover,.ll .act-mon.on{color:var(--ink);font-weight:700}
 .ll .act-mon[aria-pressed="true"]{background:var(--track)}
-.ll .act-c.inmon{outline:1.5px solid var(--tape);outline-offset:-1.5px}
+
 .ll .act-months{height:18px}
 .ll .cal-d.vac.today{box-shadow:none}.ll .cal-d.vac.today::before{background:repeating-conic-gradient(from -14deg,var(--tape) 0 28deg,transparent 28deg 45deg)}
 `;
