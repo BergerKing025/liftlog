@@ -151,24 +151,31 @@ export const PALETTES = [
   {
     id: "graphite",
     label: "Graphite",
-    blurb: "Plain black and white",
+    blurb: "Stark black and white",
+    r: "4px",
     L: {
-      paper: "#ECECEC",
-      card: "#FAFAFA",
-      ink: "#181818",
-      muted: "#626262",
-      line: "#D4D4D4",
-      solid: "#181818",
+      paper: "#FFFFFF",
+      card: "#FFFFFF",
+      ink: "#000000",
+      muted: "#4D4D4D",
+      line: "#000000",
+      solid: "#000000",
       onSolid: "#FFFFFF",
+      track: "#EBEBEB",
+      knob: "#B8B8B8",
+      grid: "#DDDDDD",
     },
     D: {
-      paper: "#0F0F0F",
-      card: "#191919",
-      ink: "#EDEDED",
-      muted: "#9E9E9E",
-      line: "#2D2D2D",
-      solid: "#EDEDED",
-      onSolid: "#0F0F0F",
+      paper: "#000000",
+      card: "#000000",
+      ink: "#FFFFFF",
+      muted: "#B3B3B3",
+      line: "#FFFFFF",
+      solid: "#FFFFFF",
+      onSolid: "#000000",
+      track: "#1F1F1F",
+      knob: "#555555",
+      grid: "#2A2A2A",
     },
   },
   {
@@ -333,12 +340,12 @@ export function paletteVars(t, s) {
       ? mixColor(a.paper, "#000000", 0.25)
       : mixColor(a.card, "#FFFFFF", 0.7),
     "--field-line": mixColor(a.line, a.ink, s ? 0.25 : 0.3),
-    "--track": mixColor(a.paper, a.line, 0.6),
+    "--track": a.track || mixColor(a.paper, a.line, 0.6),
     "--done-bg": mixColor(a.card, a.up, s ? 0.22 : 0.14),
     "--done-line": mixColor(a.card, a.up, s ? 0.45 : 0.35),
     "--notice-bg": mixColor(a.card, a.ease, s ? 0.16 : 0.14),
     "--warn-bg": mixColor(a.card, a.down, s ? 0.16 : 0.12),
-    "--knob": mixColor(a.line, a.ink, 0.4),
+    "--knob": a.knob || mixColor(a.line, a.ink, 0.4),
     "--tag-good-bg": mixColor(a.card, a.up, 0.16),
     "--tag-good": s
       ? mixColor(a.up, "#FFFFFF", 0.25)
@@ -351,18 +358,20 @@ export function paletteVars(t, s) {
     "--rest-fg": "#FFFFFF",
     // Charts, step marks, muscle figures and achievement badges follow the
     // palette instead of the Forest colours.
-    "--chart-grid": a.line,
+    "--chart-grid": a.grid || a.line,
     "--chart-tick": a.muted,
     "--chart-bar": a.ink,
     "--chart-line": a.hold,
-    "--chart-cursor": mixColor(a.paper, a.line, 0.6),
-    "--chart-dot": mixColor(a.line, a.ink, 0.35),
+    "--chart-cursor": a.track || mixColor(a.paper, a.line, 0.6),
+    "--chart-dot": a.knob || mixColor(a.line, a.ink, 0.35),
     "--steps": a.up,
     "--accent": a.solid,
     "--on-accent": a.onSolid,
-    "--pm-body": mixColor(a.card, a.paper, 0.3),
-    "--pm-static": mixColor(a.paper, a.line, 0.5),
-    "--pm-fresh": mixColor(a.line, a.ink, s ? 0.18 : 0.12),
+    "--pm-body": a.track || mixColor(a.card, a.paper, 0.3),
+    "--pm-static": a.track
+      ? mixColor(a.track, a.knob, 0.35)
+      : mixColor(a.paper, a.line, 0.5),
+    "--pm-fresh": a.knob || mixColor(a.line, a.ink, s ? 0.18 : 0.12),
   };
   if (n.disp) {
     l["--disp-font"] = n.disp;
