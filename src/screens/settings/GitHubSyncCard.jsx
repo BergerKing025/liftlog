@@ -118,8 +118,7 @@ export function GitHubSyncCard({
       <section className="card">
         <h2 className="disp">Connection</h2>
         <p className="muted small">
-          Back up and sync your data across devices. Use a private repository
-          and a token with Contents: Read and write.
+          Back up and sync your data across devices.
         </p>
         <label className="field">
           Repository (owner/name)
