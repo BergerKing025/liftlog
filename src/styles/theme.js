@@ -318,6 +318,7 @@ export const PALETTES = [
     label: "Handheld",
     blurb: "Old green LCD",
     disp: MONO_FONT,
+    body: MONO_FONT,
     upper: true,
     r: "2px",
     L: {

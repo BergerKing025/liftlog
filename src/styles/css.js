@@ -954,5 +954,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-mb .home-wb-x span.on{color:var(--ink);font-weight:700}
 .ll .home-mb .home-wb-col:focus-visible{outline:2px solid var(--tape);outline-offset:2px;border-radius:4px}
 .ll .home-ms-vac{margin:6px 2px 0;text-align:right}
+.ll .setrow>.muted{white-space:nowrap}
 `;
 
