@@ -941,5 +941,18 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-ms-t{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .ll .home-ms-t b{font-size:26px;line-height:1.1}
 .ll .home-ms-t .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll .home-mb .home-wb-col{position:relative;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.ll .home-mb .home-wb-col i{background:var(--knob);transition:background .12s}
+.ll .home-mb .home-wb-col:hover i:not(.cur){background:var(--muted)}
+.ll .home-mb .home-wb-col.sel i:not(.cur){background:var(--ink)}
+.ll .home-mb .home-wb-col i.cur{background:linear-gradient(90deg,var(--muted) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--muted) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--muted) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--muted) 60%,transparent 0) top right/1.5px 10px repeat-y}
+.ll .home-mb .home-wb-col.sel i.cur{background:linear-gradient(90deg,var(--ink) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--ink) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--ink) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--ink) 60%,transparent 0) top right/1.5px 10px repeat-y}
+.ll .home-mb-n{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;line-height:1}
+.ll .home-mb .sel .home-mb-n{color:var(--ink)}
+.ll .home-mb .home-wb-x span{text-align:center}
+.ll .home-mb .home-wb-x span:last-child{direction:ltr;text-align:center}
+.ll .home-mb .home-wb-x span.on{color:var(--ink);font-weight:700}
+.ll .home-mb .home-wb-col:focus-visible{outline:2px solid var(--tape);outline-offset:2px;border-radius:4px}
+.ll .home-ms-vac{margin:6px 2px 0;text-align:right}
 `;
 

@@ -24,7 +24,6 @@ import {
   weekStartDay,
   weekStartOf,
   weeklyStreaks,
-  weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
 
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -150,19 +149,6 @@ function MonthSummary({ t, month, n }) {
   );
   return (
     <section className="home-ms">
-      <div className="home-ms-h">
-        <h2 className="disp">
-          {MONTH_NAMES[+month.slice(5) - 1] +
-            (month.slice(0, 4) !== n.slice(0, 4)
-              ? " " + month.slice(0, 4)
-              : "")}
-        </h2>
-        {cur.vac > 0 && (
-          <span className="small muted">
-            {`${cur.vac} vacation ${cur.vac === 1 ? "day" : "days"}`}
-          </span>
-        )}
-      </div>
       <div className="home-ms-grid">
         {tile("Workouts", cur.w, vs(prev.w))}
         {tile("Sets", fmtNum(cur.sets), vs(prev.sets))}
@@ -181,43 +167,68 @@ function MonthSummary({ t, month, n }) {
           </span>,
         )}
       </div>
+      <p className="small muted home-ms-vac">
+        {cur.vac > 0
+          ? `${cur.vac} vacation ${cur.vac === 1 ? "day" : "days"}`
+          : "\u00a0"}
+      </p>
     </section>
   );
 }
 
-function WeekBars({ t, n, goal }) {
-  let data = useMemo(
-    () => weeklyWorkoutCounts(t, n, 12),
-    [t.log, t.vacations, t.settings.weekStart, n],
-  );
-  let max = Math.max(goal + 1, ...data.map((d) => d.sessions));
+// Lifting days per month for the last 12 months; the calendar's month is
+// highlighted and clicking a bar moves the calendar there.
+function MonthBars({ t, n, month, onPick }) {
+  let data = useMemo(() => {
+    let days = {};
+    t.log.forEach((e) => {
+      if (e.ex !== "Run")
+        (days[e.date.slice(0, 7)] = days[e.date.slice(0, 7)] || new Set()).add(
+          e.date,
+        );
+    });
+    let out = [];
+    let y = +n.slice(0, 4);
+    let m = +n.slice(5, 7);
+    for (let i = 0; i < 12; i++) {
+      let ym = `${y}-${String(m).padStart(2, "0")}`;
+      out.unshift({ ym, c: days[ym] ? days[ym].size : 0 });
+      m--;
+      if (m === 0) {
+        m = 12;
+        y--;
+      }
+    }
+    // Start at the first month with a workout, but show at least six.
+    let first = Object.keys(days).sort()[0];
+    let i = first ? out.findIndex((d) => d.ym >= first) : 0;
+    return out.slice(Math.max(0, Math.min(i, out.length - 6)));
+  }, [t.log, n]);
+  let max = Math.max(1, ...data.map((d) => d.c));
+  let cur = n.slice(0, 7);
   return (
-    <div className="home-wb">
+    <div className="home-wb home-mb">
       <div className="home-wb-bars">
-        <div
-          className="home-wb-goal"
-          style={{ bottom: (goal / max) * 100 + "%" }}
-        ></div>
-        {data.map((d, i) => {
-          let cur = i === data.length - 1;
-          return (
-            <div
-              key={d.week}
-              className="home-wb-col"
-              title={`Week of ${d.week}: ${d.sessions} ${d.sessions === 1 ? "workout" : "workouts"}`}
-            >
-              <i
-                className={cur ? "cur" : d.sessions < goal ? "lo" : ""}
-                style={{ height: (d.sessions / max) * 100 + "%" }}
-              />
-            </div>
-          );
-        })}
+        {data.map((d) => (
+          <button
+            key={d.ym}
+            className={"home-wb-col" + (d.ym === month ? " sel" : "")}
+            aria-label={`${MONTH_NAMES[+d.ym.slice(5) - 1]} ${d.ym.slice(0, 4)}: ${d.c} ${d.c === 1 ? "workout" : "workouts"}`}
+            aria-pressed={d.ym === month}
+            onClick={() => onPick(d.ym)}
+          >
+            <span className="home-mb-n">{d.c || ""}</span>
+            <i
+              className={d.ym === cur ? "cur" : ""}
+              style={{ height: (d.c / max) * 100 + "%" }}
+            />
+          </button>
+        ))}
       </div>
       <div className="home-wb-x">
-        {data.map((d, i) => (
-          <span key={d.week}>
-            {i === data.length - 1 ? "This wk" : i % 4 === 0 ? d.week : ""}
+        {data.map((d) => (
+          <span key={d.ym} className={d.ym === month ? "on" : ""}>
+            {MONTH_NAMES[+d.ym.slice(5) - 1].slice(0, 3)}
           </span>
         ))}
       </div>
@@ -325,13 +336,14 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
           local
           bare
           onDay={setDayOpen}
+          month={calMonth}
           onMonth={setCalMonth}
         />
         <div className="home-cal-side">
           <MonthSummary t={t} month={calMonth} n={n} />
           <section className="home-wpw">
-            <h2 className="disp">Workouts per Week</h2>
-            <WeekBars t={t} n={n} goal={wGoal} />
+            <h2 className="disp">Workouts per Month</h2>
+            <MonthBars t={t} n={n} month={calMonth} onPick={setCalMonth} />
           </section>
         </div>
       </section>
