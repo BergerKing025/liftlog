@@ -3,7 +3,7 @@ import { Modal } from "../../components/Modal.jsx";
 import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
-import { VacMark, WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
@@ -60,18 +60,21 @@ function GoalHero({ goal, streak, month, vacWeek }) {
   return (
     <div className="home-hero">
       <div
-        className={"home-ring" + (hit ? " hit" : "")}
+        className={
+          "home-ring" + (hit ? " hit" : "") + (vacWeek && !hit ? " vac" : "")
+        }
         style={{ "--p": pct + "%" }}
         role="img"
-        aria-label={`${have} of ${goal} workouts this week`}
+        aria-label={
+          `${have} of ${goal} workouts this week` +
+          (vacWeek ? ". Vacation week, streak is safe." : "")
+        }
+        title={vacWeek ? "Vacation week. Your streak is safe." : undefined}
       >
         <span className="disp">{`${have}/${goal}`}</span>
       </div>
       <div className="home-hero-s">
-        <span className="disp">
-          {wk(streak.cur)}
-          {vacWeek && <VacMark />}
-        </span>
+        <span className="disp">{wk(streak.cur)}</span>
         <span className="small muted">Current Streak</span>
       </div>
       <div className="home-hero-s">
