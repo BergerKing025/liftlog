@@ -266,7 +266,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
   let closest = medals
     .filter((m) => m.next != null && m.total > 0)
     .sort((a, b) => b.progress - a.progress)
-    .slice(0, 7);
+    .slice(0, 5);
   let spread = [0, 1, 2, 3, 4].map(
     (l) => medals.filter((m) => m.level === l).length,
   );
