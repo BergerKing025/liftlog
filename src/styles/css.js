@@ -508,7 +508,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stp-bar.hit{background:var(--steps-bar,#2E7B4E)}
 .ll.dark .stp-bar.hit{background:var(--steps-bar,#3FA46A)}
 .ll .stp-bar.partial{background:linear-gradient(90deg,var(--knob) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--knob) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--knob) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--knob) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
-.ll .stp-bar.partial.hit{background:linear-gradient(90deg,var(--steps-bar,var(--up)) 60%,transparent 0) top left/10px 1.5px repeat-x,linear-gradient(90deg,var(--steps-bar,var(--up)) 60%,transparent 0) bottom left/10px 1.5px repeat-x,linear-gradient(0deg,var(--steps-bar,var(--up)) 60%,transparent 0) top left/1.5px 10px repeat-y,linear-gradient(0deg,var(--steps-bar,var(--up)) 60%,transparent 0) top right/1.5px 10px repeat-y;box-shadow:none}
+.ll .stp-bar.partial.hit{background:var(--steps-bar,var(--up));box-shadow:none}
 .ll .stp-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;pointer-events:none;z-index:1}
 .ll .stp-x{display:flex;gap:8px;margin-top:4px}
 .ll .stp-x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
@@ -959,5 +959,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stat{position:relative}
 .ll .vac-mark.corner{position:absolute;top:8px;right:8px;margin:0;width:11px;height:11px}
 .ll .home-ring.vac{position:relative;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),transparent 0)}.ll .home-ring.vac::before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:repeating-conic-gradient(from -7deg,var(--muted) 0 14deg,transparent 14deg 22.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}.ll .home-ring span{position:relative}
+.ll .stat.stp-hit{background:var(--steps-bar,var(--up));border-color:var(--steps-bar,var(--up))}.ll .stat.stp-hit,.ll .stat.stp-hit .muted{color:var(--on-status)}
+.ll.dark .stp-bar.partial.hit{background:var(--steps-bar,#3FA46A)}
 `;
 

@@ -26,7 +26,9 @@ export function StepsCard({ S: t }) {
   let latest = dates[dates.length - 1];
   let latestLabel =
     latest === n
-      ? "Today so far"
+      ? steps[n] >= goal
+        ? "Today, goal hit"
+        : "Today so far"
       : latest === addDays(n, -1)
         ? "Yesterday"
         : formatShortDate(latest);
@@ -83,7 +85,11 @@ export function StepsCard({ S: t }) {
         <span className="wbadge">{"Goal " + fmt(goal)}</span>
       </div>
       <div className="stats two">
-        <div className="stat">
+        <div
+          className={
+            "stat" + (latest === n && steps[n] >= goal ? " stp-hit" : "")
+          }
+        >
           <span className="disp stat-n">{fmt(steps[latest])}</span>
           <span className="small muted">{latestLabel}</span>
         </div>
