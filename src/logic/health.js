@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
-import { githubDelete, githubList, githubReadText } from "../sync/github.js";
+import {
+  githubDelete,
+  githubList,
+  githubReadText,
+  githubWriteText,
+} from "../sync/github.js";
 import { DEFAULT_USER_ID, DEMO_USER_ID, dirOf } from "./users.js";
 import DEMO_STEPS from "../data/demo-steps.json";
 
 // Daily numbers from Apple Health. Each run of an iPhone Shortcut adds a
 // small CSV file ("2026-12-09,8123" per line) to a folder next to the sync
-// file on GitHub. Each sync reads any new files into this device's storage
-// and deletes the old ones. Kept out of the synced state, since GitHub
-// already holds it.
+// file on GitHub. Each sync folds new files into HISTORY_FILE in the same
+// folder (every day ever imported), then deletes the Shortcut files. This
+// device keeps a copy so the charts work offline.
 
 const KEY = "liftlog-health-v1-";
 const EVENT = "liftlog-health";
@@ -78,32 +83,63 @@ export function useSteps(uid, date) {
   return v;
 }
 
-// Read new Shortcut files from GitHub, newest last, then delete all but
-// the newest so the folder stays small.
+// Named to sort after the Shortcut files, so older app versions keep it.
+export const HISTORY_FILE = "zz-steps-history.csv";
+
+const toCsv = (steps) =>
+  Object.keys(steps)
+    .sort()
+    .map((d) => `${d},${steps[d]}`)
+    .join("\n") + "\n";
+
+// Read the history file and any new Shortcut files, merge them with this
+// device's copy, save the full history back to GitHub, then delete the
+// Shortcut files it now holds.
 export async function pullHealth(sync, uid, from) {
   let dir = healthDirFor(sync, uid);
   let h = loadHealth(uid);
   let list = await githubList({ ...sync, path: dir }, h.etag);
   if (!list) return;
+  let hist = list.find((f) => f.name === HISTORY_FILE);
   let files = list
-    .filter((f) => /\.(csv|txt)$/i.test(f.name))
+    .filter((f) => f.name !== HISTORY_FILE && /\.(csv|txt)$/i.test(f.name))
     .sort((a, b) => (a.name < b.name ? -1 : 1));
-  let steps = {};
+  let saved = {};
+  if (hist)
+    saved = parseHealthCsv(await githubReadText({ ...sync, path: hist.path }));
+  let fresh = {};
   for (let f of files) {
-    if (h.seen && h.seen[f.sha]) continue;
     let text = await githubReadText({ ...sync, path: f.path });
-    Object.assign(steps, parseHealthCsv(text));
+    Object.assign(fresh, parseHealthCsv(text));
   }
-  mergeSteps(uid, steps, list.etag, from);
-  let keep = files[files.length - 1];
-  let seen = keep ? { [keep.sha]: 1 } : {};
-  let after = loadHealth(uid);
-  saveHealth(uid, { ...after, seen });
-  for (let f of files.slice(0, -1)) {
+  // This device's copy, then what GitHub has, then the newest numbers.
+  let all = { ...h.steps, ...saved, ...fresh };
+  let kept = {};
+  Object.keys(all).forEach((d) => {
+    if (!from || d >= from) kept[d] = all[d];
+  });
+  let changed =
+    !hist ||
+    Object.keys(kept).length !== Object.keys(saved).length ||
+    Object.keys(kept).some((d) => saved[d] !== kept[d]);
+  let etag = list.etag;
+  if (changed && Object.keys(kept).length) {
+    await githubWriteText(
+      { ...sync, path: dir + "/" + HISTORY_FILE },
+      toCsv(kept),
+      hist && hist.sha,
+      "LiftLog steps history",
+    );
+    etag = "";
+  }
+  saveHealth(uid, { ...loadHealth(uid), steps: kept, etag, seen: {} });
+  for (let f of files) {
     try {
       await githubDelete({ ...sync, path: f.path }, f.sha);
+      etag = "";
     } catch {}
   }
+  if (!etag) saveHealth(uid, { ...loadHealth(uid), etag: "" });
 }
 
 export const DEFAULT_STEP_GOAL = 8000;

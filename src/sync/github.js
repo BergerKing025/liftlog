@@ -215,3 +215,22 @@ export async function githubReadText(t) {
   let a = await n.json();
   return a.content ? fromBase64(a.content) : "";
 }
+
+// Write a text file. `sha` is the current file's sha, or empty for a new
+// file. Returns the new sha.
+export async function githubWriteText(t, text, sha, message) {
+  let body = {
+    message: message || `LiftLog ${nowISO()}`,
+    content: toBase64(text),
+    branch: t.branch,
+  };
+  if (sha) body.sha = sha;
+  let r = await fetch(githubContentsUrl(t), {
+    method: "PUT",
+    headers: { ...githubHeaders(t), "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw await githubError(r);
+  let u = await r.json();
+  return u.content && u.content.sha;
+}
