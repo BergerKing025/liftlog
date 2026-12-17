@@ -961,5 +961,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .home-ring.vac{position:relative;background:radial-gradient(closest-side,var(--paper) calc(100% - 9px),transparent calc(100% - 8px)),conic-gradient(var(--ink) var(--p),transparent 0)}.ll .home-ring.vac::before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:repeating-conic-gradient(from -7deg,var(--muted) 0 14deg,transparent 14deg 22.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}.ll .home-ring span{position:relative}
 .ll .stat.stp-hit{background:var(--steps-bar,var(--up));border-color:var(--steps-bar,var(--up))}.ll .stat.stp-hit,.ll .stat.stp-hit .muted{color:var(--on-status)}
 .ll.dark .stp-bar.partial.hit{background:var(--steps-bar,#3FA46A)}
+.ll,.ll *{-webkit-tap-highlight-color:transparent}
 `;
 
