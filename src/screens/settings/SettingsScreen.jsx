@@ -78,6 +78,7 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
 import { HealthImportCard } from "./HealthImportCard.jsx";
+import { isNativeApp } from "../../logic/nativeHealth.js";
 import { firstWorkoutDate, stepGoalOf } from "../../logic/health.js";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
 import { Stepper } from "../../components/controls.jsx";
@@ -1495,15 +1496,17 @@ export function SettingsScreen({
           isDemo={t.uid === DEMO_USER_ID}
         />
       )}
-      {Q === "sync" && t.uid !== DEMO_USER_ID && sync.repo && sync.token && (
-        <HealthImportCard
-          sync={sync}
-          uid={t.uid}
-          first={firstWorkoutDate(t)}
-          runSync={runSync}
-          notify={notify}
-        />
-      )}
+      {Q === "sync" &&
+        t.uid !== DEMO_USER_ID &&
+        ((sync.repo && sync.token) || isNativeApp()) && (
+          <HealthImportCard
+            sync={sync}
+            uid={t.uid}
+            first={firstWorkoutDate(t)}
+            runSync={runSync}
+            notify={notify}
+          />
+        )}
       {Q === "goals" && (
         <React.Fragment>
           <section className="card">

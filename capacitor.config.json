@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.bergerking025.liftlog",
+  "appName": "LiftLog",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "backgroundColor": "#18231E"
+  }
+}

@@ -17,6 +17,8 @@ import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { RoutinesDesk } from "./screens/routines/RoutinesDesk.jsx";
 import { RoutinesList } from "./screens/routines/RoutinesList.jsx";
 import { firstWorkoutDate, pullHealth } from "./logic/health.js";
+import { isNativeApp, readNativeSteps } from "./logic/nativeHealth.js";
+import { StatusBar, Style } from "@capacitor/status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DeskMenu } from "./components/DeskMenu.jsx";
 import { Modal } from "./components/Modal.jsx";
@@ -816,6 +818,26 @@ export function App() {
       window.removeEventListener("online", M);
     };
   }, []);
+  // iPhone app: read steps from Apple Health on launch and whenever the app
+  // comes back to the front, then sync so the website gets them too.
+  let healthUid = t && t.uid !== DEMO_USER_ID ? t.uid : null;
+  useEffect(() => {
+    if (!healthUid || !isNativeApp()) return;
+    let go = async () => {
+      if (document.visibilityState === "hidden") return;
+      try {
+        let from = z.current.S ? firstWorkoutDate(z.current.S) : null;
+        let changed = await readNativeSteps(healthUid, from);
+        let P = z.current.cfg;
+        if (changed && P.repo && P.token) W.current(false);
+      } catch (e) {
+        console.error("Apple Health", e);
+      }
+    };
+    go();
+    document.addEventListener("visibilitychange", go);
+    return () => document.removeEventListener("visibilitychange", go);
+  }, [healthUid]);
   let [Q, de] = useState(
     () =>
       !!(
@@ -925,6 +947,11 @@ export function App() {
     if (P) {
       P.setAttribute("content", M);
     }
+    // iPhone app: dark status-bar text on light themes and the reverse.
+    if (isNativeApp())
+      StatusBar.setStyle({ style: ee ? Style.Dark : Style.Light }).catch(
+        () => {},
+      );
   }, [ee, te]);
   return t ? (
     <div

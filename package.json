@@ -7,13 +7,19 @@
   "scripts": {
     "build": "esbuild src/main.jsx --bundle --format=iife --minify --target=es2020 --jsx-factory=React.createElement --jsx-fragment=React.Fragment --define:process.env.NODE_ENV=\\\"production\\\" --legal-comments=eof --outfile=app.js",
     "watch": "npm run build -- --watch",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "ios:sync": "npm run build && node scripts/www.mjs && npx cap sync ios",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/status-bar": "^9.0.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "esbuild": "^0.28.2",
     "prettier": "^3.10.2"
   }
