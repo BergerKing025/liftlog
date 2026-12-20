@@ -962,5 +962,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .stat.stp-hit{background:var(--steps-bar,var(--up));border-color:var(--steps-bar,var(--up))}.ll .stat.stp-hit,.ll .stat.stp-hit .muted{color:var(--on-status)}
 .ll.dark .stp-bar.partial.hit{background:var(--steps-bar,#3FA46A)}
 .ll,.ll *{-webkit-tap-highlight-color:transparent}
+.ll button.stp-col{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;align-self:stretch}
+.ll button.stp-col:disabled{cursor:default}
+.ll .stp-chart.picking .stp-col:not(.sel) .stp-bar{opacity:.4}
+.ll button.stp-col:focus-visible{outline:2px solid var(--tape);outline-offset:2px;border-radius:4px}
 `;
 

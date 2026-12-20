@@ -18,6 +18,8 @@ export function StepsCard({ S: t }) {
   let steps = useAllSteps(t.uid);
   let [period, setPeriod] = useState("1w");
   let [listOpen, setListOpen] = useState(false);
+  // A tapped bar replaces the first tile with that bar's number.
+  let [sel, setSel] = useState(null);
   let desk = t.settings.layout === "desktop";
   let dates = Object.keys(steps).sort();
   if (!dates.length) return null;
@@ -73,6 +75,20 @@ export function StepsCard({ S: t }) {
     (d) => steps[d] != null && (d < n || steps[d] >= goal),
   );
   let hit = counted.filter((d) => steps[d] >= goal).length;
+  let pick = sel && bars.find((b) => b.key === sel && b.v != null);
+  let tileV = pick ? pick.v : steps[latest];
+  let tileLabel = !pick
+    ? latestLabel
+    : weekly
+      ? `Week of ${formatShortDate(pick.key)}, daily average`
+      : pick.key === n
+        ? "Today so far"
+        : pick.key === addDays(n, -1)
+          ? "Yesterday"
+          : `${dow(pick.key)}, ${formatShortDate(pick.key)}`;
+  let tileHit = pick
+    ? !weekly && pick.v >= goal
+    : latest === n && steps[n] >= goal;
   let labelEvery = weekly
     ? Math.ceil(bars.length / 4)
     : period === "1w"
@@ -86,12 +102,11 @@ export function StepsCard({ S: t }) {
       </div>
       <div className="stats two">
         <div
-          className={
-            "stat" + (latest === n && steps[n] >= goal ? " stp-hit" : "")
-          }
+          className={"stat" + (tileHit ? " stp-hit" : "")}
+          aria-live="polite"
         >
-          <span className="disp stat-n">{fmt(steps[latest])}</span>
-          <span className="small muted">{latestLabel}</span>
+          <span className="disp stat-n">{fmt(tileV)}</span>
+          <span className="small muted">{tileLabel}</span>
         </div>
         <div className="stat">
           <span className="disp stat-n">{avg == null ? "–" : fmt(avg)}</span>
@@ -104,14 +119,21 @@ export function StepsCard({ S: t }) {
             key={k}
             className={"segb" + (period === k ? " on" : "")}
             aria-pressed={period === k}
-            onClick={() => setPeriod(k)}
+            onClick={() => {
+              setPeriod(k);
+              setSel(null);
+            }}
           >
             {label}
           </button>
         ))}
       </div>
       <div
-        className={"stp-chart" + (bars.length > 14 ? " dense" : "")}
+        className={
+          "stp-chart" +
+          (bars.length > 14 ? " dense" : "") +
+          (pick ? " picking" : "")
+        }
         role="img"
         aria-label={`Steps chart. Goal hit on ${hit} of ${counted.length} days.`}
       >
@@ -121,7 +143,15 @@ export function StepsCard({ S: t }) {
             style={{ bottom: `${(goal / max) * 100}%` }}
           />
           {bars.map((b) => (
-            <div className="stp-col" key={b.key}>
+            <button
+              type="button"
+              className={"stp-col" + (pick && pick.key === b.key ? " sel" : "")}
+              key={b.key}
+              disabled={b.v == null}
+              aria-pressed={!!pick && pick.key === b.key}
+              aria-label={`${b.label}: ${b.v == null ? "no data" : fmt(b.v)}`}
+              onClick={() => setSel(sel === b.key ? null : b.key)}
+            >
               <div className="stp-slot">
                 {b.v != null && (b.v > 0 || !b.partial) && (
                   <div
@@ -135,7 +165,7 @@ export function StepsCard({ S: t }) {
                   />
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
         <div className="stp-x">
