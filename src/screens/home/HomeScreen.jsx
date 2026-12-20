@@ -198,10 +198,10 @@ function MonthBars({ t, n, month, onPick }) {
         y--;
       }
     }
-    // Start at the first month with a workout, but show at least six.
+    // Start at the first month with a workout.
     let first = Object.keys(days).sort()[0];
-    let i = first ? out.findIndex((d) => d.ym >= first) : 0;
-    return out.slice(Math.max(0, Math.min(i, out.length - 6)));
+    let i = first ? out.findIndex((d) => d.ym >= first) : -1;
+    return i < 0 ? out.slice(-1) : out.slice(i);
   }, [t.log, n]);
   let max = Math.max(1, ...data.map((d) => d.c));
   let cur = n.slice(0, 7);
