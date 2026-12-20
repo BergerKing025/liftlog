@@ -4,11 +4,17 @@ import { DayPage } from "../day/DayPage.jsx";
 import { MEDAL_TIERS } from "../../constants.js";
 import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
-import { stepGoalOf, useAllSteps } from "../../logic/health.js";
+import { useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
 
-import { addDays, fmtNum, formatShortDate, today } from "../../lib/format.js";
+import {
+  addDays,
+  fmtNum,
+  fmtThousands,
+  formatShortDate,
+  today,
+} from "../../lib/format.js";
 import { hrefFor, navigate } from "../../lib/router.js";
 import {
   entriesFor,
@@ -107,10 +113,9 @@ const MONTH_NAMES = [
 // Totals for the month the calendar is showing, next to last month's.
 function MonthSummary({ t, month, n }) {
   let steps = useAllSteps(t.uid);
-  let goal = stepGoalOf(t);
   let vac = useMemo(() => vacationDays(t), [t.vacations]);
   let totals = (m) => {
-    let o = { w: new Set(), sets: 0, runs: 0, mi: 0, vac: 0, sg: 0, sd: 0 };
+    let o = { w: new Set(), sets: 0, runs: 0, mi: 0, vac: 0, st: 0, sd: 0 };
     t.log.forEach((e) => {
       if (e.date.slice(0, 7) !== m) return;
       if (e.ex === "Run") {
@@ -128,7 +133,7 @@ function MonthSummary({ t, month, n }) {
       if (vac.has(d) && !o.w.has(d)) o.vac++;
       if (steps[d] != null) {
         o.sd++;
-        if (steps[d] >= goal) o.sg++;
+        o.st += steps[d];
       }
     }
     o.w = o.w.size;
@@ -154,17 +159,7 @@ function MonthSummary({ t, month, n }) {
             <span className="stat-unit">mi</span>
           </React.Fragment>,
         )}
-        {tile(
-          "Step Goal Days",
-          cur.sd ? (
-            <React.Fragment>
-              {cur.sg}
-              <span className="stat-unit">{`of ${cur.sd}`}</span>
-            </React.Fragment>
-          ) : (
-            "\u2013"
-          ),
-        )}
+        {tile("Steps", cur.sd ? fmtThousands(Math.round(cur.st)) : "\u2013")}
       </div>
       <p className="small muted home-ms-vac">
         {cur.vac > 0
