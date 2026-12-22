@@ -19,7 +19,12 @@ import {
   makeDeloadFilter,
   realSets,
 } from "../../logic/exercises.js";
-import { avgReps, avgWeight, suggestFor } from "../../logic/progression.js";
+import {
+  avgReps,
+  avgWeight,
+  mostCommonWeight,
+  suggestFor,
+} from "../../logic/progression.js";
 import {
   fmtPace,
   hitsDistanceGoal,
@@ -263,7 +268,14 @@ export function ExerciseHistory({
                   );
                 }
                 let be = w ? fmtTimedSets(Q) : fmtSets(Q);
-                let j = Q.length >= H.sets && Q.every((te) => te.r >= H.goal);
+                // Same rule as progression: every set at the working weight
+                // (the most common one) must reach the goal.
+                let top = mostCommonWeight(Q);
+                let atTop = w ? Q : Q.filter((te) => +te.w === top);
+                let j =
+                  Q.length >= H.sets &&
+                  atTop.length >= H.sets &&
+                  atTop.every((te) => te.r >= H.goal);
                 let X =
                   ae &&
                   (w ? avgReps(E) > avgReps(ae) : avgWeight(E) > avgWeight(ae));
