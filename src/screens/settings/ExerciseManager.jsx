@@ -25,7 +25,7 @@ import { ChevronDown, ChevronUp, Plus } from "../../ui/icons.jsx";
 import { ExerciseNote } from "../today/ExerciseNote.jsx";
 import { GoalEditor, HelperMusclePicker } from "./GoalEditor.jsx";
 
-const H = ({ mode, onPick, hasHistory }) => (
+const H = ({ mode, onPick }) => (
   <div className="field">
     <span>Measured by</span>
     <div className="seg" role="group" aria-label="Measured by">
@@ -44,16 +44,6 @@ const H = ({ mode, onPick, hasHistory }) => (
         </button>
       ))}
     </div>
-    <span className="small muted">
-      {mode === "time"
-        ? "Hold for seconds, like a plank. Set the goal time below and it grows by the jump each time you hit it on every set."
-        : mode === "timew"
-          ? "Seconds with a weight, like a farmer carry. Time grows by the jump until it reaches the max, then the weight goes up and the time starts over at the goal."
-          : "Lift for reps at a weight."}
-      {hasHistory
-        ? " Past sessions stay as you logged them, so switching an exercise you've already done can look odd in its history and medals."
-        : ""}
-    </span>
   </div>
 );
 
@@ -152,7 +142,6 @@ export function NewExerciseForm({
       </label>
       <H
         mode={i.mode}
-        hasHistory={false}
         onPick={(d) =>
           r(
             d === "time" || d === "timew"
@@ -336,11 +325,6 @@ export function RunGoalsPanel({ S: t, update }) {
     }));
   return (
     <div className="expanel">
-      <p className="small muted">
-        Runs are logged as a distance and a time. Every goal here is optional,
-        and an empty box means no goal. Your progress shows on the Run card on
-        Today.
-      </p>
       <p className="small strong">Distance</p>
       <div className="exgrid">
         <CommitField
@@ -563,13 +547,6 @@ export function ExerciseSettingsPanel({
                 Cancel
               </button>
             </div>
-            <p className="small muted">
-              Everything follows the new name: your logged sessions, routines,
-              goals, notes and medals.
-              {EXERCISE_LIBRARY[D] && !(t.custom || {})[D]
-                ? ` The original name, ${D}, is hidden. Rename it back to restore it.`
-                : ""}
-            </p>
           </React.Fragment>
         ) : renameTick !== undefined ? null : (
           <button
@@ -618,7 +595,6 @@ export function ExerciseSettingsPanel({
       </div>
       <H
         mode={x.mode === "time" ? (x.weighted ? "timew" : "time") : "weight"}
-        hasHistory={entriesFor(t.log, D).length > 0}
         onPick={(I) => {
           if (
             I !==
