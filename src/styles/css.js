@@ -870,7 +870,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll input.rt-title{max-width:420px}
 .ll .rt-head-r{display:flex;align-items:center;gap:18px}
 .ll .rt-rot{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
-.ll .rt-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ll .rt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ll .rt-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
 .ll .rt-stat b{font-size:26px;line-height:1.1}
 .ll .rt-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}

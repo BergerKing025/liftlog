@@ -24,7 +24,6 @@ import {
   setRoutineList,
   toggleRotation,
 } from "../../logic/routines.js";
-import { deloadAnchor, weeksSinceDeload } from "../../logic/schedule.js";
 import { ChevronDown, Grip, Lock, Pencil, Plus } from "../../ui/icons.jsx";
 import { DayPage } from "../day/DayPage.jsx";
 import { ProgramOverview, ProgramPicker } from "./Programs.jsx";
@@ -278,8 +277,6 @@ function Detail({ name, t, update, notify, onDay }) {
   );
   let inRot = rotationOf(t).includes(name);
   let sessions = useMemo(() => sessionsOf(t, name), [t.log, t.workouts, name]);
-  let anchor = deloadAnchor(t, name, today());
-  let weeks = weeksSinceDeload(t, name, today());
   let sets = 0;
   let mus = {};
   list.forEach((ex) => {
@@ -334,19 +331,6 @@ function Detail({ name, t, update, notify, onDay }) {
         {stat("Sets per Workout", sets)}
         {stat("Times Done", sessions.length)}
         {stat("Last Done", sessions[0] ? formatShortDate(sessions[0]) : "–")}
-        {/* Weeks since the last deload or vacation; before either, the
-            date the routine started. */}
-        {anchor && (anchor.source === "deload" || anchor.source === "vacation")
-          ? stat(
-              anchor.source === "deload" ? "Since Deload" : "Since Vacation",
-              weeks < 1
-                ? "This week"
-                : `${weeks} ${weeks === 1 ? "wk" : "wks"}`,
-            )
-          : stat(
-              "Started",
-              anchor && anchor.date ? formatShortDate(anchor.date) : "–",
-            )}
       </div>
       <div className="rt-grid">
         <section className="card rt-excard">
