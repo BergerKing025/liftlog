@@ -11,6 +11,7 @@ import {
 } from "../../logic/routines.js";
 import { ChevronRight, Grip, Plus } from "../../ui/icons.jsx";
 import { SwitchRow } from "../../components/controls.jsx";
+import { ProgramPicker } from "./Programs.jsx";
 
 // Settings > Routines: every routine, in rotation order.
 export function RoutinesList({ S: t, update, notify }) {
@@ -62,6 +63,9 @@ export function RoutinesList({ S: t, update, notify }) {
   return (
     <React.Fragment>
       <h1 className="disp page-title">Routines</h1>
+      <section className="card pg-card">
+        <ProgramPicker S={t} update={update} notify={notify} />
+      </section>
       {rot.length > 0 && (
         <React.Fragment>
           <div className="sec-h">

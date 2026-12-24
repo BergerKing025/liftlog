@@ -27,6 +27,7 @@ import {
 import { deloadAnchor, weeksSinceDeload } from "../../logic/schedule.js";
 import { ChevronDown, Grip, Lock, Pencil, Plus } from "../../ui/icons.jsx";
 import { DayPage } from "../day/DayPage.jsx";
+import { ProgramPicker } from "./Programs.jsx";
 import {
   AddSheet,
   ExerciseEditor,
@@ -459,6 +460,7 @@ export function RoutinesDesk({ slug, S: t, update, notify }) {
     <div className="md-wrap rt-wrap">
       <h1 className="sr-only">Routines</h1>
       <aside className="md-side rt-side">
+        <ProgramPicker S={t} update={update} notify={notify} />
         <div>
           <div className="rt-sh">
             <span>In Rotation</span>

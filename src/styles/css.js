@@ -966,5 +966,19 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll button.stp-col:disabled{cursor:default}
 .ll .stp-chart.picking .stp-col:not(.sel) .stp-bar{opacity:.4}
 .ll button.stp-col:focus-visible{outline:2px solid var(--tape);outline-offset:2px;border-radius:4px}
+.ll .pg{display:flex;flex-direction:column;gap:6px}
+.ll .pg-cur,.ll .pg-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px;min-height:52px}
+.ll .pg-cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ll .pg-row{flex-wrap:wrap}
+.ll .pg-nm{flex:1;display:flex;flex-direction:column;min-width:0;text-align:left}
+.ll .pg-nm b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll .pg-nmbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.ll .pg-acts{display:flex;gap:6px}
+.ll .pg-acts .btn{height:30px;padding:0 10px}
+.ll .pg-inp{flex:1;height:34px}
+.ll .pg-new{margin-top:2px}
+.ll .pg-card .rt-sh{margin-top:0}
+.ll .pg-blurb{margin:-4px 0 0}
+.ll .rt-side>.pg{padding-bottom:12px;border-bottom:1px solid var(--line)}
 `;
 

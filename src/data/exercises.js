@@ -229,6 +229,7 @@ export const EXERCISE_LIBRARY = {
   "Dumbbell Curl": exerciseDef(["Biceps"], "Dumbbell", 3, 8, 12, 2.5),
   "Barbell Curl": exerciseDef(["Biceps"], "Barbell", 3, 8, 12, 5),
   "Leg Press": exerciseDef(["Quads", "Glutes"], "Machine", 3, 10, 12, 10),
+  "Hack Squat": exerciseDef(["Quads", "Glutes"], "Machine", 3, 8, 12, 10),
   "Inner Thigh": exerciseDef(["Hips"], "Machine", 3, 10, 12, 5),
   "Outer Thigh": exerciseDef(["Hips"], "Machine", 3, 10, 12, 5),
   "Glute Extension": exerciseDef(["Glutes"], "Machine", 3, 10, 12, 5),
