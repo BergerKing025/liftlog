@@ -1437,6 +1437,7 @@ export function SettingsScreen({
           </p>
           <DumbbellRack
             rack={t.settings.dumbbells || []}
+            max={t.settings.maxDumbbell}
             onChange={(list) =>
               update((O) =>
                 ensureDraft({
@@ -1908,10 +1909,11 @@ const RACK_CHOICES = [
 ];
 
 // The dumbbells the user's gym has. Suggestions only use these weights.
-function DumbbellRack({ rack, onChange }) {
+function DumbbellRack({ rack, max, onChange }) {
   let [extra, setExtra] = React.useState("");
   let has = new Set(rack);
-  let all = [...new Set([...RACK_CHOICES, ...rack])].sort((a, b) => a - b);
+  let presets = max > 0 ? RACK_CHOICES.filter((w) => w <= max) : RACK_CHOICES;
+  let all = [...new Set([...presets, ...rack])].sort((a, b) => a - b);
   let toggle = (w) =>
     onChange(
       has.has(w)
