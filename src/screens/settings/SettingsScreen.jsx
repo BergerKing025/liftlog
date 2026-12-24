@@ -1895,7 +1895,17 @@ export function SettingsScreen({
   );
 }
 
-const RACK_CHOICES = Array.from({ length: 24 }, (_, i) => (i + 1) * 5);
+const RACK_CHOICES = [
+  5,
+  7.5,
+  10,
+  12.5,
+  15,
+  17.5,
+  20,
+  22.5,
+  ...Array.from({ length: 20 }, (_, i) => 25 + i * 5),
+];
 
 // The dumbbells the user's gym has. Suggestions only use these weights.
 function DumbbellRack({ rack, onChange }) {
