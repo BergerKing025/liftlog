@@ -125,10 +125,8 @@ function normalizeState(t, s) {
         rotation: [...DEFAULT_ROTATION],
       }),
       (t = ensureDraft(t))),
-    (!t.draft ||
-      ((t.draft.date !== today() || t.draft.v !== 2) &&
-        !draftHasProgress(t.draft))) &&
-      (t = ensureDraft(t)),
+    // An untouched draft is rebuilt on load, so its suggestions are fresh.
+    (!t.draft || !draftHasProgress(t.draft)) && (t = ensureDraft(t)),
     t.settings.goalsV !== 2)
   ) {
     let n = {

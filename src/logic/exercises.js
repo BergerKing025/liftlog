@@ -78,9 +78,11 @@ export function historyForRoutine(t, s, n) {
   }
   let u = new Map((t.workouts || []).map((r) => [r.date, r.day]));
   let i = (r) => r.rt || u.get(r.date) || null;
-  return n && o.includes(n)
-    ? a.filter((r) => i(r) === n)
-    : a.filter((r) => !o.includes(i(r)));
+  // A routine with its own rep goal keeps its own history, but until it
+  // has some, it starts from the exercise's history everywhere else.
+  let own = n && o.includes(n) ? a.filter((r) => i(r) === n) : null;
+  if (own) return own.length ? own : a;
+  return a.filter((r) => !o.includes(i(r)));
 }
 
 export function makeDeloadFilter(t) {
