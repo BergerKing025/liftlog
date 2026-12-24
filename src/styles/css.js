@@ -989,7 +989,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .pov-wk{display:flex;flex-direction:column;gap:2px}
 .ll .pov-wk .seg{margin:0;width:200px}
 .ll .pov-progs{margin:14px 0 4px}
-.ll .pov-note{margin:10px 0 12px}
+.ll .pov-stats{margin:12px 0 2px;font-weight:600;min-height:1.45em}.ll .pov-note{margin:0 0 12px}@media (max-width:600px){.ll .pov-stats{min-height:2.9em}}
 .ll .pov-cols,.ll .pov-row{display:grid;grid-template-columns:90px minmax(0,1fr) 110px 70px;gap:12px;align-items:center}
 .ll .pov-cols{font-weight:600;font-size:12px;margin-bottom:4px}
 .ll .pov-cols span:nth-child(2){visibility:hidden}

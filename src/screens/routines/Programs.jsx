@@ -343,9 +343,13 @@ export function ProgramOverview({ S: t, back }) {
             ))}
           </div>
         )}
+        <p className="small pov-stats">
+          {`${rot.length} ${rot.length === 1 ? "routine" : "routines"} · each about ${timesWord(perWeek / Math.max(1, rot.length))} a week · about ${Math.round(total)} sets a week`}
+        </p>
         <p className="small muted pov-note">
-          {`${rot.length} ${rot.length === 1 ? "routine" : "routines"} in rotation, each done about ${timesWord(perWeek / Math.max(1, rot.length))} a week. About ${Math.round(total)} sets a week in all. Secondary muscles count half. The shaded band is your weekly goal.`}
-          {cmp ? ` The dashed mark shows ${all[0].name}.` : ""}
+          {all.length > 1
+            ? `Secondary muscles count half. Shaded band: your weekly goal. Dashed mark: ${all[0].name}, when viewing another program.`
+            : "Secondary muscles count half. Shaded band: your weekly goal."}
         </p>
         <div className="pov-cols small muted" aria-hidden="true">
           <span>Muscle</span>
