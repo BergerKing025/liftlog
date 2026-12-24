@@ -1000,5 +1000,13 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .pov-x{font-variant-numeric:tabular-nums;text-align:right}
 @media (max-width:600px){.ll .pov-cols,.ll .pov-row{grid-template-columns:72px minmax(0,1fr) 84px 36px;gap:8px}.ll .pov-row .goalr{display:none}.ll .pov-cols span:nth-child(4){font-size:0}.ll .pov-cols span:nth-child(4)::after{content:"/wk";font-size:12px}}
 .ll .md-side.rt-side{position:static;max-height:none;overflow:visible;align-self:start}
+.ll .dbr{margin:14px 0 6px;display:flex;flex-direction:column;gap:8px}
+.ll .dbr-head{display:flex;justify-content:space-between;align-items:center}
+.ll .dbr-head .field-l{font-size:13px;font-weight:600}
+.ll .dbr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ll .dbr-chip{min-width:44px;padding:6px 0;border-radius:var(--r-sm,8px);border:1px solid var(--line);background:transparent;color:var(--ink-2,var(--ink));font:inherit;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ll .dbr-chip.on{background:var(--accent,var(--ink));border-color:var(--accent,var(--ink));color:var(--on-accent,var(--paper));font-weight:600}
+.ll .dbr-add{display:flex;gap:8px}
+.ll .dbr-add .inp{flex:1;min-width:0}
 `;
 

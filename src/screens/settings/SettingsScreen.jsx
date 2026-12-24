@@ -1435,6 +1435,17 @@ export function SettingsScreen({
             When a dumbbell lift would need more than this, its weight stays put
             and it shows the Max Dumbbell tag.
           </p>
+          <DumbbellRack
+            rack={t.settings.dumbbells || []}
+            onChange={(list) =>
+              update((O) =>
+                ensureDraft({
+                  ...O,
+                  settings: { ...O.settings, dumbbells: list },
+                }),
+              )
+            }
+          />
           <div className="switchrow">
             <button
               className={"switch" + (t.settings.restOn === true ? " on" : "")}
@@ -1880,6 +1891,68 @@ export function SettingsScreen({
           )}
         </section>
       )}
+    </div>
+  );
+}
+
+const RACK_CHOICES = Array.from({ length: 24 }, (_, i) => (i + 1) * 5);
+
+// The dumbbells the user's gym has. Suggestions only use these weights.
+function DumbbellRack({ rack, onChange }) {
+  let [extra, setExtra] = React.useState("");
+  let has = new Set(rack);
+  let all = [...new Set([...RACK_CHOICES, ...rack])].sort((a, b) => a - b);
+  let toggle = (w) =>
+    onChange(
+      has.has(w)
+        ? rack.filter((x) => x !== w)
+        : [...rack, w].sort((a, b) => a - b),
+    );
+  let add = () => {
+    let w = parseFloat(extra);
+    if (w > 0 && w <= 500 && !has.has(w)) toggle(w);
+    setExtra("");
+  };
+  return (
+    <div className="dbr">
+      <div className="dbr-head">
+        <span className="field-l">Dumbbells at my gym</span>
+        {rack.length > 0 && (
+          <button className="link small" onClick={() => onChange([])}>
+            Clear
+          </button>
+        )}
+      </div>
+      <div className="dbr-chips">
+        {all.map((w) => (
+          <button
+            key={w}
+            className={"dbr-chip" + (has.has(w) ? " on" : "")}
+            aria-pressed={has.has(w)}
+            onClick={() => toggle(w)}
+          >
+            {w}
+          </button>
+        ))}
+      </div>
+      <div className="dbr-add">
+        <input
+          className="inp"
+          inputMode="decimal"
+          placeholder="Other, e.g. 52.5"
+          value={extra}
+          onChange={(e) => setExtra(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && add()}
+        />
+        <button className="btn small" onClick={add} disabled={!extra}>
+          Add
+        </button>
+      </div>
+      <p className="muted small">
+        {rack.length
+          ? "Dumbbell lifts only suggest these weights, jumping to the next one you have."
+          : "Leave empty to use every weight."}
+      </p>
     </div>
   );
 }

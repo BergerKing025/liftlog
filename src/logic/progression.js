@@ -10,6 +10,10 @@ export function suggestFor(t, s, n, a, l = {}) {
   let o = historyForRoutine(t, s, n);
   return suggestWeighted(getExerciseConfig(s, t, n), withoutDeloads(t, o), a, {
     maxDumbbell: t.settings.maxDumbbell,
+    dumbbells:
+      t.settings.dumbbells && t.settings.dumbbells.length
+        ? t.settings.dumbbells
+        : null,
     lastDate: o.length ? o[o.length - 1].date : null,
     ...l,
   });
@@ -201,6 +205,24 @@ function suggestTimed(t, s, n, a = {}) {
   return S;
 }
 
+// Snap a dumbbell weight to the ones the gym has. dir: "up" = the next one
+// above `from`, "down" = the heaviest at or under w, else the nearest.
+export function snapDumbbell(w, rack, dir, from) {
+  if (w == null || !rack || !rack.length) return w;
+  let r = [...rack].sort((x, y) => x - y);
+  if (dir === "up") {
+    let n = r.find((d) => d > from);
+    return n == null ? null : n;
+  }
+  if (dir === "down") {
+    let lower = r.filter((d) => d <= w);
+    return lower.length ? lower[lower.length - 1] : r[0];
+  }
+  return r.reduce((best, d) =>
+    Math.abs(d - w) < Math.abs(best - w) ? d : best,
+  );
+}
+
 export function suggestWeighted(t, s, n, a = {}) {
   if (t.mode === "time") {
     return suggestTimed(t, s, n, a);
@@ -227,7 +249,7 @@ export function suggestWeighted(t, s, n, a = {}) {
     }
     return {
       kind: "new",
-      weight: H,
+      weight: r && a.dumbbells ? snapDumbbell(H, a.dumbbells) : H,
       reps: f(),
       why: W,
       last: null,
@@ -299,7 +321,10 @@ export function suggestWeighted(t, s, n, a = {}) {
       why: `Two sessions in a row averaging under ${LOW_REP_THRESHOLD} reps at ${fmtNum(p)}, with no improvement. Drop to ${fmtNum(H)}, get solid reps, and build back to ${goal} on every set.`,
     };
   } else if (N) {
-    if (r && p + inc > l) {
+    // With a dumbbell rack set, go up to the next dumbbell the gym has.
+    let up =
+      r && a.dumbbells ? snapDumbbell(p + inc, a.dumbbells, "up", p) : p + inc;
+    if (r && (up == null || up > l)) {
       F = {
         kind: "maxdb",
         weight: p,
@@ -309,7 +334,7 @@ export function suggestWeighted(t, s, n, a = {}) {
     } else {
       F = {
         kind: "up",
-        weight: p + inc,
+        weight: up,
         reps: f(),
         why: "",
       };
@@ -353,6 +378,10 @@ export function suggestWeighted(t, s, n, a = {}) {
       last: k,
     };
   }
+  // Lighter suggestions (ease back, back off, deload) use the heaviest
+  // dumbbell the gym has at or under the target.
+  if (r && a.dumbbells && F.weight != null && F.weight < p)
+    F = { ...F, weight: snapDumbbell(F.weight, a.dumbbells, "down") };
   return F;
 }
 
