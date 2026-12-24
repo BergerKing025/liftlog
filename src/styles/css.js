@@ -999,5 +999,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .pov-cmp{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink);margin-left:-1px}
 .ll .pov-x{font-variant-numeric:tabular-nums;text-align:right}
 @media (max-width:600px){.ll .pov-cols,.ll .pov-row{grid-template-columns:72px minmax(0,1fr) 84px 36px;gap:8px}.ll .pov-row .goalr{display:none}.ll .pov-cols span:nth-child(4){font-size:0}.ll .pov-cols span:nth-child(4)::after{content:"/wk";font-size:12px}}
+.ll .md-side.rt-side{position:static;max-height:none;overflow:visible;align-self:start}
 `;
 
