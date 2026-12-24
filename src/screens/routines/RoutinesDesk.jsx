@@ -27,7 +27,7 @@ import {
 import { deloadAnchor, weeksSinceDeload } from "../../logic/schedule.js";
 import { ChevronDown, Grip, Lock, Pencil, Plus } from "../../ui/icons.jsx";
 import { DayPage } from "../day/DayPage.jsx";
-import { ProgramPicker } from "./Programs.jsx";
+import { ProgramOverview, ProgramPicker } from "./Programs.jsx";
 import {
   AddSheet,
   ExerciseEditor,
@@ -446,7 +446,7 @@ function Detail({ name, t, update, notify, onDay }) {
 }
 
 // Desktop Routines: every routine on the left, the chosen one on the right.
-export function RoutinesDesk({ slug, S: t, update, notify }) {
+export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
   let rot = rotationOf(t);
   let others = Object.keys(t.plan).filter((r) => !rot.includes(r));
   let drag = useDragList(rot, (o) => update((y) => reorderRotation(y, o)));
@@ -472,7 +472,7 @@ export function RoutinesDesk({ slug, S: t, update, notify }) {
                 key={r}
                 r={r}
                 n={i + 1}
-                sel={r === name}
+                sel={!overview && r === name}
                 t={t}
                 drag={drag}
               />
@@ -489,7 +489,7 @@ export function RoutinesDesk({ slug, S: t, update, notify }) {
             </div>
             <div className="rt-slist">
               {others.map((r) => (
-                <SideRow key={r} r={r} sel={r === name} t={t} />
+                <SideRow key={r} r={r} sel={!overview && r === name} t={t} />
               ))}
             </div>
           </div>
@@ -499,7 +499,9 @@ export function RoutinesDesk({ slug, S: t, update, notify }) {
           New Routine
         </button>
       </aside>
-      {name ? (
+      {overview ? (
+        <ProgramOverview S={t} />
+      ) : name ? (
         <Detail
           key={name}
           name={name}

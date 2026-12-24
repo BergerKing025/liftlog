@@ -980,5 +980,24 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .pg-card .rt-sh{margin-top:0}
 .ll .pg-blurb{margin:-4px 0 0}
 .ll .rt-side>.pg{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ll .pg-ov{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;flex-wrap:wrap}
+.ll .pg-ov span:first-child{flex:1}
+.ll .pg-ov .small{order:3;width:100%;font-weight:400;margin-top:-2px}
+.ll .pov{min-width:0}
+.ll .pov-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ll .pov-title{margin:0}
+.ll .pov-wk{display:flex;flex-direction:column;gap:2px}
+.ll .pov-wk .seg{margin:0;width:200px}
+.ll .pov-progs{margin:14px 0 4px}
+.ll .pov-note{margin:10px 0 12px}
+.ll .pov-cols,.ll .pov-row{display:grid;grid-template-columns:90px minmax(0,1fr) 110px 70px;gap:12px;align-items:center}
+.ll .pov-cols{font-weight:600;font-size:12px;margin-bottom:4px}
+.ll .pov-cols span:nth-child(2){visibility:hidden}
+.ll .pov-bars{display:flex;flex-direction:column;gap:8px}
+.ll .pov-row .bar-l,.ll .pov-row .bar-v{width:auto}
+.ll .pov-row .bar-track{position:relative}
+.ll .pov-cmp{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink);margin-left:-1px}
+.ll .pov-x{font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:600px){.ll .pov-cols,.ll .pov-row{grid-template-columns:72px minmax(0,1fr) 84px 36px;gap:8px}.ll .pov-row .goalr{display:none}.ll .pov-cols span:nth-child(4){font-size:0}.ll .pov-cols span:nth-child(4)::after{content:"/wk";font-size:12px}}
 `;
 

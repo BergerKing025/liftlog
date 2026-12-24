@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  goBack,
   hrefFor,
   navigate,
   navTabOf,
@@ -16,6 +17,7 @@ import { NewExercisePage } from "./screens/exercises/NewExercisePage.jsx";
 import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { RoutinesDesk } from "./screens/routines/RoutinesDesk.jsx";
 import { RoutinesList } from "./screens/routines/RoutinesList.jsx";
+import { ProgramOverview } from "./screens/routines/Programs.jsx";
 import { firstWorkoutDate, pullHealth } from "./logic/health.js";
 import { isNativeApp, readNativeSteps } from "./logic/nativeHealth.js";
 import { StatusBar, Style } from "@capacitor/status-bar";
@@ -74,6 +76,7 @@ import {
   Menu,
   User,
   X as XIcon,
+  ChevronLeft,
 } from "./ui/icons.jsx";
 
 const DESK_NAV = [
@@ -1055,13 +1058,28 @@ export function App() {
           {desk && (pn === "routine" || pn === "routines") && (
             <RoutinesDesk
               slug={pn === "routine" ? pr.sub : null}
+              overview={pn === "routines" && pr.sub === "overview"}
               S={t}
               update={v}
               notify={N}
             />
           )}
-          {!desk && pn === "routines" && (
+          {!desk && pn === "routines" && pr.sub !== "overview" && (
             <RoutinesList S={t} update={v} notify={N} />
+          )}
+          {!desk && pn === "routines" && pr.sub === "overview" && (
+            <ProgramOverview
+              S={t}
+              back={
+                <button
+                  className="back"
+                  onClick={() => goBack(hrefFor.settings("routines"))}
+                >
+                  <ChevronLeft size={18} aria-hidden="true" />
+                  Routines
+                </button>
+              }
+            />
           )}
           {!desk && pn === "routine" && (
             <RoutinePage slug={pr.sub} S={t} update={v} notify={N} />
