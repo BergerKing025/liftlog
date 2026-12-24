@@ -1956,7 +1956,7 @@ function DumbbellRack({ rack, max, onChange }) {
           onChange={(e) => setExtra(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && add()}
         />
-        <button className="btn small" onClick={add} disabled={!extra}>
+        <button className="btn sm" onClick={add} disabled={!extra}>
           Add
         </button>
       </div>

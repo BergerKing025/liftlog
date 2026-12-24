@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { addDays, today } from "../../lib/format.js";
 import { stepGoalOf, useAllSteps } from "../../logic/health.js";
 import { vacationDays, weekStartDay } from "../../logic/schedule.js";
@@ -44,6 +44,20 @@ export function ActivityYear({ S: t, onDay }) {
   let [hovMonth, setHovMonth] = useState(null);
   let [pinMonth, setPinMonth] = useState(null);
   let month = hovMonth || pinMonth;
+  // In a narrow slot, show only the most recent weeks that fit at a
+  // readable size instead of shrinking a whole year.
+  let rootRef = useRef(null);
+  let [fit, setFit] = useState(53);
+  useEffect(() => {
+    let el = rootRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let ro = new ResizeObserver(([e]) => {
+      let w = e.contentRect.width - 42;
+      setFit(Math.max(8, Math.min(53, Math.floor((w + 3) / 15))));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     if (!pinMonth) return;
     let off = (ev) => {
@@ -94,6 +108,14 @@ export function ActivityYear({ S: t, onDay }) {
     while (dow(end) !== (ws + 6) % 7) end = addDays(end, 1);
     inRange = (d) => d >= a && d <= b;
   }
+  let trimmed = false;
+  if (Math.round((dt(end) - dt(start)) / 864e5 / 7) + 1 > fit) {
+    let last = range === "past" || end <= n ? end : n;
+    while (dow(last) !== (ws + 6) % 7) last = addDays(last, 1);
+    end = last;
+    start = addDays(end, -fit * 7 + 1);
+    trimmed = true;
+  }
 
   let cells = [];
   let months = [];
@@ -142,13 +164,20 @@ export function ActivityYear({ S: t, onDay }) {
   }
   let cols = col + 1;
 
-  let label = range === "past" ? "Past Year" : range;
+  let label =
+    range === "past"
+      ? trimmed
+        ? `Past ${cols} Weeks`
+        : "Past Year"
+      : trimmed
+        ? `${MONTHS[dt(start < range + "-01-01" ? range + "-01-01" : start).getMonth()]}–${MONTHS[dt(end > range + "-12-31" ? range + "-12-31" : end).getMonth()]} ${range}`
+        : range;
   let h = hover && info.days[hover];
   let fmtDate = (d) =>
     `${DOW[dow(d)]}, ${MONTHS[dt(d).getMonth()]} ${dt(d).getDate()}, ${d.slice(0, 4)}`;
 
   return (
-    <section className="card act">
+    <section className="card act" ref={rootRef}>
       <div className="act-head">
         <h2 className="disp">Activity</h2>
         <div className="act-nav">
@@ -173,19 +202,21 @@ export function ActivityYear({ S: t, onDay }) {
       </div>
       <div className="act-grid" style={{ "--cols": cols }}>
         <div className="act-months">
-          {months.map((m) => (
-            <button
-              key={m.col + m.label}
-              className={"act-mon" + (month === m.ym ? " on" : "")}
-              style={{ left: `calc(${m.col} * 100% / ${cols})` }}
-              aria-pressed={pinMonth === m.ym}
-              onMouseEnter={() => setHovMonth(m.ym)}
-              onMouseLeave={() => setHovMonth(null)}
-              onClick={() => setPinMonth(pinMonth === m.ym ? null : m.ym)}
-            >
-              {m.label}
-            </button>
-          ))}
+          {months
+            .filter((m, i) => !months[i + 1] || months[i + 1].col - m.col >= 2)
+            .map((m) => (
+              <button
+                key={m.col + m.label}
+                className={"act-mon" + (month === m.ym ? " on" : "")}
+                style={{ left: `calc(${m.col} * 100% / ${cols})` }}
+                aria-pressed={pinMonth === m.ym}
+                onMouseEnter={() => setHovMonth(m.ym)}
+                onMouseLeave={() => setHovMonth(null)}
+                onClick={() => setPinMonth(pinMonth === m.ym ? null : m.ym)}
+              >
+                {m.label}
+              </button>
+            ))}
         </div>
         <div className="act-dows" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => {

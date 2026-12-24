@@ -141,3 +141,9 @@ export const Footprints = icon([
   "M16 17h4",
   "M4 13h4",
 ]);
+export const LayoutGrid = icon([
+  "M4 4h6v6H4z",
+  "M14 4h6v6h-6z",
+  "M4 14h6v6H4z",
+  "M14 14h6v6h-6z",
+]);

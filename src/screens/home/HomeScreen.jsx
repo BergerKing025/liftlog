@@ -7,6 +7,11 @@ import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
 import { MeScreen } from "../me/MeScreen.jsx";
+import { BodyWeightCard } from "../me/BodyWeightCard.jsx";
+import { StepsCard } from "../me/StepsCard.jsx";
+import { chartColors } from "../../styles/theme.js";
+import { RotateCcw, Pencil } from "../../ui/icons.jsx";
+import { Dashboard, DEFAULT_DASH, normalizeDash } from "./Dashboard.jsx";
 
 import {
   addDays,
@@ -304,6 +309,127 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     [t.log, wGoal, t.vacations, t.settings.weekStart],
   );
   let act = activityByDate(t);
+  let [editing, setEditing] = useState(false);
+  let dash = useMemo(
+    () => normalizeDash(t.settings.dashboard),
+    [t.settings.dashboard],
+  );
+  let setDash = (rows) =>
+    update((s) => ({ ...s, settings: { ...s.settings, dashboard: rows } }));
+  let widget = {
+    weight: () => (
+      <BodyWeightCard
+        S={t}
+        update={update}
+        notify={notify}
+        C={chartColors(dark)}
+        hideAdd={false}
+      />
+    ),
+    steps: () => <StepsCard S={t} />,
+    calendar: () => (
+      <section className="card home-cal">
+        <WorkoutCalendar
+          S={t}
+          update={update}
+          local
+          bare
+          onDay={setDayOpen}
+          month={calMonth}
+          onMonth={setCalMonth}
+        />
+        <div className="home-cal-side">
+          <MonthSummary t={t} month={calMonth} n={n} />
+          <section className="home-wpw">
+            <h2 className="disp">Workouts per Month</h2>
+            <MonthBars t={t} n={n} month={calMonth} onPick={setCalMonth} />
+          </section>
+        </div>
+      </section>
+    ),
+    activity: () => <ActivityYear S={t} onDay={setDayOpen} />,
+    fatigue: () => <MeScreen {...me} part="fatigue" />,
+    medals: () => (
+      <section className="card home-closest">
+        <h2 className="disp">Medals</h2>
+        <div className="home-spread sm">
+          {["No Medal", ...MEDAL_TIERS].map((name, i) => (
+            <a
+              key={name}
+              className={"home-sp" + (i ? " m-" + name : " none")}
+              href={"#/medals/" + (i ? name.toLowerCase() : "none")}
+              onClick={go("#/medals/" + (i ? name.toLowerCase() : "none"))}
+            >
+              <span className="disp">{spread[i]}</span>
+              <span>{name}</span>
+            </a>
+          ))}
+        </div>
+        {closest.length > 0 && (
+          <h3 className="small muted home-cm-h">Closest to Next Medal</h3>
+        )}
+        {closest.length ? (
+          closest.map((m) => (
+            <a
+              key={m.key}
+              className="home-cm"
+              href={hrefFor.exercise(m.name)}
+              onClick={go(hrefFor.exercise(m.name))}
+            >
+              <MedalDisc m={m} tier={m.tier} />
+              <span className="home-cm-t">
+                <span className="home-cm-n">{m.name}</span>
+                <span className="small muted">
+                  {m.cat === "max"
+                    ? m.timed
+                      ? "Longest Hold"
+                      : "Max Weight"
+                    : NAMES[m.cat](m.name === "Run", m.timed)}
+                </span>
+              </span>
+              <span className="home-bar">
+                <i
+                  className={"m-" + MEDAL_TIERS[m.level]}
+                  style={{ width: Math.min(100, m.progress * 100) + "%" }}
+                />
+              </span>
+              <span className="home-cm-v">{`${short(m.total)}/${short(m.next)}`}</span>
+              <MedalDisc m={m} tier={MEDAL_TIERS[m.level]} next />
+            </a>
+          ))
+        ) : (
+          <p className="muted small">
+            Log a few workouts to start earning medals.
+          </p>
+        )}
+      </section>
+    ),
+    records: () => (
+      <section className="card">
+        <h2 className="disp">Recent Records</h2>
+        {records.length ? (
+          records.map((r) => (
+            <a
+              key={r.ex + r.date}
+              className="home-li"
+              href={hrefFor.exercise(r.ex)}
+              onClick={go(hrefFor.exercise(r.ex))}
+            >
+              <span>
+                <span className="strong">{r.ex}</span>
+                <span className="muted">{` · ${fmtNum(r.w)} lb, up from ${fmtNum(r.prev)}`}</span>
+              </span>
+              <span className="muted">
+                {r.date === n ? "Today" : formatShortDate(r.date)}
+              </span>
+            </a>
+          ))
+        ) : (
+          <p className="muted small">No records yet.</p>
+        )}
+      </section>
+    ),
+  };
   return (
     <div className="home">
       <h1 className="sr-only">Dashboard</h1>
@@ -325,106 +451,39 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
           />
         }
       />
-      <MeScreen {...me} part="body" />
-      <section className="card home-cal">
-        <WorkoutCalendar
-          S={t}
-          update={update}
-          local
-          bare
-          onDay={setDayOpen}
-          month={calMonth}
-          onMonth={setCalMonth}
-        />
-        <div className="home-cal-side">
-          <MonthSummary t={t} month={calMonth} n={n} />
-          <section className="home-wpw">
-            <h2 className="disp">Workouts per Month</h2>
-            <MonthBars t={t} n={n} month={calMonth} onPick={setCalMonth} />
-          </section>
-        </div>
-      </section>
-
-      <ActivityYear S={t} onDay={setDayOpen} />
-      <MeScreen {...me} part="fatigue" />
-      <div className="home-row home-pair">
-        <section className="card home-closest">
-          <h2 className="disp">Medals</h2>
-          <div className="home-spread sm">
-            {["No Medal", ...MEDAL_TIERS].map((name, i) => (
-              <a
-                key={name}
-                className={"home-sp" + (i ? " m-" + name : " none")}
-                href={"#/medals/" + (i ? name.toLowerCase() : "none")}
-                onClick={go("#/medals/" + (i ? name.toLowerCase() : "none"))}
-              >
-                <span className="disp">{spread[i]}</span>
-                <span>{name}</span>
-              </a>
-            ))}
-          </div>
-          {closest.length > 0 && (
-            <h3 className="small muted home-cm-h">Closest to Next Medal</h3>
-          )}
-          {closest.length ? (
-            closest.map((m) => (
-              <a
-                key={m.key}
-                className="home-cm"
-                href={hrefFor.exercise(m.name)}
-                onClick={go(hrefFor.exercise(m.name))}
-              >
-                <MedalDisc m={m} tier={m.tier} />
-                <span className="home-cm-t">
-                  <span className="home-cm-n">{m.name}</span>
-                  <span className="small muted">
-                    {m.cat === "max"
-                      ? m.timed
-                        ? "Longest Hold"
-                        : "Max Weight"
-                      : NAMES[m.cat](m.name === "Run", m.timed)}
-                  </span>
-                </span>
-                <span className="home-bar">
-                  <i
-                    className={"m-" + MEDAL_TIERS[m.level]}
-                    style={{ width: Math.min(100, m.progress * 100) + "%" }}
-                  />
-                </span>
-                <span className="home-cm-v">{`${short(m.total)}/${short(m.next)}`}</span>
-                <MedalDisc m={m} tier={MEDAL_TIERS[m.level]} next />
-              </a>
-            ))
-          ) : (
-            <p className="muted small">
-              Log a few workouts to start earning medals.
+      {editing && (
+        <div className="dash-edit-head">
+          <div>
+            <h2 className="disp">Customize your Dashboard</h2>
+            <p className="muted">
+              Add, remove and rearrange widgets. Drag a widget onto another slot
+              to swap them. Changes save automatically.
             </p>
-          )}
-        </section>
-        <section className="card">
-          <h2 className="disp">Recent Records</h2>
-          {records.length ? (
-            records.map((r) => (
-              <a
-                key={r.ex + r.date}
-                className="home-li"
-                href={hrefFor.exercise(r.ex)}
-                onClick={go(hrefFor.exercise(r.ex))}
-              >
-                <span>
-                  <span className="strong">{r.ex}</span>
-                  <span className="muted">{` · ${fmtNum(r.w)} lb, up from ${fmtNum(r.prev)}`}</span>
-                </span>
-                <span className="muted">
-                  {r.date === n ? "Today" : formatShortDate(r.date)}
-                </span>
-              </a>
-            ))
-          ) : (
-            <p className="muted small">No records yet.</p>
-          )}
-        </section>
-      </div>
+          </div>
+          <div className="dash-edit-acts">
+            <button
+              className="btn ghost"
+              onClick={() => setDash(DEFAULT_DASH())}
+            >
+              <RotateCcw size={16} aria-hidden="true" /> Restore to Default
+            </button>
+            <button className="btn" onClick={() => setEditing(false)}>
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+      <Dashboard
+        rows={dash}
+        setRows={setDash}
+        editing={editing}
+        render={(id) => widget[id] && widget[id]()}
+      />
+      {!editing && (
+        <button className="dash-custom" onClick={() => setEditing(true)}>
+          <Pencil size={14} aria-hidden="true" /> Customize Dashboard
+        </button>
+      )}
 
       {dayOpen && (
         <Modal title={dayOpen} hideTitle onClose={() => setDayOpen(null)}>
