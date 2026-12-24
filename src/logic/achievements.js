@@ -227,8 +227,10 @@ export function computeAchievements(t, s) {
     if (!over && u[m].length >= o + 2) over = u[m][o + 1];
   });
   // Secret dates
-  let newYear = l.find((m) => m.slice(5) === "01-01") || null;
-  let xmas = l.find((m) => m.slice(5) === "12-25") || null;
+  let freshStart =
+    l.find((m) => m.slice(5) >= "01-01" && m.slice(5) <= "01-07") || null;
+  let closingStrong =
+    l.find((m) => m.slice(5) >= "12-25" && m.slice(5) <= "12-31") || null;
   // Lifetime volume, sets and reps
   let vol = reachAt(
     z.map((m) => [m, F[m]]),
@@ -336,8 +338,6 @@ export function computeAchievements(t, s) {
     P("overachiever", Math.min(bestWeek, o + 2), o + 2, over),
     P("half-year", k, 26, v[26]),
     P("full-year", k, 52, v[52]),
-    P("new-year", 0, 1, newYear),
-    P("holiday-hustle", 0, 1, xmas),
     P(
       "heavier-day",
       Math.round(H),
@@ -403,6 +403,8 @@ export function computeAchievements(t, s) {
     P("four-week", k, 4, v[4]),
     P("season-ticket", k, 12, v[12]),
     P("welcome-back", 0, 1, L),
+    P("fresh-start", 0, 1, freshStart),
+    P("closing-strong", 0, 1, closingStrong),
     P("weekend-warrior", 0, 1, U),
     P("heavy-day", Math.round(H), BIG_DAY_LB, W),
     P("well-rounded", d, MUSCLES.length, D),
