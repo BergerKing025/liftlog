@@ -334,14 +334,19 @@ function Detail({ name, t, update, notify, onDay }) {
         {stat("Sets per Workout", sets)}
         {stat("Times Done", sessions.length)}
         {stat("Last Done", sessions[0] ? formatShortDate(sessions[0]) : "–")}
-        {stat(
-          anchor && anchor.source === "deload"
-            ? "Since Deload"
-            : anchor && anchor.source === "vacation"
-              ? "Since Vacation"
-              : "Running For",
-          anchor && anchor.date ? `${weeks} wk` : "–",
-        )}
+        {/* Weeks since the last deload or vacation; before either, the
+            date the routine started. */}
+        {anchor && (anchor.source === "deload" || anchor.source === "vacation")
+          ? stat(
+              anchor.source === "deload" ? "Since Deload" : "Since Vacation",
+              weeks < 1
+                ? "This week"
+                : `${weeks} ${weeks === 1 ? "wk" : "wks"}`,
+            )
+          : stat(
+              "Started",
+              anchor && anchor.date ? formatShortDate(anchor.date) : "–",
+            )}
       </div>
       <div className="rt-grid">
         <section className="card rt-excard">
