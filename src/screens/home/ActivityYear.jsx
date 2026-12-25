@@ -47,13 +47,13 @@ export function ActivityYear({ S: t, onDay }) {
   // In a narrow slot, show only the most recent weeks that fit at a
   // readable size instead of shrinking a whole year.
   let rootRef = useRef(null);
-  let [fit, setFit] = useState(53);
+  let [fit, setFit] = useState(99);
   useEffect(() => {
     let el = rootRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     let ro = new ResizeObserver(([e]) => {
       let w = e.contentRect.width - 42;
-      setFit(Math.max(8, Math.min(53, Math.floor((w + 3) / 15))));
+      setFit(Math.max(8, Math.floor((w + 3) / 15)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -109,7 +109,7 @@ export function ActivityYear({ S: t, onDay }) {
     inRange = (d) => d >= a && d <= b;
   }
   let trimmed = false;
-  if (Math.round((dt(end) - dt(start)) / 864e5 / 7) + 1 > fit) {
+  if (Math.round((dt(end) - dt(start)) / 864e5 / 7) > fit) {
     let last = range === "past" || end <= n ? end : n;
     while (dow(last) !== (ws + 6) % 7) last = addDays(last, 1);
     end = last;
