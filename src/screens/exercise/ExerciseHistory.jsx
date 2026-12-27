@@ -86,6 +86,17 @@ export function ExerciseHistory({
             deload: isDeload(E),
           },
   );
+  // Mark sessions where the working weight went up from the last
+  // non-deload session.
+  if (!p && !w) {
+    let prev = null;
+    S.forEach((E, i) => {
+      if (b[i].deload) return;
+      let top = mostCommonWeight(E.sets);
+      if (prev != null && top > prev) b[i].up = top;
+      prev = top;
+    });
+  }
   // Trend line: average of the last TREND_N non-deload sessions (up to and
   // including this one). Deload sessions get no trend point, so the line
   // runs straight past them.
@@ -209,6 +220,7 @@ export function ExerciseHistory({
       <p className="muted small chart-key">
         {`The line averages your last ${TREND_N} sessions`}
         {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
+        {b.some((E) => E.up != null) && " Dashed lines mark weight increases."}
       </p>
       {!p && !compact && !hideNote && (
         <div className="hist-note">

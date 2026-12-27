@@ -108,6 +108,13 @@ function LineChart({ data, width, height, children }) {
     pw,
     ph,
   } = chartLayout(width, height, null, null, null, null, null, 14 + N * 7);
+  // Points with `up` (a new working weight) get a dashed marker and a label
+  // above the plot, so leave room for the label.
+  let ups = data.some((D) => D.up != null);
+  if (ups) {
+    m += 16;
+    ph -= 16;
+  }
   let y = (D) =>
     L + (data.length === 1 ? pw / 2 : (D / (data.length - 1)) * pw);
   let A = (D) => m + ph - ((D - d) / (v - d)) * ph;
@@ -127,6 +134,33 @@ function LineChart({ data, width, height, children }) {
           </text>
         </g>
       ))}
+      {data.map((D, w) =>
+        D.up != null ? (
+          <g key={"up" + w} className="ch-up">
+            <line
+              x1={y(w)}
+              x2={y(w)}
+              y1={m - 2}
+              y2={m + ph}
+              stroke="var(--tag-heavy)"
+              strokeWidth="1.5"
+              strokeDasharray="3 4"
+              opacity="0.7"
+            />
+            <text
+              x={Math.min(Math.max(y(w), L + 12), width - R - 12)}
+              y={m - 6}
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--tag-heavy)"
+              textAnchor="middle"
+            >
+              {"↑" + D.up}
+            </text>
+            <title>{`${D[p]}: weight up to ${D.up} lb`}</title>
+          </g>
+        ) : null,
+      )}
       {n.map((D, w) => {
         let x = D.props.dataKey;
         let T =
