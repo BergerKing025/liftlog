@@ -152,10 +152,10 @@ function suggestTimed(t, s, n, a = {}) {
     timed: true,
   };
   let N = null;
-  if (k >= 14) {
-    let w = k >= 28 ? 0.85 : 0.92;
+  if (k >= 30) {
+    let w = k >= 60 ? 0.85 : 0.92;
     let b = roundTo(before * w, inc);
-    if (b >= before && k >= 28) {
+    if (b >= before && k >= 60) {
       b = before - inc;
     }
     if (b < before) {
@@ -289,10 +289,10 @@ export function suggestWeighted(t, s, n, a = {}) {
   }
   let F;
   let z = null;
-  if (v >= 14) {
-    let H = v >= 28 ? 0.85 : 0.92;
+  if (v >= 30) {
+    let H = v >= 60 ? 0.85 : 0.92;
     let W = roundTo(p * H, inc);
-    if (W >= p && v >= 28) {
+    if (W >= p && v >= 60) {
       W = p - inc;
     }
     if (W < p) {

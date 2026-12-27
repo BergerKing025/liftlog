@@ -1672,7 +1672,7 @@ export function SettingsScreen({
               </li>
               <li>
                 {
-                  "Averaging under 7 reps two sessions in a row: about 10% lighter (Back Off). Back after 14+ days: a little lighter (Ease Back In)."
+                  "Averaging under 7 reps two sessions in a row: about 10% lighter (Back Off). Back after a month or more off a lift: a little lighter (Ease Back In)."
                 }
               </li>
               <li>
