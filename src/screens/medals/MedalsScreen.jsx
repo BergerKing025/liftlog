@@ -12,8 +12,12 @@ import { computeMedals, getProfile } from "../../logic/medals.js";
 import { Medal } from "../../ui/icons.jsx";
 import { AchievementsList } from "./AchievementsList.jsx";
 import { MedalRows } from "../../components/MedalBadges.jsx";
-import { ACHIEVEMENTS } from "../../data/achievements.js";
-import { computeAchievements } from "../../logic/achievements.js";
+
+import {
+  ALL_ACHIEVEMENTS,
+  achievementDefs,
+  computeAchievements,
+} from "../../logic/achievements.js";
 import { today } from "../../lib/format.js";
 import { Trophy } from "../../ui/icons.jsx";
 
@@ -260,8 +264,6 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
   );
 }
 
-const TOTAL_PTS = ACHIEVEMENTS.reduce((s, a) => s + a.pts, 0);
-
 function DeskMedals(props) {
   let { t, update, view, setView, cat, setCat, tier, setTier } = props;
   let { sort, tiers, none, list, label, prof, earned } = props;
@@ -280,9 +282,11 @@ function DeskMedals(props) {
   let got = ach.filter((x) => x.unlocked);
   let [achF, setAchF] = useState("all");
   let pts = got.reduce(
-    (s, x) => s + ((ACHIEVEMENTS.find((a) => a.id === x.id) || {}).pts || 0),
+    (s, x) =>
+      s + ((ALL_ACHIEVEMENTS.find((a) => a.id === x.id) || {}).pts || 0),
     0,
   );
+  let TOTAL_PTS = achievementDefs(t).reduce((s, a) => s + a.pts, 0);
   return (
     <div className="md-wrap">
       <h1 className="sr-only">Medals</h1>

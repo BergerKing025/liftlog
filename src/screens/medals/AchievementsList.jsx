@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from "react";
-import { ACHIEVEMENTS } from "../../data/achievements.js";
 import { today } from "../../lib/format.js";
-import { computeAchievements } from "../../logic/achievements.js";
+import {
+  ALL_ACHIEVEMENTS,
+  achievementDefs,
+  computeAchievements,
+} from "../../logic/achievements.js";
 import { AchievementCard } from "./AchievementCard.jsx";
 
 export function AchievementsList({ S, desk, filter }) {
@@ -22,13 +25,13 @@ export function AchievementsList({ S, desk, filter }) {
   );
   let o = S.achSeen || {};
   let u = l.map((C) => ({
-    ...ACHIEVEMENTS.find((v) => v.id === C.id),
+    ...ALL_ACHIEVEMENTS.find((v) => v.id === C.id),
     ...C,
     date: C.date || (C.unlocked ? o[C.id] : null) || null,
   }));
   let i = u.filter((C) => C.unlocked);
   let r = i.reduce((C, k) => C + k.pts, 0);
-  let f = ACHIEVEMENTS.reduce((C, k) => C + k.pts, 0);
+  let f = achievementDefs(S).reduce((C, k) => C + k.pts, 0);
   let h = [...i].sort((C, k) =>
     C.date < k.date ? 1 : C.date > k.date ? -1 : 0,
   );

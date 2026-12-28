@@ -18,7 +18,7 @@ import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { RoutinesDesk } from "./screens/routines/RoutinesDesk.jsx";
 import { RoutinesList } from "./screens/routines/RoutinesList.jsx";
 import { ProgramOverview } from "./screens/routines/Programs.jsx";
-import { firstWorkoutDate, pullHealth } from "./logic/health.js";
+import { firstWorkoutDate, pullHealth, useAllSteps } from "./logic/health.js";
 import { isNativeApp, readNativeSteps } from "./logic/nativeHealth.js";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -221,6 +221,8 @@ export function App() {
     clearTimeout(r.current);
     r.current = setTimeout(() => i(""), 2600);
   }, []);
+  // Steps pack achievements re-check when new steps come in.
+  let achSteps = useAllSteps(t && t.uid);
   useEffect(() => {
     if (!t || !t.uid || !t.achSeen) {
       return;
@@ -240,7 +242,9 @@ export function App() {
     t && t.weights,
     t && t.workouts,
     t && t.settings && t.settings.profile,
+    t && t.settings && t.settings.stepGoal,
     t && t.achSeen,
+    achSteps,
   ]);
   let [S, w] = useState(DEFAULT_SYNC);
   let [b, L] = useState(false);

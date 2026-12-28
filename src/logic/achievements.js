@@ -1,6 +1,8 @@
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../constants.js";
+import { loadHealth, stepGoalOf } from "./health.js";
 import {
   ACHIEVEMENTS,
+  STEP_ACHIEVEMENTS,
   BIG_DAY_LB,
   PR_COUNT_GOAL,
 } from "../data/achievements.js";
@@ -34,6 +36,74 @@ function reachAt(items, target) {
     if (!date && sum >= target) date = d;
   });
   return { total: sum, date };
+}
+
+// Every achievement, for looking one up by id.
+export const ALL_ACHIEVEMENTS = [...ACHIEVEMENTS, ...STEP_ACHIEVEMENTS];
+
+const stepsOf = (t) => {
+  try {
+    return (t.uid && loadHealth(t.uid).steps) || {};
+  } catch {
+    return {};
+  }
+};
+
+// The steps pack counts once Apple Health steps have come in.
+export const stepsPackOn = (t) => Object.keys(stepsOf(t)).length > 0;
+
+// The achievements that count for this user (base set, plus steps pack).
+export const achievementDefs = (t) =>
+  stepsPackOn(t) ? ALL_ACHIEVEMENTS : ACHIEVEMENTS;
+
+function stepAchievements(t, s, P) {
+  let steps = stepsOf(t);
+  let days = Object.keys(steps)
+    .filter((d) => d <= s)
+    .sort();
+  let goal = stepGoalOf(t);
+  let hits = days.filter((d) => steps[d] >= goal);
+  let run = 0;
+  let best = 0;
+  let at = {};
+  hits.forEach((d, i) => {
+    run = i && daysBetween(hits[i - 1], d) === 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+    [3, 7, 30].forEach((n) => {
+      if (run === n && !at[n]) at[n] = d;
+    });
+  });
+  // Current streak, for progress on the ones not yet earned.
+  let last = hits[hits.length - 1];
+  let cur = last && daysBetween(last, s) <= 1 ? run : 0;
+  let maxDay = Math.max(0, ...days.map((d) => steps[d]));
+  let first = (n) => days.find((d) => steps[d] >= n) || null;
+  let wk = weekStartDay(t);
+  let weeks = {};
+  let bigWeek = null;
+  let bestWeek = 0;
+  days.forEach((d) => {
+    let k = weekStartOf(d, wk);
+    weeks[k] = (weeks[k] || 0) + steps[d];
+    bestWeek = Math.max(bestWeek, weeks[k]);
+    if (!bigWeek && weeks[k] >= 70000) bigWeek = d;
+  });
+  let total = reachAt(
+    days.map((d) => [d, steps[d]]),
+    1000000,
+  );
+  let streak = (n) => Math.min(n, Math.max(cur, at[n] ? n : 0));
+  return [
+    P("step-up", hits.length ? 1 : 0, 1, hits[0]),
+    P("three-day-stroll", streak(3), 3, at[3]),
+    P("week-on-your-feet", streak(7), 7, at[7]),
+    P("month-in-motion", streak(30), 30, at[30]),
+    P("steady-strider", hits.length, 50, hits[49]),
+    P("ten-thousand", maxDay, 10000, first(10000)),
+    P("twenty-thousand", maxDay, 20000, first(20000)),
+    P("big-week", bestWeek, 70000, bigWeek),
+    P("million-steps", total.total, 1000000, total.date),
+  ];
 }
 
 export function computeAchievements(t, s) {
@@ -416,6 +486,7 @@ export function computeAchievements(t, s) {
     P("official-5k", +be.toFixed(2), 3.1, de && de.d),
     P("marathon-runner", +X.toFixed(2), 26.22, ee),
     P("road-warrior", +te.toFixed(2), 100, me),
+    ...(stepsPackOn(t) ? stepAchievements(t, s, P) : []),
   ];
 }
 
@@ -466,5 +537,5 @@ export function checkAchievements(t, s) {
 
 export const achievementToast = (t) =>
   t.length === 1
-    ? `Achievement unlocked: ${ACHIEVEMENTS.find((s) => s.id === t[0].id).title} (+${ACHIEVEMENTS.find((s) => s.id === t[0].id).pts}).`
-    : `${t.length} achievements unlocked: ${t.map((s) => ACHIEVEMENTS.find((n) => n.id === s.id).title).join(", ")}.`;
+    ? `Achievement unlocked: ${ALL_ACHIEVEMENTS.find((s) => s.id === t[0].id).title} (+${ALL_ACHIEVEMENTS.find((s) => s.id === t[0].id).pts}).`
+    : `${t.length} achievements unlocked: ${t.map((s) => ALL_ACHIEVEMENTS.find((n) => n.id === s.id).title).join(", ")}.`;

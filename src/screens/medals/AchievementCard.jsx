@@ -6,6 +6,7 @@ import {
   Check,
   Layers,
   Dumbbell,
+  Footprints,
   Lock,
   Medal,
   RotateCcw,
@@ -29,6 +30,7 @@ const ACHIEVEMENT_ICONS = {
   RotateCcw: RotateCcw,
   Layers: Layers,
   BarChart: BarChart,
+  Footprints: Footprints,
 };
 
 export function AchievementCard({ a: t }) {

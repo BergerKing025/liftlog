@@ -1,5 +1,5 @@
 import { DEFAULT_ROTATION, MEDAL_TIERS } from "../constants.js";
-import { ACHIEVEMENTS } from "../data/achievements.js";
+import { ALL_ACHIEVEMENTS } from "./achievements.js";
 import { nowISO, today } from "../lib/format.js";
 import { checkAchievements } from "./achievements.js";
 import {
@@ -146,7 +146,7 @@ export function finishWorkout(t) {
   let i = checkAchievements(o, n);
   o.achSeen = i.state.achSeen;
   let r = i.newly.map((k) => {
-    let v = ACHIEVEMENTS.find((N) => N.id === k.id);
+    let v = ALL_ACHIEVEMENTS.find((N) => N.id === k.id);
     return {
       id: k.id,
       title: v.title,
