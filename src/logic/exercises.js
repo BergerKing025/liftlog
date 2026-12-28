@@ -22,6 +22,13 @@ export const toggleKey = (t, s) => {
   return n;
 };
 
+// True when `name` is an original (built-in) name whose renamed exercise has
+// its own saved copy, so the name is free to use again.
+export const canReuseName = (t, name) => {
+  let to = (t.renames || {})[name];
+  return !!(to && (t.custom || {})[to] && !t.log.some((e) => e.ex === name));
+};
+
 export const allExerciseNames = (t) => {
   let s = new Set(Object.keys(t.renames || {}));
   return [
@@ -234,7 +241,10 @@ export function renameExercise(t, s, n) {
   let o = t.renames || {};
   let u = Object.keys(o).find((L) => normName(L) === normName(a));
   let i = u !== void 0 && o[u] === s;
-  if (u !== void 0 && !i) {
+  // A built-in name that was renamed away can be reused once the renamed
+  // exercise keeps its own copy; the old link is dropped.
+  let reuse = u !== void 0 && !i && canReuseName(t, u);
+  if (u !== void 0 && !i && !reuse) {
     return {
       error: `"${u}" is the original name of "${o[u]}". Rename that one back instead, or pick another name.`,
     };
@@ -292,6 +302,11 @@ export function renameExercise(t, s, n) {
     };
     delete p[s];
     C[s] = r;
+  }
+  if (reuse) {
+    delete C[u];
+    if (c[r] && EXERCISE_LIBRARY[r] && !c[r].std)
+      c[r] = { ...c[r], std: "none" };
   }
   let v = {};
   Object.keys(t.baselines || {}).forEach((L) => {

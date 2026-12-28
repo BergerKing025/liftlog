@@ -12,6 +12,7 @@ import {
   allExerciseNames,
   entriesFor,
   getExerciseConfig,
+  canReuseName,
   renameExercise,
   toggleKey,
 } from "../../logic/exercises.js";
@@ -85,7 +86,8 @@ export function NewExerciseForm({
     let D = Object.keys(t.renames || {}).find(
       (T) => T.toLowerCase() === d.toLowerCase(),
     );
-    if (D) {
+    let reuse = D && canReuseName(t, D);
+    if (D && !reuse) {
       notify(
         `"${D}" is the original name of "${t.renames[D]}". Pick another name.`,
       );
@@ -107,6 +109,7 @@ export function NewExerciseForm({
         : i.mode === "reps"
           ? { mode: "reps" }
           : {}),
+      ...(reuse ? { std: "none" } : {}),
     };
     update((T) => {
       let E = {
@@ -116,6 +119,10 @@ export function NewExerciseForm({
           [d]: x,
         },
       };
+      if (reuse) {
+        E.renames = { ...T.renames };
+        delete E.renames[D];
+      }
       if (i.routine && T.plan[i.routine]) {
         E.plan = {
           ...T.plan,
