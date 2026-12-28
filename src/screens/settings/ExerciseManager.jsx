@@ -31,6 +31,7 @@ const H = ({ mode, onPick }) => (
     <div className="seg" role="group" aria-label="Measured by">
       {[
         ["weight", "Weight and reps"],
+        ["reps", "Reps only"],
         ["time", "Time"],
         ["timew", "Time and weight"],
       ].map(([T, E]) => (
@@ -103,7 +104,9 @@ export function NewExerciseForm({
             mode: "time",
             ...(i.mode === "timew" ? { weighted: true } : {}),
           }
-        : {}),
+        : i.mode === "reps"
+          ? { mode: "reps" }
+          : {}),
     };
     update((T) => {
       let E = {
@@ -153,13 +156,21 @@ export function NewExerciseForm({
                   type: d === "timew" ? "Dumbbell" : "Bodyweight",
                   muscle: i.muscle,
                 }
-              : {
-                  ...i,
-                  mode: d,
-                  goal: 12,
-                  inc: 5,
-                  type: "Dumbbell",
-                },
+              : d === "reps"
+                ? {
+                    ...i,
+                    mode: d,
+                    goal: 12,
+                    inc: 2,
+                    type: "Bodyweight",
+                  }
+                : {
+                    ...i,
+                    mode: d,
+                    goal: 12,
+                    inc: 5,
+                    type: i.type === "Bodyweight" ? "Dumbbell" : i.type,
+                  },
           )
         }
       />
@@ -192,6 +203,10 @@ export function NewExerciseForm({
               r({
                 ...i,
                 type: d.target.value,
+                // Bodyweight in a weight mode means reps only.
+                ...(d.target.value === "Bodyweight" && i.mode === "weight"
+                  ? { mode: "reps", inc: 2 }
+                  : {}),
               })
             }
           >
@@ -266,9 +281,9 @@ export function NewExerciseForm({
               }
             />
             <NumberField
-              label="Jump (lb)"
+              label={i.mode === "reps" ? "Jump (reps)" : "Jump (lb)"}
               value={i.inc}
-              min={0.5}
+              min={i.mode === "reps" ? 1 : 0.5}
               max={50}
               inputMode="decimal"
               onCommit={(d) =>
@@ -486,6 +501,15 @@ export function ExerciseSettingsPanel({
       ...(EXERCISE_LIBRARY[d] || {}),
       ...((t.custom || {})[d] || {}),
     };
+    if (D === "reps") {
+      U(d, {
+        mode: "reps",
+        weighted: false,
+        goal: x.mode === "time" ? DEFAULT_REP_GOAL : x.goal,
+        inc: 2,
+      });
+      return;
+    }
     U(d, {
       mode: "weight",
       weighted: false,
@@ -594,11 +618,25 @@ export function ExerciseSettingsPanel({
         </label>
       </div>
       <H
-        mode={x.mode === "time" ? (x.weighted ? "timew" : "time") : "weight"}
+        mode={
+          x.mode === "time"
+            ? x.weighted
+              ? "timew"
+              : "time"
+            : x.mode === "reps"
+              ? "reps"
+              : "weight"
+        }
         onPick={(I) => {
           if (
             I !==
-            (x.mode === "time" ? (x.weighted ? "timew" : "time") : "weight")
+            (x.mode === "time"
+              ? x.weighted
+                ? "timew"
+                : "time"
+              : x.mode === "reps"
+                ? "reps"
+                : "weight")
           ) {
             z(D, I);
           }
@@ -635,7 +673,9 @@ export function ExerciseSettingsPanel({
                   )
                 }
               />
-              {x.mode === "time" ? "Freeze target" : "Freeze weight"}
+              {x.mode === "time" || x.mode === "reps"
+                ? "Freeze target"
+                : "Freeze weight"}
             </label>
             <div className="exnote">
               <ExerciseNote name={D} S={t} update={update} />

@@ -37,16 +37,18 @@ export const TAPE_COLORS = [
   ["White", "#F4F4F0"],
 ];
 
-export function WeightBadge({ weight, look, color, timed }) {
+export function WeightBadge({ weight, look, color, timed, reps }) {
   let l = weight == null ? "?" : timed ? fmtSeconds(weight) : fmtNum(weight);
-  let o = timed ? (weight >= 60 ? "min" : "sec") : "lb";
+  let o = timed ? (weight >= 60 ? "min" : "sec") : reps ? "reps" : "lb";
   let u = l.length;
   let i =
     weight == null
       ? "Choose a weight"
       : timed
         ? "Target " + Math.round(weight) + " seconds"
-        : "Target " + l + " pounds";
+        : reps
+          ? "Target " + l + " reps"
+          : "Target " + l + " pounds";
   if (look === "plate") {
     let h = u <= 2 ? 30 : u === 3 ? 25 : 20;
     return (

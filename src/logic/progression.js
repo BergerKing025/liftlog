@@ -227,6 +227,12 @@ export function suggestWeighted(t, s, n, a = {}) {
   if (t.mode === "time") {
     return suggestTimed(t, s, n, a);
   }
+  // Reps only (bodyweight): no weight. Hitting the rep target on every set
+  // raises the target, like a timed hold.
+  if (t.mode === "reps") {
+    let x = suggestTimed({ ...t, weighted: false }, s, n, a);
+    return { ...x, timed: false, repsOnly: true, weight: 0 };
+  }
   let l = a.maxDumbbell == null ? 9999 : a.maxDumbbell;
   let { inc, sets, goal } = t;
   let r = /Dumbbell/.test(t.type);
@@ -386,6 +392,8 @@ export function suggestWeighted(t, s, n, a = {}) {
 }
 
 export const describeNext = (t) =>
-  t.timed
-    ? `${fmtDuration(t.target)} per set${t.weight ? ` at ${fmtNum(t.weight)} lb` : ""}, ${t.kind === "upweight" ? "weight goes up" : t.kind === "up" ? "time goes up" : t.kind === "frozen" ? "target frozen" : t.kind === "ease" ? "ease back in" : t.kind === "deload" ? "lighter week" : "build time"}`
-    : `${t.weight == null ? "pick a weight" : fmtNum(t.weight) + " lb"}, ${t.kind === "up" ? "weight goes up" : t.kind === "down" ? "backing off" : t.kind === "maxdb" ? "add reps" : t.kind === "stall" ? "break the plateau" : t.kind === "frozen" ? "weight frozen" : "build reps"}`;
+  t.repsOnly
+    ? `${t.target} reps per set, ${t.kind === "up" ? "reps go up" : t.kind === "frozen" ? "target frozen" : t.kind === "ease" ? "ease back in" : t.kind === "deload" ? "lighter week" : "build reps"}`
+    : t.timed
+      ? `${fmtDuration(t.target)} per set${t.weight ? ` at ${fmtNum(t.weight)} lb` : ""}, ${t.kind === "upweight" ? "weight goes up" : t.kind === "up" ? "time goes up" : t.kind === "frozen" ? "target frozen" : t.kind === "ease" ? "ease back in" : t.kind === "deload" ? "lighter week" : "build time"}`
+      : `${t.weight == null ? "pick a weight" : fmtNum(t.weight) + " lb"}, ${t.kind === "up" ? "weight goes up" : t.kind === "down" ? "backing off" : t.kind === "maxdb" ? "add reps" : t.kind === "stall" ? "break the plateau" : t.kind === "frozen" ? "weight frozen" : "build reps"}`;

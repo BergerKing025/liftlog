@@ -90,7 +90,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
             {cfg.muscles.join(", ") || "Custom"}
             {" / "}
             {cfg.type}
-            {timed ? " / Timed" : ""}
+            {timed ? " / Timed" : cfg.mode === "reps" ? " / Reps only" : ""}
           </p>
         )}
         {medals.length > 0 && (
@@ -103,7 +103,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
             {routines.length
               ? `In ${routines.join(", ")}`
               : "Not in any routine"}
-            {` · ${cfg.sets} × ${timed ? fmtDuration(cfg.goal) : cfg.goal}`}
+            {` · ${cfg.sets} × ${timed ? fmtDuration(cfg.goal) : cfg.goal}${cfg.mode === "reps" ? " reps" : ""}`}
             {cfg.frozen
               ? timed
                 ? " · Target frozen"
@@ -135,7 +135,7 @@ export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
                 notify(
                   cfg.frozen
                     ? `${name} unfrozen.`
-                    : `${name} frozen. Its ${timed ? "target" : "weight"} won't go up until you unfreeze it.`,
+                    : `${name} frozen. Its ${timed || cfg.mode === "reps" ? "target" : "weight"} won't go up until you unfreeze it.`,
                 );
               }}
             >

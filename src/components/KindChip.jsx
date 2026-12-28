@@ -58,13 +58,19 @@ const TIMED_KIND_LABELS = {
   hold: "Build Time",
 };
 
-export const KindChip = ({ kind, timed }) => {
+const REPS_KIND_LABELS = {
+  up: "Add Reps",
+};
+
+export const KindChip = ({ kind, timed, repsOnly }) => {
   let n = KIND_META[kind];
   let Icon = n.Icon;
   return (
     <span className={"chip k-" + kind}>
       <Icon size={13} aria-hidden="true" />
-      {(timed && TIMED_KIND_LABELS[kind]) || n.label}
+      {(timed && TIMED_KIND_LABELS[kind]) ||
+        (repsOnly && REPS_KIND_LABELS[kind]) ||
+        n.label}
     </span>
   );
 };

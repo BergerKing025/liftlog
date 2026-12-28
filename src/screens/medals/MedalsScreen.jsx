@@ -100,6 +100,7 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
         vol: H.total,
         run: w === "Run",
         timed: !!(H && H.timed),
+        reps: !!(H && H.reps),
         last: u[w] || "",
       };
     })
@@ -129,7 +130,9 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
               ? `${fmtNum(+w.vol.toFixed(1))} mi`
               : w.timed
                 ? fmtDuration(w.vol)
-                : `${fmtThousands(Math.round(w.vol))} lb`
+                : w.reps
+                  ? `${fmtThousands(Math.round(w.vol))} reps`
+                  : `${fmtThousands(Math.round(w.vol))} lb`
             : c === "recent" && w.last
               ? formatShortDate(w.last)
               : "";

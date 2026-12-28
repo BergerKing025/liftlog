@@ -42,6 +42,8 @@ export function ExerciseCard({
   // Timed exercise that also tracks weight, like a farmer carry: its set
   // rows look like weighted ones, with seconds in place of reps.
   let tw = p && !!cfg.weighted;
+  // Reps only (bodyweight): no weight box, just reps.
+  let ro = cfg.mode === "reps";
   let wStep = timedWeightJump(cfg);
   let C = ($, d, D) =>
     onSets(
@@ -107,8 +109,14 @@ export function ExerciseCard({
     }
     let d = item.sets[$];
     if (!d.done) {
-      if (!(parseFloat(d.r) > 0) || isNaN(parseFloat(d.w))) {
-        notify(p ? "Enter the seconds first." : "Enter reps and weight first.");
+      if (!(parseFloat(d.r) > 0) || (!ro && isNaN(parseFloat(d.w)))) {
+        notify(
+          p
+            ? "Enter the seconds first."
+            : ro
+              ? "Enter the reps first."
+              : "Enter reps and weight first.",
+        );
         return;
       }
       startRest();
@@ -144,7 +152,7 @@ export function ExerciseCard({
   let goalHit =
     allDone &&
     item.sets.length >= cfg.sets &&
-    item.sets.every(($) => Number($.r) >= (p ? sug.target : cfg.goal)) &&
+    item.sets.every(($) => Number($.r) >= (p || ro ? sug.target : cfg.goal)) &&
     new Set(item.sets.map(($) => Number($.w) || 0)).size === 1;
   let W = sug.last && sug.last.sets ? sug.last.sets : [];
   return (
@@ -168,14 +176,15 @@ export function ExerciseCard({
           </p>
         </div>
         <WeightBadge
-          weight={p && !tw ? sug.target : sug.weight}
+          weight={(p && !tw) || ro ? sug.target : sug.weight}
           look={look}
           color={tapeColor}
           timed={p && !tw}
+          reps={ro}
         />
       </div>
       <div className="why">
-        <KindChip kind={sug.kind} timed={p} />
+        <KindChip kind={sug.kind} timed={p} repsOnly={ro} />
         {sug.why && <p className="small">{sug.why}</p>}
       </div>
       {sug.last ? (
@@ -185,7 +194,11 @@ export function ExerciseCard({
             {formatShortDate(sug.last.date)}
             {":"}
           </span>{" "}
-          {p ? fmtTimedSets(sug.last.sets) : fmtSets(sug.last.sets)}
+          {p
+            ? fmtTimedSets(sug.last.sets)
+            : ro
+              ? sug.last.sets.map((x) => x.r).join(", ") + " reps"
+              : fmtSets(sug.last.sets)}
         </p>
       ) : (
         <p className="lastline small muted">
@@ -219,7 +232,47 @@ export function ExerciseCard({
           let T = !!N && N.i === d;
           return (
             <div className="setwrap" key={d}>
-              {p && !tw ? (
+              {ro ? (
+                <div className={"setrow timed reps" + ($.done ? " done" : "")}>
+                  <span className="setn muted">{d + 1}</span>
+                  <button
+                    className="step"
+                    aria-label="Fewer reps"
+                    onClick={() => v(d, -1)}
+                    disabled={$.done}
+                  >
+                    <Minus size={14} />
+                  </button>
+                  <input
+                    className="inp w"
+                    inputMode="numeric"
+                    aria-label={`Set ${d + 1} reps`}
+                    placeholder={sug.target ? String(sug.target) : undefined}
+                    value={$.r}
+                    onChange={(E) => C(d, "r", E.target.value)}
+                    disabled={$.done}
+                  />
+                  <button
+                    className="step"
+                    aria-label="More reps"
+                    onClick={() => v(d, 1)}
+                    disabled={$.done}
+                  >
+                    <Plus size={14} />
+                  </button>
+                  <span className="muted">reps</span>
+                  <button
+                    className={"check" + ($.done ? " on" : "")}
+                    aria-label={
+                      $.done ? `Undo set ${d + 1}` : `Finish set ${d + 1}`
+                    }
+                    aria-pressed={$.done}
+                    onClick={() => F(d)}
+                  >
+                    <Check size={18} />
+                  </button>
+                </div>
+              ) : p && !tw ? (
                 <div className={"setrow timed" + ($.done ? " done" : "")}>
                   <span className="setn muted">{d + 1}</span>
                   <button
@@ -348,7 +401,11 @@ export function ExerciseCard({
             onClick={onFreeze}
           >
             <Lock size={14} aria-hidden="true" />
-            {cfg.frozen ? "Unfreeze" : p ? "Freeze Target" : "Freeze Weight"}
+            {cfg.frozen
+              ? "Unfreeze"
+              : p || ro
+                ? "Freeze Target"
+                : "Freeze Weight"}
           </button>
           <button
             className={"btn ghost sm danger skip" + (skipAsk ? " confirm" : "")}

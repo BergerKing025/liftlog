@@ -71,7 +71,9 @@ export const describePR = (t) =>
   t.type === "weight"
     ? `${fmtNum(t.now)} lb, up from ${fmtNum(t.was)} lb`
     : t.type === "reps"
-      ? `${t.now} reps at ${fmtNum(t.w)} lb, up from ${t.was}`
+      ? t.w
+        ? `${t.now} reps at ${fmtNum(t.w)} lb, up from ${t.was}`
+        : `${t.now} total reps, up from ${t.was}`
       : t.type === "hold"
         ? `${fmtDuration(t.now)} longest hold, up from ${fmtDuration(t.was)}`
         : t.type === "time"

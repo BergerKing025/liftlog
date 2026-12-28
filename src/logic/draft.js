@@ -37,6 +37,10 @@ export function buildDraftItem(t, s, n, a, l) {
   let i = withoutDeloads(t, u);
   let r = suggestWeighted(o, i, a, {
     maxDumbbell: t.settings.maxDumbbell,
+    dumbbells:
+      t.settings.dumbbells && t.settings.dumbbells.length
+        ? t.settings.dumbbells
+        : null,
     deload: n,
     lastDate: u.length ? u[u.length - 1].date : null,
     likeEntries: o.like
@@ -165,6 +169,7 @@ export function finishWorkout(t) {
       weight: v.weight,
       reps: v.reps,
       timed: !!v.timed,
+      repsOnly: !!v.repsOnly,
       target: v.target,
     };
   });

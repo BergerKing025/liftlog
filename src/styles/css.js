@@ -1100,4 +1100,3 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .dash-slot .act-grid{grid-template-columns:24px 1fr;gap:4px 4px}
 }
 `;
-

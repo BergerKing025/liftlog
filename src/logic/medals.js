@@ -86,6 +86,10 @@ const HOLD_MEDAL_TIERS = [30, 60, 120, 180];
 
 const HOLD_VOLUME_MEDAL_TIERS = [600, 1800, 3600, 7200];
 
+// Reps-only (bodyweight) lifts: total reps and most reps in one set.
+const REPS_TOTAL_MEDAL_TIERS = [250, 750, 1500, 3000];
+const REPS_BEST_MEDAL_TIERS = [15, 25, 35, 50];
+
 export const latestWeighIn = (t) =>
   [...(t.weights || [])]
     .filter((s) => s && s.w > 0 && s.date)
@@ -117,7 +121,7 @@ export function getProfile(t) {
 
 export function strengthTargets(t, s) {
   let n = getExerciseConfig(t, s);
-  if (n.mode === "time") {
+  if (n.mode === "time" || n.mode === "reps") {
     return null;
   }
   let a = LOWER_BODY_MUSCLES.includes(n.muscles[0]);
@@ -168,10 +172,12 @@ export function computeMedals(t) {
     let l = entriesFor(t.log, a);
     let o = a === "Run";
     let u = !o && getExerciseConfig(a, t).mode === "time";
-    let i = sessionVolumes(l, o, u);
-    let r = o || u ? null : strengthTargets(a, t);
+    let rp = !o && getExerciseConfig(a, t).mode === "reps";
+    let i = sessionVolumes(l, o, u || rp);
+    let r = o || u || rp ? null : strengthTargets(a, t);
     let f = (v, N, S, w, b) => {
-      let L = w.filter((U) => S >= U).length;
+      // A zero threshold (no history to scale from) earns nothing.
+      let L = w.filter((U) => U > 0 && S >= U).length;
       return {
         name: a,
         key: a + "|" + v,
@@ -185,6 +191,7 @@ export function computeMedals(t) {
         progress: L >= 4 ? 1 : w[L] ? S / w[L] : 0,
         provisional: false,
         timed: u,
+        reps: rp,
         ...b,
       };
     };
@@ -205,17 +212,25 @@ export function computeMedals(t) {
       ? RUN_MILE_MEDAL_TIERS
       : u
         ? HOLD_VOLUME_MEDAL_TIERS
-        : r
-          ? VOLUME_MEDAL_MULTIPLIERS.map((v, N) => niceRound(v * 22.5 * r[N]))
-          : VOLUME_MEDAL_MULTIPLIERS.map((v) => niceRound(C * v));
+        : rp
+          ? REPS_TOTAL_MEDAL_TIERS
+          : r
+            ? VOLUME_MEDAL_MULTIPLIERS.map((v, N) => niceRound(v * 22.5 * r[N]))
+            : VOLUME_MEDAL_MULTIPLIERS.map((v) => niceRound(C * v));
     if (
       (n.push(
         f(
           "vol",
-          o ? "Miles" : u ? "Time Held (sec)" : "Volume (lb)",
+          o
+            ? "Miles"
+            : u
+              ? "Time Held (sec)"
+              : rp
+                ? "Total Reps"
+                : "Volume (lb)",
           i.reduce((v, N) => v + N.vol, 0),
           k,
-          o || u || r
+          o || u || rp || r
             ? {
                 standard: true,
               }
@@ -228,12 +243,18 @@ export function computeMedals(t) {
       !o)
     ) {
       let v = l
-        .map((N) => (u ? avgReps(N) : Math.round(bestOneRepMax(N))))
+        .map((N) =>
+          u
+            ? avgReps(N)
+            : rp
+              ? Math.max(0, ...realSets(N.sets).map((x) => x.r))
+              : Math.round(bestOneRepMax(N)),
+        )
         .filter((N) => N > 0);
       if (v.length) {
         let N = v[0];
         let S = Math.max(...v);
-        let w = u ? HOLD_MEDAL_TIERS : r;
+        let w = u ? HOLD_MEDAL_TIERS : rp ? REPS_BEST_MEDAL_TIERS : r;
         if (!w) {
           let F = N < 25 ? 2.5 : 5;
           w = [];
@@ -248,7 +269,7 @@ export function computeMedals(t) {
           name: a,
           key: a + "|max",
           cat: "max",
-          label: u ? "Longest Hold" : "Max Weight",
+          label: u ? "Longest Hold" : rp ? "Most Reps in a Set" : "Max Weight",
           total: u ? +S.toFixed(1) : S,
           th: w,
           level: b,
@@ -257,9 +278,10 @@ export function computeMedals(t) {
           progress: b >= 4 ? 1 : Math.max(0, Math.min(1, (S - L) / (U - L))),
           provisional: false,
           timed: u,
+          reps: rp,
           start: N,
           gain: S / N - 1,
-          standard: !!(u || r),
+          standard: !!(u || rp || r),
           capped: !!(
             r &&
             U &&
@@ -288,7 +310,7 @@ export function computeBaselines(t) {
       let o = sessionVolumes(
         a,
         n === "Run",
-        n !== "Run" && getExerciseConfig(n, t).mode === "time",
+        n !== "Run" && ["time", "reps"].includes(getExerciseConfig(n, t).mode),
       ).slice(-3);
       s[l] = +(o.reduce((u, i) => u + i.vol, 0) / o.length).toFixed(2);
     }

@@ -383,8 +383,10 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
                   {m.cat === "max"
                     ? m.timed
                       ? "Longest Hold"
-                      : "Max Weight"
-                    : NAMES[m.cat](m.name === "Run", m.timed)}
+                      : m.reps
+                        ? "Most Reps in a Set"
+                        : "Max Weight"
+                    : NAMES[m.cat](m.name === "Run", m.timed, m.reps)}
                 </span>
               </span>
               <span className="home-bar">

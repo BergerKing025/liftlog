@@ -77,6 +77,28 @@ export function blankState() {
   return ensureDraft(s);
 }
 
+// Custom bodyweight exercises logged with no weight become reps only, so
+// they stop asking for a weight.
+function bodyweightToReps(t) {
+  let custom = t.custom || {};
+  let changed = null;
+  for (let [name, c] of Object.entries(custom)) {
+    if (!c || c.type !== "Bodyweight" || (c.mode && c.mode !== "weight"))
+      continue;
+    let sets = (t.log || [])
+      .filter((e) => e.ex === name)
+      .flatMap((e) => e.sets || []);
+    if (sets.some((x) => Number(x.w) > 0)) continue;
+    changed = changed || { ...custom };
+    changed[name] = {
+      ...c,
+      mode: "reps",
+      inc: c.inc > 0 && c.inc <= 5 ? c.inc : 2,
+    };
+  }
+  return changed ? { ...t, custom: changed } : t;
+}
+
 function normalizeState(t, s) {
   if (
     ((t = {
@@ -117,6 +139,7 @@ function normalizeState(t, s) {
       ...deviceSettings(),
     }),
     (t = applyIdFixes(t)),
+    (t = bodyweightToReps(t)),
     (t.planV || 1) < PLAN_VERSION &&
       ((t = {
         ...t,

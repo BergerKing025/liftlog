@@ -235,7 +235,11 @@ function ExRow({ name, routine, t, update, notify, open, onToggle, drag }) {
             {last ? (
               <React.Fragment>
                 <span>
-                  {timed ? fmtTimedSets(last.sets) : fmtSets(last.sets)}
+                  {timed
+                    ? fmtTimedSets(last.sets)
+                    : cfg.mode === "reps"
+                      ? last.sets.map((x) => x.r).join(", ") + " reps"
+                      : fmtSets(last.sets)}
                 </span>
                 <span className="small muted">
                   {formatShortDate(last.date)}

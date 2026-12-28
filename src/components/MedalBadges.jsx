@@ -12,8 +12,9 @@ const short = (n) =>
 
 export const NAMES = {
   sets: (run) => (run ? "Runs" : "Sets"),
-  vol: (run, timed) => (run ? "Miles" : timed ? "Time" : "Volume"),
-  max: (run, timed) => (timed ? "Hold" : "Max"),
+  vol: (run, timed, reps) =>
+    run ? "Miles" : timed ? "Time" : reps ? "Reps" : "Volume",
+  max: (run, timed, reps) => (timed ? "Hold" : reps ? "Best Set" : "Max"),
 };
 
 export function iconFor(cat, run, timed) {
@@ -46,7 +47,7 @@ export function MedalBadges({ medals, run, detail, inline, slots }) {
         {cells.map((b) => {
           if (b.blank) return <div className="mbadge blank" key={b.key} />;
           let Icon = iconFor(b.cat, run, b.timed);
-          let label = NAMES[b.cat](run, b.timed);
+          let label = NAMES[b.cat](run, b.timed, b.reps);
           return (
             <Cell
               key={b.key}
@@ -126,7 +127,7 @@ export function MedalRows({ medals, run }) {
     <div className="mrows">
       {medals.map((b) => {
         let Icon = iconFor(b.cat, run, b.timed);
-        let label = NAMES[b.cat](run, b.timed);
+        let label = NAMES[b.cat](run, b.timed, b.reps);
         let fmt = (x) =>
           b.timed && b.cat !== "sets" ? fmtDuration(x) : short(x);
         return (
@@ -169,10 +170,13 @@ export function MedalRows({ medals, run }) {
 
 // Expanded view under the tray: where this medal stands and every tier's target.
 function MedalDetail({ m, run }) {
-  let label = NAMES[m.cat](run, m.timed);
+  let label = NAMES[m.cat](run, m.timed, m.reps);
   let fmt = (x) => (m.timed && m.cat !== "sets" ? fmtDuration(x) : short(x));
-  let unit =
-    m.cat === "vol" && !m.timed
+  let unit = m.reps
+    ? m.cat === "sets"
+      ? ""
+      : " reps"
+    : m.cat === "vol" && !m.timed
       ? run
         ? " mi"
         : " lb"

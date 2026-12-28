@@ -58,9 +58,9 @@ export function GoalEditor({ c, onSave, children }) {
               onCommit={set("goal")}
             />
             <NumberField
-              label="Jump (lb)"
+              label={c.mode === "reps" ? "Jump (reps)" : "Jump (lb)"}
               value={l.inc}
-              min={0.5}
+              min={c.mode === "reps" ? 1 : 0.5}
               max={50}
               inputMode="decimal"
               onCommit={set("inc")}

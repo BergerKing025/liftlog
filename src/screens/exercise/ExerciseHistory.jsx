@@ -65,6 +65,8 @@ export function ExerciseHistory({
   let isDeload = makeDeloadFilter(t);
   let hasDeload = !p && S.some(isDeload);
   let w = !!h && !p && getExerciseConfig(h, t).mode === "time";
+  // Reps only (bodyweight): charted and listed by reps, no weight.
+  let rr = !!h && !p && getExerciseConfig(h, t).mode === "reps";
   let b = S.map((E) =>
     p
       ? {
@@ -72,7 +74,7 @@ export function ExerciseHistory({
           a: E.sets[0].w,
           b: +runMinutes(E.sets[0]).toFixed(1),
         }
-      : w
+      : w || rr
         ? {
             d: formatShortDate(E.date),
             a: +avgReps(E).toFixed(1),
@@ -88,7 +90,7 @@ export function ExerciseHistory({
   );
   // Mark sessions where the working weight went up from the last
   // non-deload session.
-  if (!p && !w) {
+  if (!p && !w && !rr) {
     let prev = null;
     S.forEach((E, i) => {
       if (b[i].deload) return;
@@ -119,10 +121,15 @@ export function ExerciseHistory({
           a: "Average Hold (sec)",
           b: "Total Time per Session (sec)",
         }
-      : {
-          a: "Average Weight (lb)",
-          b: "Volume per Session (lb)",
-        };
+      : rr
+        ? {
+            a: "Average Reps",
+            b: "Total Reps per Session",
+          }
+        : {
+            a: "Average Weight (lb)",
+            b: "Volume per Session (lb)",
+          };
   let U = p
     ? C === "a"
       ? 0.1
@@ -131,9 +138,13 @@ export function ExerciseHistory({
       ? C === "a"
         ? 5
         : 10
-      : C === "a"
-        ? 5
-        : 100;
+      : rr
+        ? C === "a"
+          ? 1
+          : 5
+        : C === "a"
+          ? 5
+          : 100;
   let F = b.map((E) => E[C]);
   let z = F.length ? niceTicks(Math.min(...F), Math.max(...F), U) : [0, 1];
   let H = getExerciseConfig(h, t);
@@ -236,8 +247,12 @@ export function ExerciseHistory({
             <tr>
               <th>Date</th>
               <th>{p ? "Distance" : "Sets"}</th>
-              <th className="num">{p ? "Time" : w ? "Avg sec" : "Avg lb"}</th>
-              <th className="num">{p ? "Pace" : w ? "Total" : "Volume"}</th>
+              <th className="num">
+                {p ? "Time" : w ? "Avg sec" : rr ? "Avg reps" : "Avg lb"}
+              </th>
+              <th className="num">
+                {p ? "Pace" : w || rr ? "Total" : "Volume"}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -279,18 +294,24 @@ export function ExerciseHistory({
                     </tr>
                   );
                 }
-                let be = w ? fmtTimedSets(Q) : fmtSets(Q);
+                let be = w
+                  ? fmtTimedSets(Q)
+                  : rr
+                    ? Q.map((te) => te.r).join(", ") + " reps"
+                    : fmtSets(Q);
                 // Same rule as progression: every set at the working weight
                 // (the most common one) must reach the goal.
                 let top = mostCommonWeight(Q);
-                let atTop = w ? Q : Q.filter((te) => +te.w === top);
+                let atTop = w || rr ? Q : Q.filter((te) => +te.w === top);
                 let j =
                   Q.length >= H.sets &&
                   atTop.length >= H.sets &&
                   atTop.every((te) => te.r >= H.goal);
                 let X =
                   ae &&
-                  (w ? avgReps(E) > avgReps(ae) : avgWeight(E) > avgWeight(ae));
+                  (w || rr
+                    ? avgReps(E) > avgReps(ae)
+                    : avgWeight(E) > avgWeight(ae));
                 let ee = E.sets.reduce(
                   (te, me) => te + (me.r > 0 ? me.r * me.w : 0),
                   0,
@@ -306,19 +327,21 @@ export function ExerciseHistory({
                       {j && <span className="tag tag-good">Goal hit</span>}
                       {X && (
                         <span className="tag tag-heavy">
-                          {w ? "Longer" : "Heavier"}
+                          {w ? "Longer" : rr ? "More Reps" : "Heavier"}
                         </span>
                       )}
                     </td>
                     <td className="num">
-                      {fmtNum(w ? +avgReps(E).toFixed(1) : avgWeight(E))}
+                      {fmtNum(w || rr ? +avgReps(E).toFixed(1) : avgWeight(E))}
                     </td>
                     <td className="num">
                       {w
                         ? fmtDuration(
                             realSets(E.sets).reduce((te, me) => te + me.r, 0),
                           )
-                        : fmtThousands(ee)}
+                        : rr
+                          ? realSets(E.sets).reduce((te, me) => te + me.r, 0)
+                          : fmtThousands(ee)}
                     </td>
                   </tr>
                 );
@@ -341,7 +364,13 @@ export function ExerciseHistory({
           <p className="small muted">
             {S.length}
             {" sessions. "}
-            {p ? "Distance" : w ? "Average hold" : "Average weight"}
+            {p
+              ? "Distance"
+              : w
+                ? "Average hold"
+                : rr
+                  ? "Average reps"
+                  : "Average weight"}
             {" went from "}
             {fmtNum($.a)}
             {" to "}
@@ -351,12 +380,14 @@ export function ExerciseHistory({
         )}
         {W && !compact && (
           <div className="why">
-            <KindChip kind={W.kind} timed={w} />
+            <KindChip kind={W.kind} timed={w} repsOnly={rr} />
             <p className="small">
               <span className="strong">
                 {w
                   ? `Next time: ${fmtDuration(W.target)} on every set.`
-                  : `Next time: ${W.weight == null ? "pick a weight" : fmtNum(W.weight) + " lb"}, goal ${H.goal} on every set.`}
+                  : rr
+                    ? `Next time: ${W.target} reps on every set.`
+                    : `Next time: ${W.weight == null ? "pick a weight" : fmtNum(W.weight) + " lb"}, goal ${H.goal} on every set.`}
               </span>
               {W.why ? " " + W.why : ""}
             </p>

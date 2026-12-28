@@ -62,7 +62,9 @@ export function fmtSets(t) {
   let s = realSets(t || []);
   return s.length
     ? s.every((n) => n.w === s[0].w)
-      ? `${s.map((n) => n.r).join(", ")} at ${fmtNum(s[0].w)} lb`
+      ? !(Number(s[0].w) > 0)
+        ? `${s.map((n) => n.r).join(", ")} reps`
+        : `${s.map((n) => n.r).join(", ")} at ${fmtNum(s[0].w)} lb`
       : `${s.map((n) => `${n.r}\xD7${fmtNum(n.w)}`).join(", ")} lb`
     : "";
 }
