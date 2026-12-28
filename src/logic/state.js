@@ -93,7 +93,7 @@ function bodyweightToReps(t) {
     changed[name] = {
       ...c,
       mode: "reps",
-      inc: c.inc > 0 && c.inc <= 5 ? c.inc : 2,
+      inc: 2,
     };
   }
   return changed ? { ...t, custom: changed } : t;
