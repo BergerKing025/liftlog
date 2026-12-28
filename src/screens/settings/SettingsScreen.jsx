@@ -8,6 +8,7 @@ import {
 import {
   APP_VERSION,
   DEFAULT_WEEKLY_SET_GOALS,
+  SET_GOAL_PRESETS,
   MUSCLES,
 } from "../../constants.js";
 import {
@@ -1615,20 +1616,21 @@ export function SettingsScreen({
                 </div>
               );
             })}
-            <button
-              className="btn ghost sm"
-              onClick={() =>
+            <GoalPresets
+              goals={t.settings.goals || DEFAULT_WEEKLY_SET_GOALS}
+              onPick={(preset) =>
                 update((g) => ({
                   ...g,
                   settings: {
                     ...g.settings,
-                    goals: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SET_GOALS)),
+                    goals: {
+                      ...(g.settings.goals || DEFAULT_WEEKLY_SET_GOALS),
+                      ...JSON.parse(JSON.stringify(preset)),
+                    },
                   },
                 }))
               }
-            >
-              Use Suggested Goals
-            </button>
+            />
           </section>
         </React.Fragment>
       )}
@@ -1965,6 +1967,31 @@ function DumbbellRack({ rack, max, onChange }) {
           ? "Dumbbell lifts only suggest these weights, jumping to the next one you have."
           : "Leave empty to use every weight."}
       </p>
+    </div>
+  );
+}
+
+// Fill the weekly set goals from an experience level.
+function GoalPresets({ goals, onPick }) {
+  let match = (p) =>
+    Object.entries(p).every(
+      ([m, [a, b]]) => goals[m] && goals[m][0] === a && goals[m][1] === b,
+    );
+  return (
+    <div className="gpre">
+      <span className="small muted">Fill from experience level</span>
+      <div className="seg" role="group" aria-label="Experience level">
+        {Object.entries(SET_GOAL_PRESETS).map(([k, p]) => (
+          <button
+            key={k}
+            className={"segb" + (match(p) ? " on" : "")}
+            aria-pressed={match(p)}
+            onClick={() => onPick(p)}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

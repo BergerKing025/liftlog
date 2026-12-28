@@ -1099,4 +1099,5 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .dash-slot .home-ms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ll .dash-slot .act-grid{grid-template-columns:24px 1fr;gap:4px 4px}
 }
+.ll .gpre{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 `;

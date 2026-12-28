@@ -46,6 +46,53 @@ export const DEFAULT_WEEKLY_SET_GOALS = {
   Core: [3, 9],
 };
 
+// Weekly set ranges by experience (sets per week per body part for
+// optimal gains). Hips isn't in the guide, so presets leave it alone.
+export const SET_GOAL_PRESETS = {
+  Beginner: {
+    Chest: [8, 10],
+    Back: [10, 10],
+    Shoulders: [10, 10],
+    Biceps: [3, 6],
+    Triceps: [3, 6],
+    Traps: [0, 6],
+    Forearms: [0, 6],
+    Quads: [8, 10],
+    Hamstrings: [6, 10],
+    Glutes: [10, 10],
+    Calves: [3, 10],
+    Core: [3, 10],
+  },
+  Intermediate: {
+    Chest: [8, 15],
+    Back: [10, 20],
+    Shoulders: [10, 20],
+    Biceps: [6, 10],
+    Triceps: [6, 10],
+    Traps: [3, 10],
+    Forearms: [3, 8],
+    Quads: [10, 15],
+    Hamstrings: [8, 12],
+    Glutes: [10, 20],
+    Calves: [6, 10],
+    Core: [6, 10],
+  },
+  Advanced: {
+    Chest: [10, 20],
+    Back: [10, 30],
+    Shoulders: [10, 25],
+    Biceps: [8, 20],
+    Triceps: [8, 20],
+    Traps: [3, 10],
+    Forearms: [3, 10],
+    Quads: [10, 20],
+    Hamstrings: [8, 15],
+    Glutes: [10, 30],
+    Calves: [6, 15],
+    Core: [6, 15],
+  },
+};
+
 export const DEFAULT_REP_GOAL = 12;
 
 export const MEDAL_TIERS = ["Bronze", "Silver", "Gold", "Platinum"];
