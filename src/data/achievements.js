@@ -162,7 +162,7 @@ export const ACHIEVEMENTS = [
     id: "closing-strong",
     title: "Closing Strong",
     desc: "Work out in the last week of December.",
-    flavor: "Last lift of the year. Next year starts strong.",
+    flavor: "Still showing up while the year winds down.",
     pts: 10,
     icon: "Sparkles",
     secret: true,
