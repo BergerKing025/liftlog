@@ -79,7 +79,7 @@ function ExerciseRow({
               )}
             </span>
             <span className="rx-sub">
-              {(def.muscles[0] || "Custom") + " / " + def.type}
+              {(def.muscles[0] || "Custom") + " | " + def.type}
             </span>
           </span>
           <span className="goalchip">{goalText(cfg)}</span>

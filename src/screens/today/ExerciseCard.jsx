@@ -171,7 +171,7 @@ export function ExerciseCard({
           </h3>
           <p className="muted small">
             {cfg.muscles.join(", ") || "Custom"}
-            {" / "}
+            {" | "}
             {cfg.type}
           </p>
         </div>

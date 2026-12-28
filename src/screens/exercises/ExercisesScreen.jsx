@@ -41,7 +41,7 @@ function ExercisesMobile({ S: t, update }) {
     let m = c.muscles || [];
     return {
       muscles: m,
-      sub: [m.join(", "), c.type].filter(Boolean).join(" / "),
+      sub: [m.join(", "), c.type].filter(Boolean).join(" | "),
     };
   };
   let groups;

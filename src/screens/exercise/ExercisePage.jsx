@@ -88,9 +88,9 @@ export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
         {!run && (
           <p className="muted small">
             {cfg.muscles.join(", ") || "Custom"}
-            {" / "}
+            {" | "}
             {cfg.type}
-            {timed ? " / Timed" : cfg.mode === "reps" ? " / Reps only" : ""}
+            {timed ? " | Timed" : cfg.mode === "reps" ? " | Reps only" : ""}
           </p>
         )}
         {medals.length > 0 && (
