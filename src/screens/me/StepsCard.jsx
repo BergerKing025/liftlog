@@ -34,16 +34,17 @@ export function StepsCard({ S: t }) {
       : latest === addDays(n, -1)
         ? "Yesterday"
         : formatShortDate(latest);
-  // Last 7 finished days that have data.
-  let done = dates.filter((d) => d < n).slice(-7);
-  let avg = done.length
-    ? done.reduce((a, d) => a + steps[d], 0) / done.length
-    : null;
   let p = PERIODS.find((x) => x[0] === period);
   let span =
     p[2] || Math.max(7, (Date.parse(n) - Date.parse(dates[0])) / 864e5 + 1);
   let days = [];
   for (let i = span - 1; i >= 0; i--) days.push(addDays(n, -i));
+  // Daily average over the finished days in the chosen range.
+  let done = days.filter((d) => d < n && steps[d] != null);
+  let avg = done.length
+    ? done.reduce((a, d) => a + steps[d], 0) / done.length
+    : null;
+  let avgLabel = period === "all" ? "All-Time Average" : `${p[1]} Average`;
   let weekly = span > 28;
   let bars;
   if (weekly) {
@@ -110,7 +111,7 @@ export function StepsCard({ S: t }) {
         </div>
         <div className="stat">
           <span className="disp stat-n">{avg == null ? "–" : fmt(avg)}</span>
-          <span className="small muted">7-Day Average</span>
+          <span className="small muted">{avgLabel}</span>
         </div>
       </div>
       <div className="seg" role="group" aria-label="Time period">
