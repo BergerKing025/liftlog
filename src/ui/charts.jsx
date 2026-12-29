@@ -111,6 +111,7 @@ function LineChart({ data, width, height, children }) {
   // Points with `up` (a new working weight) get a dashed marker and a label
   // above the plot, so leave room for the label.
   let ups = data.some((D) => D.up != null);
+  let upLabels = new Set();
   if (ups) {
     m += 16;
     ph -= 16;
@@ -134,6 +135,22 @@ function LineChart({ data, width, height, children }) {
           </text>
         </g>
       ))}
+      {(() => {
+        // Labels that would overlap are left off (lines stay). Newest first,
+        // so the latest increase always keeps its label.
+        let shown = new Set();
+        let edge = Infinity;
+        for (let w = data.length - 1; w >= 0; w--) {
+          if (data[w].up == null) continue;
+          let half = (String(data[w].up).length + 1) * 3.6 + 3;
+          let x = Math.min(Math.max(y(w), L + half), width - R - half);
+          if (x + half <= edge) {
+            shown.add(w);
+            edge = x - half - 4;
+          }
+        }
+        upLabels = shown;
+      })()}
       {data.map((D, w) =>
         D.up != null ? (
           <g key={"up" + w} className="ch-up">
@@ -147,16 +164,29 @@ function LineChart({ data, width, height, children }) {
               strokeDasharray="3 4"
               opacity="0.7"
             />
-            <text
-              x={Math.min(Math.max(y(w), L + 12), width - R - 12)}
-              y={m - 6}
-              fontSize="11"
-              fontWeight="700"
-              fill="var(--tag-heavy)"
-              textAnchor="middle"
-            >
-              {"↑" + D.up}
-            </text>
+            {upLabels.has(w) && (
+              <text
+                x={Math.min(
+                  Math.max(y(w), L + (String(D.up).length + 1) * 3.6 + 3),
+                  width - R - (String(D.up).length + 1) * 3.6 - 3,
+                )}
+                y={m - 6}
+                fontSize="11"
+                fontWeight="700"
+                fill="var(--tag-heavy)"
+                textAnchor="middle"
+              >
+                {"↑" + D.up}
+              </text>
+            )}
+            <line
+              x1={y(w)}
+              x2={y(w)}
+              y1={m - 2}
+              y2={m + ph}
+              stroke="transparent"
+              strokeWidth="14"
+            />
             <title>{`${D[p]}: weight up to ${D.up} lb`}</title>
           </g>
         ) : null,
