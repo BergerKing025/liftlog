@@ -1109,7 +1109,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .acct-form{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:4px}
 .ll .acct-form > .btn{align-self:flex-start}
 .ll .acct-form .link{align-self:flex-start}
-.ll .acct-form .row{margin-top:2px}
+.ll .acct-form .row{margin-top:6px}
 .ll .acct-form > p.small:first-child{margin-top:6px}
 .ll .acct-code{letter-spacing:.3em;font-size:20px;max-width:180px}
 .ll .acct-providers{display:flex;flex-direction:column;gap:8px;margin-top:10px}

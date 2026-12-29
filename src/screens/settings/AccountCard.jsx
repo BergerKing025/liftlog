@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SIGN_IN_APPLE, SIGN_IN_GOOGLE } from "../../config.js";
+import { EMAIL_CODES, SIGN_IN_APPLE, SIGN_IN_GOOGLE } from "../../config.js";
 import {
   cloudReady,
   deleteAccount,
@@ -127,10 +127,14 @@ function SignIn({ notify }) {
             />
           </label>
           <button className="btn" type="submit" disabled={!ok || busy}>
-            {busy ? "Sending…" : "Email Me a Code"}
+            {busy
+              ? "Sending…"
+              : EMAIL_CODES
+                ? "Email Me a Code"
+                : "Email Me a Sign-In Link"}
           </button>
         </form>
-      ) : (
+      ) : EMAIL_CODES ? (
         <form className="acct-form" onSubmit={verify}>
           <p className="small">
             We sent an email to <span className="strong">{sent}</span>. Tap the
@@ -178,6 +182,28 @@ function SignIn({ notify }) {
             Send a new code
           </button>
         </form>
+      ) : (
+        <div className="acct-form">
+          <p className="small">
+            We sent a sign-in link to <span className="strong">{sent}</span>.
+            Open the email on this device and tap the link.
+          </p>
+          <div className="row">
+            <button className="btn" disabled={busy} onClick={() => send()}>
+              {busy ? "Sending…" : "Send Again"}
+            </button>
+            <button
+              className="btn ghost"
+              disabled={busy}
+              onClick={() => {
+                setSent("");
+                setErr("");
+              }}
+            >
+              Use Another Email
+            </button>
+          </div>
+        </div>
       )}
       {err && (
         <p className="small strong bad-note" role="alert">
