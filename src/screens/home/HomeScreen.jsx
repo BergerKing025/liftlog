@@ -320,7 +320,9 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     [t.log, wGoal, t.vacations, t.settings.weekStart],
   );
   let act = activityByDate(t);
-  let [editing, setEditing] = useState(false);
+  // While customizing, changes go to a draft; Save keeps them, Cancel drops them.
+  let [dashDraft, setDashDraft] = useState(null);
+  let editing = dashDraft !== null;
   let dash = useMemo(
     () => normalizeDash(t.settings.dashboard),
     [t.settings.dashboard],
@@ -470,30 +472,39 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
             <h2 className="disp">Customize your Dashboard</h2>
             <p className="muted">
               Add, remove and rearrange widgets. Drag a widget onto another slot
-              to swap them. Changes save automatically.
+              to swap them.
             </p>
           </div>
           <div className="dash-edit-acts">
             <button
               className="btn ghost"
-              onClick={() => setDash(DEFAULT_DASH())}
+              onClick={() => setDashDraft(DEFAULT_DASH())}
             >
               <RotateCcw size={16} aria-hidden="true" /> Restore to Default
             </button>
-            <button className="btn" onClick={() => setEditing(false)}>
-              Done
+            <button className="btn ghost" onClick={() => setDashDraft(null)}>
+              Cancel
+            </button>
+            <button
+              className="btn"
+              onClick={() => {
+                setDash(dashDraft);
+                setDashDraft(null);
+              }}
+            >
+              Save
             </button>
           </div>
         </div>
       )}
       <Dashboard
-        rows={dash}
-        setRows={setDash}
+        rows={editing ? dashDraft : dash}
+        setRows={setDashDraft}
         editing={editing}
         render={(id) => widget[id] && widget[id]()}
       />
       {!editing && (
-        <button className="dash-custom" onClick={() => setEditing(true)}>
+        <button className="dash-custom" onClick={() => setDashDraft(dash)}>
           <Pencil size={14} aria-hidden="true" /> Customize Dashboard
         </button>
       )}
