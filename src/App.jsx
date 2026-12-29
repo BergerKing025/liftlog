@@ -18,7 +18,7 @@ import { RoutinePage } from "./screens/routines/RoutinePage.jsx";
 import { RoutinesDesk } from "./screens/routines/RoutinesDesk.jsx";
 import { RoutinesList } from "./screens/routines/RoutinesList.jsx";
 import { ProgramOverview } from "./screens/routines/Programs.jsx";
-import { firstWorkoutDate, pullHealth, useAllSteps } from "./logic/health.js";
+import { firstWorkoutDate, syncHealth, useAllSteps } from "./logic/health.js";
 import { isNativeApp, readNativeSteps } from "./logic/nativeHealth.js";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -38,8 +38,6 @@ import {
   liveUsers,
   mergeUsers,
   stateKeyFor,
-  syncPathFor,
-  usersPathFor,
 } from "./logic/users.js";
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
@@ -51,18 +49,25 @@ import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import { CSS } from "./styles/css.js";
 import { paletteVars } from "./styles/theme.js";
 import {
-  GitHubError,
-  githubDelete,
-  githubRead,
-  githubWriteState,
-  githubWriteUsers,
-} from "./sync/github.js";
+  CloudError,
+  cloudDeleteProfile,
+  cloudReadState,
+  cloudReadUsers,
+  cloudWriteState,
+  cloudWriteUsers,
+  useAccount,
+} from "./sync/cloud.js";
 import {
-  DEFAULT_SYNC,
+  forgetGitHubSync,
+  importFromGitHub,
+  oldGitHubSync,
+} from "./sync/migrate.js";
+import {
+  CLOUD_KEY,
+  DEFAULT_CLOUD,
   APPEARANCE_SETTINGS,
   LOCAL_ONLY_SETTINGS,
   saveDeviceSettings,
-  SYNC_KEY,
   combinedHash,
   mergeStates,
   stateHash,
@@ -246,7 +251,8 @@ export function App() {
     t && t.achSeen,
     achSteps,
   ]);
-  let [S, w] = useState(DEFAULT_SYNC);
+  let acct = useAccount();
+  let [S, w] = useState(DEFAULT_CLOUD);
   let [b, L] = useState(false);
   let [U, F] = useState({
     state: "off",
@@ -254,7 +260,8 @@ export function App() {
     msg: "",
   });
   let z = useRef({
-    cfg: DEFAULT_SYNC,
+    cfg: DEFAULT_CLOUD,
+    acct: null,
     S: null,
     busy: false,
     again: false,
@@ -269,13 +276,14 @@ export function App() {
   H.current = N;
   z.current.cfg = S;
   z.current.S = t;
+  z.current.acct = acct;
   useEffect(() => {
     (async () => {
       try {
-        let M = await window.storage.get(SYNC_KEY);
+        let M = await window.storage.get(CLOUD_KEY);
         if (M && M.value) {
           let P = {
-            ...DEFAULT_SYNC,
+            ...DEFAULT_CLOUD,
             ...JSON.parse(M.value),
           };
           z.current.cfg = P;
@@ -294,7 +302,7 @@ export function App() {
     z.current.cfg = P;
     w(P);
     try {
-      await window.storage.set(SYNC_KEY, JSON.stringify(P));
+      await window.storage.set(CLOUD_KEY, JSON.stringify(P));
     } catch (y) {
       console.error("Could not save sync settings", y);
     }
@@ -303,10 +311,10 @@ export function App() {
   let D = useCallback(async (M) => {
     let P = z.current;
     let y = P.cfg;
-    if (!y.repo || !y.token) {
+    if (!P.acct) {
       return {
         ok: false,
-        msg: "Sync isn't set up yet.",
+        msg: "Sign in to sync.",
       };
     }
     if (!P.S) {
@@ -351,13 +359,9 @@ export function App() {
       };
     }
     try {
-      let B = {
-        ...y,
-        path: usersPathFor(y),
-      };
       let V = null;
       for (let g = 0; ; g++) {
-        let O = await githubRead(B, "users");
+        let O = await cloudReadUsers();
         V = mergeUsers(
           c.current ? c.current.users : defaultUsers(),
           O ? O.users : [],
@@ -366,7 +370,7 @@ export function App() {
         let shared = V.filter((u) => u.id !== DEMO_USER_ID);
         if (!O || usersHash(shared) !== usersHash(O.users)) {
           try {
-            await githubWriteUsers(B, shared, O && O.sha);
+            await cloudWriteUsers(shared, O && O.sha);
           } catch (J) {
             if ((J.status === 409 || J.status === 422) && g < 2) {
               continue;
@@ -391,14 +395,7 @@ export function App() {
         }
         if (!g.rm) {
           try {
-            let O = {
-              ...y,
-              path: syncPathFor(y, g.id),
-            };
-            let J = await githubRead(O);
-            if (J) {
-              await githubDelete(O, J.sha);
-            }
+            await cloudDeleteProfile(g.id);
             le.add(g.id);
           } catch {}
         }
@@ -435,13 +432,9 @@ export function App() {
         }));
         return m;
       }
-      let Ne = {
-        ...y,
-        path: syncPathFor(y, A),
-      };
       let ue = null;
       for (let g = 0; ; g++) {
-        let O = await githubRead(Ne);
+        let O = await cloudReadState(A);
         let J = {
           ...P.S,
           draft: null,
@@ -451,7 +444,7 @@ export function App() {
           !O || stateHash(ue) !== stateHash(O.state))
         ) {
           try {
-            await githubWriteState(Ne, ue, O && O.sha);
+            await cloudWriteState(A, ue, O && O.sha);
           } catch (ne) {
             if ((ne.status === 409 || ne.status === 422) && g < 2) {
               continue;
@@ -483,7 +476,7 @@ export function App() {
             });
       });
       try {
-        await pullHealth(y, A, firstWorkoutDate(ue));
+        await syncHealth(A, firstWorkoutDate(ue));
       } catch {}
       P.lastHash = combinedHash(ue, V);
       P.toasted = false;
@@ -501,9 +494,9 @@ export function App() {
       m = {
         ok: false,
         msg:
-          B instanceof GitHubError
+          B instanceof CloudError && B.message
             ? B.message
-            : "Couldn't reach GitHub. Check your connection.",
+            : "Couldn't reach the LiftLog server. Check your connection.",
       };
       F((V) => ({
         ...V,
@@ -512,7 +505,7 @@ export function App() {
       }));
       if (!P.toasted && !M) {
         P.toasted = true;
-        H.current("GitHub sync failed. Your data is safe on this device.");
+        H.current("Sync failed. Your data is safe on this device.");
       }
       if (![401, 403, 404].includes(B.status)) {
         P.retry = setTimeout(() => W.current && W.current(false), 60000);
@@ -555,8 +548,7 @@ export function App() {
           if (
             !P.discard &&
             B &&
-            V.repo &&
-            V.token &&
+            y.acct &&
             V.auto &&
             navigator.onLine !== false &&
             combinedHash(B, m.users) !== y.lastHash
@@ -579,9 +571,7 @@ export function App() {
           s(state);
           N(
             `Switched to ${A.name}.` +
-              (!had && V.repo && V.token
-                ? " Loading their data from GitHub."
-                : ""),
+              (!had && y.acct ? " Loading their data." : ""),
           );
           setTimeout(() => {
             if (W.current) {
@@ -780,32 +770,87 @@ export function App() {
   $.current = Z;
   let ae = t && f ? combinedHash(t, f.users) : "";
   useEffect(() => {
-    if (
-      !t ||
-      !b ||
-      !S.repo ||
-      !S.token ||
-      !S.auto ||
-      ae === z.current.lastHash
-    ) {
+    if (!t || !b || !acct || !S.auto || ae === z.current.lastHash) {
       return;
     }
     let M = setTimeout(() => D(false), 4000);
     return () => clearTimeout(M);
-  }, [ae, b, S.repo, S.token, S.auto]);
+  }, [ae, b, acct && acct.id, S.auto]);
   useEffect(() => {
     if (!(!t || !b || z.current.boot)) {
       z.current.boot = true;
-      if (S.repo && S.token && S.auto) {
+      if (acct && S.auto) {
         D(false);
       }
     }
   }, [!!t, b]);
+  // Signing in: the first time on this device, move any data from the old
+  // GitHub sync into the account, then sync.
+  let acctId = acct ? acct.id : "";
+  useEffect(() => {
+    if (!t || !b) return;
+    if (!acctId) {
+      F({ state: "off", at: "", msg: "" });
+      return;
+    }
+    let P = z.current;
+    (async () => {
+      let first = P.cfg.account !== acctId;
+      if (first) {
+        P.lastHash = "";
+        await d({ account: acctId, lastHash: "", lastAt: "" });
+      }
+      let old = await oldGitHubSync();
+      if (old && !P.importing) {
+        P.importing = true;
+        let uid = P.S && P.S.uid;
+        F((x) => ({ ...x, state: "syncing", msg: "" }));
+        try {
+          let r = await importFromGitHub(old, uid);
+          if (r.users.length && c.current)
+            await k({
+              ...c.current,
+              users: mergeUsers(c.current.users, r.users),
+            });
+          if (r.live)
+            s((g) =>
+              g.uid !== uid
+                ? g
+                : ensureDraft({
+                    ...mergeStates({ ...g, draft: null }, r.live),
+                    uid,
+                    draft: g.draft,
+                  }),
+            );
+          await forgetGitHubSync();
+          H.current("Your data from GitHub is now in your account.");
+        } catch (e) {
+          console.error("GitHub import", e);
+          H.current(
+            "Couldn't copy your data from GitHub. It will try again next time you open LiftLog.",
+          );
+        } finally {
+          P.importing = false;
+        }
+        setTimeout(() => W.current && W.current(false), 300);
+        return;
+      }
+      // A new device shows the Demo profile; after the first sign-in,
+      // open the account's main profile instead.
+      if (first && P.S && P.S.uid === DEMO_USER_ID) {
+        await W.current(true);
+        if (c.current && c.current.current === DEMO_USER_ID)
+          await x(DEFAULT_USER_ID);
+        return;
+      }
+      if (P.cfg.auto) W.current(false);
+    })();
+  }, [acctId, !!t, b]);
   useEffect(() => {
     let M = () => {
       let P = z.current.cfg;
       let y = z.current.S;
-      if (!(!P.repo || !P.token || !P.auto || !y)) {
+      if (!(!z.current.acct || !P.auto || !y)) {
         if (document.visibilityState === "hidden") {
           if (
             !c.current ||
@@ -836,7 +881,7 @@ export function App() {
         let from = z.current.S ? firstWorkoutDate(z.current.S) : null;
         let changed = await readNativeSteps(healthUid, from);
         let P = z.current.cfg;
-        if (changed && P.repo && P.token) W.current(false);
+        if (changed && z.current.acct) W.current(false);
       } catch (e) {
         console.error("Apple Health", e);
       }
@@ -1133,7 +1178,7 @@ export function App() {
                 remove: I,
                 busy: p,
               }}
-              sync={S}
+              sync={{ ...S, on: !!acct }}
               saveSync={d}
               syncState={U}
               runSync={D}
@@ -1180,7 +1225,7 @@ export function App() {
                   remove: I,
                   busy: p,
                 }}
-                sync={S}
+                sync={{ ...S, on: !!acct }}
                 saveSync={d}
                 syncState={U}
                 runSync={D}

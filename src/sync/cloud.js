@@ -1,0 +1,292 @@
+import { useEffect, useState } from "react";
+import { AuthClient } from "@supabase/auth-js";
+import { PostgrestClient } from "@supabase/postgrest-js";
+import { App as CapApp } from "@capacitor/app";
+import { Browser } from "@capacitor/browser";
+import { NATIVE_REDIRECT, SUPABASE_KEY, SUPABASE_URL } from "../config.js";
+import { isNativeApp } from "../logic/nativeHealth.js";
+import { nowISO } from "../lib/format.js";
+import { syncableState } from "./sync.js";
+
+// Accounts and sync through Supabase. Each account has one row per document
+// in liftlog_docs: "users", "data-<profile>" and "health-<profile>". Every
+// row has a version; a write only lands if the version still matches, so
+// two devices saving at once retry instead of overwriting each other.
+
+const conf = () =>
+  (typeof window !== "undefined" && window.LIFTLOG_SUPABASE) || {
+    url: SUPABASE_URL,
+    key: SUPABASE_KEY,
+  };
+
+export const cloudReady = () => !!(conf().url && conf().key);
+
+export class CloudError extends Error {
+  constructor(msg, status) {
+    super(msg);
+    this.status = status;
+  }
+}
+
+// Only the sign-in and database parts of Supabase, to keep the app small.
+let client = null;
+export function sb() {
+  if (!client && cloudReady()) {
+    let { url, key } = conf();
+    let auth = new AuthClient({
+      url: url + "/auth/v1",
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      storageKey: "liftlog-auth",
+      flowType: "pkce",
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: !isNativeApp(),
+    });
+    let db = new PostgrestClient(url + "/rest/v1", {
+      headers: { apikey: key },
+      fetch: async (input, init = {}) => {
+        let { data } = await auth.getSession();
+        let h = new Headers(init.headers);
+        h.set(
+          "Authorization",
+          `Bearer ${(data && data.session && data.session.access_token) || key}`,
+        );
+        return fetch(input, { ...init, headers: h });
+      },
+    });
+    client = {
+      auth,
+      from: (t) => db.from(t),
+      rpc: (f, args) => db.rpc(f, args),
+    };
+    if (isNativeApp()) listenForNativeRedirect();
+  }
+  return client;
+}
+
+const asError = (e) => {
+  if (e instanceof CloudError) return e;
+  let status = e && (e.status || (e.code === "PGRST301" ? 401 : 0));
+  if (status === 401 || (e && /JWT|token/i.test(e.message || "")))
+    return new CloudError("You're signed out. Sign in again to sync.", 401);
+  return new CloudError(
+    (e && e.message) || "Couldn't reach the LiftLog server.",
+    status || 0,
+  );
+};
+
+// ---- Documents --------------------------------------------------------
+
+export async function readDoc(key) {
+  let { data, error } = await sb()
+    .from("liftlog_docs")
+    .select("doc,version")
+    .eq("key", key)
+    .maybeSingle();
+  if (error) throw asError(error);
+  return data;
+}
+
+// Save `doc`. `version` is what was read (0 or empty for a new row).
+// Throws CloudError 409 when another device saved first.
+export async function writeDoc(key, doc, version) {
+  if (version) {
+    let { data, error } = await sb()
+      .from("liftlog_docs")
+      .update({ doc, version: version + 1, updated_at: nowISO() })
+      .eq("key", key)
+      .eq("version", version)
+      .select("version");
+    if (error) throw asError(error);
+    if (!data || !data.length)
+      throw new CloudError("Changed on another device.", 409);
+    return version + 1;
+  }
+  let { error } = await sb().from("liftlog_docs").insert({ key, doc });
+  if (error) {
+    if (error.code === "23505")
+      throw new CloudError("Changed on another device.", 409);
+    throw asError(error);
+  }
+  return 1;
+}
+
+export async function deleteDoc(key) {
+  let { error } = await sb().from("liftlog_docs").delete().eq("key", key);
+  if (error) throw asError(error);
+}
+
+export const dataKey = (uid) => "data-" + uid;
+export const healthKey = (uid) => "health-" + uid;
+
+// Same shapes the GitHub sync used: { sha, users } and { sha, state }.
+export async function cloudReadUsers() {
+  let r = await readDoc("users");
+  if (!r) return null;
+  if (!r.doc || !Array.isArray(r.doc.users))
+    throw new CloudError("The saved profile list isn't a LiftLog file.", 0);
+  return { sha: r.version, users: r.doc.users };
+}
+
+export const cloudWriteUsers = (users, sha) =>
+  writeDoc("users", { app: "LiftLog", kind: "users", v: 1, users }, sha);
+
+export async function cloudReadState(uid) {
+  let r = await readDoc(dataKey(uid));
+  if (!r) return null;
+  let o = r.doc && (r.doc.state || r.doc);
+  if (!o || !Array.isArray(o.log))
+    throw new CloudError("The saved data isn't a LiftLog file.", 0);
+  return { sha: r.version, state: o };
+}
+
+export const cloudWriteState = (uid, s, sha) =>
+  writeDoc(
+    dataKey(uid),
+    {
+      app: "LiftLog",
+      v: 2,
+      state: {
+        ...syncableState(s),
+        updatedAt: s.updatedAt || nowISO(),
+        settings: s.settings,
+      },
+    },
+    sha,
+  );
+
+export const cloudDeleteProfile = async (uid) => {
+  await deleteDoc(dataKey(uid));
+  await deleteDoc(healthKey(uid));
+};
+
+// ---- Accounts ---------------------------------------------------------
+
+const EVENT = "liftlog-account";
+let current = null;
+let started = false;
+
+function start() {
+  if (started || !cloudReady()) return;
+  started = true;
+  let c = sb();
+  c.auth.getSession().then(({ data }) => set(data && data.session));
+  c.auth.onAuthStateChange((_e, session) => set(session));
+}
+
+function set(session) {
+  let u = session && session.user;
+  let next = u
+    ? {
+        id: u.id,
+        email: u.email || "",
+        via: (u.app_metadata && u.app_metadata.provider) || "email",
+      }
+    : null;
+  if ((current && current.id) === (next && next.id)) {
+    if (!current || current.email === next.email) return;
+  }
+  current = next;
+  try {
+    window.dispatchEvent(new CustomEvent(EVENT));
+  } catch {}
+}
+
+export const currentAccount = () => (start(), current);
+
+// The signed-in account ({ id, email, via }) or null.
+export function useAccount() {
+  let [a, setA] = useState(currentAccount);
+  useEffect(() => {
+    start();
+    let on = () => setA(current);
+    on();
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, []);
+  return a;
+}
+
+const friendly = (e, fallback) => {
+  let m = (e && e.message) || "";
+  if (/rate limit|too many/i.test(m))
+    return "Too many tries. Wait a minute and try again.";
+  if (/expired|invalid/i.test(m))
+    return "That code didn't work. Check it, or send a new one.";
+  if (/fetch|network/i.test(m))
+    return "Couldn't reach the server. Check your connection.";
+  return m || fallback;
+};
+
+export async function sendCode(email) {
+  let { error } = await sb().auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true },
+  });
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't send a code.") };
+  return { ok: true };
+}
+
+export async function verifyCode(email, code) {
+  let { data, error } = await sb().auth.verifyOtp({
+    email,
+    token: code,
+    type: "email",
+  });
+  if (error) return { ok: false, msg: friendly(error, "Couldn't sign in.") };
+  set(data && data.session);
+  return { ok: true };
+}
+
+// Google or Apple. On the web this leaves the page and comes back signed
+// in; in the iPhone app it opens a browser sheet and comes back through
+// NATIVE_REDIRECT.
+export async function signInWith(provider) {
+  if (isNativeApp()) {
+    let { data, error } = await sb().auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true },
+    });
+    if (error) return { ok: false, msg: friendly(error, "Couldn't sign in.") };
+    await Browser.open({ url: data.url, presentationStyle: "popover" });
+    return { ok: true };
+  }
+  let { error } = await sb().auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: location.origin + location.pathname },
+  });
+  if (error) return { ok: false, msg: friendly(error, "Couldn't sign in.") };
+  return { ok: true };
+}
+
+function listenForNativeRedirect() {
+  CapApp.addListener("appUrlOpen", async ({ url }) => {
+    if (!url || !url.startsWith(NATIVE_REDIRECT)) return;
+    try {
+      await Browser.close();
+    } catch {}
+    let m = url.match(/[?&#]code=([^&#]+)/);
+    if (m) {
+      let { data } = await sb().auth.exchangeCodeForSession(
+        decodeURIComponent(m[1]),
+      );
+      set(data && data.session);
+    }
+  }).catch(() => {});
+}
+
+export async function signOut() {
+  try {
+    await sb().auth.signOut({ scope: "local" });
+  } catch {}
+  set(null);
+}
+
+export async function deleteAccount() {
+  let { error } = await sb().rpc("delete_my_account");
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't delete the account.") };
+  await signOut();
+  return { ok: true };
+}

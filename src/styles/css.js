@@ -1106,4 +1106,14 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .pg-acts .btn{width:70px;padding-left:0;padding-right:0;justify-content:center;white-space:nowrap}
 .ll .pg-nm>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .mm-figs,.ll .mm-legend{-webkit-user-select:none;user-select:none}
+.ll .acct-form{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:4px}
+.ll .acct-form > .btn{align-self:flex-start}
+.ll .acct-form .link{align-self:flex-start}
+.ll .acct-form .row{margin-top:2px}
+.ll .acct-form > p.small:first-child{margin-top:6px}
+.ll .acct-code{letter-spacing:.3em;font-size:20px;max-width:180px}
+.ll .acct-providers{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ll .acct-providers .btn{justify-content:center;gap:8px;width:100%;max-width:320px}
+.ll .acct-apple{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ll .acct-or{margin:4px 0 0}
 `;

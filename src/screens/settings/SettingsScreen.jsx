@@ -57,7 +57,7 @@ const SETTINGS_SLUGS = {
   goals: "goals",
   equip: "equipment",
   vacations: "vacations",
-  sync: "github-sync",
+  sync: "account-sync",
   data: "your-data",
   rules: "how-it-works",
   danger: "danger-zone",
@@ -65,7 +65,13 @@ const SETTINGS_SLUGS = {
 const settingsSlug = (id) => (id ? SETTINGS_SLUGS[id] || null : null);
 const settingsPageFromSlug = (slug) =>
   Object.keys(SETTINGS_SLUGS).find(
-    (k) => SETTINGS_SLUGS[k] === (slug === "set-goals" ? "goals" : slug),
+    (k) =>
+      SETTINGS_SLUGS[k] ===
+      (slug === "set-goals"
+        ? "goals"
+        : slug === "github-sync"
+          ? "account-sync"
+          : slug),
   ) || null;
 import {
   ChevronDown,
@@ -77,7 +83,7 @@ import {
   Upload,
 } from "../../ui/icons.jsx";
 import { Confetti } from "../today/Confetti.jsx";
-import { GitHubSyncCard } from "./GitHubSyncCard.jsx";
+import { AccountCard, DeleteAccountCard } from "./AccountCard.jsx";
 import { HealthImportCard } from "./HealthImportCard.jsx";
 import { isNativeApp } from "../../logic/nativeHealth.js";
 import { firstWorkoutDate, stepGoalOf } from "../../logic/health.js";
@@ -147,7 +153,7 @@ export function SettingsScreen({
     look: "Appearance",
     equip: "Equipment and Rest",
     plan: "Routines",
-    sync: "GitHub Sync",
+    sync: "Account and Sync",
     goals: "Goals",
     rules: "How It Works",
     data: "Your Data",
@@ -174,7 +180,7 @@ export function SettingsScreen({
     {
       id: "cat:data",
       title: "Data and Sync",
-      blurb: "GitHub sync and backups",
+      blurb: "Sign in, sync and backups",
       pages: ["sync", "data"],
     },
     {
@@ -224,11 +230,11 @@ export function SettingsScreen({
     return isNaN(J) ? O : J;
   };
   let Ne = () =>
-    sync && sync.repo && sync.token && sync.auto
+    sync && sync.on && sync.auto
       ? (saveSync({
           auto: false,
         }),
-        " Auto-sync is now off so your GitHub copy is not changed.")
+        " Auto-sync is now off so your account's copy is not changed.")
       : "";
   let ue = async () => {
     try {
@@ -502,7 +508,7 @@ export function SettingsScreen({
         (() => {
           let g = a.users.find((K) => K.id === DEFAULT_USER_ID);
           let O = a.users.filter((K) => K.id !== DEFAULT_USER_ID);
-          let J = !!(sync.repo && sync.token);
+          let J = !!sync.on;
           let ne = async (K) => {
             C({
               id: K.id,
@@ -736,13 +742,13 @@ export function SettingsScreen({
                     </li>
                     {J ? (
                       <li>
-                        It is removed from your other devices, and its file is
-                        deleted from GitHub, the next time they sync.
+                        It is removed from your other devices, and its data is
+                        deleted from your account, the next time they sync.
                       </li>
                     ) : (
                       <li>
-                        GitHub Sync is off, so this only affects this device. A
-                        copy on another device would stay there.
+                        You aren't signed in, so this only affects this device.
+                        A copy on another device would stay there.
                       </li>
                     )}
                     <li>
@@ -1500,7 +1506,7 @@ export function SettingsScreen({
       )}
       {Q === "plan" && <RoutinesList S={t} update={update} notify={notify} />}
       {Q === "sync" && (
-        <GitHubSyncCard
+        <AccountCard
           sync={sync}
           saveSync={saveSync}
           syncState={syncState}
@@ -1509,17 +1515,18 @@ export function SettingsScreen({
           isDemo={t.uid === DEMO_USER_ID}
         />
       )}
-      {Q === "sync" &&
-        t.uid !== DEMO_USER_ID &&
-        ((sync.repo && sync.token) || isNativeApp()) && (
-          <HealthImportCard
-            sync={sync}
-            uid={t.uid}
-            first={firstWorkoutDate(t)}
-            runSync={runSync}
-            notify={notify}
-          />
-        )}
+      {Q === "sync" && t.uid !== DEMO_USER_ID && (sync.on || isNativeApp()) && (
+        <HealthImportCard
+          synced={!!sync.on}
+          uid={t.uid}
+          first={firstWorkoutDate(t)}
+          runSync={runSync}
+          notify={notify}
+        />
+      )}
+      {Q === "sync" && (
+        <DeleteAccountCard saveSync={saveSync} notify={notify} />
+      )}
       {Q === "goals" && (
         <React.Fragment>
           <section className="card">
@@ -1729,7 +1736,7 @@ export function SettingsScreen({
               </li>
               <li>
                 {
-                  "GitHub Sync backs up your data and keeps your devices in step. Your Data copies or imports workout history and full backups."
+                  "Signing in backs up your data and keeps your devices in step. Your Data copies or imports workout history and full backups."
                 }
               </li>
             </ul>

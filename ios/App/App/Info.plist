@@ -4,6 +4,17 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>LiftLog sign-in</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>io.github.bergerking025.liftlog</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>LiftLog</string>
 	<key>CFBundleExecutable</key>

@@ -12,7 +12,7 @@ const SETTINGS_ITEMS = [
   ["goals", "Goals"],
   ["equipment", "Equipment and Rest"],
   ["vacations", "Vacations"],
-  ["github-sync", "GitHub Sync"],
+  ["account-sync", "Account and Sync"],
   ["your-data", "Your Data"],
   ["how-it-works", "How It Works"],
   ["danger-zone", "Danger Zone"],

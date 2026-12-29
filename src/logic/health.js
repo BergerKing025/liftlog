@@ -1,18 +1,11 @@
 import { useEffect, useState } from "react";
-import {
-  githubDelete,
-  githubList,
-  githubReadText,
-  githubWriteText,
-} from "../sync/github.js";
+import { healthKey, readDoc, writeDoc } from "../sync/cloud.js";
 import { DEFAULT_USER_ID, DEMO_USER_ID, dirOf } from "./users.js";
 import DEMO_STEPS from "../data/demo-steps.json";
 
-// Daily numbers from Apple Health. Each run of an iPhone Shortcut adds a
-// small CSV file ("2026-12-09,8123" per line) to a folder next to the sync
-// file on GitHub. Each sync folds new files into HISTORY_FILE in the same
-// folder (every day ever imported), then deletes the Shortcut files. This
-// device keeps a copy so the charts work offline.
+// Daily step counts from Apple Health. The iPhone app reads them (see
+// nativeHealth.js) and saves them to the account; every device keeps a
+// copy so the charts work offline.
 
 const KEY = "liftlog-health-v1-";
 const EVENT = "liftlog-health";
@@ -83,63 +76,37 @@ export function useSteps(uid, date) {
   return v;
 }
 
-// Named to sort after the Shortcut files, so older app versions keep it.
-export const HISTORY_FILE = "zz-steps-history.csv";
-
-const toCsv = (steps) =>
-  Object.keys(steps)
-    .sort()
-    .map((d) => `${d},${steps[d]}`)
-    .join("\n") + "\n";
-
-// Read the history file and any new Shortcut files, merge them with this
-// device's copy, save the full history back to GitHub, then delete the
-// Shortcut files it now holds.
-export async function pullHealth(sync, uid, from) {
-  let dir = healthDirFor(sync, uid);
+// Daily steps are saved to the account as one document per profile. Each
+// day keeps the higher count: a day's steps only go up as the phone and
+// watch catch up, so the higher number is the newer one.
+export async function syncHealth(uid, from) {
   let h = loadHealth(uid);
-  let list = await githubList({ ...sync, path: dir }, h.etag);
-  if (!list) return;
-  let hist = list.find((f) => f.name === HISTORY_FILE);
-  let files = list
-    .filter((f) => f.name !== HISTORY_FILE && /\.(csv|txt)$/i.test(f.name))
-    .sort((a, b) => (a.name < b.name ? -1 : 1));
-  let saved = {};
-  if (hist)
-    saved = parseHealthCsv(await githubReadText({ ...sync, path: hist.path }));
-  let fresh = {};
-  for (let f of files) {
-    let text = await githubReadText({ ...sync, path: f.path });
-    Object.assign(fresh, parseHealthCsv(text));
+  let key = healthKey(uid);
+  for (let tries = 0; ; tries++) {
+    let r = await readDoc(key);
+    let saved = (r && r.doc && r.doc.steps) || {};
+    let all = { ...saved };
+    Object.keys(h.steps).forEach((d) => {
+      if (!(all[d] >= h.steps[d])) all[d] = h.steps[d];
+    });
+    let kept = {};
+    Object.keys(all).forEach((d) => {
+      if (!from || d >= from) kept[d] = all[d];
+    });
+    let changed =
+      Object.keys(kept).length !== Object.keys(saved).length ||
+      Object.keys(kept).some((d) => saved[d] !== kept[d]);
+    if (changed && Object.keys(kept).length) {
+      try {
+        await writeDoc(key, { steps: kept }, r && r.version);
+      } catch (e) {
+        if (e.status === 409 && tries < 2) continue;
+        throw e;
+      }
+    }
+    saveHealth(uid, { ...loadHealth(uid), steps: kept, etag: "" });
+    return;
   }
-  // This device's copy, then what GitHub has, then the newest numbers.
-  let all = { ...h.steps, ...saved, ...fresh };
-  let kept = {};
-  Object.keys(all).forEach((d) => {
-    if (!from || d >= from) kept[d] = all[d];
-  });
-  let changed =
-    !hist ||
-    Object.keys(kept).length !== Object.keys(saved).length ||
-    Object.keys(kept).some((d) => saved[d] !== kept[d]);
-  let etag = list.etag;
-  if (changed && Object.keys(kept).length) {
-    await githubWriteText(
-      { ...sync, path: dir + "/" + HISTORY_FILE },
-      toCsv(kept),
-      hist && hist.sha,
-      "LiftLog steps history",
-    );
-    etag = "";
-  }
-  saveHealth(uid, { ...loadHealth(uid), steps: kept, etag, seen: {} });
-  for (let f of files) {
-    try {
-      await githubDelete({ ...sync, path: f.path }, f.sha);
-      etag = "";
-    } catch {}
-  }
-  if (!etag) saveHealth(uid, { ...loadHealth(uid), etag: "" });
 }
 
 export const DEFAULT_STEP_GOAL = 8000;

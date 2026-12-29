@@ -95,3 +95,14 @@ to publish.
 - **Xcode can't find packages:** run `npm install` and `npm run ios:sync`
   again, then in Xcode choose File › Packages › Reset Package Caches.
 - **"Untrusted Developer" on the phone:** step 5 above.
+
+## Accounts (Supabase)
+
+LiftLog accounts and sync run on Supabase. Setup, once:
+
+1. Create a project at supabase.com and run `supabase/schema.sql` in the SQL Editor.
+2. Authentication > URL Configuration: Site URL `https://bergerking025.github.io/liftlog/`; add redirect URLs `https://bergerking025.github.io/liftlog/` and `io.github.bergerking025.liftlog://login-callback`.
+3. Authentication > Emails: put `{{ .Token }}` in the Magic Link and Confirm signup templates so they send a 6-digit code.
+4. Put the Project URL and publishable key in `src/config.js`. Never the secret / service_role key.
+
+The first time a device that used GitHub sync signs in, its GitHub data is copied into the account and the GitHub token is removed from the device.

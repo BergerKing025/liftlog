@@ -84,6 +84,7 @@ const DEMO_TTL = 24 * 60 * 60 * 1000;
 function demoOnly() {
   let cfg = JSON.parse(localStorage.getItem(SYNC_KEY) || "null");
   if (cfg && cfg.token && cfg.repo) return false;
+  if (localStorage.getItem("liftlog-auth")) return false;
   let u = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
   let users = u && Array.isArray(u.users) ? liveUsers(u.users) : [];
   return users.every((x) => {

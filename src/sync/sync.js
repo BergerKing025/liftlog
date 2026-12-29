@@ -1,13 +1,15 @@
+// The old GitHub sync settings (repo and token). Only read once, to move
+// that data into an account (see migrate.js).
 export const SYNC_KEY = "liftlog-sync-v1";
 
-export const DEFAULT_SYNC = {
-  repo: "",
-  branch: "main",
-  path: "liftlog/data.json",
-  token: "",
+// Account sync settings for this device. `account` is the account the
+// last sync ran for.
+export const CLOUD_KEY = "liftlog-cloud-v1";
+export const DEFAULT_CLOUD = {
   auto: true,
   lastAt: "",
   lastHash: "",
+  account: "",
 };
 
 // Look-and-feel settings. They sync like everything else; this list is
