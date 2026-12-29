@@ -41,7 +41,7 @@ export const WIDGETS = {
   },
   records: {
     title: "Recent Records",
-    desc: "Your latest new heaviest weights.",
+    desc: "Your latest records: new heaviest weights and more reps than ever at a weight.",
   },
 };
 

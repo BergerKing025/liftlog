@@ -6,6 +6,7 @@ import { NAMES, iconFor } from "../../components/MedalBadges.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 import { useAllSteps } from "../../logic/health.js";
 import { ActivityYear } from "./ActivityYear.jsx";
+import { describePR, personalBest } from "../../logic/records.js";
 import { MeScreen } from "../me/MeScreen.jsx";
 import { BodyWeightCard } from "../me/BodyWeightCard.jsx";
 import { StepsCard } from "../me/StepsCard.jsx";
@@ -283,18 +284,23 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
       ),
     [t.log, t.custom],
   );
+  // New heaviest weights, and more reps than ever at a weight (or longer
+  // holds), newest first.
   let records = useMemo(() => {
     let out = [];
     names.forEach((x) => {
-      let best = 0;
-      topWeights(t, x).forEach((s, i) => {
-        if (i > 0 && s.w > best)
-          out.push({ ex: x, w: s.w, prev: best, date: s.date });
-        best = Math.max(best, s.w);
+      if (x === "Run") return;
+      let timed = getExerciseConfig(x, t).mode === "time";
+      let list = entriesFor(t.log, x);
+      list.forEach((e, i) => {
+        if (!i) return;
+        let pr = personalBest(list.slice(0, i), e, timed);
+        if (pr && pr.type !== "volume" && pr.type !== "time")
+          out.push({ ex: x, date: e.date, pr });
       });
     });
     return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
-  }, [t.log, names]);
+  }, [t.log, names, t.custom, t.overrides]);
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
     lastRun && lastRun.sets[0].w > 0
@@ -419,7 +425,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
             >
               <span>
                 <span className="strong">{r.ex}</span>
-                <span className="muted">{` · ${fmtNum(r.w)} lb, up from ${fmtNum(r.prev)}`}</span>
+                <span className="muted">{` · ${describePR(r.pr)}`}</span>
               </span>
               <span className="muted">
                 {r.date === n ? "Today" : formatShortDate(r.date)}
