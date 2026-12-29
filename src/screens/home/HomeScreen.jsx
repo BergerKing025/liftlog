@@ -299,7 +299,7 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
           out.push({ ex: x, date: e.date, pr });
       });
     });
-    return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
+    return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 10);
   }, [t.log, names, t.custom, t.overrides]);
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
