@@ -160,13 +160,8 @@ export function ExerciseHistory({
   let trended = b.filter((E) => E["t" + C] != null);
   let lastPt = b[b.length - 1];
   let lastTrend = trended[trended.length - 1];
-  let startTrend =
-    rg === "all"
-      ? trended[0]
-      : [...trended]
-          .reverse()
-          .find((E) => E.date < addDays(l, -Number(rg) + 1)) ||
-        trended.find((E) => vis.includes(E));
+  // Change across the visible chart: first trend point in the range to now.
+  let startTrend = trended.find((E) => vis.includes(E));
   let change =
     lastTrend && startTrend && lastTrend !== startTrend
       ? lastTrend["t" + C] - startTrend["t" + C]
