@@ -195,7 +195,7 @@ export function ProgramPicker({ S: t, update, notify }) {
                     notify(`Switched to ${p.name}. ${cur} is saved.`);
                   }}
                 >
-                  {ask === "sw" + p.id ? "Tap to Switch" : "Switch"}
+                  {ask === "sw" + p.id ? "Confirm" : "Switch"}
                 </button>
                 <button
                   className={
@@ -210,7 +210,7 @@ export function ProgramPicker({ S: t, update, notify }) {
                     notify(`Deleted ${p.name}.`);
                   }}
                 >
-                  {ask === "del" + p.id ? "Tap to Delete" : "Delete"}
+                  {ask === "del" + p.id ? "Confirm" : "Delete"}
                 </button>
               </div>
             </React.Fragment>

@@ -1103,4 +1103,6 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .hist-metric{margin:0 0 4px;font-weight:600}
 .ll .hist-range{margin:8px 0 4px}
 .ll .hist-empty{text-align:center;margin:8px 0 -24px}
+.ll .pg-acts .btn{width:70px;padding-left:0;padding-right:0;justify-content:center;white-space:nowrap}
+.ll .pg-nm>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 `;
