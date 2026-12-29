@@ -133,4 +133,51 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") checkDemo();
 });
 
-createRoot(document.getElementById("root")).render(<App />);
+// If the app fails to start, show what went wrong instead of a blank screen.
+function showStartError(msg, force) {
+  let root = document.getElementById("root");
+  // Only when nothing is on screen yet; a later error leaves the app alone.
+  if (!root || (!force && root.querySelector(".ll > :not(style)"))) return;
+  root.innerHTML =
+    '<div style="font:15px -apple-system,system-ui,sans-serif;color:#18231E;background:#EDF0ED;min-height:100vh;box-sizing:border-box;padding:64px 24px">' +
+    "<b>LiftLog couldn't start.</b><p>Send this to support:</p>" +
+    '<pre style="white-space:pre-wrap;font-size:12px"></pre>' +
+    '<button style="font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #9AA59E;background:#fff">Try again</button></div>';
+  root.querySelector("pre").textContent = String(msg).slice(0, 2000);
+  root.querySelector("button").onclick = () => location.reload();
+}
+class StartGuard extends React.Component {
+  constructor(p) {
+    super(p);
+    this.state = { err: null };
+  }
+  static getDerivedStateFromError(err) {
+    return { err };
+  }
+  render() {
+    if (this.state.err) {
+      setTimeout(
+        () =>
+          showStartError(
+            (this.state.err && this.state.err.stack) || this.state.err,
+            true,
+          ),
+        0,
+      );
+      return null;
+    }
+    return this.props.children;
+  }
+}
+window.addEventListener("error", (e) =>
+  showStartError((e.error && e.error.stack) || e.message),
+);
+window.addEventListener("unhandledrejection", (e) => {
+  showStartError(e.reason && (e.reason.stack || e.reason));
+});
+
+createRoot(document.getElementById("root")).render(
+  <StartGuard>
+    <App />
+  </StartGuard>,
+);

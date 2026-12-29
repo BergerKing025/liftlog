@@ -179,6 +179,18 @@ function start() {
     .getSession()
     .then(({ data }) => set(data && data.session, true))
     .catch(() => set(null, true));
+  // Never leave the app on a blank screen: if the sign-in check hasn't
+  // answered after a few seconds (no network, a stuck request), go on with
+  // the session saved on this device, or signed out if there isn't one.
+  setTimeout(() => {
+    if (current !== undefined) return;
+    let saved = null;
+    try {
+      let raw = JSON.parse(localStorage.getItem("liftlog-auth") || "null");
+      saved = (raw && (raw.user ? raw : raw.currentSession)) || null;
+    } catch {}
+    set(saved, true);
+  }, 5000);
   c.auth.onAuthStateChange((e, session) => {
     // Opened from a "reset your password" email: ask for a new one.
     if (e === "PASSWORD_RECOVERY") setRecovery(true);
