@@ -157,7 +157,11 @@ export function ExerciseHistory({
     rg === "all" ? b : b.filter((E) => E.date >= addDays(l, -Number(rg) + 1));
   // Weighted lifts chart volume only.
   let oneMetric = !p && !w && !rr;
-  let F = vis.map((E) => E[C]);
+  // Fit the trend line too: in a short range it can start below or above
+  // every dot, since it averages sessions from before the range.
+  let F = vis
+    .flatMap((E) => [E[C], E["t" + C]])
+    .filter((E) => E != null);
   let z = F.length ? niceTicks(Math.min(...F), Math.max(...F), U) : [0, 1];
   let H = getExerciseConfig(h, t);
   let W = p ? null : suggestFor(t, h, null, l);
