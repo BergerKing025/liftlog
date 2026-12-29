@@ -47,6 +47,7 @@ import { HomeScreen } from "./screens/home/HomeScreen.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import { WelcomeScreen } from "./screens/welcome/WelcomeScreen.jsx";
+import { SetupScreen } from "./screens/welcome/SetupScreen.jsx";
 import { CSS } from "./styles/css.js";
 import { paletteVars } from "./styles/theme.js";
 import {
@@ -1076,6 +1077,42 @@ export function App() {
             if (c.current && c.current.current !== DEMO_USER_ID)
               await x(DEMO_USER_ID);
             navigate(hrefFor.tab(desk ? "home" : "today"));
+          }}
+        />
+      </div>
+    );
+  // A new account: ask for a name, body stats and experience first. Waits
+  // for the first sync, so an account that already has data never sees it.
+  if (
+    t &&
+    acct &&
+    S.lastAt &&
+    t.uid !== DEMO_USER_ID &&
+    !t.settings.setupDone &&
+    !t.log.length &&
+    be &&
+    be.name === "Me"
+  )
+    return (
+      <div
+        className={"ll" + (ee ? " dark" : "") + (desk ? " desk" : "")}
+        style={me}
+      >
+        <style>{CSS}</style>
+        <SetupScreen
+          onDone={async ({ name, profile, goals }) => {
+            await E(be.id, { name });
+            v((st) => ({
+              ...st,
+              settings: {
+                ...st.settings,
+                setupDone: true,
+                goals,
+                profile: { ...(st.settings.profile || {}), ...profile },
+              },
+            }));
+            navigate(hrefFor.tab(desk ? "home" : "today"));
+            N(`Welcome, ${name}.`);
           }}
         />
       </div>

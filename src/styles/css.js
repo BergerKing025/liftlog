@@ -1187,4 +1187,12 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .acct-status.bad{background:var(--notice-bg)}
 .ll .acct-btns{display:flex;gap:8px}
 .ll .acct-btns .btn{flex:1}
+.ll .setup{min-height:100vh;box-sizing:border-box;background:var(--paper);color:var(--ink);padding:calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+.ll .setup-in{max-width:520px;margin:0 auto}
+.ll .setup-head{display:flex;flex-direction:column;gap:6px;margin:0 2px 4px}
+.ll .setup-head h1{margin:0;font-size:32px;line-height:1.1}
+.ll .setup-head p{margin:0;font-size:15px;line-height:1.5}
+.ll .setup .card h2{margin:0}
+.ll .setup-lvls{display:flex;flex-direction:column;gap:10px}
+.ll .setup-go{height:52px;font-size:16px;width:100%;margin-top:4px}
 `;
