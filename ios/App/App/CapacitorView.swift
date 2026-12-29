@@ -14,6 +14,8 @@ public struct CapacitorView: UIViewControllerRepresentable {
 class LiftLogViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(HealthPlugin())
+        // Swipe from the left edge to go back a page, like in Safari.
+        webView?.allowsBackForwardNavigationGestures = true
     }
 }
 
