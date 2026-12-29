@@ -1,6 +1,11 @@
 // Plans. Payments aren't switched on yet; for now everyone is on a free
 // trial that starts when the account is made.
 export const TRIAL_DAYS = 30;
+// Subscriptions are on hold while the App Store release is paused. Set to
+// true to bring back the trial banner, the Subscription page and the
+// welcome-screen line.
+export const SHOW_PLANS = false;
+
 export const PRICE_MONTHLY = "$1.99";
 export const PRICE_LIFETIME = "$24.99";
 

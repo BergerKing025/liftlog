@@ -88,7 +88,12 @@ import {
 } from "./AccountCard.jsx";
 import { SubscriptionPage } from "./SubscriptionPage.jsx";
 import { useAccount } from "../../sync/cloud.js";
-import { trialInfo, PRICE_LIFETIME, PRICE_MONTHLY } from "../../logic/plan.js";
+import {
+  trialInfo,
+  PRICE_LIFETIME,
+  PRICE_MONTHLY,
+  SHOW_PLANS,
+} from "../../logic/plan.js";
 import { programName } from "../../logic/programs.js";
 import { HealthImportCard } from "./HealthImportCard.jsx";
 import { isNativeApp } from "../../logic/nativeHealth.js";
@@ -147,6 +152,7 @@ export function SettingsScreen({
   });
   let ae = useRef(null);
   let Q = settingsPageFromSlug(page);
+  if (Q === "subscription" && !SHOW_PLANS) Q = null;
   let de = (g) => navigate(hrefFor.settings(settingsSlug(g)));
   let be = (g) => {
     de(g);
@@ -187,7 +193,7 @@ export function SettingsScreen({
     {
       title: "Account",
       rows: [
-        ...(acct ? [["subscription", "Free trial"]] : []),
+        ...(acct && SHOW_PLANS ? [["subscription", "Free trial"]] : []),
         [
           "profile",
           `${prof.sex === "female" ? "Female" : "Male"}${prof.ageSet ? " · " + prof.age : ""}${ht}`,
@@ -374,7 +380,7 @@ export function SettingsScreen({
               <ChevronRight size={20} aria-hidden="true" />
             </button>
           )}
-          {acct && (
+          {acct && SHOW_PLANS && (
             <button className="set-trial" onClick={() => be("subscription")}>
               <span className="set-trial-t">
                 <b>
@@ -1600,7 +1606,9 @@ export function SettingsScreen({
           isDemo={t.uid === DEMO_USER_ID}
         />
       )}
-      {Q === "subscription" && <SubscriptionPage notify={notify} />}
+      {Q === "subscription" && SHOW_PLANS && (
+        <SubscriptionPage notify={notify} />
+      )}
       {Q === "health" && !(sync.on || isNativeApp()) && (
         <section className="card">
           <h2 className="disp">Apple Health</h2>

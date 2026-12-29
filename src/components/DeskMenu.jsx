@@ -1,3 +1,4 @@
+import { SHOW_PLANS } from "../logic/plan.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { appIconSvg, svgDataUrl } from "../data/appIcons.js";
 import { computeAchievements } from "../logic/achievements.js";
@@ -74,7 +75,7 @@ export function DeskMenu({ S: t, user, users, openSlug }) {
           <div className="dm-sec">
             {item("profile", "Profile")}
             {item("account-sync", "Account and Sync")}
-            {item("subscription", "Subscription")}
+            {SHOW_PLANS && item("subscription", "Subscription")}
             <div className="dm-label">Settings</div>
             <div className="dm-sub">
               {SETTINGS_ITEMS.map(([s, l]) => item(s, l))}

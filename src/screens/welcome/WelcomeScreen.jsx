@@ -1,3 +1,4 @@
+import { SHOW_PLANS } from "../../logic/plan.js";
 import React, { useState } from "react";
 import { EMAIL_CODES, SIGN_IN_APPLE, SIGN_IN_GOOGLE } from "../../config.js";
 import {
@@ -193,7 +194,9 @@ export function WelcomeScreen({ onDemo }) {
             <p className="wel-tag">
               Log every set. Know exactly what to lift next time.
             </p>
-            <p className="wel-free">Free for your first month.</p>
+            {SHOW_PLANS && (
+              <p className="wel-free">Free for your first month.</p>
+            )}
           </React.Fragment>
         )}
       </div>
