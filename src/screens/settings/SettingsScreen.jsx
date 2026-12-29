@@ -1613,9 +1613,8 @@ export function SettingsScreen({
         <section className="card">
           <h2 className="disp">Apple Health</h2>
           <p className="muted small">
-            The LiftLog iPhone app reads your daily steps from Apple Health.
-            Sign in on your iPhone and here, and your steps show up on the
-            website too.
+            Sign in to bring in your daily steps from Apple Health with an
+            iPhone Shortcut.
           </p>
         </section>
       )}

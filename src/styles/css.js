@@ -551,6 +551,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .sc-sw.on{background:#30D158}.ll .sc-sw.on::after{left:16px}
 .ll .sc-box{margin-top:6px;padding:8px 0 4px;border-top:1px solid #3a3a3c;font-size:13.5px}
 .ll .sc-more{display:inline-flex;width:18px;height:18px;border:1.5px solid #0A84FF;border-radius:50%;color:#0A84FF;align-items:center;justify-content:center;font-size:14px;line-height:1;vertical-align:-3px}
+.ll .hk-err{color:var(--down);font-weight:600}
 .ll .sc-sub{font-size:12.5px;color:#98989d;margin-top:6px}
 .ll .today-cards,.ll .me-pair{display:contents}
 .ll .home{display:flex;flex-direction:column;gap:20px}

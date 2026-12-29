@@ -405,3 +405,77 @@ export async function deleteAccount() {
   await signOut();
   return { ok: true };
 }
+
+// ---- Steps from an iPhone Shortcut ------------------------------------
+// The Shortcut posts "yyyy-MM-dd,count" lines with a step key to the
+// add_steps function (see supabase/schema.sql). Only a hash of the key is
+// stored on the server; this device keeps the key so it can be copied again.
+
+export const stepsEndpoint = () => conf().url + "/rest/v1/rpc/add_steps";
+export const publicKey = () => conf().key;
+const STEP_KEY = "liftlog-step-key-";
+export const savedStepKey = (acctId) => {
+  try {
+    return localStorage.getItem(STEP_KEY + acctId) || "";
+  } catch {
+    return "";
+  }
+};
+const missingSql = (e) =>
+  e &&
+  (e.code === "PGRST202" ||
+    /could not find the function/i.test(e.message || ""));
+const SQL_MSG =
+  "Steps aren't set up on the server yet. Run the latest supabase/schema.sql in Supabase first.";
+
+export async function stepKeyInfo() {
+  let { data, error } = await sb().rpc("step_key_info");
+  if (error)
+    return {
+      ok: false,
+      msg: missingSql(error)
+        ? SQL_MSG
+        : friendly(error, "Couldn't check the step key."),
+    };
+  let r = (data && data[0]) || null;
+  return { ok: true, info: r && { created: r.created_at, used: r.last_used } };
+}
+
+export async function createStepKey(acctId, profile) {
+  let b = new Uint8Array(24);
+  crypto.getRandomValues(b);
+  let key =
+    "lls_" +
+    btoa(String.fromCharCode(...b))
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+  let { error } = await sb().rpc("set_step_key", {
+    p_key: key,
+    p_profile: profile,
+  });
+  if (error)
+    return {
+      ok: false,
+      msg: missingSql(error)
+        ? SQL_MSG
+        : friendly(error, "Couldn't make a step key."),
+    };
+  try {
+    localStorage.setItem(STEP_KEY + acctId, key);
+  } catch {}
+  return { ok: true, key };
+}
+
+export async function removeStepKey(acctId) {
+  let { error } = await sb().rpc("remove_step_key");
+  if (error)
+    return {
+      ok: false,
+      msg: friendly(error, "Couldn't turn off the step key."),
+    };
+  try {
+    localStorage.removeItem(STEP_KEY + acctId);
+  } catch {}
+  return { ok: true };
+}
