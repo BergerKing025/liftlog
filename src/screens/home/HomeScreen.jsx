@@ -299,7 +299,12 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
           out.push({ ex: x, date: e.date, pr });
       });
     });
-    return out.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 10);
+    // Newest record per exercise only.
+    let seen = new Set();
+    return out
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .filter((r) => !seen.has(r.ex) && seen.add(r.ex))
+      .slice(0, 10);
   }, [t.log, names, t.custom, t.overrides]);
   let TAG = { done: "Done", today: "Today", rest: "Rest" };
   let runPace =
