@@ -74,6 +74,7 @@ export function WelcomeScreen({ onDemo }) {
   let [sentKind, setSentKind] = useState("link");
   let [email, setEmail] = useState("");
   let [pw, setPw] = useState("");
+  let [pw2, setPw2] = useState("");
   let [show, setShow] = useState(false);
   let [code, setCode] = useState("");
   let [busy, setBusy] = useState(false);
@@ -104,6 +105,7 @@ export function WelcomeScreen({ onDemo }) {
     if (!emailOk) return setErr("Enter your email.");
     if (pw.length < 8)
       return setErr("Use a password of at least 8 characters.");
+    if (pw !== pw2) return setErr("The passwords don't match.");
     let r = await run(() => signUpPassword(em, pw));
     if (r && r.ok && r.confirm) {
       setSentKind("confirm");
@@ -180,16 +182,20 @@ export function WelcomeScreen({ onDemo }) {
     </React.Fragment>
   );
   return (
-    <div className="wel">
+    <div className={"wel" + (step === "start" ? "" : " wel-compact")}>
       <div className="wel-top">
         <div className="wel-logo">
           <Barbell />
         </div>
         <h1 className="wel-h">LiftLog</h1>
-        <p className="wel-tag">
-          Log every set. Know exactly what to lift next time.
-        </p>
-        <p className="wel-free">Free for your first month.</p>
+        {step === "start" && (
+          <React.Fragment>
+            <p className="wel-tag">
+              Log every set. Know exactly what to lift next time.
+            </p>
+            <p className="wel-free">Free for your first month.</p>
+          </React.Fragment>
+        )}
       </div>
       <div className="wel-acts">
         {step === "start" && (
@@ -232,6 +238,22 @@ export function WelcomeScreen({ onDemo }) {
             </h2>
             {emailField}
             {pwField}
+            {step === "signup" && (
+              <React.Fragment>
+                <label className="wel-label" htmlFor="wel-pw2">
+                  Confirm password
+                </label>
+                <input
+                  id="wel-pw2"
+                  className="wel-inp"
+                  type={show ? "text" : "password"}
+                  autoComplete="new-password"
+                  value={pw2}
+                  onChange={(e) => setPw2(e.target.value)}
+                  placeholder="Type it again"
+                />
+              </React.Fragment>
+            )}
             <button className="wel-btn wel-apple" type="submit" disabled={busy}>
               {busy
                 ? step === "signin"
@@ -375,6 +397,7 @@ export function WelcomeScreen({ onDemo }) {
 // Opened from a reset email: choose a new password.
 export function NewPasswordScreen({ onSave }) {
   let [pw, setPw] = useState("");
+  let [pw2, setPw2] = useState("");
   let [show, setShow] = useState(false);
   let [busy, setBusy] = useState(false);
   let [err, setErr] = useState("");
@@ -382,6 +405,7 @@ export function NewPasswordScreen({ onSave }) {
     e.preventDefault();
     if (pw.length < 8)
       return setErr("Use a password of at least 8 characters.");
+    if (pw !== pw2) return setErr("The passwords don't match.");
     setBusy(true);
     setErr("");
     let r = await onSave(pw);
@@ -389,7 +413,7 @@ export function NewPasswordScreen({ onSave }) {
     if (r && !r.ok) setErr(r.msg);
   };
   return (
-    <div className="wel">
+    <div className="wel wel-compact">
       <div className="wel-top">
         <div className="wel-logo">
           <Barbell />
@@ -422,6 +446,18 @@ export function NewPasswordScreen({ onSave }) {
               {show ? "Hide" : "Show"}
             </button>
           </div>
+          <label className="wel-label" htmlFor="wel-npw2">
+            Confirm new password
+          </label>
+          <input
+            id="wel-npw2"
+            className="wel-inp"
+            type={show ? "text" : "password"}
+            autoComplete="new-password"
+            value={pw2}
+            onChange={(e) => setPw2(e.target.value)}
+            placeholder="Type it again"
+          />
           <button className="wel-btn wel-apple" type="submit" disabled={busy}>
             {busy ? "Saving…" : "Save Password"}
           </button>

@@ -146,6 +146,7 @@ export function PasswordCard({ notify }) {
   let acct = useAccount();
   let [open, setOpen] = useState(false);
   let [pw, setPw] = useState("");
+  let [pw2, setPw2] = useState("");
   let [show, setShow] = useState(false);
   let [busy, setBusy] = useState(false);
   let [err, setErr] = useState("");
@@ -153,6 +154,7 @@ export function PasswordCard({ notify }) {
   let save = async (e) => {
     e.preventDefault();
     if (pw.length < 8) return setErr("Use at least 8 characters.");
+    if (pw !== pw2) return setErr("The passwords don't match.");
     setBusy(true);
     setErr("");
     let r = await setPassword(pw);
@@ -160,6 +162,7 @@ export function PasswordCard({ notify }) {
     if (!r.ok) return setErr(r.msg);
     setOpen(false);
     setPw("");
+    setPw2("");
     notify("Password saved.");
   };
   return (
@@ -189,6 +192,17 @@ export function PasswordCard({ notify }) {
               placeholder="At least 8 characters"
             />
           </label>
+          <label className="field">
+            Confirm new password
+            <input
+              className="inp"
+              type={show ? "text" : "password"}
+              autoComplete="new-password"
+              value={pw2}
+              onChange={(e) => setPw2(e.target.value)}
+              placeholder="Type it again"
+            />
+          </label>
           <label className="chk small">
             <input
               type="checkbox"
@@ -212,6 +226,7 @@ export function PasswordCard({ notify }) {
               onClick={() => {
                 setOpen(false);
                 setPw("");
+                setPw2("");
                 setErr("");
               }}
             >

@@ -1122,7 +1122,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .wel-h{margin:0;font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.5px}
 .wel-tag{margin:0;font-size:17px;line-height:1.45;color:#B9C2BB;max-width:280px}
 .wel-free{margin:4px 0 0;font-size:13px;color:#9AA8A0}
-.wel-acts{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;width:100%;max-width:400px;min-height:250px;margin:0 auto}
+.wel-acts{flex-shrink:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;width:100%;max-width:400px;min-height:250px;margin:0 auto}
 .wel-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:12px;background:transparent;border:1px solid #41504A;color:#E9EEEA;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .wel-btn.wel-apple{background:#FFFFFF;border-color:#FFFFFF;color:#000000}
 .wel-btn:disabled{opacity:.5;cursor:default}
@@ -1206,5 +1206,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .wel-pwrow .wel-inp{flex:1;padding-right:72px;min-width:0}
 .wel-show{position:absolute;right:6px;top:6px;bottom:6px;padding:0 12px;border-radius:8px;border:0;background:#2C3832;color:#E9EEEA;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .wel-links{display:flex;justify-content:center;flex-wrap:wrap;column-gap:20px;margin-top:-4px}
-@media (min-height:760px){.wel-acts{min-height:420px}}
+@media (min-height:760px){.wel-compact .wel-acts{min-height:498px}}
+.wel-compact .wel-top{gap:12px}
+.wel-compact .wel-logo{width:72px;height:72px;border-radius:18px}
+.wel-compact .wel-logo svg{width:44px;height:44px}
+.wel-compact .wel-h{font-size:34px}
 `;
