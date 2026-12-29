@@ -797,7 +797,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),es.default.createElement("b
 .ll .wtbl .logrow.editw{border:0;padding:4px 0}
 .ll.desk .home .me-headrow .home-hero{flex:0 1 640px;margin-left:auto;padding:12px 18px}
 .ll.desk .home .me-headrow .home-ring{width:72px;height:72px}
-.ll.desk .home .me-headrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:center}
+.ll.desk .home .me-headrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px;align-items:center}
 .ll.desk .home .me-headrow .home-hero{margin:0}
 .ll .wtbl .stp-up{color:var(--tag-good);font-weight:700}
 .ll .mm-src{margin-top:10px;font-size:13px}
