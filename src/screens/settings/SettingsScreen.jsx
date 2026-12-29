@@ -148,7 +148,7 @@ export function SettingsScreen({
     equip: "Equipment and Rest",
     plan: "Routines",
     sync: "GitHub Sync",
-    goals: "Weekly Goals",
+    goals: "Goals",
     rules: "How It Works",
     data: "Your Data",
   };
