@@ -184,10 +184,6 @@ export function MeScreen({
             )}
             <div className="mm-numbers" hidden={!!(desk && mSel)}>
               <h3 className="disp tbl-h">Sets per Muscle</h3>
-              <p className="muted small">
-                The shaded band is your weekly goal for each muscle. Change the
-                goals in Settings.
-              </p>
               <div className="bars">
                 {MUSCLES.map((E) => {
                   let I = D[E] || 0;

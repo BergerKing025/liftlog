@@ -177,11 +177,6 @@ export function StepsCard({ S: t }) {
           ))}
         </div>
       </div>
-      {counted.length > 0 && (
-        <p className="small muted stp-foot">
-          {`Goal hit on ${hit} of the last ${counted.length} ${counted.length === 1 ? "day" : "days"}.`}
-        </p>
-      )}
       <div className="row wbtns">
         <button
           className={"btn ghost full" + (listOpen && !desk ? " on" : "")}

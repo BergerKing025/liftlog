@@ -66,7 +66,6 @@ export function ExerciseHistory({
   }, [h]);
   let S = entriesFor(t.log, h);
   let isDeload = makeDeloadFilter(t);
-  let hasDeload = !p && S.some(isDeload);
   let w = !!h && !p && getExerciseConfig(h, t).mode === "time";
   // Reps only (bodyweight): charted and listed by reps, no weight.
   let rr = !!h && !p && getExerciseConfig(h, t).mode === "reps";
@@ -179,8 +178,6 @@ export function ExerciseHistory({
   let z = F.length ? niceTicks(Math.min(...F), Math.max(...F), U) : [0, 1];
   let H = getExerciseConfig(h, t);
   let W = p ? null : suggestFor(t, h, null, l);
-  let $ = b[0];
-  let d = b[b.length - 1];
   return (
     <React.Fragment>
       {oneMetric ? (
@@ -311,11 +308,6 @@ export function ExerciseHistory({
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <p className="muted small chart-key">
-        {`The line averages your last ${TREND_N} sessions`}
-        {hasDeload ? ", leaving out deloads (hollow dots)." : "."}
-        {b.some((E) => E.up != null) && " Dashed lines mark weight increases."}
-      </p>
       {!p && !compact && !hideNote && (
         <div className="hist-note">
           <ExerciseNote name={h} S={t} update={update} />
@@ -442,24 +434,6 @@ export function ExerciseHistory({
           <button className="btn ghost sm" onClick={() => N(!v)}>
             {v ? "Show Fewer" : "Show All Sessions"}
           </button>
-        )}
-        {$ && (
-          <p className="small muted">
-            {S.length}
-            {" sessions. "}
-            {p
-              ? "Distance"
-              : w
-                ? "Average hold"
-                : rr
-                  ? "Average reps"
-                  : "Average weight"}
-            {" went from "}
-            {fmtNum($.a)}
-            {" to "}
-            {fmtNum(d.a)}
-            {"."}
-          </p>
         )}
         {W && !compact && (
           <div className="why">
