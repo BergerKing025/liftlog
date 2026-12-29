@@ -525,6 +525,7 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
             update={update}
             notify={notify}
             onDate={setDayOpen}
+            only={name ? [...sessionsOf(t, name)].sort() : null}
           />
         </Modal>
       )}

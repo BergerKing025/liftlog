@@ -30,7 +30,7 @@ import { LogEditor } from "../settings/LogEditor.jsx";
 import { Modal } from "../../components/Modal.jsx";
 
 // One day from the Log calendar: what you did, plus links to each exercise.
-export function DayPage({ date, S: t, update, notify, onDate }) {
+export function DayPage({ date, S: t, update, notify, onDate, only }) {
   let steps = useSteps(t.uid, date);
   let desk = t.settings.layout === "desktop";
   let [editing, setEditing] = useState(false);
@@ -51,8 +51,23 @@ export function DayPage({ date, S: t, update, notify, onDate }) {
   let days = useMemo(() => Object.keys(activityByDate(t)).sort(), [t.log]);
   // Step one calendar day at a time, rest days included, from the first
   // logged day up to today.
-  let prev = days.length && date > days[0] ? addDays(date, -1) : null;
-  let next = date < today() ? addDays(date, 1) : null;
+  // With `only` (sorted dates, e.g. one routine's sessions) the arrows step
+  // between those dates instead.
+  let at = only ? only.indexOf(date) : -1;
+  let prev = only
+    ? at > 0
+      ? only[at - 1]
+      : null
+    : days.length && date > days[0]
+      ? addDays(date, -1)
+      : null;
+  let next = only
+    ? at >= 0 && at < only.length - 1
+      ? only[at + 1]
+      : null
+    : date < today()
+      ? addDays(date, 1)
+      : null;
   let setsText = (e) =>
     getExerciseConfig(e.ex, t).mode === "time"
       ? fmtTimedSets(e.sets)
@@ -85,8 +100,8 @@ export function DayPage({ date, S: t, update, notify, onDate }) {
         )}
         <div className="day-arrows">
           {[
-            [prev, "Previous day", ChevronLeft],
-            [next, "Next day", ChevronRight],
+            [prev, only ? "Previous session" : "Previous day", ChevronLeft],
+            [next, only ? "Next session" : "Next day", ChevronRight],
           ].map(([d, label, Icon]) =>
             d ? (
               <a
