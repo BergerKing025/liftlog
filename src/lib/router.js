@@ -117,7 +117,10 @@ const isDialogHash = (h) => {
   return !!m && isSettingsDialogPage(m[1] || "");
 };
 let lastBehind = isDialogHash(window.location.hash) ? "" : window.location.hash;
-export const lastPageBehindDialog = () => lastBehind;
+// Checked when asked: on a refresh the page loads before desktop mode turns
+// exercise pages into dialogs, so the remembered page can be the dialog.
+export const lastPageBehindDialog = () =>
+  isDialogHash(lastBehind) ? "" : lastBehind;
 let prevHash = window.location.hash;
 export function goBack(fallback) {
   if (movedInApp()) window.history.back();
