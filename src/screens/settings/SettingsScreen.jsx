@@ -80,7 +80,12 @@ import {
   Upload,
 } from "../../ui/icons.jsx";
 import { Confetti } from "../today/Confetti.jsx";
-import { AccountCard, DeleteAccountCard, syncLine } from "./AccountCard.jsx";
+import {
+  AccountCard,
+  DeleteAccountCard,
+  PasswordCard,
+  syncLine,
+} from "./AccountCard.jsx";
 import { SubscriptionPage } from "./SubscriptionPage.jsx";
 import { useAccount } from "../../sync/cloud.js";
 import { trialInfo, PRICE_LIFETIME, PRICE_MONTHLY } from "../../logic/plan.js";
@@ -1615,6 +1620,7 @@ export function SettingsScreen({
           notify={notify}
         />
       )}
+      {Q === "sync" && <PasswordCard notify={notify} />}
       {Q === "sync" && <DeleteAccountCard leave={leave} notify={notify} />}
       {Q === "goals" && (
         <React.Fragment>

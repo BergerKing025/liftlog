@@ -179,7 +179,11 @@ function start() {
     .getSession()
     .then(({ data }) => set(data && data.session, true))
     .catch(() => set(null, true));
-  c.auth.onAuthStateChange((_e, session) => set(session));
+  c.auth.onAuthStateChange((e, session) => {
+    // Opened from a "reset your password" email: ask for a new one.
+    if (e === "PASSWORD_RECOVERY") setRecovery(true);
+    set(session);
+  });
 }
 
 function set(session, force) {
@@ -218,8 +222,43 @@ export function useAccount() {
   return a;
 }
 
+// ---- Password reset ---------------------------------------------------
+
+const REC_EVENT = "liftlog-recovery";
+let recovering = false;
+function setRecovery(on) {
+  recovering = on;
+  try {
+    window.dispatchEvent(new CustomEvent(REC_EVENT));
+  } catch {}
+}
+export const endRecovery = () => setRecovery(false);
+export function useRecovery() {
+  let [r, setR] = useState(recovering);
+  useEffect(() => {
+    let on = () => setR(recovering);
+    on();
+    window.addEventListener(REC_EVENT, on);
+    return () => window.removeEventListener(REC_EVENT, on);
+  }, []);
+  return r;
+}
+
+const back = () =>
+  isNativeApp() ? NATIVE_REDIRECT : location.origin + location.pathname;
+
 const friendly = (e, fallback) => {
   let m = (e && e.message) || "";
+  if (/invalid login credentials/i.test(m))
+    return "That email and password don't match.";
+  if (/email not confirmed/i.test(m))
+    return "Confirm your email first: open the email we sent and tap the link.";
+  if (/already registered|already exists/i.test(m))
+    return "There's already an account with that email. Sign in instead.";
+  if (/password should|weak password|at least/i.test(m))
+    return "Use a longer password: at least 8 characters.";
+  if (/same.*password|different from the old/i.test(m))
+    return "Pick a password you haven't used before.";
   if (/rate limit|too many/i.test(m))
     return "Too many sign-in emails were sent recently. Try again in an hour, or use the link in the last email you got on this device.";
   if (/expired|invalid/i.test(m))
@@ -228,6 +267,52 @@ const friendly = (e, fallback) => {
     return "Couldn't reach the server. Check your connection.";
   return m || fallback;
 };
+
+export async function signInPassword(email, password) {
+  let { data, error } = await sb().auth.signInWithPassword({ email, password });
+  if (error) return { ok: false, msg: friendly(error, "Couldn't sign in.") };
+  set(data && data.session);
+  return { ok: true };
+}
+
+// New account with a password. If the project asks people to confirm their
+// email, there's no session until they tap the link: `confirm` is true.
+export async function signUpPassword(email, password) {
+  let { data, error } = await sb().auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: back() },
+  });
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't create the account.") };
+  // An existing, confirmed email comes back with no identities.
+  if (data && data.user && data.user.identities && !data.user.identities.length)
+    return {
+      ok: false,
+      msg: "There's already an account with that email. Sign in instead.",
+    };
+  if (data && data.session) {
+    set(data.session);
+    return { ok: true };
+  }
+  return { ok: true, confirm: true };
+}
+
+export async function sendReset(email) {
+  let { error } = await sb().auth.resetPasswordForEmail(email, {
+    redirectTo: back(),
+  });
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't send the email.") };
+  return { ok: true };
+}
+
+export async function setPassword(password) {
+  let { error } = await sb().auth.updateUser({ password });
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't save the password.") };
+  return { ok: true };
+}
 
 export async function sendCode(email) {
   let { error } = await sb().auth.signInWithOtp({

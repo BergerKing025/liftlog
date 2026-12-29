@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { EMAIL_CODES, SIGN_IN_APPLE, SIGN_IN_GOOGLE } from "../../config.js";
-import { sendCode, signInWith, verifyCode } from "../../sync/cloud.js";
+import {
+  sendCode,
+  sendReset,
+  signInPassword,
+  signInWith,
+  signUpPassword,
+  verifyCode,
+} from "../../sync/cloud.js";
 
 export const AppleLogo = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -60,38 +67,118 @@ const Barbell = () => (
 );
 
 // The first screen for anyone not signed in: sign in, or try the demo.
+// Steps: start, signin (email and password), signup, link (email a sign-in
+// link), sent (a link or reset email is on its way).
 export function WelcomeScreen({ onDemo }) {
-  let [step, setStep] = useState("start"); // start | email | sent
+  let [step, setStep] = useState("start");
+  let [sentKind, setSentKind] = useState("link");
   let [email, setEmail] = useState("");
+  let [pw, setPw] = useState("");
+  let [show, setShow] = useState(false);
   let [code, setCode] = useState("");
   let [busy, setBusy] = useState(false);
   let [err, setErr] = useState("");
-  let ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  let send = async (e) => {
-    e && e.preventDefault();
-    if (!ok || busy) return;
+  let em = email.trim();
+  let emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+  let go = (s) => {
+    setStep(s);
+    setErr("");
+  };
+  let run = async (fn) => {
+    if (busy) return;
     setBusy(true);
     setErr("");
-    let r = await sendCode(email.trim());
+    let r = await fn();
     setBusy(false);
-    if (!r.ok) return setErr(r.msg);
-    setStep("sent");
-    setCode("");
+    if (r && !r.ok) setErr(r.msg);
+    return r;
   };
-  let verify = async (e) => {
+  let signIn = (e) => {
+    e.preventDefault();
+    if (!emailOk) return setErr("Enter your email.");
+    if (!pw) return setErr("Enter your password.");
+    run(() => signInPassword(em, pw));
+  };
+  let signUp = async (e) => {
+    e.preventDefault();
+    if (!emailOk) return setErr("Enter your email.");
+    if (pw.length < 8)
+      return setErr("Use a password of at least 8 characters.");
+    let r = await run(() => signUpPassword(em, pw));
+    if (r && r.ok && r.confirm) {
+      setSentKind("confirm");
+      go("sent");
+    }
+  };
+  let sendLink = async (e) => {
     e && e.preventDefault();
-    if (code.length !== 6 || busy) return;
-    setBusy(true);
-    setErr("");
-    let r = await verifyCode(email.trim(), code);
-    setBusy(false);
-    if (!r.ok) setErr(r.msg);
+    if (!emailOk) return setErr("Enter your email.");
+    let r = await run(() => sendCode(em));
+    if (r && r.ok) {
+      setSentKind("link");
+      setCode("");
+      go("sent");
+    }
   };
-  let provider = async (p) => {
-    setErr("");
-    let r = await signInWith(p);
-    if (!r.ok) setErr(r.msg);
+  let forgot = async () => {
+    if (!emailOk) return setErr("Enter your email, then tap Forgot password.");
+    let r = await run(() => sendReset(em));
+    if (r && r.ok) {
+      setSentKind("reset");
+      go("sent");
+    }
   };
+  let verify = (e) => {
+    e.preventDefault();
+    if (code.length !== 6) return;
+    run(() => verifyCode(em, code));
+  };
+  let provider = (p) => run(() => signInWith(p));
+  let emailField = (
+    <React.Fragment>
+      <label className="wel-label" htmlFor="wel-email">
+        Email
+      </label>
+      <input
+        id="wel-email"
+        className="wel-inp"
+        type="email"
+        inputMode="email"
+        autoComplete={step === "signup" ? "email" : "username"}
+        autoCapitalize="none"
+        spellCheck={false}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@example.com"
+      />
+    </React.Fragment>
+  );
+  let pwField = (
+    <React.Fragment>
+      <label className="wel-label" htmlFor="wel-pw">
+        Password
+      </label>
+      <div className="wel-pwrow">
+        <input
+          id="wel-pw"
+          className="wel-inp"
+          type={show ? "text" : "password"}
+          autoComplete={step === "signup" ? "new-password" : "current-password"}
+          value={pw}
+          onChange={(e) => setPw(e.target.value)}
+          placeholder={step === "signup" ? "At least 8 characters" : ""}
+        />
+        <button
+          type="button"
+          className="wel-show"
+          onClick={() => setShow(!show)}
+          aria-label={show ? "Hide password" : "Show password"}
+        >
+          {show ? "Hide" : "Show"}
+        </button>
+      </div>
+    </React.Fragment>
+  );
   return (
     <div className="wel">
       <div className="wel-top">
@@ -127,39 +214,80 @@ export function WelcomeScreen({ onDemo }) {
                 "wel-btn" +
                 (SIGN_IN_APPLE || SIGN_IN_GOOGLE ? "" : " wel-apple")
               }
-              onClick={() => {
-                setStep("email");
-                setErr("");
-              }}
+              onClick={() => go("signin")}
             >
               <MailIcon />
               Continue with Email
             </button>
           </React.Fragment>
         )}
-        {step === "email" && (
-          <form className="wel-form" onSubmit={send}>
-            <label className="wel-label" htmlFor="wel-email">
-              Email
-            </label>
-            <input
-              id="wel-email"
-              className="wel-inp"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              autoCapitalize="none"
-              spellCheck={false}
-              autoFocus
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-            />
-            <button
-              className="wel-btn wel-apple"
-              type="submit"
-              disabled={!ok || busy}
-            >
+        {(step === "signin" || step === "signup") && (
+          <form
+            className="wel-form"
+            onSubmit={step === "signin" ? signIn : signUp}
+            noValidate
+          >
+            <h2 className="wel-h2">
+              {step === "signin" ? "Sign in" : "Create your account"}
+            </h2>
+            {emailField}
+            {pwField}
+            <button className="wel-btn wel-apple" type="submit" disabled={busy}>
+              {busy
+                ? step === "signin"
+                  ? "Signing In…"
+                  : "Creating…"
+                : step === "signin"
+                  ? "Sign In"
+                  : "Create Account"}
+            </button>
+            <div className="wel-links">
+              {step === "signin" ? (
+                <React.Fragment>
+                  <button
+                    type="button"
+                    className="wel-link"
+                    onClick={() => go("signup")}
+                  >
+                    Create an account
+                  </button>
+                  <button type="button" className="wel-link" onClick={forgot}>
+                    Forgot password?
+                  </button>
+                </React.Fragment>
+              ) : (
+                <button
+                  type="button"
+                  className="wel-link"
+                  onClick={() => go("signin")}
+                >
+                  I already have an account
+                </button>
+              )}
+            </div>
+            <div className="wel-links">
+              <button
+                type="button"
+                className="wel-link"
+                onClick={() => go("link")}
+              >
+                Email me a sign-in link instead
+              </button>
+              <button
+                type="button"
+                className="wel-link"
+                onClick={() => go("start")}
+              >
+                Back
+              </button>
+            </div>
+          </form>
+        )}
+        {step === "link" && (
+          <form className="wel-form" onSubmit={sendLink} noValidate>
+            <h2 className="wel-h2">Sign in without a password</h2>
+            {emailField}
+            <button className="wel-btn wel-apple" type="submit" disabled={busy}>
               {busy
                 ? "Sending…"
                 : EMAIL_CODES
@@ -169,24 +297,28 @@ export function WelcomeScreen({ onDemo }) {
             <button
               type="button"
               className="wel-link"
-              onClick={() => setStep("start")}
+              onClick={() => go("signin")}
             >
-              Back
+              Use a password instead
             </button>
           </form>
         )}
         {step === "sent" && (
           <form className="wel-form" onSubmit={verify}>
             <p className="wel-note">
-              {EMAIL_CODES
-                ? "We sent a 6-digit code to "
-                : "We sent a sign-in link to "}
-              <b>{email.trim()}</b>
-              {EMAIL_CODES
+              {sentKind === "reset"
+                ? "We sent a link to reset your password to "
+                : sentKind === "confirm"
+                  ? "Almost done. We sent a link to confirm your email to "
+                  : EMAIL_CODES
+                    ? "We sent a 6-digit code to "
+                    : "We sent a sign-in link to "}
+              <b>{em}</b>
+              {sentKind === "link" && EMAIL_CODES
                 ? "."
                 : ". Open the email on this device and tap the link."}
             </p>
-            {EMAIL_CODES && (
+            {sentKind === "link" && EMAIL_CODES && (
               <React.Fragment>
                 <input
                   className="wel-inp wel-code"
@@ -208,33 +340,95 @@ export function WelcomeScreen({ onDemo }) {
                 </button>
               </React.Fragment>
             )}
-            <button
-              type="button"
-              className={EMAIL_CODES ? "wel-link" : "wel-btn"}
-              disabled={busy}
-              onClick={() => send()}
-            >
-              {busy && !EMAIL_CODES ? "Sending…" : "Send Again"}
-            </button>
+            {sentKind === "link" && (
+              <button
+                type="button"
+                className={EMAIL_CODES ? "wel-link" : "wel-btn"}
+                disabled={busy}
+                onClick={() => sendLink()}
+              >
+                {busy ? "Sending…" : "Send Again"}
+              </button>
+            )}
             <button
               type="button"
               className="wel-link"
-              onClick={() => setStep("email")}
+              onClick={() => go("signin")}
             >
-              Use Another Email
+              Back to Sign In
             </button>
           </form>
         )}
-        {err && (
-          <p className="wel-err" role="alert">
-            {err}
-          </p>
-        )}
+        <p className="wel-err" role="alert">
+          {err}
+        </p>
         {step === "start" && (
           <button className="wel-link wel-demo" onClick={onDemo}>
             Try the demo first
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+// Opened from a reset email: choose a new password.
+export function NewPasswordScreen({ onSave }) {
+  let [pw, setPw] = useState("");
+  let [show, setShow] = useState(false);
+  let [busy, setBusy] = useState(false);
+  let [err, setErr] = useState("");
+  let save = async (e) => {
+    e.preventDefault();
+    if (pw.length < 8)
+      return setErr("Use a password of at least 8 characters.");
+    setBusy(true);
+    setErr("");
+    let r = await onSave(pw);
+    setBusy(false);
+    if (r && !r.ok) setErr(r.msg);
+  };
+  return (
+    <div className="wel">
+      <div className="wel-top">
+        <div className="wel-logo">
+          <Barbell />
+        </div>
+        <h1 className="wel-h">LiftLog</h1>
+      </div>
+      <div className="wel-acts">
+        <form className="wel-form" onSubmit={save} noValidate>
+          <h2 className="wel-h2">Choose a new password</h2>
+          <label className="wel-label" htmlFor="wel-npw">
+            New password
+          </label>
+          <div className="wel-pwrow">
+            <input
+              id="wel-npw"
+              className="wel-inp"
+              type={show ? "text" : "password"}
+              autoComplete="new-password"
+              autoFocus
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+              placeholder="At least 8 characters"
+            />
+            <button
+              type="button"
+              className="wel-show"
+              onClick={() => setShow(!show)}
+              aria-label={show ? "Hide password" : "Show password"}
+            >
+              {show ? "Hide" : "Show"}
+            </button>
+          </div>
+          <button className="wel-btn wel-apple" type="submit" disabled={busy}>
+            {busy ? "Saving…" : "Save Password"}
+          </button>
+        </form>
+        <p className="wel-err" role="alert">
+          {err}
+        </p>
       </div>
     </div>
   );

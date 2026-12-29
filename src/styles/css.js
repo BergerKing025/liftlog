@@ -1135,7 +1135,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .wel-inp::placeholder{color:#6E7C74}
 .wel-code{letter-spacing:.3em;text-align:center;font-size:22px}
 .wel-note{margin:0;font-size:15px;line-height:1.5;color:#E9EEEA;text-align:center}
-.wel-err{margin:0;text-align:center;font-size:14px;font-weight:600;color:#F28B79}
+.wel-err{min-height:21px;margin:0;text-align:center;font-size:14px;font-weight:600;color:#F28B79}
 .ll .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;margin-bottom:12px;border-radius:12px;background:var(--solid);color:var(--on-solid);font-size:14px}
 .ll .demo-bar b{font-weight:700}
 .ll .demo-bar .btn{background:#F4C20D;border-color:#F4C20D;color:#18231E;flex:none}
@@ -1201,4 +1201,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .rx-main:disabled,.ll .rt-exbtn:disabled{cursor:default;opacity:1;color:inherit}
 .ll .rx-head > .rx-main:first-child{padding-left:14px}
 .ll .rt-exbtn:disabled .rt-chev,.ll .rt-exbtn:disabled > svg:last-child{visibility:hidden}
+.wel-h2{margin:0 0 2px;font-size:20px;font-weight:700;text-align:center}
+.wel-pwrow{position:relative;display:flex}
+.wel-pwrow .wel-inp{flex:1;padding-right:72px;min-width:0}
+.wel-show{position:absolute;right:6px;top:6px;bottom:6px;padding:0 12px;border-radius:8px;border:0;background:#2C3832;color:#E9EEEA;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.wel-links{display:flex;justify-content:center;flex-wrap:wrap;column-gap:20px;margin-top:-4px}
+@media (min-height:760px){.wel-acts{min-height:420px}}
 `;

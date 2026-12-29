@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { cloudReady, useAccount } from "../../sync/cloud.js";
+import { cloudReady, setPassword, useAccount } from "../../sync/cloud.js";
 
 const when = (iso) =>
   new Date(iso).toLocaleString("en-US", {
@@ -137,6 +137,89 @@ export function AccountCard({
           {busy ? "Signing Out…" : "Sign Out"}
         </button>
       </div>
+    </section>
+  );
+}
+
+// Set or change the password (also for accounts made with a sign-in link).
+export function PasswordCard({ notify }) {
+  let acct = useAccount();
+  let [open, setOpen] = useState(false);
+  let [pw, setPw] = useState("");
+  let [show, setShow] = useState(false);
+  let [busy, setBusy] = useState(false);
+  let [err, setErr] = useState("");
+  if (!acct || acct.via !== "email") return null;
+  let save = async (e) => {
+    e.preventDefault();
+    if (pw.length < 8) return setErr("Use at least 8 characters.");
+    setBusy(true);
+    setErr("");
+    let r = await setPassword(pw);
+    setBusy(false);
+    if (!r.ok) return setErr(r.msg);
+    setOpen(false);
+    setPw("");
+    notify("Password saved.");
+  };
+  return (
+    <section className="card">
+      <h2 className="disp">Password</h2>
+      <p className="muted small">
+        Sign in with your email and a password, or with a link sent to your
+        email.
+      </p>
+      {!open ? (
+        <div className="row">
+          <button className="btn sm ghost" onClick={() => setOpen(true)}>
+            Set a New Password
+          </button>
+        </div>
+      ) : (
+        <form className="acct-form" onSubmit={save} noValidate>
+          <label className="field">
+            New password
+            <input
+              className="inp"
+              type={show ? "text" : "password"}
+              autoComplete="new-password"
+              autoFocus
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+              placeholder="At least 8 characters"
+            />
+          </label>
+          <label className="chk small">
+            <input
+              type="checkbox"
+              checked={show}
+              onChange={() => setShow(!show)}
+            />
+            Show password
+          </label>
+          {err && (
+            <p className="small strong bad-note" role="alert">
+              {err}
+            </p>
+          )}
+          <div className="row">
+            <button className="btn sm" type="submit" disabled={busy}>
+              {busy ? "Saving…" : "Save Password"}
+            </button>
+            <button
+              className="btn sm ghost"
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setPw("");
+                setErr("");
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
     </section>
   );
 }

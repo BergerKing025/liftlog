@@ -46,7 +46,10 @@ import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { HomeScreen } from "./screens/home/HomeScreen.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
-import { WelcomeScreen } from "./screens/welcome/WelcomeScreen.jsx";
+import {
+  NewPasswordScreen,
+  WelcomeScreen,
+} from "./screens/welcome/WelcomeScreen.jsx";
 import { SetupScreen } from "./screens/welcome/SetupScreen.jsx";
 import {
   DEMO_LOCK_MSG,
@@ -65,8 +68,11 @@ import {
   cloudWriteUsers,
   cloudReady,
   deleteAccount,
+  endRecovery,
+  setPassword,
   signOut,
   useAccount,
+  useRecovery,
 } from "./sync/cloud.js";
 import {
   forgetGitHubSync,
@@ -269,6 +275,7 @@ export function App() {
     achSteps,
   ]);
   let acct = useAccount();
+  let recovery = useRecovery();
   // "Try the demo first" on the welcome screen. Cleared on sign-in.
   let [demoMode, setDemoModeRaw] = useState(() => {
     try {
@@ -1076,6 +1083,22 @@ export function App() {
     return (
       <div className="ll">
         <style>{CSS}</style>
+      </div>
+    );
+  if (t && cloud && acct && recovery)
+    return (
+      <div className="ll">
+        <style>{CSS}</style>
+        <NewPasswordScreen
+          onSave={async (pw) => {
+            let r = await setPassword(pw);
+            if (r.ok) {
+              endRecovery();
+              N("Your new password is saved.");
+            }
+            return r;
+          }}
+        />
       </div>
     );
   if (t && cloud && acct === null && !demoMode)
