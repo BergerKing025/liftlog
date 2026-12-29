@@ -15,6 +15,10 @@ create table if not exists public.liftlog_docs (
 
 alter table public.liftlog_docs enable row level security;
 
+-- Newer projects don't open new tables to signed-in users on their own.
+grant select, insert, update, delete on public.liftlog_docs to authenticated;
+revoke all on public.liftlog_docs from anon;
+
 -- Each account can only see and change its own rows.
 drop policy if exists "own docs read" on public.liftlog_docs;
 drop policy if exists "own docs add" on public.liftlog_docs;
