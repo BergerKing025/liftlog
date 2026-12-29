@@ -133,7 +133,8 @@ function SignIn({ notify }) {
       ) : (
         <form className="acct-form" onSubmit={verify}>
           <p className="small">
-            We sent a 6-digit code to <span className="strong">{sent}</span>.
+            We sent an email to <span className="strong">{sent}</span>. Tap the
+            link in it to sign in, or enter its 6-digit code here.
           </p>
           <label className="field">
             Code

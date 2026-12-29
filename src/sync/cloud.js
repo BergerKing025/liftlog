@@ -221,7 +221,14 @@ const friendly = (e, fallback) => {
 export async function sendCode(email) {
   let { error } = await sb().auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: true },
+    // The email has a link, a code, or both, depending on the template.
+    // The link opens the app (iPhone) or this page (web), signed in.
+    options: {
+      shouldCreateUser: true,
+      emailRedirectTo: isNativeApp()
+        ? NATIVE_REDIRECT
+        : location.origin + location.pathname,
+    },
   });
   if (error)
     return { ok: false, msg: friendly(error, "Couldn't send a code.") };
