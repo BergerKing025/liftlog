@@ -163,28 +163,39 @@ export const cloudDeleteProfile = async (uid) => {
 // ---- Accounts ---------------------------------------------------------
 
 const EVENT = "liftlog-account";
-let current = null;
+// undefined while the saved session is still loading, then null or the account.
+let current;
 let started = false;
 
 function start() {
-  if (started || !cloudReady()) return;
+  if (started) return;
   started = true;
+  if (!cloudReady()) {
+    current = null;
+    return;
+  }
   let c = sb();
-  c.auth.getSession().then(({ data }) => set(data && data.session));
+  c.auth
+    .getSession()
+    .then(({ data }) => set(data && data.session, true))
+    .catch(() => set(null, true));
   c.auth.onAuthStateChange((_e, session) => set(session));
 }
 
-function set(session) {
+function set(session, force) {
   let u = session && session.user;
   let next = u
     ? {
         id: u.id,
         email: u.email || "",
         via: (u.app_metadata && u.app_metadata.provider) || "email",
+        since: u.created_at || "",
       }
     : null;
-  if ((current && current.id) === (next && next.id)) {
-    if (!current || current.email === next.email) return;
+  if (!force && current !== undefined) {
+    if ((current && current.id) === (next && next.id)) {
+      if (!current || current.email === next.email) return;
+    }
   }
   current = next;
   try {

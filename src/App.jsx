@@ -46,6 +46,7 @@ import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { HomeScreen } from "./screens/home/HomeScreen.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
+import { WelcomeScreen } from "./screens/welcome/WelcomeScreen.jsx";
 import { CSS } from "./styles/css.js";
 import { paletteVars } from "./styles/theme.js";
 import {
@@ -55,6 +56,9 @@ import {
   cloudReadUsers,
   cloudWriteState,
   cloudWriteUsers,
+  cloudReady,
+  deleteAccount,
+  signOut,
   useAccount,
 } from "./sync/cloud.js";
 import {
@@ -83,6 +87,8 @@ import {
   X as XIcon,
   ChevronLeft,
 } from "./ui/icons.jsx";
+
+const DEMO_MODE_KEY = "liftlog-demo-mode";
 
 const DESK_NAV = [
   ["home", "Dashboard"],
@@ -252,6 +258,24 @@ export function App() {
     achSteps,
   ]);
   let acct = useAccount();
+  // "Try the demo first" on the welcome screen. Cleared on sign-in.
+  let [demoMode, setDemoModeRaw] = useState(() => {
+    try {
+      return localStorage.getItem(DEMO_MODE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  let setDemoMode = (on) => {
+    setDemoModeRaw(on);
+    try {
+      if (on) localStorage.setItem(DEMO_MODE_KEY, "1");
+      else localStorage.removeItem(DEMO_MODE_KEY);
+    } catch {}
+  };
+  useEffect(() => {
+    if (acct) setDemoMode(false);
+  }, [acct && acct.id]);
   let [S, w] = useState(DEFAULT_CLOUD);
   let [b, L] = useState(false);
   let [U, F] = useState({
@@ -1005,6 +1029,57 @@ export function App() {
         () => {},
       );
   }, [ee, te]);
+  let cloud = cloudReady();
+  // Sign out or delete the account: this device keeps nothing of it, so the
+  // next person to sign in here starts clean.
+  let leave = async (del) => {
+    if (!del && z.current.acct && navigator.onLine !== false)
+      await Promise.race([
+        W.current(true),
+        new Promise((ok) => setTimeout(ok, 7000)),
+      ]);
+    if (del) {
+      let r = await deleteAccount();
+      if (!r.ok) return r;
+    } else await signOut();
+    let users = (c.current && c.current.users) || [];
+    for (let u of users)
+      if (u.id !== DEMO_USER_ID) {
+        try {
+          await window.storage.delete(stateKeyFor(u.id));
+          localStorage.removeItem("liftlog-health-v1-" + u.id);
+        } catch {}
+      }
+    await d({ account: "", lastAt: "", lastHash: "" });
+    z.current.lastHash = "";
+    await k({ v: 1, current: DEMO_USER_ID, users: defaultUsers() });
+    let { state } = await loadState(DEMO_USER_ID);
+    z.current.S = state;
+    s(state);
+    setDemoMode(false);
+    navigate(hrefFor.tab(desk ? "home" : "today"));
+    return { ok: true };
+  };
+  if (t && cloud && acct === undefined)
+    return (
+      <div className="ll">
+        <style>{CSS}</style>
+      </div>
+    );
+  if (t && cloud && acct === null && !demoMode)
+    return (
+      <div className="ll">
+        <style>{CSS}</style>
+        <WelcomeScreen
+          onDemo={async () => {
+            setDemoMode(true);
+            if (c.current && c.current.current !== DEMO_USER_ID)
+              await x(DEMO_USER_ID);
+            navigate(hrefFor.tab(desk ? "home" : "today"));
+          }}
+        />
+      </div>
+    );
   return t ? (
     <div
       className={"ll" + (ee ? " dark" : "") + (desk ? " desk" : "")}
@@ -1044,7 +1119,7 @@ export function App() {
             <DeskMenu
               S={t}
               user={be}
-              users={f ? liveUsers(f.users).length : 1}
+              users={1}
               openSlug={n === "settings" ? route.sub || "" : null}
             />
           </div>
@@ -1053,6 +1128,16 @@ export function App() {
       <main
         className={"page" + (desk && WIDE_TABS.includes(pn) ? " wide" : "")}
       >
+        {cloud && !acct && demoMode && (
+          <div className="demo-bar" role="status">
+            <span>
+              <b>You're trying the demo.</b> Sign in to start your own log.
+            </span>
+            <button className="btn sm" onClick={() => setDemoMode(false)}>
+              Sign In
+            </button>
+          </div>
+        )}
         <ErrorBoundary
           key={
             pn +
@@ -1061,12 +1146,7 @@ export function App() {
           }
         >
           {pn === "today" && (
-            <TodayScreen
-              S={t}
-              update={v}
-              notify={N}
-              userName={f && liveUsers(f.users).length > 1 && be ? be.name : ""}
-            />
+            <TodayScreen S={t} update={v} notify={N} userName="" />
           )}
           {pn === "home" && (
             <HomeScreen
@@ -1182,6 +1262,8 @@ export function App() {
               saveSync={d}
               syncState={U}
               runSync={D}
+              leave={leave}
+              signIn={() => setDemoMode(false)}
             />
           )}
         </ErrorBoundary>
@@ -1229,6 +1311,8 @@ export function App() {
                 saveSync={d}
                 syncState={U}
                 runSync={D}
+                leave={leave}
+                signIn={() => setDemoMode(false)}
               />
             </ErrorBoundary>
           </div>

@@ -46,12 +46,9 @@ import { hrefFor, navigate } from "../../lib/router.js";
 
 // Settings pages and categories, as they appear in the address bar.
 const SETTINGS_SLUGS = {
-  "cat:account": "account",
-  "cat:training": "training",
-  "cat:data": "data-and-sync",
-  "cat:app": "app",
-  users: "users",
   profile: "profile",
+  subscription: "subscription",
+  health: "apple-health",
   look: "appearance",
   plan: "routines",
   goals: "goals",
@@ -63,15 +60,15 @@ const SETTINGS_SLUGS = {
   danger: "danger-zone",
 };
 const settingsSlug = (id) => (id ? SETTINGS_SLUGS[id] || null : null);
+// Old addresses (category pages, GitHub Sync, Users) still lead somewhere.
+const OLD_SLUGS = {
+  "set-goals": "goals",
+  "github-sync": "account-sync",
+  users: "profile",
+};
 const settingsPageFromSlug = (slug) =>
   Object.keys(SETTINGS_SLUGS).find(
-    (k) =>
-      SETTINGS_SLUGS[k] ===
-      (slug === "set-goals"
-        ? "goals"
-        : slug === "github-sync"
-          ? "account-sync"
-          : slug),
+    (k) => SETTINGS_SLUGS[k] === (OLD_SLUGS[slug] || slug),
   ) || null;
 import {
   ChevronDown,
@@ -83,7 +80,11 @@ import {
   Upload,
 } from "../../ui/icons.jsx";
 import { Confetti } from "../today/Confetti.jsx";
-import { AccountCard, DeleteAccountCard } from "./AccountCard.jsx";
+import { AccountCard, DeleteAccountCard, syncLine } from "./AccountCard.jsx";
+import { SubscriptionPage } from "./SubscriptionPage.jsx";
+import { useAccount } from "../../sync/cloud.js";
+import { trialInfo, PRICE_LIFETIME, PRICE_MONTHLY } from "../../logic/plan.js";
+import { programName } from "../../logic/programs.js";
 import { HealthImportCard } from "./HealthImportCard.jsx";
 import { isNativeApp } from "../../logic/nativeHealth.js";
 import { firstWorkoutDate, stepGoalOf } from "../../logic/health.js";
@@ -101,7 +102,10 @@ export function SettingsScreen({
   syncState,
   runSync,
   modal,
+  leave,
+  signIn,
 }) {
+  let acct = useAccount();
   // In the dialog the page title shows above the cards, so a first card
   // titled the same (Profile, Danger Zone, …) drops its own heading.
   let titleRef = useRef(null);
@@ -146,8 +150,9 @@ export function SettingsScreen({
     }
   };
   let j = {
-    users: "Users",
     profile: "Profile",
+    subscription: "Subscription",
+    health: "Apple Health",
     danger: "Danger Zone",
     vacations: "Vacations",
     look: "Appearance",
@@ -158,42 +163,55 @@ export function SettingsScreen({
     rules: "How It Works",
     data: "Your Data",
   };
+  let desk = t.settings.layout === "desktop";
+  let goalsNow = t.settings.goals || DEFAULT_WEEKLY_SET_GOALS;
+  let goalPreset =
+    Object.keys(SET_GOAL_PRESETS).find((k) =>
+      Object.entries(SET_GOAL_PRESETS[k]).every(
+        ([m, [lo, hi]]) =>
+          goalsNow[m] && goalsNow[m][0] === lo && goalsNow[m][1] === hi,
+      ),
+    ) || "Custom";
+  let prof = getProfile(t);
+  let ht = prof.heightIn
+    ? ` · ${Math.floor(prof.heightIn / 12)}′${Math.round(prof.heightIn % 12)}″`
+    : "";
+  let pal = PALETTES.find((g) => g.id === (t.settings.palette || "forest"));
+  // The Settings home: grouped rows, each with a short summary.
   let X = [
     {
-      id: "cat:account",
       title: "Account",
-      blurb: "Users, profile, calendar and appearance",
-      pages: ["users", "profile", "look"],
+      rows: [
+        ...(acct ? [["subscription", "Free trial"]] : []),
+        [
+          "profile",
+          `${prof.sex === "female" ? "Female" : "Male"}${prof.ageSet ? " · " + prof.age : ""}${ht}`,
+        ],
+      ],
     },
     {
-      id: "cat:training",
       title: "Training",
-      blurb:
-        t.settings.layout === "desktop"
-          ? "Goals, equipment and vacations"
-          : "Routines, goals, equipment and vacations",
-      pages:
-        t.settings.layout === "desktop"
-          ? ["goals", "equip", "vacations"]
-          : ["plan", "goals", "equip", "vacations"],
+      rows: [
+        ...(desk ? [] : [["plan", programName(t)]]),
+        ["goals", goalPreset],
+        ["equip", ""],
+        ["vacations", ""],
+      ],
     },
     {
-      id: "cat:data",
-      title: "Data and Sync",
-      blurb: "Sign in, sync and backups",
-      pages: ["sync", "data"],
-    },
-    {
-      id: "cat:app",
       title: "App",
-      blurb: "How it works, and the danger zone",
-      pages: ["rules", "danger"],
+      rows: [
+        ["look", pal ? pal.label : ""],
+        ["health", ""],
+        ["data", "Export, Import"],
+        ["rules", ""],
+      ],
     },
+    { title: "", rows: [["danger", ""]] },
   ];
-  let ee = (g) => X.find((O) => O.pages.includes(g));
-  let te = Q && Q.startsWith("cat:") ? X.find((g) => g.id === Q) : null;
-  let me = Q === null || te ? null : (ee(Q) || {}).id || null;
-  let M = te || !ee(Q) ? "Settings" : ee(Q).title;
+  let te = null;
+  let me = null;
+  let M = "Settings";
   let P = (
     <p className="muted small version">
       {"LiftLog "}
@@ -322,18 +340,69 @@ export function SettingsScreen({
           <h2 className="disp cat-title" aria-hidden="true">
             Settings
           </h2>
-          <nav className="menu" aria-label="Settings sections">
-            {X.map((g) => (
-              <button key={g.id} className="menurow" onClick={() => be(g.id)}>
-                <span className="menu-text">
-                  <span className="menu-t">{g.title}</span>
-                  <span className="menu-d">{g.blurb}</span>
+          {acct ? (
+            <button className="set-acct" onClick={() => be("sync")}>
+              <img src={svgDataUrl(appIconSvg(curAppIcon))} alt="" />
+              <span className="set-acct-t">
+                <span className="set-acct-n">{meUser.name}</span>
+                <span className="set-acct-e">{acct.email}</span>
+                {(() => {
+                  let st = syncLine(sync, syncState);
+                  return (
+                    <span className={"set-acct-s" + (st.bad ? " bad" : "")}>
+                      {st.text}
+                    </span>
+                  );
+                })()}
+              </span>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          ) : (
+            <button className="set-acct" onClick={() => be("sync")}>
+              <img src={svgDataUrl(appIconSvg(curAppIcon))} alt="" />
+              <span className="set-acct-t">
+                <span className="set-acct-n">Demo</span>
+                <span className="set-acct-e">
+                  Sign in to start your own log
                 </span>
-                <ChevronRight size={20} aria-hidden="true" />
-              </button>
-            ))}
-          </nav>
-          {P}
+              </span>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          )}
+          {acct && (
+            <button className="set-trial" onClick={() => be("subscription")}>
+              <span className="set-trial-t">
+                <b>
+                  {(() => {
+                    let n = trialInfo(acct).left;
+                    return `Free trial: ${n} ${n === 1 ? "day" : "days"} left`;
+                  })()}
+                </b>
+                <span>
+                  {`Keep everything for ${PRICE_MONTHLY} a month or ${PRICE_LIFETIME} once.`}
+                </span>
+              </span>
+              <span className="set-trial-cta">See Plans</span>
+            </button>
+          )}
+          {X.map((grp, gi) => (
+            <section className="set-grp" key={gi}>
+              {grp.title && <h2 className="set-grp-h">{grp.title}</h2>}
+              <nav className="menu" aria-label={grp.title || j[grp.rows[0][0]]}>
+                {grp.rows.map(([id, v]) => (
+                  <button
+                    key={id}
+                    className={"menurow" + (id === "danger" ? " danger" : "")}
+                    onClick={() => be(id)}
+                  >
+                    <span className="menu-t">{j[id]}</span>
+                    {v && <span className="menu-v">{v}</span>}
+                    <ChevronRight size={20} aria-hidden="true" />
+                  </button>
+                ))}
+              </nav>
+            </section>
+          ))}
         </React.Fragment>
       ) : te ? (
         <React.Fragment>
@@ -507,7 +576,9 @@ export function SettingsScreen({
       {Q === "danger" &&
         (() => {
           let g = a.users.find((K) => K.id === DEFAULT_USER_ID);
-          let O = a.users.filter((K) => K.id !== DEFAULT_USER_ID);
+          let O = a.users.filter(
+            (K) => K.id !== DEFAULT_USER_ID && K.id !== DEMO_USER_ID,
+          );
           let J = !!sync.on;
           let ne = async (K) => {
             C({
@@ -676,46 +747,53 @@ export function SettingsScreen({
                     </div>
                   );
                 })()}
-              <h3 className="disp dz-h">Delete a Profile</h3>
-              <p className="muted small">
-                Deleting a profile permanently erases everything in it:
-                workouts, runs, weigh-ins, routines, goals, vacations, medals
-                and achievements. If you only want to stop using it for a while,
-                switch to another user instead and leave it alone.
-              </p>
-              {O.length === 0 ? (
-                <p className="small">There are no other profiles to delete.</p>
-              ) : (
-                O.map((K) => (
-                  <div className="userrow" key={K.id}>
-                    <img
-                      src={svgDataUrl(appIconSvg(K.icon))}
-                      alt=""
-                      width="44"
-                      height="44"
-                    />
-                    <div className="grow nm">
-                      <span className="strong">{K.name}</span>
-                      {K.id === a.current && (
-                        <span className="small muted">Current user</span>
-                      )}
-                    </div>
-                    <button
-                      className="btn sm ghost danger"
-                      disabled={a.busy || k}
-                      onClick={() => ne(K)}
-                      aria-label={`Delete ${K.name}`}
-                    >
-                      Delete...
-                    </button>
-                  </div>
-                ))
-              )}
-              {g && (
-                <p className="muted small">
-                  {g.name}
-                  {" is the main profile and can't be deleted."}
-                </p>
+              {O.length > 0 && (
+                <React.Fragment>
+                  <h3 className="disp dz-h">Delete a Profile</h3>
+                  <p className="muted small">
+                    Deleting a profile permanently erases everything in it:
+                    workouts, runs, weigh-ins, routines, goals, vacations,
+                    medals and achievements. If you only want to stop using it
+                    for a while, switch to another user instead and leave it
+                    alone.
+                  </p>
+                  {O.length === 0 ? (
+                    <p className="small">
+                      There are no other profiles to delete.
+                    </p>
+                  ) : (
+                    O.map((K) => (
+                      <div className="userrow" key={K.id}>
+                        <img
+                          src={svgDataUrl(appIconSvg(K.icon))}
+                          alt=""
+                          width="44"
+                          height="44"
+                        />
+                        <div className="grow nm">
+                          <span className="strong">{K.name}</span>
+                          {K.id === a.current && (
+                            <span className="small muted">Current user</span>
+                          )}
+                        </div>
+                        <button
+                          className="btn sm ghost danger"
+                          disabled={a.busy || k}
+                          onClick={() => ne(K)}
+                          aria-label={`Delete ${K.name}`}
+                        >
+                          Delete...
+                        </button>
+                      </div>
+                    ))
+                  )}
+                  {g && (
+                    <p className="muted small">
+                      {g.name}
+                      {" is the main profile and can't be deleted."}
+                    </p>
+                  )}
+                </React.Fragment>
               )}
               {p && (
                 <div
@@ -1507,6 +1585,8 @@ export function SettingsScreen({
       {Q === "plan" && <RoutinesList S={t} update={update} notify={notify} />}
       {Q === "sync" && (
         <AccountCard
+          leave={leave}
+          signIn={signIn}
           sync={sync}
           saveSync={saveSync}
           syncState={syncState}
@@ -1515,7 +1595,18 @@ export function SettingsScreen({
           isDemo={t.uid === DEMO_USER_ID}
         />
       )}
-      {Q === "sync" && t.uid !== DEMO_USER_ID && (sync.on || isNativeApp()) && (
+      {Q === "subscription" && <SubscriptionPage notify={notify} />}
+      {Q === "health" && !(sync.on || isNativeApp()) && (
+        <section className="card">
+          <h2 className="disp">Apple Health</h2>
+          <p className="muted small">
+            The LiftLog iPhone app reads your daily steps from Apple Health.
+            Sign in on your iPhone and here, and your steps show up on the
+            website too.
+          </p>
+        </section>
+      )}
+      {Q === "health" && (sync.on || isNativeApp()) && (
         <HealthImportCard
           synced={!!sync.on}
           uid={t.uid}
@@ -1524,9 +1615,7 @@ export function SettingsScreen({
           notify={notify}
         />
       )}
-      {Q === "sync" && (
-        <DeleteAccountCard saveSync={saveSync} notify={notify} />
-      )}
+      {Q === "sync" && <DeleteAccountCard leave={leave} notify={notify} />}
       {Q === "goals" && (
         <React.Fragment>
           <section className="card">

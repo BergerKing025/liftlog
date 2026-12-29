@@ -12,7 +12,7 @@ const SETTINGS_ITEMS = [
   ["goals", "Goals"],
   ["equipment", "Equipment and Rest"],
   ["vacations", "Vacations"],
-  ["account-sync", "Account and Sync"],
+  ["apple-health", "Apple Health"],
   ["your-data", "Your Data"],
   ["how-it-works", "How It Works"],
   ["danger-zone", "Danger Zone"],
@@ -73,7 +73,8 @@ export function DeskMenu({ S: t, user, users, openSlug }) {
           <Head t={t} icon={icon} name={name} />
           <div className="dm-sec">
             {item("profile", "Profile")}
-            {item("users", users > 1 ? "Switch User" : "Users")}
+            {item("account-sync", "Account and Sync")}
+            {item("subscription", "Subscription")}
             <div className="dm-label">Settings</div>
             <div className="dm-sub">
               {SETTINGS_ITEMS.map(([s, l]) => item(s, l))}
