@@ -182,6 +182,24 @@ export function ExerciseHistory({
           ))}
         </div>
       )}
+      <div className="seg hist-range" role="group" aria-label="Time range">
+        {[
+          ["28", "4W"],
+          ["84", "12W"],
+          ["182", "6M"],
+          ["365", "1Y"],
+          ["all", "All"],
+        ].map(([j, X]) => (
+          <button
+            key={j}
+            className={"segb" + (rg === j ? " on" : "")}
+            aria-pressed={rg === j}
+            onClick={() => setRg(j)}
+          >
+            {X}
+          </button>
+        ))}
+      </div>
       {vis.length === 0 && (
         <p className="small muted hist-empty">No sessions in this range.</p>
       )}
@@ -246,24 +264,6 @@ export function ExerciseHistory({
             />
           </LineChart>
         </ResponsiveContainer>
-      </div>
-      <div className="seg hist-range" role="group" aria-label="Time range">
-        {[
-          ["28", "4W"],
-          ["84", "12W"],
-          ["182", "6M"],
-          ["365", "1Y"],
-          ["all", "All"],
-        ].map(([j, X]) => (
-          <button
-            key={j}
-            className={"segb" + (rg === j ? " on" : "")}
-            aria-pressed={rg === j}
-            onClick={() => setRg(j)}
-          >
-            {X}
-          </button>
-        ))}
       </div>
       <p className="muted small chart-key">
         {`The line averages your last ${TREND_N} sessions`}
