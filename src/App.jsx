@@ -48,6 +48,12 @@ import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import { WelcomeScreen } from "./screens/welcome/WelcomeScreen.jsx";
 import { SetupScreen } from "./screens/welcome/SetupScreen.jsx";
+import {
+  DEMO_LOCK_MSG,
+  demoLocked,
+  sameRoutines,
+  setDemoLock,
+} from "./logic/demoLock.jsx";
 import { CSS } from "./styles/css.js";
 import { paletteVars } from "./styles/theme.js";
 import {
@@ -212,6 +218,10 @@ export function App() {
     (M) =>
       s((P) => {
         let y = M(P);
+        if (y && y !== P && demoLocked() && !sameRoutines(P, y)) {
+          setTimeout(() => H.current && H.current(DEMO_LOCK_MSG), 0);
+          return P;
+        }
         return !y || y === P
           ? P
           : (y.uid !== P.uid &&
@@ -1031,6 +1041,7 @@ export function App() {
       );
   }, [ee, te]);
   let cloud = cloudReady();
+  setDemoLock(cloud && !acct && !!t && t.uid === DEMO_USER_ID);
   // Sign out or delete the account: this device keeps nothing of it, so the
   // next person to sign in here starts clean.
   let leave = async (del) => {

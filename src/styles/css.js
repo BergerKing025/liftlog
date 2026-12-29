@@ -1195,4 +1195,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .setup .card h2{margin:0}
 .ll .setup-lvls{display:flex;flex-direction:column;gap:10px}
 .ll .setup-go{height:52px;font-size:16px;width:100%;margin-top:4px}
+.ll .demo-lock p{margin:0}
+.ll .rt-main > .demo-lock{margin-bottom:12px}
+.ll [hidden]{display:none!important}
+.ll .rx-main:disabled,.ll .rt-exbtn:disabled{cursor:default;opacity:1;color:inherit}
+.ll .rx-head > .rx-main:first-child{padding-left:14px}
+.ll .rt-exbtn:disabled .rt-chev,.ll .rt-exbtn:disabled > svg:last-child{visibility:hidden}
 `;

@@ -221,7 +221,7 @@ export function useAccount() {
 const friendly = (e, fallback) => {
   let m = (e && e.message) || "";
   if (/rate limit|too many/i.test(m))
-    return "Too many tries. Wait a minute and try again.";
+    return "Too many sign-in emails were sent recently. Try again in an hour, or use the link in the last email you got on this device.";
   if (/expired|invalid/i.test(m))
     return "That code didn't work. Check it, or send a new one.";
   if (/fetch|network/i.test(m))

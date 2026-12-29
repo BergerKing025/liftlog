@@ -1,3 +1,4 @@
+import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useEffect, useState } from "react";
 import { Stepper, Switch, SwitchRow } from "../../components/controls.jsx";
 import { MUSCLES } from "../../constants.js";
@@ -67,10 +68,17 @@ function ExerciseRow({
       }
     >
       <div className="rx-head">
-        <span {...drag.grip(name)} role="button" tabIndex={-1}>
-          <Grip size={18} aria-hidden="true" />
-        </span>
-        <button className="rx-main" aria-expanded={open} onClick={onToggle}>
+        {!demoLocked() && (
+          <span {...drag.grip(name)} role="button" tabIndex={-1}>
+            <Grip size={18} aria-hidden="true" />
+          </span>
+        )}
+        <button
+          className="rx-main"
+          aria-expanded={open}
+          disabled={demoLocked()}
+          onClick={onToggle}
+        >
           <span className="grow">
             <span className="rx-nm">
               {name}
@@ -388,6 +396,7 @@ export function RoutinePage({ slug, S: t, update, notify }) {
         <ChevronLeft size={20} aria-hidden="true" />
         Routines
       </button>
+      <DemoLockNote />
       {renaming !== null ? (
         <div className="row">
           <input
@@ -409,18 +418,22 @@ export function RoutinePage({ slug, S: t, update, notify }) {
       ) : (
         <div className="rp-head">
           <h1 className="disp page-title">{name}</h1>
-          <button className="btn ghost sm" onClick={() => setRenaming(name)}>
-            <Pencil size={14} aria-hidden="true" />
-            Rename
-          </button>
+          {!demoLocked() && (
+            <button className="btn ghost sm" onClick={() => setRenaming(name)}>
+              <Pencil size={14} aria-hidden="true" />
+              Rename
+            </button>
+          )}
         </div>
       )}
       <section className="card rp-rot">
-        <SwitchRow
-          label="In rotation"
-          on={inRot}
-          onChange={() => update((y) => toggleRotation(y, name))}
-        />
+        {!demoLocked() && (
+          <SwitchRow
+            label="In rotation"
+            on={inRot}
+            onChange={() => update((y) => toggleRotation(y, name))}
+          />
+        )}
         {anchor && anchor.date && (
           <p className="small muted">
             {anchor.source === "deload"
@@ -436,7 +449,7 @@ export function RoutinePage({ slug, S: t, update, notify }) {
       <div>
         <div className="sec-h">
           <span>{`${list.length} ${list.length === 1 ? "Exercise" : "Exercises"}`}</span>
-          {list.length > 0 && <span>Tap to Edit</span>}
+          {list.length > 0 && !demoLocked() && <span>Tap to Edit</span>}
         </div>
         {list.length > 0 && (
           <div className="rlist">
@@ -455,12 +468,15 @@ export function RoutinePage({ slug, S: t, update, notify }) {
             ))}
           </div>
         )}
-        <button className="dash-btn" onClick={() => setAdding(true)}>
-          <Plus size={16} aria-hidden="true" />
-          Add Exercise
-        </button>
+        {!demoLocked() && (
+          <button className="dash-btn" onClick={() => setAdding(true)}>
+            <Plus size={16} aria-hidden="true" />
+            Add Exercise
+          </button>
+        )}
       </div>
       <button
+        hidden={demoLocked()}
         className={"danger-text" + (askDel ? " confirm" : "")}
         onClick={() => {
           if (Object.keys(t.plan).length <= 1)

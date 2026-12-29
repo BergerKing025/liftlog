@@ -1,3 +1,4 @@
+import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useState } from "react";
 import { formatShortDate } from "../../lib/format.js";
 import { hrefFor, navigate } from "../../lib/router.js";
@@ -34,7 +35,7 @@ export function RoutinesList({ S: t, update, notify }) {
       style={draggable ? drag.offset(r) : undefined}
       className={"rrow" + (draggable && drag.dragging(r) ? " lifted" : "")}
     >
-      {draggable && (
+      {draggable && !demoLocked() && (
         <span {...drag.grip(r)} role="button" tabIndex={-1}>
           <Grip size={18} aria-hidden="true" />
         </span>
@@ -63,6 +64,7 @@ export function RoutinesList({ S: t, update, notify }) {
   return (
     <React.Fragment>
       <h1 className="disp page-title">Routines</h1>
+      <DemoLockNote />
       <section className="card pg-card">
         <ProgramPicker S={t} update={update} notify={notify} />
       </section>
@@ -70,7 +72,7 @@ export function RoutinesList({ S: t, update, notify }) {
         <React.Fragment>
           <div className="sec-h">
             <span>In Rotation</span>
-            {rot.length > 1 && <span>Drag to Reorder</span>}
+            {rot.length > 1 && !demoLocked() && <span>Drag to Reorder</span>}
           </div>
           <div className="rlist">{drag.order.map((r) => row(r, true))}</div>
         </React.Fragment>
@@ -83,7 +85,7 @@ export function RoutinesList({ S: t, update, notify }) {
           <div className="rlist">{others.map((r) => row(r, false))}</div>
         </React.Fragment>
       )}
-      {form ? (
+      {demoLocked() ? null : form ? (
         <section className="card newroutine">
           <h2 className="disp">New Routine</h2>
           <label className="field">

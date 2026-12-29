@@ -1,3 +1,4 @@
+import { demoLocked } from "../../logic/demoLock.jsx";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Modal } from "../../components/Modal.jsx";
@@ -156,6 +157,7 @@ export function ProgramPicker({ S: t, update, notify }) {
               </span>
             </span>
             <button
+              hidden={demoLocked()}
               className="iconbtn sm"
               aria-label={"Rename " + cur}
               onClick={() => setEditing("current")}
@@ -179,7 +181,7 @@ export function ProgramPicker({ S: t, update, notify }) {
                 <b>{p.name}</b>
                 <span className="small muted">{countRoutines(p)}</span>
               </span>
-              <div className="pg-acts">
+              <div className="pg-acts" hidden={demoLocked()}>
                 <button
                   className={
                     "btn sm" + (ask === "sw" + p.id ? " confirm" : " ghost")
@@ -229,7 +231,11 @@ export function ProgramPicker({ S: t, update, notify }) {
         <span className="small muted">Weekly sets per muscle</span>
         <ChevronRight size={16} aria-hidden="true" />
       </a>
-      <button className="dash-btn pg-new" onClick={() => setAdding(true)}>
+      <button
+        hidden={demoLocked()}
+        className="dash-btn pg-new"
+        onClick={() => setAdding(true)}
+      >
         <Plus size={16} aria-hidden="true" />
         New Program
       </button>

@@ -1,3 +1,4 @@
+import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useMemo, useState } from "react";
 import { Modal } from "../../components/Modal.jsx";
 import { Switch, SwitchRow } from "../../components/controls.jsx";
@@ -158,6 +159,7 @@ function RoutineName({ name, t, update, notify }) {
       <h1 className="disp rt-title ttl-edit">
         {name}
         <button
+          hidden={demoLocked()}
           className="iconbtn sm"
           aria-label={"Rename " + name}
           onClick={() => setText(name)}
@@ -208,13 +210,19 @@ function ExRow({ name, routine, t, update, notify, open, onToggle, drag }) {
       <div className="rt-exrow">
         <span
           {...drag.grip(name)}
+          style={demoLocked() ? { visibility: "hidden" } : undefined}
           className="rt-grip"
           role="button"
           tabIndex={-1}
         >
           <Grip size={16} aria-hidden="true" />
         </span>
-        <button className="rt-exbtn" aria-expanded={open} onClick={onToggle}>
+        <button
+          className="rt-exbtn"
+          aria-expanded={open}
+          disabled={demoLocked()}
+          onClick={onToggle}
+        >
           <span className="rt-c-nm">
             <b>
               {name}
@@ -300,9 +308,10 @@ function Detail({ name, t, update, notify, onDay }) {
   );
   return (
     <div className="rt-main">
+      <DemoLockNote />
       <div className="rt-head">
         <RoutineName name={name} t={t} update={update} notify={notify} />
-        <div className="rt-head-r">
+        <div className="rt-head-r" hidden={demoLocked()}>
           <div className="rt-rot">
             <span>In rotation</span>
             <Switch
@@ -340,7 +349,11 @@ function Detail({ name, t, update, notify, onDay }) {
         <section className="card rt-excard">
           <div className="card-head">
             <h2 className="disp">Exercises</h2>
-            <button className="btn sm" onClick={() => setAdding(true)}>
+            <button
+              hidden={demoLocked()}
+              className="btn sm"
+              onClick={() => setAdding(true)}
+            >
               <Plus size={14} aria-hidden="true" />
               Add Exercise
             </button>
@@ -457,7 +470,7 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
         <div>
           <div className="rt-sh">
             <span>In Rotation</span>
-            {rot.length > 1 && <span>Drag to Reorder</span>}
+            {rot.length > 1 && !demoLocked() && <span>Drag to Reorder</span>}
           </div>
           <div className="rt-slist">
             {drag.order.map((r, i) => (
@@ -467,7 +480,7 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
                 n={i + 1}
                 sel={!overview && r === name}
                 t={t}
-                drag={drag}
+                drag={demoLocked() ? undefined : drag}
               />
             ))}
             {!rot.length && (
@@ -487,7 +500,11 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
             </div>
           </div>
         )}
-        <button className="dash-btn" onClick={() => setCreating(true)}>
+        <button
+          hidden={demoLocked()}
+          className="dash-btn"
+          onClick={() => setCreating(true)}
+        >
           <Plus size={16} aria-hidden="true" />
           New Routine
         </button>
