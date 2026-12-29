@@ -58,7 +58,7 @@ export function ExerciseHistory({
   let p = h === "Run";
   let [C, k] = useState("b");
   // Time range for the chart, like the weight and steps charts.
-  let [rg, setRg] = useState("84");
+  let [rg, setRg] = useState("all");
   let [v, N] = useState(false);
   useEffect(() => {
     k(h === "Run" ? "a" : "b");
