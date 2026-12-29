@@ -214,7 +214,9 @@ function LineChart({ data, width, height, children }) {
             y={height - 6}
             fontSize="11"
             fill={f}
-            textAnchor="middle"
+            textAnchor={
+              y(w) < 24 ? "start" : y(w) > width - 24 ? "end" : "middle"
+            }
           >
             {D[p]}
           </text>

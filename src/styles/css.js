@@ -1100,4 +1100,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .dash-slot .act-grid{grid-template-columns:24px 1fr;gap:4px 4px}
 }
 .ll .gpre{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.ll .hist-metric{margin:0 0 4px;font-weight:600}
+.ll .hist-range{margin-top:8px}
+.ll .hist-empty{text-align:center;margin:8px 0 -24px}
 `;

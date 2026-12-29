@@ -6,6 +6,7 @@ import {
   fmtHoldTimes,
   fmtNum,
   fmtThousands,
+  addDays,
   formatShortDate,
   niceTicks,
   parseDate,
@@ -56,6 +57,8 @@ export function ExerciseHistory({
   let l = today();
   let p = h === "Run";
   let [C, k] = useState("b");
+  // Time range for the chart, like the weight and steps charts.
+  let [rg, setRg] = useState("84");
   let [v, N] = useState(false);
   useEffect(() => {
     k(h === "Run" ? "a" : "b");
@@ -71,18 +74,21 @@ export function ExerciseHistory({
     p
       ? {
           d: formatShortDate(E.date),
+          date: E.date,
           a: E.sets[0].w,
           b: +runMinutes(E.sets[0]).toFixed(1),
         }
       : w || rr
         ? {
             d: formatShortDate(E.date),
+            date: E.date,
             a: +avgReps(E).toFixed(1),
             b: realSets(E.sets).reduce((I, Z) => I + Z.r, 0),
             deload: isDeload(E),
           }
         : {
             d: formatShortDate(E.date),
+            date: E.date,
             a: avgWeight(E),
             b: E.sets.reduce((I, Z) => I + (Z.r > 0 ? Z.r * Z.w : 0), 0),
             deload: isDeload(E),
@@ -145,7 +151,13 @@ export function ExerciseHistory({
         : C === "a"
           ? 5
           : 100;
-  let F = b.map((E) => E[C]);
+  // Only the sessions in the chosen range are drawn. The trend above was
+  // worked out on every session, so the line starts right at the edge.
+  let vis =
+    rg === "all" ? b : b.filter((E) => E.date >= addDays(l, -Number(rg) + 1));
+  // Weighted lifts chart volume only.
+  let oneMetric = !p && !w && !rr;
+  let F = vis.map((E) => E[C]);
   let z = F.length ? niceTicks(Math.min(...F), Math.max(...F), U) : [0, 1];
   let H = getExerciseConfig(h, t);
   let W = p ? null : suggestFor(t, h, null, l);
@@ -153,19 +165,26 @@ export function ExerciseHistory({
   let d = b[b.length - 1];
   return (
     <React.Fragment>
-      <div className="seg" role="tablist">
-        {(p ? ["a", "b"] : ["b", "a"]).map((E) => (
-          <button
-            key={E}
-            role="tab"
-            aria-selected={C === E}
-            className={"segb" + (C === E ? " on" : "")}
-            onClick={() => k(E)}
-          >
-            {L[E]}
-          </button>
-        ))}
-      </div>
+      {oneMetric ? (
+        <p className="small muted hist-metric">{L.b}</p>
+      ) : (
+        <div className="seg" role="tablist">
+          {(p ? ["a", "b"] : ["b", "a"]).map((E) => (
+            <button
+              key={E}
+              role="tab"
+              aria-selected={C === E}
+              className={"segb" + (C === E ? " on" : "")}
+              onClick={() => k(E)}
+            >
+              {L[E]}
+            </button>
+          ))}
+        </div>
+      )}
+      {vis.length === 0 && (
+        <p className="small muted hist-empty">No sessions in this range.</p>
+      )}
       <div
         style={{
           width: "100%",
@@ -174,7 +193,7 @@ export function ExerciseHistory({
       >
         <ResponsiveContainer>
           <LineChart
-            data={b}
+            data={vis}
             margin={{
               top: 10,
               right: 12,
@@ -227,6 +246,24 @@ export function ExerciseHistory({
             />
           </LineChart>
         </ResponsiveContainer>
+      </div>
+      <div className="seg hist-range" role="group" aria-label="Time range">
+        {[
+          ["28", "4W"],
+          ["84", "12W"],
+          ["182", "6M"],
+          ["365", "1Y"],
+          ["all", "All"],
+        ].map(([j, X]) => (
+          <button
+            key={j}
+            className={"segb" + (rg === j ? " on" : "")}
+            aria-pressed={rg === j}
+            onClick={() => setRg(j)}
+          >
+            {X}
+          </button>
+        ))}
       </div>
       <p className="muted small chart-key">
         {`The line averages your last ${TREND_N} sessions`}
