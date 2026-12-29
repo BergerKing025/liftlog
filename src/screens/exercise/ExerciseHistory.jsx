@@ -155,13 +155,32 @@ export function ExerciseHistory({
   // worked out on every session, so the line starts right at the edge.
   let vis =
     rg === "all" ? b : b.filter((E) => E.date >= addDays(l, -Number(rg) + 1));
+  // Most recent, trend and change over the range, like the weight card.
+  let unit = p ? (C === "a" ? "mi" : "min") : w ? "sec" : rr ? "reps" : "lb";
+  let trended = b.filter((E) => E["t" + C] != null);
+  let lastPt = b[b.length - 1];
+  let lastTrend = trended[trended.length - 1];
+  let startTrend =
+    rg === "all"
+      ? trended[0]
+      : [...trended]
+          .reverse()
+          .find((E) => E.date < addDays(l, -Number(rg) + 1)) ||
+        trended.find((E) => vis.includes(E));
+  let change =
+    lastTrend && startTrend && lastTrend !== startTrend
+      ? lastTrend["t" + C] - startTrend["t" + C]
+      : null;
+  let fmtStat = (n) =>
+    p && C === "a" ? (+n).toFixed(1) : fmtThousands(Math.round(n));
+  let rangeLabel = { 28: "4W", 84: "12W", 182: "6M", 365: "1Y", all: "All" }[
+    rg
+  ];
   // Weighted lifts chart volume only.
   let oneMetric = !p && !w && !rr;
   // Fit the trend line too: in a short range it can start below or above
   // every dot, since it averages sessions from before the range.
-  let F = vis
-    .flatMap((E) => [E[C], E["t" + C]])
-    .filter((E) => E != null);
+  let F = vis.flatMap((E) => [E[C], E["t" + C]]).filter((E) => E != null);
   let z = F.length ? niceTicks(Math.min(...F), Math.max(...F), U) : [0, 1];
   let H = getExerciseConfig(h, t);
   let W = p ? null : suggestFor(t, h, null, l);
@@ -184,6 +203,34 @@ export function ExerciseHistory({
               {L[E]}
             </button>
           ))}
+        </div>
+      )}
+      {lastPt && (
+        <div className={"stats" + (change != null ? "" : " two")}>
+          <div className="stat">
+            <span className="disp stat-n">
+              {fmtStat(lastPt[C])}
+              <span className="stat-unit">{unit}</span>
+            </span>
+            <span className="small muted">Most Recent</span>
+          </div>
+          <div className="stat">
+            <span className="disp stat-n">
+              {lastTrend ? fmtStat(lastTrend["t" + C]) : "\u2013"}
+              <span className="stat-unit">{unit}</span>
+            </span>
+            <span className="small muted">Trend</span>
+          </div>
+          {change != null && (
+            <div className="stat">
+              <span className="disp stat-n">
+                {change > 0 ? "+" : change < 0 ? "\u2212" : ""}
+                {fmtStat(Math.abs(change))}
+                <span className="stat-unit">{unit}</span>
+              </span>
+              <span className="small muted">{"Change, " + rangeLabel}</span>
+            </div>
+          )}
         </div>
       )}
       <div className="seg hist-range" role="group" aria-label="Time range">
