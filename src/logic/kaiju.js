@@ -73,21 +73,50 @@ function newKey(owned, spId, date, rand) {
   return key;
 }
 
-export function starterKaiju(date, day) {
-  let s = KAIJU.find((k) => k.starter);
+// A new account starts with no kaiju: the first visit to the Kaiju tab asks
+// you to choose a starter (chooseStarter). `picked` marks that it's done.
+export function starterKaiju() {
+  return { v: 1, team: [], owned: {}, picked: false };
+}
+
+export const STARTERS = KAIJU.filter((k) => k.starter);
+
+// The starter screen shows until a starter has been chosen. Accounts from
+// before the screen existed see it once too (their kaiju are kept).
+export const needsStarter = (k) => !!k && !k.picked;
+
+// Take the chosen starter: your own copy (a fresh one, or the trial copy made
+// yours) leads the team; anyone already on the team stays behind it.
+export function chooseStarter(state, spId, date, day) {
+  let k = state.kaiju || starterKaiju();
+  let owned = { ...k.owned };
+  let key = spId;
+  let cur = owned[key];
+  if (cur && speciesId(key, cur) === spId) {
+    let { trial, ...mine } = cur;
+    owned[key] = {
+      ...mine,
+      met: trial ? date : mine.met,
+      metDay: trial ? day || "" : mine.metDay,
+    };
+  } else {
+    key = newKey(owned, spId, date, Math.random);
+    owned[key] = {
+      sp: spId,
+      xp: 0,
+      nick: "",
+      met: date,
+      metDay: day || "",
+      workouts: 0,
+    };
+  }
+  let team = [
+    key,
+    ...(k.team || []).filter((t) => t !== key && owned[t]),
+  ].slice(0, TEAM_SIZE);
   return {
-    v: 1,
-    team: [s.id],
-    owned: {
-      [s.id]: {
-        sp: s.id,
-        xp: 0,
-        nick: "",
-        met: date,
-        metDay: day || "",
-        workouts: 0,
-      },
-    },
+    ...state,
+    kaiju: { ...k, owned, team, picked: true, starter: spId },
   };
 }
 
@@ -339,7 +368,15 @@ export function mergeKaiju(newer, older) {
         }
       : a;
   });
-  return { ...newer, owned };
+  let picked = !!(newer.picked || older.picked);
+  let team = newer.team && newer.team.length ? newer.team : older.team || [];
+  return {
+    ...newer,
+    owned,
+    team,
+    picked,
+    starter: newer.starter || older.starter,
+  };
 }
 
 // Bestiary stats for one kaiju.

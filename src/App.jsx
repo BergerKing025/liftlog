@@ -42,7 +42,12 @@ import {
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
 import { BestiaryScreen } from "./screens/kaiju/BestiaryScreen.jsx";
-import { CollectionScreen, TeamScreen } from "./screens/kaiju/KaijuHome.jsx";
+import {
+  CollectionScreen,
+  StarterScreen,
+  TeamScreen,
+} from "./screens/kaiju/KaijuHome.jsx";
+import { needsStarter } from "./logic/kaiju.js";
 import { preloadKaiju } from "./screens/kaiju/KaijuArt.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
@@ -1268,7 +1273,9 @@ export function App() {
           {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
           {pn === "kaiju" &&
             t.kaiju &&
-            (pr.sub === "collection" || pr.sub === "pick" ? (
+            (needsStarter(t.kaiju) ? (
+              <StarterScreen S={t} update={v} notify={N} />
+            ) : pr.sub === "collection" || pr.sub === "pick" ? (
               <CollectionScreen
                 key={pr.sub}
                 S={t}

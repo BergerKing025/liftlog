@@ -1305,6 +1305,18 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-teamx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ll .kj-openbtn{width:100%;background:none;font:inherit;text-align:left;cursor:pointer}
 .ll .me-stat-link{text-decoration:none;display:block;cursor:pointer}
+.ll .kj-starter-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ll .kj-starter-b{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.ll .kj-starter-b.on{border:2px solid var(--solid);padding:9px 5px 11px}
+.ll .kj-starter-art{height:60px;display:flex;align-items:flex-end;justify-content:center}
+.ll .kj-starter-n{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ll .kj-starter-t{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ll .kj-starter-info{display:flex;flex-direction:column;gap:10px}
+.ll .kj-starter-name{font-size:28px;line-height:1.05}
+.ll .kj-starter-intro{margin:0;font-size:14px;line-height:1.5}
+.ll .kj-starter-ask p{margin:0 0 12px}
+.ll .kj-starter-yn{display:flex;gap:10px}.ll .kj-starter-yn .btn{flex:1}
+.ll.desk .kj-starter{max-width:640px;margin:0 auto}
 .ll.desk .kj-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.ll.desk .kj-tile{padding:10px 8px 16px}.ll.desk .kj-tile-art{height:140px}.ll.desk .kj-tile-art img{zoom:2}.ll.desk .kj-tile-name,.ll.desk .kj-tile-name.long{font-size:18px;line-height:1.2;letter-spacing:0}.ll.desk .kj-tile-lv{font-size:12px}
 .ll .kj-lock{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
 .ll .kj-stripe{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex}

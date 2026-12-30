@@ -7,8 +7,10 @@ import {
   fmtDex,
 } from "../../data/kaiju.js";
 import {
+  STARTERS,
   TEAM_SIZE,
   addToTeam,
+  chooseStarter,
   displayName,
   levelInfo,
   removeFromTeam,
@@ -17,7 +19,12 @@ import {
 } from "../../logic/kaiju.js";
 import { navigate } from "../../lib/router.js";
 import { X as XIcon } from "../../ui/icons.jsx";
-import { KaijuThumb, TypeChip } from "./KaijuArt.jsx";
+import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
+import { today } from "../../lib/format.js";
+
+const STARTER_CROP = bannerCrop(
+  STARTERS.flatMap((sp) => sp.forms.map((_, i) => formArt(sp, i, false))),
+);
 
 // The Kaiju tab: Team (who comes to workouts), Collection (every kaiju you
 // own) and the Gymdex (every kaiju there is).
@@ -249,6 +256,109 @@ export function CollectionScreen({ S, update, notify, pick }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+// First visit to the Kaiju tab: pick one of the three starters. The chosen one
+// leads your team and grows with every workout.
+export function StarterScreen({ S, update, notify }) {
+  let [sel, setSel] = useState(STARTERS[0].id);
+  let [ask, setAsk] = useState(false);
+  let sp = STARTERS.find((x) => x.id === sel) || STARTERS[0];
+  let pick = () => {
+    update((s) => chooseStarter(s, sp.id, today(), ""));
+    notify(`${sp.name} joined your team!`);
+  };
+  return (
+    <div className="stack kj-page kj-starter">
+      <div className="kj-head">
+        <h1 className="disp kj-h1">Choose Your Starter</h1>
+      </div>
+      <p className="muted small kj-lead">
+        Your starter leads your team and grows with every workout. Each one
+        loves a different kind of training.
+      </p>
+      <div className="kj-starter-pick" role="radiogroup" aria-label="Starters">
+        {STARTERS.map((x) => (
+          <button
+            key={x.id}
+            role="radio"
+            aria-checked={x.id === sel}
+            className={"kj-starter-b" + (x.id === sel ? " on" : "")}
+            onClick={() => {
+              setSel(x.id);
+              setAsk(false);
+            }}
+          >
+            <span className="kj-starter-art">
+              <KaijuThumb sp={formArt(x, 0)} box={56} />
+            </span>
+            <span className="kj-starter-n">{x.name}</span>
+            <span className="kj-starter-t">{x.types.join(" · ")}</span>
+          </button>
+        ))}
+      </div>
+      <KaijuStage
+        key={sp.id}
+        sp={formArt(sp, 0)}
+        crop={STARTER_CROP}
+        className="kj-banner"
+      />
+      <div className="kj-starter-info">
+        <div className="kj-trow">
+          <span className="disp kj-starter-name">{sp.name}</span>
+        </div>
+        <div className="kj-types">
+          {sp.types.map((t) => (
+            <TypeChip key={t} type={t} />
+          ))}
+        </div>
+        <p className="kj-starter-intro">{sp.intro}</p>
+        <div className="kj-evo" aria-label="Evolution">
+          {sp.forms.map((f, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && (
+                <span className="kj-evo-arrow" aria-hidden="true">
+                  ›
+                </span>
+              )}
+              <div className={"kj-evo-step" + (i === 0 ? " cur" : "")}>
+                <span className="kj-evo-box">
+                  <KaijuThumb
+                    sp={formArt(sp, i, false)}
+                    box={56}
+                    silhouette={i > 0}
+                  />
+                </span>
+                <span className="kj-evo-l">
+                  {i ? "Lv " + EVOLVE_AT[i - 1] : f}
+                </span>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      {ask ? (
+        <div className="kj-textbox kj-starter-ask">
+          <p>
+            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
+            kaiju?
+          </p>
+          <div className="kj-starter-yn">
+            <button className="btn" onClick={pick}>
+              Yes
+            </button>
+            <button className="btn ghost" onClick={() => setAsk(false)}>
+              No
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button className="btn big" onClick={() => setAsk(true)}>
+          Choose {sp.name}
+        </button>
+      )}
     </div>
   );
 }

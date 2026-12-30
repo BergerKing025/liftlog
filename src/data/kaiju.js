@@ -82,6 +82,8 @@ export const KAIJU = [
       { tw: 39, th: 63, foot: 63 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
+    intro:
+      "A soft, squishy blob that lives on the ab mats. Every core set firms it up, until one day it looks carved from marble.",
   }),
   // The arms starter: a teal gibbon whose arms grow until it walks on them
   // (lanky leaper → knuckle-walking bruiser → bearded sage on anchor arms).
@@ -108,6 +110,8 @@ export const KAIJU = [
       },
     ],
     meet: "Something swung down from the pull-up bar…",
+    intro:
+      "A skinny, hyper gibbon that never stops swinging. Arm days build it into a powerhouse, and then a wise old master.",
   }),
   // The legs starter: an orange frog whose legs grow from none to huge
   // (legless tadpole → skinny-legged froglet → thick-thighed frog in leg wraps).
@@ -135,6 +139,8 @@ export const KAIJU = [
       { tw: 64, th: 63, foot: 63, shadow: 60 },
     ],
     meet: "Something wriggled out of the water fountain…",
+    intro:
+      "A tadpole with no legs yet, fresh in the dojo. Leg days grow it into a martial-arts master with legs of steel.",
   }),
   // Chonk is a Core type you can meet after workouts: his round belly plates
   // firm up into abs as he evolves (Chonk → Chonkhorn → Chonkaiju).
