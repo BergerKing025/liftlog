@@ -68,8 +68,10 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
       className={"kj-px" + (silhouette ? " kj-sil" : "")}
       src={`kaiju/${sp.art}-t.png`}
       alt=""
-      width={Math.round(sp.tw * k)}
+      // Height only: the width follows the image itself, so a sprite whose
+      // file changed while the app was open is never stretched.
       height={Math.round(sp.th * k)}
+      style={{ width: "auto" }}
     />
   );
 }
