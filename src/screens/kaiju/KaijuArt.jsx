@@ -1,5 +1,16 @@
 import React from "react";
 import { TYPE_COLORS } from "../../data/kaiju.js";
+import { KAIJU_FILES } from "../../data/kaijuFiles.js";
+
+// A sprite's URL, versioned by its content so caches never serve an old copy.
+export const kaijuSrc = (f) =>
+  "kaiju/" + f + (KAIJU_FILES[f] ? "?v=" + KAIJU_FILES[f] : "");
+
+// Fetch every sprite once, quietly, so the recap and Bestiary draw instantly
+// (the service worker keeps them).
+export function preloadKaiju() {
+  for (let f of Object.keys(KAIJU_FILES)) new Image().src = kaijuSrc(f);
+}
 
 // Sprites are drawn at 64 x 64 (a big final form can use a larger canvas,
 // set as `canvas`) and only ever scaled by whole steps (or 1.5, which is a
@@ -66,7 +77,7 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
   return (
     <img
       className={"kj-px" + (silhouette ? " kj-sil" : "")}
-      src={`kaiju/${sp.art}-t.png`}
+      src={kaijuSrc(sp.art + "-t.png")}
       alt=""
       // Height only: the width follows the image itself, so a sprite whose
       // file changed while the app was open is never stretched.
@@ -174,12 +185,12 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         className="kj-scene"
         style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
       >
-        <img className="kj-px kj-bg" src="kaiju/scene.png" alt="" />
+        <img className="kj-px kj-bg" src={kaijuSrc("scene.png")} alt="" />
         {shadows}
         {sp.art ? (
           <img
             className="kj-px kj-sprite"
-            src={`kaiju/${sp.art}.png`}
+            src={kaijuSrc(sp.art + ".png")}
             alt={sp.name}
             style={{
               left: pct(PLATFORM_X - canvas / 2, SCENE_W),

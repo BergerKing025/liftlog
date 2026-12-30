@@ -5,7 +5,7 @@
   "description": "LiftLog workout tracker (installable web app)",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.jsx --bundle --format=iife --minify --target=es2020 --jsx-factory=React.createElement --jsx-fragment=React.Fragment --define:process.env.NODE_ENV=\\\"production\\\" --legal-comments=eof --outfile=app.js",
+    "build": "node scripts/kaijuver.mjs && esbuild src/main.jsx --bundle --format=iife --minify --target=es2020 --jsx-factory=React.createElement --jsx-fragment=React.Fragment --define:process.env.NODE_ENV=\\\"production\\\" --legal-comments=eof --outfile=app.js",
     "watch": "npm run build -- --watch",
     "format": "prettier --write src",
     "ios:sync": "npm run build && node scripts/www.mjs && npx cap sync ios",

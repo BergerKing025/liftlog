@@ -42,6 +42,7 @@ import {
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
 import { BestiaryScreen } from "./screens/kaiju/BestiaryScreen.jsx";
+import { preloadKaiju } from "./screens/kaiju/KaijuArt.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { HomeScreen } from "./screens/home/HomeScreen.jsx";
@@ -147,6 +148,11 @@ export function App() {
     } catch (P) {
       console.error("Could not save users", P);
     }
+  }, []);
+  // Warm the sprite cache a moment after start-up, off the critical path.
+  useEffect(() => {
+    let t = setTimeout(preloadKaiju, 1500);
+    return () => clearTimeout(t);
   }, []);
   useEffect(() => {
     (async () => {
