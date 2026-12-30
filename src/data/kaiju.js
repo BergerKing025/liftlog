@@ -1,6 +1,6 @@
-// The kaiju roster. Only Chonk, Kettle & Bell, Plato, the Core blob and the
-// Arms gibbon have art so far; the rest are placeholders (name, types,
-// rarity) until their sprites are drawn.
+// The kaiju roster. Only Chonk, Kettle & Bell, Plato and the three starters
+// (Core blob, Arms gibbon, Legs frog) have art so far; the rest are
+// placeholders (name, types, rarity) until their sprites are drawn.
 //
 //   types    muscle groups from the exercise library. Sets that work one of
 //            them earn this kaiju bonus XP, and training them makes it more
@@ -96,6 +96,23 @@ export const KAIJU = [
       { tw: 50, th: 52, foot: 60 },
     ],
     meet: "Something swung down from the pull-up bar…",
+  }),
+  // The legs starter: an orange frog whose legs grow from none to huge
+  // (legless tadpole → skinny-legged froglet → thick-thighed frog in leg wraps).
+  K(20, "legsgon", "Legs 1", ["Quads", "Hamstrings"], "common", {
+    starter: true,
+    forms: ["Legs 1", "Legs 2", "Legs 3"],
+    art: "legs1",
+    tw: 36,
+    th: 25,
+    foot: 60,
+    artForms: [null, "legs2", "legs3"],
+    formSizes: [
+      null,
+      { tw: 32, th: 29, foot: 60 },
+      { tw: 36, th: 38, foot: 60 },
+    ],
+    meet: "Something wriggled out of the water fountain…",
   }),
   // Chonk is a Core type you can meet after workouts: his round belly plates
   // firm up into abs as he evolves (Chonk → Chonkhorn → Chonkaiju).
