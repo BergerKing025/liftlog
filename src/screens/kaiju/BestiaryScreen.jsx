@@ -178,167 +178,173 @@ function Detail({ S, id, update, notify, desk }) {
       <button className="kj-back" onClick={() => navigate(kaijuHref())}>
         <ChevronLeft size={18} aria-hidden="true" /> Bestiary
       </button>
-      <KaijuStage sp={sp} crop={34} className="kj-banner">
-        {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
-      </KaijuStage>
-      {editing ? (
-        <form className="kj-rename" onSubmit={saveNick}>
-          <label className="field grow">
-            Nickname
-            <input
-              className="inp"
-              value={nick}
-              maxLength={24}
-              autoFocus
-              placeholder={formName(sp, o.xp)}
-              onChange={(e) => setNick(e.target.value)}
-            />
-          </label>
-          <div className="row">
-            <button className="btn sm" type="submit">
-              Save
-            </button>
-            <button
-              className="btn sm ghost"
-              type="button"
-              onClick={() => {
-                setNick(o.nick || "");
-                setEditing(false);
-              }}
-            >
-              Cancel
-            </button>
+      <div className="kj-detail-grid">
+        <div className="kj-detail-art">
+          <KaijuStage sp={sp} crop={35} className="kj-banner">
+            {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
+          </KaijuStage>
+        </div>
+        <div className="kj-detail-info">
+          {editing ? (
+            <form className="kj-rename" onSubmit={saveNick}>
+              <label className="field grow">
+                Nickname
+                <input
+                  className="inp"
+                  value={nick}
+                  maxLength={24}
+                  autoFocus
+                  placeholder={formName(sp, o.xp)}
+                  onChange={(e) => setNick(e.target.value)}
+                />
+              </label>
+              <div className="row">
+                <button className="btn sm" type="submit">
+                  Save
+                </button>
+                <button
+                  className="btn sm ghost"
+                  type="button"
+                  onClick={() => {
+                    setNick(o.nick || "");
+                    setEditing(false);
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="kj-namerow">
+              <div>
+                <h1 className="disp kj-name">{displayName(sp, o)}</h1>
+                <div className="small muted">
+                  {formName(sp, o.xp)} · #{String(sp.num).padStart(3, "0")}
+                </div>
+              </div>
+              <button className="btn sm ghost" onClick={() => setEditing(true)}>
+                <Pencil size={14} aria-hidden="true" /> Rename
+              </button>
+            </div>
+          )}
+          <div className="kj-types">
+            {sp.types.map((t) => (
+              <TypeChip key={t} type={t} />
+            ))}
           </div>
-        </form>
-      ) : (
-        <div className="kj-namerow">
           <div>
-            <h1 className="disp kj-name">{displayName(sp, o)}</h1>
-            <div className="small muted">
-              {formName(sp, o.xp)} · #{String(sp.num).padStart(3, "0")}
+            <div className="kj-lvrow">
+              <b>Lv {li.lv}</b>
+              <span className="small muted">
+                {fmtThousands(li.into)} / {fmtThousands(li.need)} XP to Lv{" "}
+                {li.lv + 1}
+              </span>
+            </div>
+            <div className="kj-bar">
+              <i
+                className="kj-bar-old"
+                style={{ width: (li.into / li.need) * 100 + "%" }}
+              />
             </div>
           </div>
-          <button className="btn sm ghost" onClick={() => setEditing(true)}>
-            <Pencil size={14} aria-hidden="true" /> Rename
-          </button>
-        </div>
-      )}
-      <div className="kj-types">
-        {sp.types.map((t) => (
-          <TypeChip key={t} type={t} />
-        ))}
-      </div>
-      <div>
-        <div className="kj-lvrow">
-          <b>Lv {li.lv}</b>
-          <span className="small muted">
-            {fmtThousands(li.into)} / {fmtThousands(li.need)} XP to Lv{" "}
-            {li.lv + 1}
-          </span>
-        </div>
-        <div className="kj-bar">
-          <i
-            className="kj-bar-old"
-            style={{ width: (li.into / li.need) * 100 + "%" }}
-          />
-        </div>
-      </div>
-      <div>
-        <div className="kj-eyebrow">Evolution</div>
-        <div className="kj-evo">
-          {sp.forms.map((name, i) => (
-            <React.Fragment key={i}>
-              {i > 0 && (
-                <span className="kj-evo-arrow" aria-hidden="true">
-                  ›
-                </span>
-              )}
-              <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
-                <span className="kj-evo-box">
-                  {i <= stage ? (
-                    <KaijuThumb sp={sp} box={56} />
-                  ) : (
-                    <span className="kj-q">?</span>
+          <div>
+            <div className="kj-eyebrow">Evolution</div>
+            <div className="kj-evo">
+              {sp.forms.map((name, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && (
+                    <span className="kj-evo-arrow" aria-hidden="true">
+                      ›
+                    </span>
                   )}
-                </span>
-                <span className="kj-evo-l">
-                  {i <= stage ? name : "Lv " + EVOLVE_AT[i - 1]}
-                </span>
-              </div>
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-      <div className="kj-stats">
-        <div>
-          <span>Workouts together</span>
-          <b>{st.workouts}</b>
-        </div>
-        <div>
-          <span>Total XP</span>
-          <b>{fmtThousands(st.xp)}</b>
-        </div>
-        <div>
-          <span>Met</span>
-          <b>
-            {st.met ? formatShortDate(st.met) : "—"}
-            {st.metDay ? " · " + st.metDay : ""}
-          </b>
-        </div>
-        <div>
-          <span>Favorite lift</span>
-          <b>{st.fav || "—"}</b>
-        </div>
-      </div>
-      {swap ? (
-        <div className="kj-swap light">
-          <div className="kj-swap-h">Your team is full. Who sits out?</div>
-          {k.team.map((t) => {
-            let s2 = kaijuById(t);
-            return (
-              <button
-                key={t}
-                className="kj-swap-b"
-                onClick={() => {
-                  update((s) => addToTeam(s, id, t));
-                  setSwap(false);
-                  notify(`${displayName(sp, o)} joined your team.`);
-                }}
-              >
-                <span className="kj-swap-t">
-                  <KaijuThumb sp={s2} box={40} />
-                </span>
-                {displayName(s2, k.owned[t])}
+                  <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
+                    <span className="kj-evo-box">
+                      {i <= stage ? (
+                        <KaijuThumb sp={sp} box={56} />
+                      ) : (
+                        <span className="kj-q">?</span>
+                      )}
+                    </span>
+                    <span className="kj-evo-l">
+                      {i <= stage ? name : "Lv " + EVOLVE_AT[i - 1]}
+                    </span>
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+          <div className="kj-stats">
+            <div>
+              <span>Workouts together</span>
+              <b>{st.workouts}</b>
+            </div>
+            <div>
+              <span>Total XP</span>
+              <b>{fmtThousands(st.xp)}</b>
+            </div>
+            <div>
+              <span>Met</span>
+              <b>
+                {st.met ? formatShortDate(st.met) : "—"}
+                {st.metDay ? " · " + st.metDay : ""}
+              </b>
+            </div>
+            <div>
+              <span>Favorite lift</span>
+              <b>{st.fav || "—"}</b>
+            </div>
+          </div>
+          {swap ? (
+            <div className="kj-swap light">
+              <div className="kj-swap-h">Your team is full. Who sits out?</div>
+              {k.team.map((t) => {
+                let s2 = kaijuById(t);
+                return (
+                  <button
+                    key={t}
+                    className="kj-swap-b"
+                    onClick={() => {
+                      update((s) => addToTeam(s, id, t));
+                      setSwap(false);
+                      notify(`${displayName(sp, o)} joined your team.`);
+                    }}
+                  >
+                    <span className="kj-swap-t">
+                      <KaijuThumb sp={s2} box={40} />
+                    </span>
+                    {displayName(s2, k.owned[t])}
+                  </button>
+                );
+              })}
+              <button className="btn sm ghost" onClick={() => setSwap(false)}>
+                Cancel
               </button>
-            );
-          })}
-          <button className="btn sm ghost" onClick={() => setSwap(false)}>
-            Cancel
-          </button>
+            </div>
+          ) : onTeam ? (
+            <button
+              className="btn big ghost"
+              disabled={k.team.length <= 1}
+              onClick={() => {
+                update((s) => removeFromTeam(s, id));
+                notify(`${displayName(sp, o)} left your team.`);
+              }}
+            >
+              {k.team.length <= 1 ? "Your Only Team Member" : "Take Off Team"}
+            </button>
+          ) : (
+            <button
+              className="btn big"
+              onClick={() => {
+                if (k.team.length >= TEAM_SIZE) return setSwap(true);
+                update((s) => addToTeam(s, id));
+                notify(`${displayName(sp, o)} joined your team.`);
+              }}
+            >
+              Add to Team
+            </button>
+          )}
         </div>
-      ) : onTeam ? (
-        <button
-          className="btn big ghost"
-          disabled={k.team.length <= 1}
-          onClick={() => {
-            update((s) => removeFromTeam(s, id));
-            notify(`${displayName(sp, o)} left your team.`);
-          }}
-        >
-          {k.team.length <= 1 ? "Your Only Team Member" : "Take Off Team"}
-        </button>
-      ) : (
-        <button
-          className="btn big"
-          onClick={() => {
-            if (k.team.length >= TEAM_SIZE) return setSwap(true);
-            update((s) => addToTeam(s, id));
-            notify(`${displayName(sp, o)} joined your team.`);
-          }}
-        >
-          Add to Team
-        </button>
-      )}
+      </div>
     </div>
   );
 }

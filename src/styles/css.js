@@ -1309,7 +1309,11 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-stats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
 .ll .kj-stats span{font-size:11px;color:var(--muted)}
 .ll .kj-stats b{font-size:15px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ll .kj-detail.desk{max-width:520px}
+.ll .kj-detail-grid{display:flex;flex-direction:column;gap:12px}
+.ll .kj-detail-info{display:flex;flex-direction:column;gap:14px}
+.ll .kj-detail.desk{max-width:960px}
+.ll .kj-detail.desk .kj-detail-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+.ll .kj-detail.desk .kj-detail-art{position:sticky;top:84px}
 .ll .kj-stats-line{display:flex;gap:14px;margin-top:6px;color:var(--muted)} .ll .kj-stats-line b{color:var(--ink)}
 .ll .kj-ph.fill{font-size:clamp(20px,7vw,40px)}
 `;
