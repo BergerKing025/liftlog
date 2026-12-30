@@ -151,7 +151,7 @@ export const KAIJU = [
     forms: ["Kettle & Bell", "Kettle & Bell II"],
     art: "kettlebells",
     artForms: [null, "kettlebells2"],
-    formSizes: [null, { tw: 42, th: 58, foot: 60 }],
+    formSizes: [null, { tw: 32, th: 58, foot: 60, shadow: 40 }],
     tw: 64,
     th: 41,
     foot: 60,
