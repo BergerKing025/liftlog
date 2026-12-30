@@ -96,7 +96,7 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
           className="kj-shadow"
           style={{
             left: pct(PLATFORM_X - shadowW / 2 + 2, SCENE_W),
-            top: pct(PLATFORM_Y - 2.5, SCENE_H),
+            top: pct(PLATFORM_Y - 3.5, SCENE_H),
             width: pct(shadowW, SCENE_W),
             height: pct(6, SCENE_H),
           }}

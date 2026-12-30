@@ -12,7 +12,8 @@
 //   art      sprite in /kaiju/<art>.png (64 x 64) and <art>-t.png (trimmed)
 //            for the first form; artForms: [null, "<art2>", "<art3>"] later
 //   tw, th   trimmed sprite size in pixels
-//   foot     lowest sprite row (where it stands); float: hovers instead
+//   foot     index of the lowest sprite row in the 64 x 64 image (bbox bottom
+//            minus 1), where it stands; float: hovers instead
 //   meet     the line shown when it appears
 
 export const KAIJU_TYPES = [
@@ -85,14 +86,14 @@ export const KAIJU = [
     art: "chonk",
     tw: 60,
     th: 60,
-    foot: 62,
+    foot: 61,
     meet: "A little kaiju rolled off an ab mat…",
   }),
   K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
     art: "kettlebells",
     tw: 40,
     th: 28,
-    foot: 55,
+    foot: 54,
     meet: "Two kettlebells clanked across the floor…",
   }),
   K(3, "plato", "Plato", ["Hamstrings", "Back"], "uncommon", {
