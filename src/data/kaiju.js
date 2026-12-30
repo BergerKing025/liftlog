@@ -129,6 +129,7 @@ export const KAIJU = [
         contacts: [
           [21, 40, 60],
           [8.5, 12, 58],
+          [47, 22, 60],
         ],
       },
       { tw: 64, th: 63, foot: 63, shadow: 60 },
