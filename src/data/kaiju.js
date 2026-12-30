@@ -1,5 +1,6 @@
-// The kaiju roster. Only Chonk, Kettle & Bell, Plato and the Core blob have art so far; the
-// rest are placeholders (name, types, rarity) until their sprites are drawn.
+// The kaiju roster. Only Chonk, Kettle & Bell, Plato, the Core blob and the
+// Arms gibbon have art so far; the rest are placeholders (name, types,
+// rarity) until their sprites are drawn.
 //
 //   types    muscle groups from the exercise library. Sets that work one of
 //            them earn this kaiju bonus XP, and training them makes it more
@@ -60,10 +61,10 @@ const K = (num, id, name, types, rarity, extra = {}) => ({
 });
 
 export const KAIJU = [
-  // The starter for now (a pick of three starters, for arms, legs and core,
-  // comes later). The ab blob: a fat, dopey blob with a gut that gains abs at
-  // each stage (names to come). Keeps the "coregon" id so saved data carries
-  // over. Accounts that started with Chonk keep him.
+  // Starters (a pick screen for arms, legs and core comes once the legs
+  // starter is drawn; until then the first one listed starts new accounts).
+  // The ab blob: a fat, dopey blob with a gut that gains abs at each stage
+  // (names to come). Keeps the "coregon" id so saved data carries over.
   K(1, "coregon", "Core 1", ["Core"], "common", {
     starter: true,
     forms: ["Core 1", "Core 2", "Core 3"],
@@ -78,6 +79,23 @@ export const KAIJU = [
       { tw: 43, th: 56, foot: 60 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
+  }),
+  // The arms starter: a teal gibbon whose arms grow until it walks on them
+  // (lanky leaper → knuckle-walking bruiser → bearded sage on anchor arms).
+  K(19, "armsgon", "Arms 1", ["Biceps", "Triceps"], "common", {
+    starter: true,
+    forms: ["Arms 1", "Arms 2", "Arms 3"],
+    art: "arms1",
+    tw: 51,
+    th: 52,
+    foot: 60,
+    artForms: [null, "arms2", "arms3"],
+    formSizes: [
+      null,
+      { tw: 51, th: 50, foot: 60 },
+      { tw: 50, th: 52, foot: 60 },
+    ],
+    meet: "Something swung down from the pull-up bar…",
   }),
   // Chonk is a Core type you can meet after workouts: his round belly plates
   // firm up into abs as he evolves (Chonk → Chonkhorn → Chonkaiju).

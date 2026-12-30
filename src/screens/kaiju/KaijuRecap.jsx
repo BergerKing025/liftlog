@@ -12,6 +12,7 @@ import {
   levelInfo,
   levelOf,
   setNickname,
+  speciesOf,
   stageFor,
 } from "../../logic/kaiju.js";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
@@ -67,7 +68,7 @@ function TeamStep({ S, result, onNext }) {
         Your team
       </div>
       {result.gains.map((g) => {
-        let sp = kaijuById(g.id);
+        let sp = speciesOf(S.kaiju, g.id);
         let o = owned[g.id];
         let lvA = levelOf(g.before);
         let lvB = levelOf(g.after);
@@ -158,28 +159,34 @@ function TeamStep({ S, result, onNext }) {
 }
 
 function MeetStep({ S, meet, update, onNext }) {
-  let sp = kaijuById(meet.id);
+  // meet.id is the new copy's key; meet.sp its kind (older results: the id).
+  let key = meet.id;
+  let sp = kaijuById(meet.sp || meet.id) || speciesOf(S.kaiju, key);
+  let mine = S.kaiju.owned[key] || {};
   let team = S.kaiju.team;
   let [nick, setNick] = useState("");
   let [swap, setSwap] = useState(false);
-  let label = sp.name.toUpperCase();
+  let fname = formName(sp, mine.xp || 0);
+  let label = fname.toUpperCase();
   let save = () => {
-    if (nick.trim()) update((st) => setNickname(st, sp.id, nick));
+    if (nick.trim()) update((st) => setNickname(st, key, nick));
   };
   let add = (replace) => {
     save();
-    update((st) => addToTeam(st, sp.id, replace));
+    update((st) => addToTeam(st, key, replace));
     onNext();
   };
   let line = meet.milestone
     ? `A milestone brought ${label} out of hiding! It joined your crew.`
     : meet.isNew
-      ? `${sp.meet} ${label} wants to join your crew!`
+      ? meet.dup
+        ? `${sp.meet} Another ${label}${meet.stage ? `, already Lv ${levelOf(mine.xp || 0)}` : ""}! It wants to join your crew too.`
+        : `${sp.meet} ${label}${meet.stage ? `, already Lv ${levelOf(mine.xp || 0)}` : ""} wants to join your crew!`
       : `${sp.meet} It's ${displayName(sp, S.kaiju.owned[sp.id]).toUpperCase()} again! +${meet.bonus} XP.`;
   return (
     <div className="kj-recap-in kj-meet">
       <KaijuStage
-        sp={formArt(sp, stageFor(sp, (S.kaiju.owned[sp.id] || {}).xp || 0))}
+        sp={formArt(sp, stageFor(sp, mine.xp || 0))}
         className="kj-meet-stage"
       >
         <span className={"kj-rarity r-" + sp.rarity}>
@@ -198,7 +205,7 @@ function MeetStep({ S, meet, update, onNext }) {
           <input
             value={nick}
             maxLength={24}
-            placeholder={`Give ${sp.name} a nickname`}
+            placeholder={`Give ${fname} a nickname`}
             onChange={(e) => setNick(e.target.value)}
           />
         </label>
@@ -207,7 +214,7 @@ function MeetStep({ S, meet, update, onNext }) {
         <div className="kj-swap">
           <div className="kj-swap-h">Your team is full. Who sits out?</div>
           {team.map((id) => {
-            let s2 = kaijuById(id);
+            let s2 = speciesOf(S.kaiju, id);
             return (
               <button key={id} className="kj-swap-b" onClick={() => add(id)}>
                 <span className="kj-swap-t">

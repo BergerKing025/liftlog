@@ -8,19 +8,20 @@ import {
   dexNum,
   fmtDex,
   formArt,
-  kaijuById,
 } from "../../data/kaiju.js";
 import { formatShortDate, fmtThousands } from "../../lib/format.js";
 import { navigate } from "../../lib/router.js";
 import {
   TEAM_SIZE,
   addToTeam,
+  copiesOf,
   displayName,
   formName,
   kaijuStats,
   levelInfo,
   removeFromTeam,
   setNickname,
+  speciesOf,
   stageFor,
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
@@ -50,8 +51,9 @@ export function MedalsSwitch({ on }) {
   );
 }
 
-// One Bestiary entry (one form of one kaiju).
-function Tile({ e, o, onTeam }) {
+// One Bestiary entry (one form of one kaiju). o is your highest-level copy;
+// n is how many copies you have.
+function Tile({ e, o, okey, n, onTeam }) {
   let { sp, stage, name, num } = e;
   let cur = o ? stageFor(sp, o.xp) : -1;
   if (!o || cur < stage)
@@ -79,10 +81,10 @@ function Tile({ e, o, onTeam }) {
   return (
     <a
       className="kj-tile"
-      href={kaijuHref(sp.id)}
+      href={kaijuHref(okey)}
       onClick={(ev) => {
         ev.preventDefault();
-        navigate(kaijuHref(sp.id));
+        navigate(kaijuHref(okey));
       }}
     >
       <span className="kj-num">{fmtDex(num)}</span>
@@ -93,6 +95,7 @@ function Tile({ e, o, onTeam }) {
       <span className="kj-tile-name">{isCur ? displayName(sp, o) : name}</span>
       <span className="kj-tile-lv">
         {isCur ? "Lv " + levelInfo(o.xp).lv : "Evolved"}
+        {n > 1 ? " · ×" + n : ""}
       </span>
       <span className="kj-stripe" aria-hidden="true">
         {sp.types.map((t) => (
@@ -106,9 +109,10 @@ function Tile({ e, o, onTeam }) {
 function List({ S, desk }) {
   let k = S.kaiju;
   let [f, setF] = useState("all");
+  let best = (e) => copiesOf(k, e.sp.id)[0];
   let has = (e) => {
-    let o = k.owned[e.sp.id];
-    return !!o && stageFor(e.sp, o.xp) >= e.stage;
+    let key = best(e);
+    return !!key && stageFor(e.sp, k.owned[key].xp) >= e.stage;
   };
   let found = DEX.filter(has).length;
   let types = KAIJU_TYPES.filter((t) =>
@@ -118,8 +122,12 @@ function List({ S, desk }) {
     f === "all"
       ? true
       : f === "team"
-        ? k.team.includes(e.sp.id) &&
-          stageFor(e.sp, k.owned[e.sp.id].xp) === e.stage
+        ? k.team.some(
+            (t) =>
+              k.owned[t] &&
+              speciesOf(k, t) === e.sp &&
+              stageFor(e.sp, k.owned[t].xp) === e.stage,
+          )
         : e.sp.types.includes(f),
   );
   return (
@@ -149,22 +157,32 @@ function List({ S, desk }) {
         )}
       </div>
       <div className="kj-grid">
-        {shown.map((e) => (
-          <Tile
-            key={e.num}
-            e={e}
-            o={k.owned[e.sp.id]}
-            onTeam={k.team.includes(e.sp.id)}
-          />
-        ))}
+        {shown.map((e) => {
+          let copies = copiesOf(k, e.sp.id);
+          // Copies at this form (a team member first), else the best copy.
+          let here = copies
+            .filter((c) => stageFor(e.sp, k.owned[c].xp) === e.stage)
+            .sort((a, b) => k.team.includes(b) - k.team.includes(a));
+          let okey = here[0] || copies[0];
+          return (
+            <Tile
+              key={e.num}
+              e={e}
+              o={okey && k.owned[okey]}
+              okey={okey}
+              n={here.length}
+              onTeam={here.some((c) => k.team.includes(c))}
+            />
+          );
+        })}
       </div>
     </div>
   );
 }
 
 function Detail({ S, id, update, notify, desk }) {
-  let sp = kaijuById(id);
   let k = S.kaiju;
+  let sp = speciesOf(k, id);
   let o = sp && k.owned[id];
   let [editing, setEditing] = useState(false);
   let [nick, setNick] = useState((o && o.nick) || "");
@@ -309,11 +327,45 @@ function Detail({ S, id, update, notify, desk }) {
               <b>{st.fav || "—"}</b>
             </div>
           </div>
+          {copiesOf(k, sp.id).length > 1 && (
+            <div>
+              <div className="kj-eyebrow">
+                Your {sp.name} ({copiesOf(k, sp.id).length})
+              </div>
+              <div className="kj-copies">
+                {copiesOf(k, sp.id).map((c) => {
+                  let oc = k.owned[c];
+                  return (
+                    <button
+                      key={c}
+                      className={"kj-copy" + (c === id ? " on" : "")}
+                      aria-pressed={c === id}
+                      onClick={() => navigate(kaijuHref(c), { replace: true })}
+                    >
+                      <span className="kj-copy-art">
+                        <KaijuThumb
+                          sp={formArt(sp, stageFor(sp, oc.xp))}
+                          box={40}
+                        />
+                      </span>
+                      <span className="kj-copy-name">
+                        {displayName(sp, oc)}
+                      </span>
+                      <span className="kj-copy-lv">
+                        Lv {levelInfo(oc.xp).lv}
+                        {k.team.includes(c) ? " · Team" : ""}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {swap ? (
             <div className="kj-swap light">
               <div className="kj-swap-h">Your team is full. Who sits out?</div>
               {k.team.map((t) => {
-                let s2 = kaijuById(t);
+                let s2 = speciesOf(k, t);
                 return (
                   <button
                     key={t}
@@ -371,7 +423,14 @@ export function BestiaryScreen({ S, id, update, notify }) {
   let desk = S.settings.layout === "desktop";
   if (!S.kaiju) return null;
   return id ? (
-    <Detail S={S} id={id} update={update} notify={notify} desk={desk} />
+    <Detail
+      key={id}
+      S={S}
+      id={id}
+      update={update}
+      notify={notify}
+      desk={desk}
+    />
   ) : (
     <List S={S} desk={desk} />
   );

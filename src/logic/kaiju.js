@@ -4,7 +4,11 @@ import { getExerciseConfig } from "./exercises.js";
 // Kaiju: a team of up to three goes on every workout and earns XP, and each
 // finished workout brings an encounter. State lives in state.kaiju:
 //
-//   { v: 1, team: [id, ...], owned: { id: { xp, nick, met, metDay, workouts } } }
+//   { v: 1, team: [key, ...], owned: { key: { sp, xp, nick, met, metDay, workouts } } }
+//
+// Owned kaiju are kept per copy, so you can have more than one of a kind. The
+// first copy of a kind is keyed by its id (as in older saves, which have no
+// sp field); more copies get "<id>~<suffix>". sp is the kind's id.
 //
 // XP is the same for every strength level: it counts sets, not pounds.
 
@@ -14,7 +18,13 @@ export const SET_CAP = 25; // sets counted per workout
 export const PR_BONUS = 20;
 export const PLAN_BONUS = 10;
 export const TYPE_BONUS = 10; // per counted set that works the kaiju's muscles
-export const REPEAT_BONUS = 50; // meeting one you already have
+// Chance an encounter is a kind's second form (met at the level it evolves
+// at). Final forms are never met: you level up to them.
+export const STAGE2_CHANCE = 0.25;
+// For now, while the starter pick is being built: every kind's first form is
+// unlocked so the team and XP can be tried out. Copies added this way are
+// marked trial: true.
+export const TRIAL_UNLOCK_ALL = true;
 const RARITY_WEIGHT = { common: 6, uncommon: 3, rare: 1 };
 
 // Total XP needed to reach a level: Lv 2 at 100, then 200 more, 300 more...
@@ -37,13 +47,46 @@ export const formName = (sp, xp) => sp.forms[stageFor(sp, xp)] || sp.name;
 export const displayName = (sp, o) =>
   (o && o.nick) || formName(sp, (o && o.xp) || 0);
 
+// The kind of an owned copy, from its key.
+export const speciesId = (key, o) =>
+  (o && o.sp) || String(key || "").split("~")[0];
+export const speciesOf = (k, key) =>
+  kaijuById(speciesId(key, k && k.owned && k.owned[key]));
+// Every owned copy of a kind, highest XP first.
+export const copiesOf = (k, spId) =>
+  Object.keys((k && k.owned) || {})
+    .filter((key) => speciesId(key, k.owned[key]) === spId)
+    .sort((a, b) => (k.owned[b].xp || 0) - (k.owned[a].xp || 0));
+// A free key for a new copy.
+function newKey(owned, spId, date, rand) {
+  if (!owned[spId]) return spId;
+  let key;
+  do
+    key =
+      spId +
+      "~" +
+      String(date || "").replace(/-/g, "") +
+      Math.floor(rand() * 1679616)
+        .toString(36)
+        .padStart(4, "0");
+  while (owned[key]);
+  return key;
+}
+
 export function starterKaiju(date, day) {
   let s = KAIJU.find((k) => k.starter);
   return {
     v: 1,
     team: [s.id],
     owned: {
-      [s.id]: { xp: 0, nick: "", met: date, metDay: day || "", workouts: 0 },
+      [s.id]: {
+        sp: s.id,
+        xp: 0,
+        nick: "",
+        met: date,
+        metDay: day || "",
+        workouts: 0,
+      },
     },
   };
 }
@@ -62,12 +105,36 @@ export function migrateStarter(k) {
   };
 }
 
-export const ensureKaiju = (state, date) =>
-  state.kaiju && state.kaiju.owned
-    ? state.kaiju.owned.chonk && !state.kaiju.owned.coregon
-      ? { ...state, kaiju: migrateStarter(state.kaiju) }
-      : state
-    : { ...state, kaiju: starterKaiju(date, "") };
+// Adds the first form of every kind not owned yet (TRIAL_UNLOCK_ALL).
+function trialUnlock(k, date) {
+  let missing = KAIJU.filter(
+    (sp) => !sp.unlock && !copiesOf(k, sp.id).length && !k.owned[sp.id],
+  );
+  if (!missing.length) return k;
+  let owned = { ...k.owned };
+  missing.forEach(
+    (sp) =>
+      (owned[sp.id] = {
+        sp: sp.id,
+        xp: 0,
+        nick: "",
+        met: date,
+        metDay: "",
+        workouts: 0,
+        trial: true,
+      }),
+  );
+  return { ...k, owned };
+}
+
+export function ensureKaiju(state, date) {
+  let k =
+    state.kaiju && state.kaiju.owned
+      ? migrateStarter(state.kaiju)
+      : starterKaiju(date, "");
+  if (TRIAL_UNLOCK_ALL) k = trialUnlock(k, date);
+  return k === state.kaiju ? state : { ...state, kaiju: k };
+}
 
 const musclesOf = (state, ex) =>
   (getExerciseConfig(ex, state) || {}).muscles || [];
@@ -97,7 +164,15 @@ const setsOnTypes = (counts, types) =>
     0,
   );
 
+// Which kind shows up, and in which form: the first, or now and then the
+// second (never the final form).
 function pickEncounter(counts, rand) {
+  let sp = pickKind(counts, rand);
+  let stage = sp.forms.length >= 3 && rand() < STAGE2_CHANCE ? 1 : 0;
+  return { sp, stage };
+}
+
+function pickKind(counts, rand) {
   let pool = KAIJU.filter((k) => !k.unlock && !k.starter);
   let weights = pool.map(
     (k) =>
@@ -133,9 +208,9 @@ export function applyWorkout(
     (prs && prs.length ? PR_BONUS : 0) +
     (finishedPlan ? PLAN_BONUS : 0);
   let gains = k.team
-    .filter((id) => owned[id] && kaijuById(id))
+    .filter((id) => owned[id] && speciesOf(k, id))
     .map((id) => {
-      let sp = kaijuById(id);
+      let sp = speciesOf(k, id);
       let typeSets = setsOnTypes(counts, sp.types);
       let bonus = typeSets * TYPE_BONUS;
       let before = owned[id].xp || 0;
@@ -157,32 +232,35 @@ export function applyWorkout(
   // Milestone kaiju join when their achievement is earned.
   KAIJU.filter(
     (sp) =>
-      sp.unlock && unlockedAch && unlockedAch[sp.unlock.ach] && !owned[sp.id],
+      sp.unlock &&
+      unlockedAch &&
+      unlockedAch[sp.unlock.ach] &&
+      !copiesOf({ owned }, sp.id).length,
   ).forEach((sp) => {
     owned[sp.id] = {
+      sp: sp.id,
       xp: 0,
       nick: "",
       met: date,
       metDay: day || "",
       workouts: 0,
     };
-    meets.push({ id: sp.id, isNew: true, milestone: true });
+    meets.push({ id: sp.id, sp: sp.id, isNew: true, milestone: true });
   });
+  // Every workout with sets brings a new copy, even of a kind you have.
   if (counts.total > 0) {
-    let sp = pickEncounter(counts, rand);
-    if (owned[sp.id]) {
-      owned[sp.id] = gain(owned[sp.id], REPEAT_BONUS);
-      meets.push({ id: sp.id, isNew: false, bonus: REPEAT_BONUS });
-    } else {
-      owned[sp.id] = {
-        xp: 0,
-        nick: "",
-        met: date,
-        metDay: day || "",
-        workouts: 0,
-      };
-      meets.push({ id: sp.id, isNew: true });
-    }
+    let { sp, stage } = pickEncounter(counts, rand);
+    let dup = copiesOf({ owned }, sp.id).length > 0;
+    let key = newKey(owned, sp.id, date, rand);
+    owned[key] = {
+      sp: sp.id,
+      xp: stage ? xpForLevel(EVOLVE_AT[stage - 1]) : 0,
+      nick: "",
+      met: date,
+      metDay: day || "",
+      workouts: 0,
+    };
+    meets.push({ id: key, sp: sp.id, isNew: true, dup, stage });
   }
   return {
     state: { ...state, kaiju: { ...k, owned } },
@@ -266,7 +344,7 @@ export function mergeKaiju(newer, older) {
 
 // Bestiary stats for one kaiju.
 export function kaijuStats(state, id) {
-  let sp = kaijuById(id);
+  let sp = speciesOf(state.kaiju, id);
   let o = state.kaiju && state.kaiju.owned[id];
   if (!sp || !o) return null;
   let counts = {};

@@ -1283,6 +1283,12 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-num{align-self:flex-start;font-size:10px;font-weight:800;color:var(--muted)}
 .ll .kj-teamtag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#18231E;background:#F4C20D;border-radius:8px;padding:1px 6px}
 .ll .kj-teamtag.big{top:12px;left:12px;right:auto;font-size:11px;padding:2px 8px;border-radius:9px}
+.ll .kj-copies{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ll .kj-copy{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);color:inherit;border-radius:12px;padding:6px 12px;font:inherit;text-align:left;cursor:pointer}
+.ll .kj-copy.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ll .kj-copy-art{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.ll .kj-copy-name{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ll .kj-copy-lv{font-size:12px;color:var(--muted);font-weight:700;flex:none}
 .ll .kj-tile-art{height:68px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .ll .kj-q{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-size:40px;font-weight:800;color:var(--muted);opacity:.45}
 .ll .kj-tile-name{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:15px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
