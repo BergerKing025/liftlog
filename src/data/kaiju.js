@@ -86,8 +86,8 @@ export const KAIJU = [
     starter: true,
     forms: ["Arms 1", "Arms 2", "Arms 3"],
     art: "arms1",
-    tw: 51,
-    th: 52,
+    tw: 31,
+    th: 43,
     foot: 60,
     artForms: [null, "arms2", "arms3"],
     formSizes: [
