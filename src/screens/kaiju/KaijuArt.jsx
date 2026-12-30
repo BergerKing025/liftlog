@@ -68,6 +68,9 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   let spriteTop = sp.art
     ? PLATFORM_Y - sp.foot - (sp.float ? 7 : 0)
     : PLATFORM_Y - 30;
+  // A soft shadow on the platform: a bit wider than the feet when standing,
+  // smaller when floating.
+  let shadowW = sp.art ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78)) : 24;
   return (
     <div
       className={"kj-stage " + className}
@@ -78,17 +81,15 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
       >
         <img className="kj-px kj-bg" src="kaiju/scene.png" alt="" />
-        {sp.float && (
-          <span
-            className="kj-shadow"
-            style={{
-              left: pct(PLATFORM_X - 13, SCENE_W),
-              top: pct(PLATFORM_Y - 2.6, SCENE_H),
-              width: pct(26, SCENE_W),
-              height: pct(5.2, SCENE_H),
-            }}
-          />
-        )}
+        <span
+          className="kj-shadow"
+          style={{
+            left: pct(PLATFORM_X - shadowW / 2 + 2, SCENE_W),
+            top: pct(PLATFORM_Y - 2.5, SCENE_H),
+            width: pct(shadowW, SCENE_W),
+            height: pct(6, SCENE_H),
+          }}
+        />
         {sp.art ? (
           <img
             className="kj-px kj-sprite"
