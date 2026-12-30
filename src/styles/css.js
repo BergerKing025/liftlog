@@ -1295,6 +1295,16 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-tile.unknown .kj-tile-name{color:var(--muted)}
 .ll .kj-tile-name.long{font-size:13px;line-height:18px;letter-spacing:-.2px}
 .ll .kj-tile-lv{font-size:11px;font-weight:800}
+.ll button.kj-tile{font:inherit;cursor:pointer;text-align:center}
+.ll .kj-tile.off{opacity:.45;cursor:default}
+.ll .kj-lead{margin:-4px 0 0}
+.ll .kj-teamcard{position:relative;padding:0}
+.ll .kj-teamlist{display:flex;flex-direction:column;gap:12px}
+.ll.desk .kj-teamlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ll.desk .kj-teamlist>*{min-height:120px}
+.ll .kj-teamopen{flex:1;min-width:0;display:flex;gap:12px;align-items:center;background:none;border:0;padding:12px 44px 12px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.ll .kj-teamx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ll .kj-openbtn{width:100%;background:none;font:inherit;text-align:left;cursor:pointer}
+.ll .me-stat-link{text-decoration:none;display:block;cursor:pointer}
 .ll.desk .kj-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.ll.desk .kj-tile{padding:10px 8px 16px}.ll.desk .kj-tile-art{height:140px}.ll.desk .kj-tile-art img{zoom:2}.ll.desk .kj-tile-name,.ll.desk .kj-tile-name.long{font-size:18px;line-height:1.2;letter-spacing:0}.ll.desk .kj-tile-lv{font-size:12px}
 .ll .kj-lock{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
 .ll .kj-stripe{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex}

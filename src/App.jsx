@@ -42,6 +42,7 @@ import {
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
 import { BestiaryScreen } from "./screens/kaiju/BestiaryScreen.jsx";
+import { CollectionScreen, TeamScreen } from "./screens/kaiju/KaijuHome.jsx";
 import { preloadKaiju } from "./screens/kaiju/KaijuArt.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
@@ -95,6 +96,7 @@ import {
 import {
   ClipboardList,
   Dumbbell,
+  Ghost,
   ListIcon,
   Medal,
   Menu,
@@ -110,7 +112,7 @@ const DESK_NAV = [
   ["routines", "Routines"],
   ["exercises", "Exercises"],
   ["medals", "Medals"],
-  ["bestiary", "Gymdex"],
+  ["kaiju", "Kaiju"],
 ];
 const WIDE_TABS = [
   "home",
@@ -118,13 +120,14 @@ const WIDE_TABS = [
   "me",
   "medals",
   "bestiary",
+  "kaiju",
   "routines",
   "routine",
   "exercises",
 ];
 const NAV_ITEMS = [
   ["exercises", "Exercises", ListIcon],
-  ["medals", "Medals", Medal],
+  ["kaiju", "Kaiju", Ghost],
   ["today", "Today", Dumbbell],
   ["log", "Log", ClipboardList],
   ["me", "Me", User],
@@ -1015,8 +1018,8 @@ export function App() {
   let navOn =
     desk && pr.tab === "routine"
       ? "routines"
-      : desk && pr.tab === "bestiary"
-        ? "bestiary"
+      : desk && pr.tab === "medals"
+        ? "medals"
         : navTabOf(pr);
   let setModalRef = useRef(null);
   useEffect(() => {
@@ -1263,6 +1266,19 @@ export function App() {
             />
           )}
           {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
+          {pn === "kaiju" &&
+            t.kaiju &&
+            (pr.sub === "collection" || pr.sub === "pick" ? (
+              <CollectionScreen
+                key={pr.sub}
+                S={t}
+                update={v}
+                notify={N}
+                pick={pr.sub === "pick"}
+              />
+            ) : (
+              <TeamScreen S={t} update={v} notify={N} />
+            ))}
           {pn === "bestiary" && (
             <BestiaryScreen S={t} id={pr.sub} update={v} notify={N} />
           )}

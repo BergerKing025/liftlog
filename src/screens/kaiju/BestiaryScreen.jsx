@@ -28,6 +28,7 @@ import {
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
 import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
+import { KaijuSwitch, kaijuTeamHref } from "./KaijuHome.jsx";
 
 // Every banner uses the same crop, so the scene never changes size.
 const BANNER_CROP = bannerCrop(
@@ -38,14 +39,20 @@ export const kaijuHref = (id) => "#/bestiary" + (id ? "/" + id : "");
 // A form's Bestiary page when you don't have one (beta): "<kind id>@<stage>".
 export const previewHref = (spId, stage) => kaijuHref(spId + "@" + stage);
 
-// Medals, Achievements and Bestiary share one switch on phones.
+// Back to wherever the kaiju page was opened from (Team, Collection or the
+// Gymdex); straight to the team if the page was opened directly.
+function goBack() {
+  if (window.history.length > 1) window.history.back();
+  else navigate(kaijuTeamHref);
+}
+
+// Medals and Achievements share one switch.
 export function MedalsSwitch({ on }) {
   return (
     <div className="seg viewseg" role="group" aria-label="Show">
       {[
         ["medals", "Medals", "#/medals"],
         ["achievements", "Achievements", "#/medals/achievements"],
-        ["bestiary", "Gymdex", "#/bestiary"],
       ].map(([k, label, href]) => (
         <button
           key={k}
@@ -122,7 +129,6 @@ function Tile({ e, o, okey, n, onTeam }) {
       }}
     >
       <span className="kj-num">{fmtDex(num)}</span>
-      {onTeam && isCur && <span className="kj-teamtag">TEAM</span>}
       <span className="kj-tile-art">
         <KaijuThumb sp={formArt(sp, stage)} />
       </span>
@@ -135,8 +141,7 @@ function Tile({ e, o, okey, n, onTeam }) {
         {isCur ? displayName(sp, o) : name}
       </span>
       <span className="kj-tile-lv">
-        {isCur ? "Lv " + levelInfo(o.xp).lv : "Evolved"}
-        {n > 1 ? " · ×" + n : ""}
+        {isCur ? (n > 1 ? "Owned ×" + n : "Owned") : "Evolved"}
       </span>
       <span className="kj-stripe" aria-hidden="true">
         {sp.types.map((t) => (
@@ -173,7 +178,7 @@ function List({ S, desk }) {
   );
   return (
     <div className="stack kj-page">
-      {!desk && <MedalsSwitch on="bestiary" />}
+      <KaijuSwitch on="gymdex" />
       <div className="kj-head">
         <h1 className="disp kj-h1">Gymdex</h1>
         <span className="small muted">
@@ -184,18 +189,16 @@ function List({ S, desk }) {
         <i style={{ width: (found / DEX.length) * 100 + "%" }} />
       </div>
       <div className="kj-filters" role="group" aria-label="Filter">
-        {[["all", "All"], ["team", "On team"], ...types.map((t) => [t, t])].map(
-          ([id, label]) => (
-            <button
-              key={id}
-              className={"kj-filter" + (f === id ? " on" : "")}
-              aria-pressed={f === id}
-              onClick={() => setF(id)}
-            >
-              {label}
-            </button>
-          ),
-        )}
+        {[["all", "All"], ...types.map((t) => [t, t])].map(([id, label]) => (
+          <button
+            key={id}
+            className={"kj-filter" + (f === id ? " on" : "")}
+            aria-pressed={f === id}
+            onClick={() => setF(id)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
       <div className="kj-grid">
         {shown.map((e) => {
@@ -227,8 +230,8 @@ function Preview({ S, sp, stage, desk }) {
   let mine = copiesOf(S.kaiju, sp.id);
   return (
     <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
-      <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-        <ChevronLeft size={18} aria-hidden="true" /> Gymdex
+      <button className="kj-back" onClick={goBack}>
+        <ChevronLeft size={18} aria-hidden="true" /> Back
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">
@@ -311,8 +314,8 @@ function Detail({ S, id, update, notify, desk }) {
   if (!sp || !o)
     return (
       <div className="stack kj-page">
-        <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-          <ChevronLeft size={18} aria-hidden="true" /> Gymdex
+        <button className="kj-back" onClick={goBack}>
+          <ChevronLeft size={18} aria-hidden="true" /> Back
         </button>
         <p className="muted">You haven't met this kaiju yet.</p>
       </div>
@@ -329,8 +332,8 @@ function Detail({ S, id, update, notify, desk }) {
   };
   return (
     <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
-      <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-        <ChevronLeft size={18} aria-hidden="true" /> Gymdex
+      <button className="kj-back" onClick={goBack}>
+        <ChevronLeft size={18} aria-hidden="true" /> Back
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">

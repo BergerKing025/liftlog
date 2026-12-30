@@ -130,10 +130,17 @@ export function MeScreen({
                   <span>This Week</span>
                 </div>
               )}
-              <div className="me-stat">
+              <a
+                className="me-stat me-stat-link"
+                href="#/medals"
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate("#/medals");
+                }}
+              >
                 <b>{medals}</b>
-                <span>Medals</span>
-              </div>
+                <span>Medals ›</span>
+              </a>
               {(extraStats || []).map((x) => (
                 <div className="me-stat" key={x.label}>
                   <b>

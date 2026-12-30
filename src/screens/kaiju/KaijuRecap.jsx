@@ -119,7 +119,7 @@ function TeamStep({ S, result, onNext }) {
           <span>
             <b>Open slot</b>
             <br />
-            Add a kaiju from the Gymdex to bring another.
+            Add one from your collection in the Kaiju tab.
           </span>
         </div>
       )}
