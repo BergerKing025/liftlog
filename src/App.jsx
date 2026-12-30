@@ -110,7 +110,7 @@ const DESK_NAV = [
   ["routines", "Routines"],
   ["exercises", "Exercises"],
   ["medals", "Medals"],
-  ["bestiary", "Bestiary"],
+  ["bestiary", "Gymdex"],
 ];
 const WIDE_TABS = [
   "home",

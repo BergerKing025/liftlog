@@ -45,7 +45,7 @@ export function MedalsSwitch({ on }) {
       {[
         ["medals", "Medals", "#/medals"],
         ["achievements", "Achievements", "#/medals/achievements"],
-        ["bestiary", "Bestiary", "#/bestiary"],
+        ["bestiary", "Gymdex", "#/bestiary"],
       ].map(([k, label, href]) => (
         <button
           key={k}
@@ -166,7 +166,7 @@ function List({ S, desk }) {
     <div className="stack kj-page">
       {!desk && <MedalsSwitch on="bestiary" />}
       <div className="kj-head">
-        <h1 className="disp kj-h1">Bestiary</h1>
+        <h1 className="disp kj-h1">Gymdex</h1>
         <span className="small muted">
           <b className="kj-ink">{found}</b> of {DEX.length} found
         </span>
@@ -219,7 +219,7 @@ function Preview({ S, sp, stage, desk }) {
   return (
     <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
       <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-        <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+        <ChevronLeft size={18} aria-hidden="true" /> Gymdex
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">
@@ -303,7 +303,7 @@ function Detail({ S, id, update, notify, desk }) {
     return (
       <div className="stack kj-page">
         <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-          <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+          <ChevronLeft size={18} aria-hidden="true" /> Gymdex
         </button>
         <p className="muted">You haven't met this kaiju yet.</p>
       </div>
@@ -321,7 +321,7 @@ function Detail({ S, id, update, notify, desk }) {
   return (
     <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
       <button className="kj-back" onClick={() => navigate(kaijuHref())}>
-        <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+        <ChevronLeft size={18} aria-hidden="true" /> Gymdex
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">
