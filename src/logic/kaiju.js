@@ -48,9 +48,25 @@ export function starterKaiju(date, day) {
   };
 }
 
+// Accounts from before Core 1 became the starter had Chonk instead. Their
+// starter's progress (XP, nickname, workouts, met date) moves to Core 1 and
+// Chonk leaves the team; he can still be met after workouts. Runs only while
+// Chonk is owned and Core 1 isn't, so meeting Chonk later doesn't undo it.
+export function migrateStarter(k) {
+  if (!k || !k.owned || !k.owned.chonk || k.owned.coregon) return k;
+  let { chonk, ...rest } = k.owned;
+  return {
+    ...k,
+    owned: { coregon: chonk, ...rest },
+    team: (k.team || []).map((id) => (id === "chonk" ? "coregon" : id)),
+  };
+}
+
 export const ensureKaiju = (state, date) =>
   state.kaiju && state.kaiju.owned
-    ? state
+    ? state.kaiju.owned.chonk && !state.kaiju.owned.coregon
+      ? { ...state, kaiju: migrateStarter(state.kaiju) }
+      : state
     : { ...state, kaiju: starterKaiju(date, "") };
 
 const musclesOf = (state, ex) =>
@@ -226,6 +242,8 @@ export const removeFromTeam = (state, id) =>
 // Merge two copies (two devices): every kaiju either copy has, with the
 // higher XP for each; nicknames and the team come from the newer copy.
 export function mergeKaiju(newer, older) {
+  newer = migrateStarter(newer);
+  older = migrateStarter(older);
   if (!newer || !newer.owned) return older || newer;
   if (!older || !older.owned) return newer;
   let owned = { ...older.owned };
