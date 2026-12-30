@@ -1309,6 +1309,9 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-stats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
 .ll .kj-stats span{font-size:11px;color:var(--muted)}
 .ll .kj-stats b{font-size:15px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ll .kj-sil{filter:brightness(0);opacity:.26}
+.ll.dark .kj-sil{filter:brightness(0) invert(1);opacity:.16}
+.ll .kj-ph.kj-sil{box-shadow:none}
 .ll .kj-detail-grid{display:flex;flex-direction:column;gap:12px}
 .ll .kj-detail-info{display:flex;flex-direction:column;gap:14px}
 .ll .kj-detail.desk{max-width:960px}

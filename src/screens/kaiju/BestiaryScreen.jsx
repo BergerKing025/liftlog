@@ -51,8 +51,8 @@ function Tile({ sp, o, onTeam }) {
     return (
       <div className="kj-tile unknown">
         <span className="kj-num">#{String(sp.num).padStart(3, "0")}</span>
-        <span className="kj-tile-art kj-q" aria-hidden="true">
-          ?
+        <span className="kj-tile-art" aria-hidden="true">
+          <KaijuThumb sp={sp} silhouette />
         </span>
         <span className="kj-tile-name">???</span>
         {sp.unlock ? (

@@ -21,13 +21,15 @@ export function TypeChip({ type, small }) {
 }
 
 // A kaiju without art yet: its first letter on its type color.
-function Placeholder({ sp, size }) {
+function Placeholder({ sp, size, silhouette }) {
   let c = TYPE_COLORS[sp.types[0]] || "#5C6A62";
   let c2 = TYPE_COLORS[sp.types[1] || sp.types[0]] || c;
   let fill = typeof size !== "number";
   return (
     <span
-      className={"kj-ph" + (fill ? " fill" : "")}
+      className={
+        "kj-ph" + (fill ? " fill" : "") + (silhouette ? " kj-sil" : "")
+      }
       style={{
         width: fill ? "100%" : size,
         height: fill ? "auto" : size,
@@ -36,22 +38,30 @@ function Placeholder({ sp, size }) {
       }}
       aria-hidden="true"
     >
-      {sp.name[0]}
+      {silhouette ? "" : sp.name[0]}
     </span>
   );
 }
 
 // Trimmed sprite for lists and cards, sized to look about the same for
 // every kaiju (small sprites get 1.5x).
-export function KaijuThumb({ sp, box = 64 }) {
-  if (!sp.art) return <Placeholder sp={sp} size={Math.round(box * 0.8)} />;
+// `silhouette`: a dark shape only, for kaiju not met yet.
+export function KaijuThumb({ sp, box = 64, silhouette }) {
+  if (!sp.art)
+    return (
+      <Placeholder
+        sp={sp}
+        size={Math.round(box * 0.8)}
+        silhouette={silhouette}
+      />
+    );
   let k = Math.max(sp.tw, sp.th) >= 50 ? 1 : 1.5;
   if (box >= 100) k *= 2;
   // Small boxes: shrink to fit (a little soft, but these are tiny).
   if (box < 56) k = Math.min(k, box / Math.max(sp.tw, sp.th));
   return (
     <img
-      className="kj-px"
+      className={"kj-px" + (silhouette ? " kj-sil" : "")}
       src={`kaiju/${sp.art}-t.png`}
       alt=""
       width={Math.round(sp.tw * k)}
