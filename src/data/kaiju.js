@@ -78,7 +78,7 @@ export const KAIJU = [
     artForms: [null, "core2", "core3"],
     formSizes: [
       null,
-      { tw: 42, th: 53, foot: 60 },
+      { tw: 54, th: 53, foot: 60, shadow: 34 },
       { tw: 39, th: 63, foot: 63 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
