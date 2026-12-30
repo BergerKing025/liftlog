@@ -27,7 +27,12 @@ import {
   stageFor,
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
-import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
+import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
+
+// Every banner uses the same crop, so the scene never changes size.
+const BANNER_CROP = bannerCrop(
+  KAIJU.flatMap((sp) => sp.forms.map((_, i) => formArt(sp, i, false))),
+);
 
 export const kaijuHref = (id) => "#/bestiary" + (id ? "/" + id : "");
 // A form's Bestiary page when you don't have one (beta): "<kind id>@<stage>".
@@ -220,7 +225,7 @@ function Preview({ S, sp, stage, desk }) {
         <div className="kj-detail-art">
           <KaijuStage
             sp={formArt(sp, stage, false)}
-            crop={35}
+            crop={BANNER_CROP}
             className="kj-banner"
           />
         </div>
@@ -320,7 +325,11 @@ function Detail({ S, id, update, notify, desk }) {
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">
-          <KaijuStage sp={formArt(sp, stage)} crop={35} className="kj-banner">
+          <KaijuStage
+            sp={formArt(sp, stage)}
+            crop={BANNER_CROP}
+            className="kj-banner"
+          >
             {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
           </KaijuStage>
         </div>

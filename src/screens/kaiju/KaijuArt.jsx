@@ -76,17 +76,25 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
 
 // The battle scene with the kaiju on its platform. `crop` hides that many
 // scene pixels from the top (the sky) for a shorter banner.
+// One crop for every banner, so the scene is always the same size: as much
+// sky as possible while the tallest form still keeps 2 pixels above its head.
+export function bannerCrop(forms) {
+  let c = 35;
+  for (let sp of forms) {
+    if (!sp.art) continue;
+    let headTop =
+      PLATFORM_Y - sp.foot - (sp.float ? 7 : 0) + (sp.foot - sp.th + 1);
+    c = Math.min(c, headTop - 2);
+  }
+  return Math.max(0, c);
+}
+
 export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   let pct = (v, of) => (v / of) * 100 + "%";
   let canvas = sp.canvas || 64;
   let spriteTop = sp.art
     ? PLATFORM_Y - sp.foot - (sp.float ? 7 : 0)
     : PLATFORM_Y - 30;
-  // Never crop into a tall sprite: keep 2 scene pixels of sky above it.
-  if (sp.art) {
-    let headTop = spriteTop + (sp.foot - sp.th + 1);
-    crop = Math.max(0, Math.min(crop, headTop - 2));
-  }
   let h = SCENE_H - crop;
   // A pixel-art shadow on the platform, on the scene's own pixel grid: a bit
   // wider than the feet when standing, smaller when floating. Rows of a flat
