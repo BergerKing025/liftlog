@@ -121,7 +121,16 @@ export const KAIJU = [
     artForms: [null, "legs2", "legs3"],
     formSizes: [
       null,
-      { tw: 56, th: 32, foot: 60, shadow: 40 },
+      {
+        tw: 56,
+        th: 32,
+        foot: 60,
+        shadow: 0,
+        contacts: [
+          [21, 40, 60],
+          [8.5, 12, 58],
+        ],
+      },
       { tw: 64, th: 63, foot: 63, shadow: 60 },
     ],
     meet: "Something wriggled out of the water fountain…",

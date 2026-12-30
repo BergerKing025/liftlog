@@ -102,11 +102,12 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   // wider than the feet when standing, smaller when floating. Rows of a flat
   // ellipse, one even shade.
   // A wide-stanced form can set its own `shadow` width (and `shadowH`).
-  let shadowW = sp.shadow
-    ? sp.shadow
-    : sp.art
-      ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78))
-      : 24;
+  let shadowW =
+    sp.shadow > 0
+      ? sp.shadow
+      : sp.art
+        ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78))
+        : 24;
   shadowW += shadowW % 2;
   const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;
@@ -124,7 +125,9 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         px.add((y + r) * 1000 + x + c);
     }
   };
-  ellipse(shadowX, shadowY, shadowW, SH_H);
+  // `shadow: 0` drops the body shadow (for a form whose body isn't centred);
+  // its contacts then make the whole shadow.
+  if (sp.shadow !== 0) ellipse(shadowX, shadowY, shadowW, SH_H);
   // A form that stands on points at different depths (fists, feet) can list
   // `contacts`: [centre x, width, bottom row] in its own canvas pixels. Each
   // adds a small shadow right under it, joined to the body's shadow.
