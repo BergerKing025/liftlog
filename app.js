@@ -1256,7 +1256,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),di.default.createElement("b
 .ll .kj-bg{position:absolute;inset:0;width:100%;height:100%}
 .ll .kj-sprite{position:absolute;height:auto}
 .ll .kj-sprite-ph{display:block}
-.ll .kj-shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(60,38,8,.5),rgba(60,38,8,.3) 65%,rgba(60,38,8,0))}
+.ll .kj-shadow{position:absolute;border-radius:50%;background:rgba(92,60,18,.32)}
 .ll .kj-eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .ll .kj-ink{color:var(--ink)}
 .ll .kj-bar{height:10px;border-radius:5px;background:var(--track);position:relative;overflow:hidden}
