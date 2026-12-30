@@ -55,7 +55,8 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
         silhouette={silhouette}
       />
     );
-  let k = Math.max(sp.tw, sp.th) >= 50 ? 1 : 1.5;
+  // Sprites 46 px or bigger show at 1x, smaller ones at 1.5x.
+  let k = Math.max(sp.tw, sp.th) >= 46 ? 1 : 1.5;
   if (box >= 100) k *= 2;
   // Small boxes: shrink to fit (a little soft, but these are tiny).
   if (box < 56) k = Math.min(k, box / Math.max(sp.tw, sp.th));
