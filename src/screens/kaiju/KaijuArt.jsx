@@ -79,9 +79,19 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   let spriteTop = sp.art
     ? PLATFORM_Y - sp.foot - (sp.float ? 7 : 0)
     : PLATFORM_Y - 30;
-  // A soft shadow on the platform: a bit wider than the feet when standing,
-  // smaller when floating.
+  // A pixel-art shadow on the platform, on the scene's own pixel grid: a bit
+  // wider than the feet when standing, smaller when floating. Rows of a flat
+  // ellipse, one even shade.
   let shadowW = sp.art ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78)) : 24;
+  shadowW += shadowW % 2;
+  const SH_H = 5;
+  let shadowX = PLATFORM_X - shadowW / 2 + 1;
+  let shadowY = PLATFORM_Y - 3;
+  let shadowRows = Array.from({ length: SH_H }, (_, y) => {
+    let t = (y + 0.5 - SH_H / 2) / (SH_H / 2);
+    let half = Math.round((shadowW / 2) * Math.sqrt(1 - t * t));
+    return { y, x: shadowW / 2 - half, w: half * 2 };
+  });
   return (
     <div
       className={"kj-stage " + className}
@@ -92,15 +102,23 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
       >
         <img className="kj-px kj-bg" src="kaiju/scene.png" alt="" />
-        <span
+        <svg
           className="kj-shadow"
+          viewBox={`0 0 ${shadowW} ${SH_H}`}
+          preserveAspectRatio="none"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
           style={{
-            left: pct(PLATFORM_X - shadowW / 2 + 2, SCENE_W),
-            top: pct(PLATFORM_Y - 3.5, SCENE_H),
+            left: pct(shadowX, SCENE_W),
+            top: pct(shadowY, SCENE_H),
             width: pct(shadowW, SCENE_W),
-            height: pct(6, SCENE_H),
+            height: pct(SH_H, SCENE_H),
           }}
-        />
+        >
+          {shadowRows.map((r) => (
+            <rect key={r.y} x={r.x} y={r.y} width={r.w} height={1.02} />
+          ))}
+        </svg>
         {sp.art ? (
           <img
             className="kj-px kj-sprite"

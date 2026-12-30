@@ -1226,7 +1226,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-bg{position:absolute;inset:0;width:100%;height:100%}
 .ll .kj-sprite{position:absolute;height:auto}
 .ll .kj-sprite-ph{display:block}
-.ll .kj-shadow{position:absolute;border-radius:50%;background:rgba(92,60,18,.32)}
+.ll .kj-shadow{position:absolute;fill:rgb(92,60,18);opacity:.32;overflow:visible}
 .ll .kj-eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .ll .kj-ink{color:var(--ink)}
 .ll .kj-bar{height:10px;border-radius:5px;background:var(--track);position:relative;overflow:hidden}
