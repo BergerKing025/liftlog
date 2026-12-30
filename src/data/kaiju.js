@@ -79,7 +79,7 @@ export const KAIJU = [
     formSizes: [
       null,
       { tw: 39, th: 59, foot: 60 },
-      { tw: 43, th: 56, foot: 60 },
+      { tw: 64, th: 54, foot: 60 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
   }),
