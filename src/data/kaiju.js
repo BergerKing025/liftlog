@@ -148,9 +148,9 @@ export const KAIJU = [
   }),
   K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
     art: "kettlebells",
-    tw: 40,
-    th: 28,
-    foot: 54,
+    tw: 64,
+    th: 41,
+    foot: 60,
     meet: "Two kettlebells clanked across the floor…",
   }),
   K(3, "plato", "Plato", ["Hamstrings", "Back"], "uncommon", {
