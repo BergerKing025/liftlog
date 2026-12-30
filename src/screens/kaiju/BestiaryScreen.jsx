@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  BETA_REVEAL,
   DEX,
   EVOLVE_AT,
   KAIJU,
@@ -8,6 +9,7 @@ import {
   dexNum,
   fmtDex,
   formArt,
+  kaijuById,
 } from "../../data/kaiju.js";
 import { formatShortDate, fmtThousands } from "../../lib/format.js";
 import { navigate } from "../../lib/router.js";
@@ -28,6 +30,8 @@ import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
 
 export const kaijuHref = (id) => "#/bestiary" + (id ? "/" + id : "");
+// A form's Bestiary page when you don't have one (beta): "<kind id>@<stage>".
+export const previewHref = (spId, stage) => kaijuHref(spId + "@" + stage);
 
 // Medals, Achievements and Bestiary share one switch on phones.
 export function MedalsSwitch({ on }) {
@@ -56,6 +60,29 @@ export function MedalsSwitch({ on }) {
 function Tile({ e, o, okey, n, onTeam }) {
   let { sp, stage, name, num } = e;
   let cur = o ? stageFor(sp, o.xp) : -1;
+  if ((!o || cur < stage) && BETA_REVEAL)
+    return (
+      <a
+        className="kj-tile"
+        href={previewHref(sp.id, stage)}
+        onClick={(ev) => {
+          ev.preventDefault();
+          navigate(previewHref(sp.id, stage));
+        }}
+      >
+        <span className="kj-num">{fmtDex(num)}</span>
+        <span className="kj-tile-art">
+          <KaijuThumb sp={formArt(sp, stage, false)} />
+        </span>
+        <span className="kj-tile-name">{name}</span>
+        <span className="kj-tile-lv muted">Not met</span>
+        <span className="kj-stripe" aria-hidden="true">
+          {sp.types.map((t) => (
+            <i key={t} style={{ background: TYPE_COLORS[t] }} />
+          ))}
+        </span>
+      </a>
+    );
   if (!o || cur < stage)
     return (
       <div className="kj-tile unknown">
@@ -180,6 +207,86 @@ function List({ S, desk }) {
   );
 }
 
+// A form you haven't got yet (beta): art, name, types and the evolution line.
+function Preview({ S, sp, stage, desk }) {
+  let name = sp.forms[stage] || sp.name;
+  let mine = copiesOf(S.kaiju, sp.id);
+  return (
+    <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
+      <button className="kj-back" onClick={() => navigate(kaijuHref())}>
+        <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+      </button>
+      <div className="kj-detail-grid">
+        <div className="kj-detail-art">
+          <KaijuStage
+            sp={formArt(sp, stage, false)}
+            crop={35}
+            className="kj-banner"
+          />
+        </div>
+        <div className="kj-detail-info">
+          <div className="kj-namerow">
+            <div>
+              <h1 className="disp kj-name">{name}</h1>
+              <div className="small muted">
+                {fmtDex(dexNum(sp.id, stage))} ·{" "}
+                {sp.unlock
+                  ? "Unlocks: " + sp.unlock.label
+                  : stage
+                    ? "Evolves at Lv " + EVOLVE_AT[stage - 1]
+                    : "Not met yet"}
+              </div>
+            </div>
+          </div>
+          <div className="kj-types">
+            {sp.types.map((t) => (
+              <TypeChip key={t} type={t} />
+            ))}
+          </div>
+          <div>
+            <div className="kj-eyebrow">Evolution</div>
+            <div className="kj-evo">
+              {sp.forms.map((fname, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && (
+                    <span className="kj-evo-arrow" aria-hidden="true">
+                      ›
+                    </span>
+                  )}
+                  <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
+                    <a
+                      className="kj-evo-box"
+                      href={previewHref(sp.id, i)}
+                      aria-label={fname}
+                      onClick={(ev) => {
+                        ev.preventDefault();
+                        navigate(previewHref(sp.id, i), { replace: true });
+                      }}
+                    >
+                      <KaijuThumb sp={formArt(sp, i, false)} box={56} />
+                    </a>
+                    <span className="kj-evo-l">
+                      {i ? fname + " · Lv " + EVOLVE_AT[i - 1] : fname}
+                    </span>
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+          {mine.length > 0 && (
+            <button
+              className="btn ghost"
+              onClick={() => navigate(kaijuHref(mine[0]))}
+            >
+              See your {displayName(sp, S.kaiju.owned[mine[0]])}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Detail({ S, id, update, notify, desk }) {
   let k = S.kaiju;
   let sp = speciesOf(k, id);
@@ -291,13 +398,27 @@ function Detail({ S, id, update, notify, desk }) {
                     </span>
                   )}
                   <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
-                    <span className="kj-evo-box">
-                      {i <= stage ? (
-                        <KaijuThumb sp={formArt(sp, i)} box={56} />
-                      ) : (
-                        <span className="kj-q">?</span>
-                      )}
-                    </span>
+                    {i > stage && BETA_REVEAL ? (
+                      <a
+                        className="kj-evo-box"
+                        href={previewHref(sp.id, i)}
+                        aria-label={name + ", Lv " + EVOLVE_AT[i - 1]}
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          navigate(previewHref(sp.id, i));
+                        }}
+                      >
+                        <KaijuThumb sp={formArt(sp, i, false)} box={56} />
+                      </a>
+                    ) : (
+                      <span className="kj-evo-box">
+                        {i <= stage ? (
+                          <KaijuThumb sp={formArt(sp, i)} box={56} />
+                        ) : (
+                          <span className="kj-q">?</span>
+                        )}
+                      </span>
+                    )}
                     <span className="kj-evo-l">
                       {i <= stage ? name : "Lv " + EVOLVE_AT[i - 1]}
                     </span>
@@ -422,6 +543,16 @@ function Detail({ S, id, update, notify, desk }) {
 export function BestiaryScreen({ S, id, update, notify }) {
   let desk = S.settings.layout === "desktop";
   if (!S.kaiju) return null;
+  if (id && id.includes("@")) {
+    let [spId, st] = id.split("@");
+    let sp = kaijuById(spId);
+    let stage = Math.max(
+      0,
+      Math.min(Number(st) || 0, ((sp && sp.forms.length) || 1) - 1),
+    );
+    if (sp && BETA_REVEAL)
+      return <Preview key={id} S={S} sp={sp} stage={stage} desk={desk} />;
+  }
   return id ? (
     <Detail
       key={id}

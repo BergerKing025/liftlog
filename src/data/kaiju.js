@@ -60,6 +60,9 @@ const K = (num, id, name, types, rarity, extra = {}) => ({
   ...extra,
 });
 
+// Beta: show every kaiju's page and art in the Bestiary, met or not.
+export const BETA_REVEAL = true;
+
 export const KAIJU = [
   // Starters (a pick screen for arms, legs and core comes once the legs
   // starter is drawn; until then the first one listed starts new accounts).
