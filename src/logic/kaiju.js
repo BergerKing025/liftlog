@@ -1,0 +1,265 @@
+import { EVOLVE_AT, KAIJU, kaijuById } from "../data/kaiju.js";
+import { getExerciseConfig } from "./exercises.js";
+
+// Kaiju: a team of up to three goes on every workout and earns XP, and each
+// finished workout brings an encounter. State lives in state.kaiju:
+//
+//   { v: 1, team: [id, ...], owned: { id: { xp, nick, met, metDay, workouts } } }
+//
+// XP is the same for every strength level: it counts sets, not pounds.
+
+export const TEAM_SIZE = 3;
+export const XP_PER_SET = 5;
+export const SET_CAP = 25; // sets counted per workout
+export const PR_BONUS = 20;
+export const PLAN_BONUS = 10;
+export const TYPE_BONUS = 10; // per counted set that works the kaiju's muscles
+export const REPEAT_BONUS = 50; // meeting one you already have
+const RARITY_WEIGHT = { common: 6, uncommon: 3, rare: 1 };
+
+// Total XP needed to reach a level: Lv 2 at 100, then 200 more, 300 more...
+export const xpForLevel = (lv) => 50 * lv * (lv - 1);
+export const levelOf = (xp) =>
+  Math.max(1, Math.floor((1 + Math.sqrt(1 + (xp || 0) / 12.5)) / 2));
+export const stageOf = (lv) => EVOLVE_AT.filter((l) => lv >= l).length;
+
+export function levelInfo(xp) {
+  let lv = levelOf(xp);
+  let base = xpForLevel(lv);
+  let next = xpForLevel(lv + 1);
+  return { lv, into: (xp || 0) - base, need: next - base };
+}
+
+export const formName = (sp, xp) => sp.forms[stageOf(levelOf(xp))] || sp.name;
+export const displayName = (sp, o) =>
+  (o && o.nick) || formName(sp, (o && o.xp) || 0);
+
+export function starterKaiju(date, day) {
+  let s = KAIJU.find((k) => k.starter);
+  return {
+    v: 1,
+    team: [s.id],
+    owned: {
+      [s.id]: { xp: 0, nick: "", met: date, metDay: day || "", workouts: 0 },
+    },
+  };
+}
+
+export const ensureKaiju = (state, date) =>
+  state.kaiju && state.kaiju.owned
+    ? state
+    : { ...state, kaiju: starterKaiju(date, "") };
+
+const musclesOf = (state, ex) =>
+  (getExerciseConfig(ex, state) || {}).muscles || [];
+
+// Sets per muscle group in a workout, counting at most SET_CAP sets in the
+// order they were logged.
+function countSets(state, entries) {
+  let left = SET_CAP;
+  let total = 0;
+  let byMuscle = {};
+  let perEx = [];
+  entries.forEach((e) => {
+    let n = Math.min(left, e.sets.length);
+    if (n <= 0) return;
+    left -= n;
+    total += n;
+    let ms = musclesOf(state, e.ex);
+    perEx.push({ ms, n });
+    ms.forEach((m) => (byMuscle[m] = (byMuscle[m] || 0) + n));
+  });
+  return { total, byMuscle, perEx };
+}
+
+const setsOnTypes = (counts, types) =>
+  counts.perEx.reduce(
+    (a, x) => a + (x.ms.some((m) => types.includes(m)) ? x.n : 0),
+    0,
+  );
+
+function pickEncounter(counts, rand) {
+  let pool = KAIJU.filter((k) => !k.unlock && !k.starter);
+  let weights = pool.map(
+    (k) =>
+      RARITY_WEIGHT[k.rarity] *
+      (setsOnTypes(counts, k.types) > 0
+        ? 1 + setsOnTypes(counts, k.types)
+        : 0.15),
+  );
+  let sum = weights.reduce((a, b) => a + b, 0);
+  let r = rand() * sum;
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
+const gain = (o, xp) => ({ ...o, xp: (o.xp || 0) + xp });
+
+// Called when a workout is finished. Returns the new state and what happened,
+// for the screens that play after the workout.
+export function applyWorkout(
+  state,
+  { entries, prs, finishedPlan, date, day, unlockedAch },
+  rand = Math.random,
+) {
+  state = ensureKaiju(state, date);
+  let k = state.kaiju;
+  let owned = { ...k.owned };
+  let counts = countSets(state, entries);
+  let base =
+    counts.total * XP_PER_SET +
+    (prs && prs.length ? PR_BONUS : 0) +
+    (finishedPlan ? PLAN_BONUS : 0);
+  let gains = k.team
+    .filter((id) => owned[id] && kaijuById(id))
+    .map((id) => {
+      let sp = kaijuById(id);
+      let typeSets = setsOnTypes(counts, sp.types);
+      let bonus = typeSets * TYPE_BONUS;
+      let before = owned[id].xp || 0;
+      owned[id] = {
+        ...gain(owned[id], base + bonus),
+        workouts: (owned[id].workouts || 0) + 1,
+      };
+      return {
+        id,
+        before,
+        after: owned[id].xp,
+        base,
+        bonus,
+        typeSets,
+        evolved: stageOf(levelOf(owned[id].xp)) > stageOf(levelOf(before)),
+      };
+    });
+  let meets = [];
+  // Milestone kaiju join when their achievement is earned.
+  KAIJU.filter(
+    (sp) =>
+      sp.unlock && unlockedAch && unlockedAch[sp.unlock.ach] && !owned[sp.id],
+  ).forEach((sp) => {
+    owned[sp.id] = {
+      xp: 0,
+      nick: "",
+      met: date,
+      metDay: day || "",
+      workouts: 0,
+    };
+    meets.push({ id: sp.id, isNew: true, milestone: true });
+  });
+  if (counts.total > 0) {
+    let sp = pickEncounter(counts, rand);
+    if (owned[sp.id]) {
+      owned[sp.id] = gain(owned[sp.id], REPEAT_BONUS);
+      meets.push({ id: sp.id, isNew: false, bonus: REPEAT_BONUS });
+    } else {
+      owned[sp.id] = {
+        xp: 0,
+        nick: "",
+        met: date,
+        metDay: day || "",
+        workouts: 0,
+      };
+      meets.push({ id: sp.id, isNew: true });
+    }
+  }
+  return {
+    state: { ...state, kaiju: { ...k, owned } },
+    result: {
+      day: day || "",
+      sets: counts.total,
+      setXp: counts.total * XP_PER_SET,
+      pr: !!(prs && prs.length),
+      prs: (prs || []).length,
+      plan: !!finishedPlan,
+      base,
+      gains,
+      meets,
+    },
+  };
+}
+
+// ---- Changes from the screens -------------------------------------------
+
+const withKaiju = (state, fn) => {
+  let s = ensureKaiju(state, "");
+  return { ...s, kaiju: fn(s.kaiju) };
+};
+
+export const setNickname = (state, id, nick) =>
+  withKaiju(state, (k) =>
+    k.owned[id]
+      ? {
+          ...k,
+          owned: {
+            ...k.owned,
+            [id]: {
+              ...k.owned[id],
+              nick: String(nick || "")
+                .trim()
+                .slice(0, 24),
+            },
+          },
+        }
+      : k,
+  );
+
+export const addToTeam = (state, id, replace) =>
+  withKaiju(state, (k) => {
+    if (!k.owned[id] || k.team.includes(id)) return k;
+    let team = replace
+      ? k.team.map((t) => (t === replace ? id : t))
+      : [...k.team, id];
+    return { ...k, team: team.slice(0, TEAM_SIZE) };
+  });
+
+export const removeFromTeam = (state, id) =>
+  withKaiju(state, (k) =>
+    k.team.length > 1 ? { ...k, team: k.team.filter((t) => t !== id) } : k,
+  );
+
+// Merge two copies (two devices): every kaiju either copy has, with the
+// higher XP for each; nicknames and the team come from the newer copy.
+export function mergeKaiju(newer, older) {
+  if (!newer || !newer.owned) return older || newer;
+  if (!older || !older.owned) return newer;
+  let owned = { ...older.owned };
+  Object.keys(newer.owned).forEach((id) => {
+    let a = newer.owned[id];
+    let b = owned[id];
+    owned[id] = b
+      ? {
+          ...b,
+          ...a,
+          xp: Math.max(a.xp || 0, b.xp || 0),
+          workouts: Math.max(a.workouts || 0, b.workouts || 0),
+          met:
+            a.met && b.met ? (a.met < b.met ? a.met : b.met) : a.met || b.met,
+        }
+      : a;
+  });
+  return { ...newer, owned };
+}
+
+// Bestiary stats for one kaiju.
+export function kaijuStats(state, id) {
+  let sp = kaijuById(id);
+  let o = state.kaiju && state.kaiju.owned[id];
+  if (!sp || !o) return null;
+  let counts = {};
+  (state.log || []).forEach((e) => {
+    if (o.met && e.date < o.met) return;
+    if (musclesOf(state, e.ex).some((m) => sp.types.includes(m)))
+      counts[e.ex] = (counts[e.ex] || 0) + e.sets.length;
+  });
+  let fav = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "";
+  return {
+    fav,
+    workouts: o.workouts || 0,
+    xp: o.xp || 0,
+    met: o.met,
+    metDay: o.metDay,
+  };
+}

@@ -1,0 +1,114 @@
+// The kaiju roster. Only Chonk, Kettle & Bell and Plato have art so far; the
+// rest are placeholders (name, types, rarity) until their sprites are drawn.
+//
+//   types    muscle groups from the exercise library. Sets that work one of
+//            them earn this kaiju bonus XP, and training them makes it more
+//            likely to show up after a workout.
+//   rarity   common | uncommon | rare (how often it shows up)
+//   unlock   { ach, label }: joins when that achievement is earned instead of
+//            showing up after workouts
+//   forms    names by evolution stage (Lv 1, Lv 15, Lv 35)
+//   art      sprite in /kaiju/<art>.png (64 x 64) and <art>-t.png (trimmed)
+//   tw, th   trimmed sprite size in pixels
+//   foot     lowest sprite row (where it stands); float: hovers instead
+//   meet     the line shown when it appears
+
+export const KAIJU_TYPES = [
+  "Chest",
+  "Back",
+  "Shoulders",
+  "Biceps",
+  "Triceps",
+  "Quads",
+  "Hamstrings",
+  "Glutes",
+  "Calves",
+  "Core",
+  "Traps",
+  "Forearms",
+];
+
+export const TYPE_COLORS = {
+  Chest: "#C9443B",
+  Back: "#2F6FA8",
+  Shoulders: "#5468B8",
+  Biceps: "#3F8F5A",
+  Triceps: "#B07A1E",
+  Quads: "#D9692E",
+  Hamstrings: "#7B52B3",
+  Glutes: "#B8507A",
+  Calves: "#4E8C9C",
+  Core: "#8A6D3B",
+  Traps: "#2F7D78",
+  Forearms: "#5F7F2E",
+};
+
+export const EVOLVE_AT = [15, 35];
+
+const K = (num, id, name, types, rarity, extra = {}) => ({
+  num,
+  id,
+  name,
+  types,
+  rarity,
+  forms: [name, name + " II", name + " III"],
+  meet: "Something stirred over by the racks…",
+  ...extra,
+});
+
+export const KAIJU = [
+  K(1, "chonk", "Chonk", ["Quads", "Glutes"], "common", {
+    starter: true,
+    forms: ["Chonk", "Chonkhorn", "Chonkaiju"],
+    art: "chonk",
+    tw: 60,
+    th: 60,
+    foot: 62,
+    meet: "A little kaiju waddled out of the squat rack…",
+  }),
+  K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
+    art: "kettlebells",
+    tw: 40,
+    th: 28,
+    foot: 55,
+    meet: "Two kettlebells clanked across the floor…",
+  }),
+  K(3, "plato", "Plato", ["Hamstrings", "Back"], "uncommon", {
+    art: "plato",
+    tw: 43,
+    th: 42,
+    foot: 54,
+    float: true,
+    meet: "Something floated up from the deadlift platform…",
+  }),
+  // Placeholders: names and types only for now.
+  K(4, "pecktide", "Pecktide", ["Chest"], "common"),
+  K(5, "tricerack", "Tricerack", ["Triceps"], "common"),
+  K(6, "delterra", "Delterra", ["Shoulders"], "common"),
+  K(7, "calfin", "Calfin", ["Calves"], "common"),
+  K(8, "biceptor", "Biceptor", ["Biceps"], "common"),
+  K(9, "coregon", "Coregon", ["Core"], "common"),
+  K(10, "gluttonox", "Gluttonox", ["Glutes"], "uncommon"),
+  K(11, "hamstorm", "Hamstorm", ["Hamstrings"], "uncommon"),
+  K(12, "latlas", "Latlas", ["Back"], "uncommon"),
+  K(13, "trapdoor", "Trapdoor", ["Traps", "Shoulders"], "uncommon"),
+  K(14, "gripjaw", "Gripjaw", ["Forearms", "Biceps"], "rare"),
+  K(15, "quadrillo", "Quadrillo", ["Quads"], "rare"),
+  K(16, "streakor", "Streakor", ["Core"], "rare", {
+    unlock: {
+      ach: "four-week",
+      label: "Hit your weekly goal 4 weeks in a row",
+    },
+  }),
+  K(17, "megaton", "Megaton", ["Back", "Glutes"], "rare", {
+    unlock: { ach: "million-pound", label: "Lift 1,000,000 lb in total" },
+  }),
+  K(18, "recordon", "Recordon", ["Chest", "Quads"], "rare", {
+    unlock: {
+      ach: "record-breaker",
+      label: "Earn the Record Breaker achievement",
+    },
+  }),
+];
+
+export const kaijuById = (id) => KAIJU.find((k) => k.id === id);

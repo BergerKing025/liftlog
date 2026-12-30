@@ -17,6 +17,7 @@ import {
 } from "../sync/sync.js";
 import { today } from "../lib/format.js";
 import { computeAchievements } from "./achievements.js";
+import { ensureKaiju, starterKaiju } from "./kaiju.js";
 import { buildDraftItem, draftHasProgress, ensureDraft } from "./draft.js";
 import { DEFAULT_USER_ID, DEMO_USER_ID, stateKeyFor } from "./users.js";
 
@@ -73,6 +74,7 @@ export function blankState() {
     idFix: 1,
     lastDeload: today(),
     draft: null,
+    kaiju: starterKaiju(today(), ""),
   };
   return ensureDraft(s);
 }
@@ -224,6 +226,7 @@ function normalizeState(t, s) {
       achSeen: a,
     };
   }
+  t = ensureKaiju(t, today());
   return {
     ...t,
     uid: s,

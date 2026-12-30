@@ -10,4 +10,5 @@ for (const f of fs.readdirSync(root)) {
     fs.copyFileSync(path.join(root, f), path.join(out, f));
 }
 fs.cpSync(path.join(root, "fonts"), path.join(out, "fonts"), { recursive: true });
+fs.cpSync(path.join(root, "kaiju"), path.join(out, "kaiju"), { recursive: true });
 console.log("www ready");

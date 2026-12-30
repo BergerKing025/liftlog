@@ -3,6 +3,7 @@
 //   #/                      Today
 //   #/exercises             Exercise list
 //   #/medals                Medals
+//   #/bestiary              Bestiary (kaiju); #/bestiary/<id> one kaiju
 //   #/log                   Log (this month)
 //   #/log/2026-10           Log, calendar on October 2026
 //   #/log/2026-10-12        One day
@@ -17,6 +18,7 @@ export const TABS = [
   "home",
   "exercises",
   "medals",
+  "bestiary",
   "routines",
   "log",
   "me",
@@ -60,7 +62,9 @@ export const navTabOf = (route) =>
         ? "log"
         : route.tab === "settings"
           ? "me"
-          : route.tab;
+          : route.tab === "bestiary"
+            ? "medals"
+            : route.tab;
 
 export const hrefFor = {
   tab: (tab) => (tab === "today" ? "#/" : "#/" + tab),

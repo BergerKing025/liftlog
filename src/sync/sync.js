@@ -1,3 +1,4 @@
+import { mergeKaiju } from "../logic/kaiju.js";
 // The old GitHub sync settings (repo and token). Only read once, to move
 // that data into an account (see migrate.js).
 export const SYNC_KEY = "liftlog-sync-v1";
@@ -236,5 +237,6 @@ export function mergeStates(t, s) {
     draft: t.draft || null,
     uid: t.uid || s.uid,
     achSeen: t.achSeen || s.achSeen,
+    kaiju: mergeKaiju(a.kaiju, l.kaiju),
   };
 }

@@ -1,0 +1,119 @@
+import React from "react";
+import { TYPE_COLORS } from "../../data/kaiju.js";
+
+// Sprites are drawn at 64 x 64 and only ever scaled by whole steps (or 1.5,
+// which is a whole step on 2x screens), so the pixels stay crisp.
+
+const SCENE_W = 118;
+const SCENE_H = 125;
+const PLATFORM_Y = 101; // the platform's middle, in scene pixels
+const PLATFORM_X = 59;
+
+export function TypeChip({ type, small }) {
+  return (
+    <span
+      className={"kj-type" + (small ? " sm" : "")}
+      style={{ background: TYPE_COLORS[type] || "#5C6A62" }}
+    >
+      {type}
+    </span>
+  );
+}
+
+// A kaiju without art yet: its first letter on its type color.
+function Placeholder({ sp, size }) {
+  let c = TYPE_COLORS[sp.types[0]] || "#5C6A62";
+  let c2 = TYPE_COLORS[sp.types[1] || sp.types[0]] || c;
+  let fill = typeof size !== "number";
+  return (
+    <span
+      className={"kj-ph" + (fill ? " fill" : "")}
+      style={{
+        width: fill ? "100%" : size,
+        height: fill ? "auto" : size,
+        fontSize: fill ? void 0 : Math.round(size * 0.5),
+        background: `linear-gradient(135deg, ${c}, ${c2})`,
+      }}
+      aria-hidden="true"
+    >
+      {sp.name[0]}
+    </span>
+  );
+}
+
+// Trimmed sprite for lists and cards, sized to look about the same for
+// every kaiju (small sprites get 1.5x).
+export function KaijuThumb({ sp, box = 64 }) {
+  if (!sp.art) return <Placeholder sp={sp} size={Math.round(box * 0.8)} />;
+  let k = Math.max(sp.tw, sp.th) >= 50 ? 1 : 1.5;
+  if (box >= 100) k *= 2;
+  // Small boxes: shrink to fit (a little soft, but these are tiny).
+  if (box < 56) k = Math.min(k, box / Math.max(sp.tw, sp.th));
+  return (
+    <img
+      className="kj-px"
+      src={`kaiju/${sp.art}-t.png`}
+      alt=""
+      width={Math.round(sp.tw * k)}
+      height={Math.round(sp.th * k)}
+    />
+  );
+}
+
+// The battle scene with the kaiju on its platform. `crop` hides that many
+// scene pixels from the top (the sky) for a shorter banner.
+export function KaijuStage({ sp, crop = 0, children, className = "" }) {
+  let h = SCENE_H - crop;
+  let pct = (v, of) => (v / of) * 100 + "%";
+  let spriteTop = sp.art
+    ? PLATFORM_Y - sp.foot - (sp.float ? 7 : 0)
+    : PLATFORM_Y - 30;
+  return (
+    <div
+      className={"kj-stage " + className}
+      style={{ aspectRatio: `${SCENE_W} / ${h}` }}
+    >
+      <div
+        className="kj-scene"
+        style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
+      >
+        <img className="kj-px kj-bg" src="kaiju/scene.png" alt="" />
+        {sp.float && (
+          <span
+            className="kj-shadow"
+            style={{
+              left: pct(PLATFORM_X - 13, SCENE_W),
+              top: pct(PLATFORM_Y - 2.6, SCENE_H),
+              width: pct(26, SCENE_W),
+              height: pct(5.2, SCENE_H),
+            }}
+          />
+        )}
+        {sp.art ? (
+          <img
+            className="kj-px kj-sprite"
+            src={`kaiju/${sp.art}.png`}
+            alt={sp.name}
+            style={{
+              left: pct(PLATFORM_X - 32, SCENE_W),
+              top: pct(spriteTop, SCENE_H),
+              width: pct(64, SCENE_W),
+            }}
+          />
+        ) : (
+          <span
+            className="kj-sprite kj-sprite-ph"
+            style={{
+              left: pct(PLATFORM_X - 14, SCENE_W),
+              top: pct(spriteTop, SCENE_H),
+              width: pct(28, SCENE_W),
+            }}
+          >
+            <Placeholder sp={sp} size="fill" />
+          </span>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+}

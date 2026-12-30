@@ -11,6 +11,7 @@ import {
 import { computeMedals, getProfile } from "../../logic/medals.js";
 import { Medal } from "../../ui/icons.jsx";
 import { AchievementsList } from "./AchievementsList.jsx";
+import { MedalsSwitch } from "../kaiju/BestiaryScreen.jsx";
 import { MedalRows } from "../../components/MedalBadges.jsx";
 
 import {
@@ -40,7 +41,9 @@ const tierFromRoute = (x) =>
       : MEDAL_TIERS.find((m) => m.toLowerCase() === x.toLowerCase()) || null;
 
 export function MedalsScreen({ S: t, update, tier: routeTier }) {
-  let [n, a] = useState("medals");
+  let [n, a] = useState(
+    routeTier === "achievements" ? "achievements" : "medals",
+  );
   let l = getProfile(t);
   let desk = t.settings.layout === "desktop";
   let o = useMemo(
@@ -67,7 +70,7 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
   let [f, h] = useState(() => tierFromRoute(routeTier));
   useEffect(() => {
     h(tierFromRoute(routeTier));
-    if (routeTier) a("medals");
+    a(routeTier === "achievements" ? "achievements" : "medals");
   }, [routeTier]);
   let c = MEDAL_SORTS.some(([k]) => k === t.settings.medalSort)
     ? t.settings.medalSort
@@ -162,21 +165,7 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
   return (
     <div className="stack">
       <h1 className="sr-only">Medals</h1>
-      <div className="seg viewseg" role="group" aria-label="Show">
-        {[
-          ["medals", "Medals"],
-          ["achievements", "Achievements"],
-        ].map(([w, b]) => (
-          <button
-            key={w}
-            className={"segb" + (n === w ? " on" : "")}
-            aria-pressed={n === w}
-            onClick={() => a(w)}
-          >
-            {b}
-          </button>
-        ))}
-      </div>
+      <MedalsSwitch on={n} />
       {n === "achievements" ? (
         <AchievementsList S={t} />
       ) : (

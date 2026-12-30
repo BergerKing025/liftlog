@@ -24,6 +24,7 @@ import { Confetti } from "./Confetti.jsx";
 import { ExerciseCard } from "./ExerciseCard.jsx";
 import { ExerciseNote } from "./ExerciseNote.jsx";
 import { RunCard } from "./RunCard.jsx";
+import { KaijuRecap } from "../kaiju/KaijuRecap.jsx";
 
 export function TodayScreen({ S: t, update, notify, userName }) {
   let l = t.draft;
@@ -32,6 +33,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
   let [f, h] = useState(null);
   let [c, p] = useState("");
   let [C, k] = useState(null);
+  let [kr, setKr] = useState(null); // kaiju recap after Finish Workout
   useEffect(() => {
     if (o <= 0) {
       return;
@@ -104,6 +106,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     }
     update(() => d.state);
     r(d.summary);
+    if (d.summary.kaiju) setKr(d.summary.kaiju);
     u(0);
     if (t.settings.confetti !== false) {
       k((D) => ({
@@ -136,6 +139,14 @@ export function TodayScreen({ S: t, update, notify, userName }) {
   return (
     <div className="stack">
       {C && <Confetti key={C.id} count={C.count} />}
+      {kr && (
+        <KaijuRecap
+          S={t}
+          result={kr}
+          update={update}
+          onDone={() => setKr(null)}
+        />
+      )}
       <div className="titlebar">
         <button
           className={"switch" + (l.deload ? " on" : "")}

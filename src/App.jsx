@@ -41,6 +41,7 @@ import {
 } from "./logic/users.js";
 import { LogScreen } from "./screens/log/LogScreen.jsx";
 import { MedalsScreen } from "./screens/medals/MedalsScreen.jsx";
+import { BestiaryScreen } from "./screens/kaiju/BestiaryScreen.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { HomeScreen } from "./screens/home/HomeScreen.jsx";
@@ -108,12 +109,14 @@ const DESK_NAV = [
   ["routines", "Routines"],
   ["exercises", "Exercises"],
   ["medals", "Medals"],
+  ["bestiary", "Bestiary"],
 ];
 const WIDE_TABS = [
   "home",
   "today",
   "me",
   "medals",
+  "bestiary",
   "routines",
   "routine",
   "exercises",
@@ -1003,7 +1006,12 @@ export function App() {
   )
     pr = parseRoute("#/home");
   let pn = pr.tab;
-  let navOn = desk && pr.tab === "routine" ? "routines" : navTabOf(pr);
+  let navOn =
+    desk && pr.tab === "routine"
+      ? "routines"
+      : desk && pr.tab === "bestiary"
+        ? "bestiary"
+        : navTabOf(pr);
   let setModalRef = useRef(null);
   useEffect(() => {
     if (!setModal) return;
@@ -1249,6 +1257,9 @@ export function App() {
             />
           )}
           {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
+          {pn === "bestiary" && (
+            <BestiaryScreen S={t} id={pr.sub} update={v} notify={N} />
+          )}
           {pn === "log" && (
             <LogScreen S={t} update={v} dark={ee} month={pr.sub} />
           )}

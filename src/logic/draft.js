@@ -1,3 +1,4 @@
+import { applyWorkout } from "./kaiju.js";
 import { DEFAULT_ROTATION, MEDAL_TIERS } from "../constants.js";
 import { ALL_ACHIEVEMENTS } from "./achievements.js";
 import { nowISO, today } from "../lib/format.js";
@@ -192,9 +193,21 @@ export function finishWorkout(t) {
             : null;
         })
         .filter(Boolean);
+  let kj = applyWorkout(o, {
+    entries: a,
+    prs: C,
+    finishedPlan: s.items.every(
+      (k) => k.sets.length && k.sets.every((S) => S.done),
+    ),
+    date: n,
+    day: s.day,
+    unlockedAch: o.achSeen || {},
+  });
+  o = kj.state;
   return {
     state: o,
     summary: {
+      kaiju: kj.result,
       prs: C,
       day: s.day,
       count: a.length,

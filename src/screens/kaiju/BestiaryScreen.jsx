@@ -1,0 +1,354 @@
+import React, { useState } from "react";
+import {
+  EVOLVE_AT,
+  KAIJU,
+  KAIJU_TYPES,
+  TYPE_COLORS,
+  kaijuById,
+} from "../../data/kaiju.js";
+import { formatShortDate, fmtThousands } from "../../lib/format.js";
+import { navigate } from "../../lib/router.js";
+import {
+  TEAM_SIZE,
+  addToTeam,
+  displayName,
+  formName,
+  kaijuStats,
+  levelInfo,
+  removeFromTeam,
+  setNickname,
+  stageOf,
+} from "../../logic/kaiju.js";
+import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
+import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
+
+export const kaijuHref = (id) => "#/bestiary" + (id ? "/" + id : "");
+
+// Medals, Achievements and Bestiary share one switch on phones.
+export function MedalsSwitch({ on }) {
+  return (
+    <div className="seg viewseg" role="group" aria-label="Show">
+      {[
+        ["medals", "Medals", "#/medals"],
+        ["achievements", "Achievements", "#/medals/achievements"],
+        ["bestiary", "Bestiary", "#/bestiary"],
+      ].map(([k, label, href]) => (
+        <button
+          key={k}
+          className={"segb" + (on === k ? " on" : "")}
+          aria-pressed={on === k}
+          onClick={() => navigate(href)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Tile({ sp, o, onTeam }) {
+  if (!o)
+    return (
+      <div className="kj-tile unknown">
+        <span className="kj-num">#{String(sp.num).padStart(3, "0")}</span>
+        <span className="kj-tile-art kj-q" aria-hidden="true">
+          ?
+        </span>
+        <span className="kj-tile-name">???</span>
+        {sp.unlock ? (
+          <span className="kj-lock">
+            <Lock size={12} aria-hidden="true" /> {sp.unlock.label}
+          </span>
+        ) : (
+          <span className="kj-types center">
+            {sp.types.map((t) => (
+              <TypeChip key={t} type={t} small />
+            ))}
+          </span>
+        )}
+      </div>
+    );
+  return (
+    <a
+      className="kj-tile"
+      href={kaijuHref(sp.id)}
+      onClick={(e) => {
+        e.preventDefault();
+        navigate(kaijuHref(sp.id));
+      }}
+    >
+      <span className="kj-num">#{String(sp.num).padStart(3, "0")}</span>
+      {onTeam && <span className="kj-teamtag">TEAM</span>}
+      <span className="kj-tile-art">
+        <KaijuThumb sp={sp} />
+      </span>
+      <span className="kj-tile-name">{displayName(sp, o)}</span>
+      <span className="kj-tile-lv">Lv {levelInfo(o.xp).lv}</span>
+      <span className="kj-stripe" aria-hidden="true">
+        {sp.types.map((t) => (
+          <i key={t} style={{ background: TYPE_COLORS[t] }} />
+        ))}
+      </span>
+    </a>
+  );
+}
+
+function List({ S, desk }) {
+  let k = S.kaiju;
+  let [f, setF] = useState("all");
+  let found = KAIJU.filter((sp) => k.owned[sp.id]).length;
+  let types = KAIJU_TYPES.filter((t) =>
+    KAIJU.some((sp) => sp.types.includes(t)),
+  );
+  let shown = KAIJU.filter((sp) =>
+    f === "all"
+      ? true
+      : f === "team"
+        ? k.team.includes(sp.id)
+        : sp.types.includes(f),
+  );
+  return (
+    <div className="stack kj-page">
+      {!desk && <MedalsSwitch on="bestiary" />}
+      <div className="kj-head">
+        <h1 className="disp kj-h1">Bestiary</h1>
+        <span className="small muted">
+          <b className="kj-ink">{found}</b> of {KAIJU.length} found
+        </span>
+      </div>
+      <div className="kj-progress" aria-hidden="true">
+        <i style={{ width: (found / KAIJU.length) * 100 + "%" }} />
+      </div>
+      <div className="kj-filters" role="group" aria-label="Filter">
+        {[["all", "All"], ["team", "On team"], ...types.map((t) => [t, t])].map(
+          ([id, label]) => (
+            <button
+              key={id}
+              className={"kj-filter" + (f === id ? " on" : "")}
+              aria-pressed={f === id}
+              onClick={() => setF(id)}
+            >
+              {label}
+            </button>
+          ),
+        )}
+      </div>
+      <div className="kj-grid">
+        {shown.map((sp) => (
+          <Tile
+            key={sp.id}
+            sp={sp}
+            o={k.owned[sp.id]}
+            onTeam={k.team.includes(sp.id)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Detail({ S, id, update, notify, desk }) {
+  let sp = kaijuById(id);
+  let k = S.kaiju;
+  let o = sp && k.owned[id];
+  let [editing, setEditing] = useState(false);
+  let [nick, setNick] = useState((o && o.nick) || "");
+  let [swap, setSwap] = useState(false);
+  if (!sp || !o)
+    return (
+      <div className="stack kj-page">
+        <button className="kj-back" onClick={() => navigate(kaijuHref())}>
+          <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+        </button>
+        <p className="muted">You haven't met this kaiju yet.</p>
+      </div>
+    );
+  let onTeam = k.team.includes(id);
+  let li = levelInfo(o.xp);
+  let st = kaijuStats(S, id);
+  let stage = stageOf(li.lv);
+  let saveNick = (e) => {
+    e.preventDefault();
+    update((s) => setNickname(s, id, nick));
+    setEditing(false);
+    notify(nick.trim() ? "Nickname saved." : "Nickname cleared.");
+  };
+  return (
+    <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
+      <button className="kj-back" onClick={() => navigate(kaijuHref())}>
+        <ChevronLeft size={18} aria-hidden="true" /> Bestiary
+      </button>
+      <KaijuStage sp={sp} crop={34} className="kj-banner">
+        {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
+      </KaijuStage>
+      {editing ? (
+        <form className="kj-rename" onSubmit={saveNick}>
+          <label className="field grow">
+            Nickname
+            <input
+              className="inp"
+              value={nick}
+              maxLength={24}
+              autoFocus
+              placeholder={formName(sp, o.xp)}
+              onChange={(e) => setNick(e.target.value)}
+            />
+          </label>
+          <div className="row">
+            <button className="btn sm" type="submit">
+              Save
+            </button>
+            <button
+              className="btn sm ghost"
+              type="button"
+              onClick={() => {
+                setNick(o.nick || "");
+                setEditing(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="kj-namerow">
+          <div>
+            <h1 className="disp kj-name">{displayName(sp, o)}</h1>
+            <div className="small muted">
+              {formName(sp, o.xp)} · #{String(sp.num).padStart(3, "0")}
+            </div>
+          </div>
+          <button className="btn sm ghost" onClick={() => setEditing(true)}>
+            <Pencil size={14} aria-hidden="true" /> Rename
+          </button>
+        </div>
+      )}
+      <div className="kj-types">
+        {sp.types.map((t) => (
+          <TypeChip key={t} type={t} />
+        ))}
+      </div>
+      <div>
+        <div className="kj-lvrow">
+          <b>Lv {li.lv}</b>
+          <span className="small muted">
+            {fmtThousands(li.into)} / {fmtThousands(li.need)} XP to Lv{" "}
+            {li.lv + 1}
+          </span>
+        </div>
+        <div className="kj-bar">
+          <i
+            className="kj-bar-old"
+            style={{ width: (li.into / li.need) * 100 + "%" }}
+          />
+        </div>
+      </div>
+      <div>
+        <div className="kj-eyebrow">Evolution</div>
+        <div className="kj-evo">
+          {sp.forms.map((name, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && (
+                <span className="kj-evo-arrow" aria-hidden="true">
+                  ›
+                </span>
+              )}
+              <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
+                <span className="kj-evo-box">
+                  {i <= stage ? (
+                    <KaijuThumb sp={sp} box={56} />
+                  ) : (
+                    <span className="kj-q">?</span>
+                  )}
+                </span>
+                <span className="kj-evo-l">
+                  {i <= stage ? name : "Lv " + EVOLVE_AT[i - 1]}
+                </span>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div className="kj-stats">
+        <div>
+          <span>Workouts together</span>
+          <b>{st.workouts}</b>
+        </div>
+        <div>
+          <span>Total XP</span>
+          <b>{fmtThousands(st.xp)}</b>
+        </div>
+        <div>
+          <span>Met</span>
+          <b>
+            {st.met ? formatShortDate(st.met) : "—"}
+            {st.metDay ? " · " + st.metDay : ""}
+          </b>
+        </div>
+        <div>
+          <span>Favorite lift</span>
+          <b>{st.fav || "—"}</b>
+        </div>
+      </div>
+      {swap ? (
+        <div className="kj-swap light">
+          <div className="kj-swap-h">Your team is full. Who sits out?</div>
+          {k.team.map((t) => {
+            let s2 = kaijuById(t);
+            return (
+              <button
+                key={t}
+                className="kj-swap-b"
+                onClick={() => {
+                  update((s) => addToTeam(s, id, t));
+                  setSwap(false);
+                  notify(`${displayName(sp, o)} joined your team.`);
+                }}
+              >
+                <span className="kj-swap-t">
+                  <KaijuThumb sp={s2} box={40} />
+                </span>
+                {displayName(s2, k.owned[t])}
+              </button>
+            );
+          })}
+          <button className="btn sm ghost" onClick={() => setSwap(false)}>
+            Cancel
+          </button>
+        </div>
+      ) : onTeam ? (
+        <button
+          className="btn big ghost"
+          disabled={k.team.length <= 1}
+          onClick={() => {
+            update((s) => removeFromTeam(s, id));
+            notify(`${displayName(sp, o)} left your team.`);
+          }}
+        >
+          {k.team.length <= 1 ? "Your Only Team Member" : "Take Off Team"}
+        </button>
+      ) : (
+        <button
+          className="btn big"
+          onClick={() => {
+            if (k.team.length >= TEAM_SIZE) return setSwap(true);
+            update((s) => addToTeam(s, id));
+            notify(`${displayName(sp, o)} joined your team.`);
+          }}
+        >
+          Add to Team
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function BestiaryScreen({ S, id, update, notify }) {
+  let desk = S.settings.layout === "desktop";
+  if (!S.kaiju) return null;
+  return id ? (
+    <Detail S={S} id={id} update={update} notify={notify} desk={desk} />
+  ) : (
+    <List S={S} desk={desk} />
+  );
+}
