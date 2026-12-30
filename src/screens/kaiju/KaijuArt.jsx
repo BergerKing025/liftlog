@@ -1,8 +1,9 @@
 import React from "react";
 import { TYPE_COLORS } from "../../data/kaiju.js";
 
-// Sprites are drawn at 64 x 64 and only ever scaled by whole steps (or 1.5,
-// which is a whole step on 2x screens), so the pixels stay crisp.
+// Sprites are drawn at 64 x 64 (a big final form can use a larger canvas,
+// set as `canvas`) and only ever scaled by whole steps (or 1.5, which is a
+// whole step on 2x screens), so the pixels stay crisp.
 
 const SCENE_W = 118;
 const SCENE_H = 125;
@@ -58,8 +59,10 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
   // Sprites 46 px or bigger show at 1x, smaller ones at 1.5x.
   let k = Math.max(sp.tw, sp.th) >= 46 ? 1 : 1.5;
   if (box >= 100) k *= 2;
-  // Small boxes: shrink to fit (a little soft, but these are tiny).
-  if (box < 56) k = Math.min(k, box / Math.max(sp.tw, sp.th));
+  // Small boxes, or a sprite much bigger than its box: shrink to fit (a little
+  // soft, but rare). Up to 8 px over the box is fine.
+  if (box < 56 || (box < 100 && Math.max(sp.tw, sp.th) * k > box + 8))
+    k = Math.min(k, box / Math.max(sp.tw, sp.th));
   return (
     <img
       className={"kj-px" + (silhouette ? " kj-sil" : "")}
@@ -74,11 +77,17 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
 // The battle scene with the kaiju on its platform. `crop` hides that many
 // scene pixels from the top (the sky) for a shorter banner.
 export function KaijuStage({ sp, crop = 0, children, className = "" }) {
-  let h = SCENE_H - crop;
   let pct = (v, of) => (v / of) * 100 + "%";
+  let canvas = sp.canvas || 64;
   let spriteTop = sp.art
     ? PLATFORM_Y - sp.foot - (sp.float ? 7 : 0)
     : PLATFORM_Y - 30;
+  // Never crop into a tall sprite: keep 2 scene pixels of sky above it.
+  if (sp.art) {
+    let headTop = spriteTop + (sp.foot - sp.th + 1);
+    crop = Math.max(0, Math.min(crop, headTop - 2));
+  }
+  let h = SCENE_H - crop;
   // A pixel-art shadow on the platform, on the scene's own pixel grid: a bit
   // wider than the feet when standing, smaller when floating. Rows of a flat
   // ellipse, one even shade.
@@ -125,9 +134,9 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
             src={`kaiju/${sp.art}.png`}
             alt={sp.name}
             style={{
-              left: pct(PLATFORM_X - 32, SCENE_W),
+              left: pct(PLATFORM_X - canvas / 2, SCENE_W),
               top: pct(spriteTop, SCENE_H),
-              width: pct(64, SCENE_W),
+              width: pct(canvas, SCENE_W),
             }}
           />
         ) : (

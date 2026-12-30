@@ -1239,7 +1239,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-recap.dark{background:#18231E;color:#E9EEEA}
 .ll .kj-recap-in{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .ll .kj-tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 10px;display:flex;gap:12px;align-items:center}
-.ll .kj-tthumb{width:72px;height:64px;flex:none;display:flex;align-items:center;justify-content:center}
+.ll .kj-tthumb{width:72px;height:72px;flex:none;display:flex;align-items:center;justify-content:center}
 .ll .kj-tbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .ll .kj-trow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .ll .kj-tname{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:21px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1289,7 +1289,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-copy-art{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
 .ll .kj-copy-name{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ll .kj-copy-lv{font-size:12px;color:var(--muted);font-weight:700;flex:none}
-.ll .kj-tile-art{height:68px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
+.ll .kj-tile-art{height:72px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .ll .kj-q{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-size:40px;font-weight:800;color:var(--muted);opacity:.45}
 .ll .kj-tile-name{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:15px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .kj-tile.unknown .kj-tile-name{color:var(--muted)}
