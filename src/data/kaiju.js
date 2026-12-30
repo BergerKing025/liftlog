@@ -146,8 +146,12 @@ export const KAIJU = [
     foot: 61,
     meet: "A little kaiju rolled off an ab mat…",
   }),
+  // Two forms only: the pair fuses into one stone kettlebell at Lv 15.
   K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
+    forms: ["Kettle & Bell", "Kettle & Bell II"],
     art: "kettlebells",
+    artForms: [null, "kettlebells2"],
+    formSizes: [null, { tw: 42, th: 58, foot: 60 }],
     tw: 64,
     th: 41,
     foot: 60,
