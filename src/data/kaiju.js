@@ -59,14 +59,16 @@ const K = (num, id, name, types, rarity, extra = {}) => ({
 });
 
 export const KAIJU = [
-  K(1, "chonk", "Chonk", ["Quads", "Glutes"], "common", {
+  // Chonk is a Core type: his round belly plates firm up into abs as he
+  // evolves (Chonk → Chonkhorn → Chonkaiju).
+  K(1, "chonk", "Chonk", ["Core"], "common", {
     starter: true,
     forms: ["Chonk", "Chonkhorn", "Chonkaiju"],
     art: "chonk",
     tw: 60,
     th: 60,
     foot: 62,
-    meet: "A little kaiju waddled out of the squat rack…",
+    meet: "A little kaiju rolled off an ab mat…",
   }),
   K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
     art: "kettlebells",
