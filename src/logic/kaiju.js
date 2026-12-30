@@ -173,7 +173,7 @@ function pickEncounter(counts, rand) {
 }
 
 function pickKind(counts, rand) {
-  let pool = KAIJU.filter((k) => !k.unlock && !k.starter);
+  let pool = KAIJU.filter((k) => !k.unlock); // starters can show up too
   let weights = pool.map(
     (k) =>
       RARITY_WEIGHT[k.rarity] *
