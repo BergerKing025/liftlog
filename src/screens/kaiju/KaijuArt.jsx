@@ -135,7 +135,7 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   if (sp.art && sp.contacts)
     for (let [cx, w, yb] of sp.contacts) {
       w += w % 2;
-      ellipse(spriteLeft + cx - w / 2 + 0.5, spriteTop + yb - 1, w, 4);
+      ellipse(spriteLeft + cx - w / 2 + 0.5, spriteTop + yb - 4, w, 6);
     }
   let runs = [];
   for (let k of [...px].sort((p, q) => p - q)) {
