@@ -79,7 +79,9 @@ function Tile({ e, o, okey, n, onTeam }) {
         <span className="kj-tile-art">
           <KaijuThumb sp={formArt(sp, stage, false)} />
         </span>
-        <span className="kj-tile-name">{name}</span>
+        <span className={"kj-tile-name" + (name.length > 10 ? " long" : "")}>
+          {name}
+        </span>
         <span className="kj-tile-lv muted">Not met</span>
         <span className="kj-stripe" aria-hidden="true">
           {sp.types.map((t) => (
@@ -124,7 +126,14 @@ function Tile({ e, o, okey, n, onTeam }) {
       <span className="kj-tile-art">
         <KaijuThumb sp={formArt(sp, stage)} />
       </span>
-      <span className="kj-tile-name">{isCur ? displayName(sp, o) : name}</span>
+      <span
+        className={
+          "kj-tile-name" +
+          ((isCur ? displayName(sp, o) : name).length > 10 ? " long" : "")
+        }
+      >
+        {isCur ? displayName(sp, o) : name}
+      </span>
       <span className="kj-tile-lv">
         {isCur ? "Lv " + levelInfo(o.xp).lv : "Evolved"}
         {n > 1 ? " · ×" + n : ""}

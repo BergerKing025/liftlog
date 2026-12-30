@@ -1293,6 +1293,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-q{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-size:40px;font-weight:800;color:var(--muted);opacity:.45}
 .ll .kj-tile-name{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:15px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .kj-tile.unknown .kj-tile-name{color:var(--muted)}
+.ll .kj-tile-name.long{font-size:13px;letter-spacing:-.2px}
 .ll .kj-tile-lv{font-size:11px;font-weight:800}
 .ll .kj-lock{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
 .ll .kj-stripe{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex}

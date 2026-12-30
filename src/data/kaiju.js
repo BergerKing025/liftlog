@@ -68,9 +68,9 @@ export const KAIJU = [
   // starter is drawn; until then the first one listed starts new accounts).
   // The ab blob: a fat, dopey blob with a gut that gains abs at each stage
   // (names to come). Keeps the "coregon" id so saved data carries over.
-  K(1, "coregon", "Core 1", ["Core"], "common", {
+  K(1, "coregon", "Pudgemallow", ["Core"], "common", {
     starter: true,
-    forms: ["Core 1", "Core 2", "Core 3"],
+    forms: ["Pudgemallow", "Strugoo", "Goolympian"],
     art: "core1",
     tw: 36,
     th: 39,
@@ -85,9 +85,9 @@ export const KAIJU = [
   }),
   // The arms starter: a teal gibbon whose arms grow until it walks on them
   // (lanky leaper → knuckle-walking bruiser → bearded sage on anchor arms).
-  K(19, "armsgon", "Arms 1", ["Biceps", "Triceps"], "common", {
+  K(19, "armsgon", "Scrawnee", ["Biceps", "Triceps"], "common", {
     starter: true,
-    forms: ["Arms 1", "Arms 2", "Arms 3"],
+    forms: ["Scrawnee", "Pumpanzee", "Gurugutan"],
     art: "arms1",
     tw: 31,
     th: 43,
@@ -111,9 +111,9 @@ export const KAIJU = [
   }),
   // The legs starter: an orange frog whose legs grow from none to huge
   // (legless tadpole → skinny-legged froglet → thick-thighed frog in leg wraps).
-  K(20, "legsgon", "Legs 1", ["Quads", "Hamstrings"], "common", {
+  K(20, "legsgon", "Tadojo", ["Quads", "Hamstrings"], "common", {
     starter: true,
-    forms: ["Legs 1", "Legs 2", "Legs 3"],
+    forms: ["Tadojo", "Hopitsu", "Ribbitsu"],
     art: "legs1",
     tw: 36,
     th: 25,
