@@ -1283,7 +1283,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-num{align-self:flex-start;font-size:10px;font-weight:800;color:var(--muted)}
 .ll .kj-teamtag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#18231E;background:#F4C20D;border-radius:8px;padding:1px 6px}
 .ll .kj-teamtag.big{top:12px;left:12px;right:auto;font-size:11px;padding:2px 8px;border-radius:9px}
-.ll .kj-tile-art{height:66px;display:flex;align-items:center;justify-content:center}
+.ll .kj-tile-art{height:68px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .ll .kj-q{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-size:40px;font-weight:800;color:var(--muted);opacity:.45}
 .ll .kj-tile-name{font-family:var(--disp-font,"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif);font-weight:800;font-size:15px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .kj-tile.unknown .kj-tile-name{color:var(--muted)}
