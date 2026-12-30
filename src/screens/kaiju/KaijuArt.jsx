@@ -111,51 +111,57 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;
   let shadowY = PLATFORM_Y - 3 - Math.floor((SH_H - 5) / 2);
-  // One flat pixel ellipse (scene pixels) as an SVG.
-  let ellipse = (key, x, y, w, hh) => {
-    let rows = Array.from({ length: hh }, (_, r) => {
+  // The shadow is a set of scene pixels: flat ellipses merged into one shape,
+  // drawn in one even shade (so overlaps don't get darker).
+  let px = new Set();
+  let ellipse = (x, y, w, hh) => {
+    x = Math.round(x);
+    y = Math.round(y);
+    for (let r = 0; r < hh; r++) {
       let t = (r + 0.5 - hh / 2) / (hh / 2);
       let half = Math.round((w / 2) * Math.sqrt(1 - t * t));
-      return { r, x: w / 2 - half, w: half * 2 };
-    });
-    return (
-      <svg
-        key={key}
-        className="kj-shadow"
-        viewBox={`0 0 ${w} ${hh}`}
-        preserveAspectRatio="none"
-        shapeRendering="crispEdges"
-        aria-hidden="true"
-        style={{
-          left: pct(x, SCENE_W),
-          top: pct(y, SCENE_H),
-          width: pct(w, SCENE_W),
-          height: pct(hh, SCENE_H),
-        }}
-      >
-        {rows.map((q) => (
-          <rect key={q.r} x={q.x} y={q.r} width={q.w} height={1.02} />
-        ))}
-      </svg>
-    );
+      for (let c = w / 2 - half; c < w / 2 + half; c++)
+        px.add((y + r) * 1000 + x + c);
+    }
   };
-  // A form that stands on several points (fists, feet at different depths)
-  // can list `contacts`: [centre x, width, bottom row] in its own canvas
-  // pixels. Each gets its own small shadow right under it.
+  ellipse(shadowX, shadowY, shadowW, SH_H);
+  // A form that stands on points at different depths (fists, feet) can list
+  // `contacts`: [centre x, width, bottom row] in its own canvas pixels. Each
+  // adds a small shadow right under it, joined to the body's shadow.
   let spriteLeft = PLATFORM_X - canvas / 2;
-  let shadows =
-    sp.art && sp.contacts
-      ? sp.contacts.map(([cx, w, yb], i) => {
-          w += w % 2;
-          return ellipse(
-            i,
-            spriteLeft + cx - w / 2 + 0.5,
-            spriteTop + yb - 1,
-            w,
-            4,
-          );
-        })
-      : [ellipse("s", shadowX, shadowY, shadowW, SH_H)];
+  if (sp.art && sp.contacts)
+    for (let [cx, w, yb] of sp.contacts) {
+      w += w % 2;
+      ellipse(spriteLeft + cx - w / 2 + 0.5, spriteTop + yb - 1, w, 4);
+    }
+  let runs = [];
+  for (let k of [...px].sort((p, q) => p - q)) {
+    let y = Math.floor(k / 1000),
+      x = k % 1000,
+      last = runs[runs.length - 1];
+    if (last && last.y === y && last.x + last.w === x) last.w++;
+    else runs.push({ y, x, w: 1 });
+  }
+  let shadows = (
+    <svg
+      className="kj-shadow"
+      viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
+      preserveAspectRatio="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      style={{ left: 0, top: 0, width: "100%", height: "100%" }}
+    >
+      {runs.map((q) => (
+        <rect
+          key={q.y * 1000 + q.x}
+          x={q.x}
+          y={q.y}
+          width={q.w}
+          height={1.02}
+        />
+      ))}
+    </svg>
+  );
   return (
     <div
       className={"kj-stage " + className}

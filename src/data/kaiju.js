@@ -100,6 +100,7 @@ export const KAIJU = [
         tw: 64,
         th: 64,
         foot: 63,
+        shadow: 40,
         contacts: [
           [8.5, 18, 60],
           [53.5, 20, 63],
