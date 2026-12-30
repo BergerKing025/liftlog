@@ -59,10 +59,28 @@ const K = (num, id, name, types, rarity, extra = {}) => ({
 });
 
 export const KAIJU = [
-  // Chonk is a Core type: his round belly plates firm up into abs as he
-  // evolves (Chonk → Chonkhorn → Chonkaiju).
-  K(1, "chonk", "Chonk", ["Core"], "common", {
+  // The starter for now (a pick of three starters, for arms, legs and core,
+  // comes later). The ab blob: a fat, dopey blob with a gut that gains abs at
+  // each stage (names to come). Keeps the "coregon" id so saved data carries
+  // over. Accounts that started with Chonk keep him.
+  K(1, "coregon", "Core 1", ["Core"], "common", {
     starter: true,
+    forms: ["Core 1", "Core 2", "Core 3"],
+    art: "core1",
+    tw: 47,
+    th: 48,
+    foot: 62,
+    artForms: [null, "core2", "core3"],
+    formSizes: [
+      null,
+      { tw: 39, th: 52, foot: 60 },
+      { tw: 43, th: 56, foot: 60 },
+    ],
+    meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
+  }),
+  // Chonk is a Core type you can meet after workouts: his round belly plates
+  // firm up into abs as he evolves (Chonk → Chonkhorn → Chonkaiju).
+  K(9, "chonk", "Chonk", ["Core"], "common", {
     forms: ["Chonk", "Chonkhorn", "Chonkaiju"],
     art: "chonk",
     tw: 60,
@@ -91,22 +109,6 @@ export const KAIJU = [
   K(6, "delterra", "Delterra", ["Shoulders"], "common"),
   K(7, "calfin", "Calfin", ["Calves"], "common"),
   K(8, "biceptor", "Biceptor", ["Biceps"], "common"),
-  // The ab blob: a fat, dopey blob with a gut that gains abs at each stage
-  // (names to come). Keeps the "coregon" id so saved teams carry over.
-  K(9, "coregon", "Core 1", ["Core"], "common", {
-    forms: ["Core 1", "Core 2", "Core 3"],
-    art: "core1",
-    tw: 47,
-    th: 48,
-    foot: 62,
-    artForms: [null, "core2", "core3"],
-    formSizes: [
-      null,
-      { tw: 39, th: 52, foot: 60 },
-      { tw: 43, th: 56, foot: 60 },
-    ],
-    meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
-  }),
   K(10, "gluttonox", "Gluttonox", ["Glutes"], "uncommon"),
   K(11, "hamstorm", "Hamstorm", ["Hamstrings"], "uncommon"),
   K(12, "latlas", "Latlas", ["Back"], "uncommon"),
