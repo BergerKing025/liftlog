@@ -1,9 +1,13 @@
 import React, { useState } from "react";
 import {
+  DEX,
   EVOLVE_AT,
   KAIJU,
   KAIJU_TYPES,
   TYPE_COLORS,
+  dexNum,
+  fmtDex,
+  formArt,
   kaijuById,
 } from "../../data/kaiju.js";
 import { formatShortDate, fmtThousands } from "../../lib/format.js";
@@ -17,7 +21,7 @@ import {
   levelInfo,
   removeFromTeam,
   setNickname,
-  stageOf,
+  stageFor,
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
@@ -46,13 +50,16 @@ export function MedalsSwitch({ on }) {
   );
 }
 
-function Tile({ sp, o, onTeam }) {
-  if (!o)
+// One Bestiary entry (one form of one kaiju).
+function Tile({ e, o, onTeam }) {
+  let { sp, stage, name, num } = e;
+  let cur = o ? stageFor(sp, o.xp) : -1;
+  if (!o || cur < stage)
     return (
       <div className="kj-tile unknown">
-        <span className="kj-num">#{String(sp.num).padStart(3, "0")}</span>
+        <span className="kj-num">{fmtDex(num)}</span>
         <span className="kj-tile-art" aria-hidden="true">
-          <KaijuThumb sp={sp} silhouette />
+          <KaijuThumb sp={formArt(sp, stage, false)} silhouette />
         </span>
         <span className="kj-tile-name">???</span>
         {sp.unlock ? (
@@ -68,22 +75,25 @@ function Tile({ sp, o, onTeam }) {
         )}
       </div>
     );
+  let isCur = cur === stage;
   return (
     <a
       className="kj-tile"
       href={kaijuHref(sp.id)}
-      onClick={(e) => {
-        e.preventDefault();
+      onClick={(ev) => {
+        ev.preventDefault();
         navigate(kaijuHref(sp.id));
       }}
     >
-      <span className="kj-num">#{String(sp.num).padStart(3, "0")}</span>
-      {onTeam && <span className="kj-teamtag">TEAM</span>}
+      <span className="kj-num">{fmtDex(num)}</span>
+      {onTeam && isCur && <span className="kj-teamtag">TEAM</span>}
       <span className="kj-tile-art">
-        <KaijuThumb sp={sp} />
+        <KaijuThumb sp={formArt(sp, stage)} />
       </span>
-      <span className="kj-tile-name">{displayName(sp, o)}</span>
-      <span className="kj-tile-lv">Lv {levelInfo(o.xp).lv}</span>
+      <span className="kj-tile-name">{isCur ? displayName(sp, o) : name}</span>
+      <span className="kj-tile-lv">
+        {isCur ? "Lv " + levelInfo(o.xp).lv : "Evolved"}
+      </span>
       <span className="kj-stripe" aria-hidden="true">
         {sp.types.map((t) => (
           <i key={t} style={{ background: TYPE_COLORS[t] }} />
@@ -96,16 +106,21 @@ function Tile({ sp, o, onTeam }) {
 function List({ S, desk }) {
   let k = S.kaiju;
   let [f, setF] = useState("all");
-  let found = KAIJU.filter((sp) => k.owned[sp.id]).length;
+  let has = (e) => {
+    let o = k.owned[e.sp.id];
+    return !!o && stageFor(e.sp, o.xp) >= e.stage;
+  };
+  let found = DEX.filter(has).length;
   let types = KAIJU_TYPES.filter((t) =>
     KAIJU.some((sp) => sp.types.includes(t)),
   );
-  let shown = KAIJU.filter((sp) =>
+  let shown = DEX.filter((e) =>
     f === "all"
       ? true
       : f === "team"
-        ? k.team.includes(sp.id)
-        : sp.types.includes(f),
+        ? k.team.includes(e.sp.id) &&
+          stageFor(e.sp, k.owned[e.sp.id].xp) === e.stage
+        : e.sp.types.includes(f),
   );
   return (
     <div className="stack kj-page">
@@ -113,11 +128,11 @@ function List({ S, desk }) {
       <div className="kj-head">
         <h1 className="disp kj-h1">Bestiary</h1>
         <span className="small muted">
-          <b className="kj-ink">{found}</b> of {KAIJU.length} found
+          <b className="kj-ink">{found}</b> of {DEX.length} found
         </span>
       </div>
       <div className="kj-progress" aria-hidden="true">
-        <i style={{ width: (found / KAIJU.length) * 100 + "%" }} />
+        <i style={{ width: (found / DEX.length) * 100 + "%" }} />
       </div>
       <div className="kj-filters" role="group" aria-label="Filter">
         {[["all", "All"], ["team", "On team"], ...types.map((t) => [t, t])].map(
@@ -134,12 +149,12 @@ function List({ S, desk }) {
         )}
       </div>
       <div className="kj-grid">
-        {shown.map((sp) => (
+        {shown.map((e) => (
           <Tile
-            key={sp.id}
-            sp={sp}
-            o={k.owned[sp.id]}
-            onTeam={k.team.includes(sp.id)}
+            key={e.num}
+            e={e}
+            o={k.owned[e.sp.id]}
+            onTeam={k.team.includes(e.sp.id)}
           />
         ))}
       </div>
@@ -166,7 +181,7 @@ function Detail({ S, id, update, notify, desk }) {
   let onTeam = k.team.includes(id);
   let li = levelInfo(o.xp);
   let st = kaijuStats(S, id);
-  let stage = stageOf(li.lv);
+  let stage = stageFor(sp, o.xp);
   let saveNick = (e) => {
     e.preventDefault();
     update((s) => setNickname(s, id, nick));
@@ -180,7 +195,7 @@ function Detail({ S, id, update, notify, desk }) {
       </button>
       <div className="kj-detail-grid">
         <div className="kj-detail-art">
-          <KaijuStage sp={sp} crop={35} className="kj-banner">
+          <KaijuStage sp={formArt(sp, stage)} crop={35} className="kj-banner">
             {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
           </KaijuStage>
         </div>
@@ -219,7 +234,7 @@ function Detail({ S, id, update, notify, desk }) {
               <div>
                 <h1 className="disp kj-name">{displayName(sp, o)}</h1>
                 <div className="small muted">
-                  {formName(sp, o.xp)} · #{String(sp.num).padStart(3, "0")}
+                  {formName(sp, o.xp)} · {fmtDex(dexNum(sp.id, stage))}
                 </div>
               </div>
               <button className="btn sm ghost" onClick={() => setEditing(true)}>
@@ -260,7 +275,7 @@ function Detail({ S, id, update, notify, desk }) {
                   <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
                     <span className="kj-evo-box">
                       {i <= stage ? (
-                        <KaijuThumb sp={sp} box={56} />
+                        <KaijuThumb sp={formArt(sp, i)} box={56} />
                       ) : (
                         <span className="kj-q">?</span>
                       )}
@@ -310,7 +325,10 @@ function Detail({ S, id, update, notify, desk }) {
                     }}
                   >
                     <span className="kj-swap-t">
-                      <KaijuThumb sp={s2} box={40} />
+                      <KaijuThumb
+                        sp={formArt(s2, stageFor(s2, k.owned[t].xp))}
+                        box={40}
+                      />
                     </span>
                     {displayName(s2, k.owned[t])}
                   </button>

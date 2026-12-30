@@ -30,7 +30,10 @@ export function levelInfo(xp) {
   return { lv, into: (xp || 0) - base, need: next - base };
 }
 
-export const formName = (sp, xp) => sp.forms[stageOf(levelOf(xp))] || sp.name;
+// Evolution stage for this kaiju (milestone kaiju have one form).
+export const stageFor = (sp, xp) =>
+  Math.min(stageOf(levelOf(xp)), sp.forms.length - 1);
+export const formName = (sp, xp) => sp.forms[stageFor(sp, xp)] || sp.name;
 export const displayName = (sp, o) =>
   (o && o.nick) || formName(sp, (o && o.xp) || 0);
 
@@ -131,7 +134,7 @@ export function applyWorkout(
         base,
         bonus,
         typeSets,
-        evolved: stageOf(levelOf(owned[id].xp)) > stageOf(levelOf(before)),
+        evolved: stageFor(sp, owned[id].xp) > stageFor(sp, before),
       };
     });
   let meets = [];

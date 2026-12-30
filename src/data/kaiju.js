@@ -7,8 +7,10 @@
 //   rarity   common | uncommon | rare (how often it shows up)
 //   unlock   { ach, label }: joins when that achievement is earned instead of
 //            showing up after workouts
-//   forms    names by evolution stage (Lv 1, Lv 15, Lv 35)
+//   forms    names by evolution stage (Lv 1, Lv 15, Lv 35); milestone kaiju
+//            have one form. Every form gets its own Bestiary number.
 //   art      sprite in /kaiju/<art>.png (64 x 64) and <art>-t.png (trimmed)
+//            for the first form; artForms: [null, "<art2>", "<art3>"] later
 //   tw, th   trimmed sprite size in pixels
 //   foot     lowest sprite row (where it stands); float: hovers instead
 //   meet     the line shown when it appears
@@ -95,15 +97,18 @@ export const KAIJU = [
   K(14, "gripjaw", "Gripjaw", ["Forearms", "Biceps"], "rare"),
   K(15, "quadrillo", "Quadrillo", ["Quads"], "rare"),
   K(16, "streakor", "Streakor", ["Core"], "rare", {
+    forms: ["Streakor"],
     unlock: {
       ach: "four-week",
       label: "Hit your weekly goal 4 weeks in a row",
     },
   }),
   K(17, "megaton", "Megaton", ["Back", "Glutes"], "rare", {
+    forms: ["Megaton"],
     unlock: { ach: "million-pound", label: "Lift 1,000,000 lb in total" },
   }),
   K(18, "recordon", "Recordon", ["Chest", "Quads"], "rare", {
+    forms: ["Recordon"],
     unlock: {
       ach: "record-breaker",
       label: "Earn the Record Breaker achievement",
@@ -112,3 +117,27 @@ export const KAIJU = [
 ];
 
 export const kaijuById = (id) => KAIJU.find((k) => k.id === id);
+
+// Bestiary entries: one per form, numbered in order (Chonk #001,
+// Chonkhorn #002, Chonkaiju #003, Kettle & Bell #004...).
+export const DEX = (() => {
+  let n = 0;
+  let out = [];
+  KAIJU.forEach((sp) =>
+    sp.forms.forEach((name, stage) => out.push({ sp, stage, name, num: ++n })),
+  );
+  return out;
+})();
+export const dexNum = (id, stage) => {
+  let e = DEX.find((d) => d.sp.id === id && d.stage === stage);
+  return e ? e.num : 0;
+};
+export const fmtDex = (n) => "#" + String(n).padStart(3, "0");
+
+// The sprite for a form: its own art if drawn, else (when `fallback`) the
+// first form's art, else none (a placeholder).
+export function formArt(sp, stage, fallback = true) {
+  let art = stage ? (sp.artForms || [])[stage] : sp.art;
+  if (art) return { ...sp, art, ...((sp.formSizes || [])[stage] || {}) };
+  return fallback ? sp : { ...sp, art: null };
+}

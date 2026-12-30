@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { kaijuById } from "../../data/kaiju.js";
+import { formArt, kaijuById } from "../../data/kaiju.js";
 import {
   PLAN_BONUS,
   PR_BONUS,
@@ -12,6 +12,7 @@ import {
   levelInfo,
   levelOf,
   setNickname,
+  stageFor,
 } from "../../logic/kaiju.js";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
 
@@ -73,7 +74,7 @@ function TeamStep({ S, result, onNext }) {
         return (
           <div className="kj-tcard" key={g.id}>
             <div className="kj-tthumb">
-              <KaijuThumb sp={sp} />
+              <KaijuThumb sp={formArt(sp, stageFor(sp, g.after))} />
             </div>
             <div className="kj-tbody">
               <div className="kj-trow">
@@ -177,7 +178,10 @@ function MeetStep({ S, meet, update, onNext }) {
       : `${sp.meet} It's ${displayName(sp, S.kaiju.owned[sp.id]).toUpperCase()} again! +${meet.bonus} XP.`;
   return (
     <div className="kj-recap-in kj-meet">
-      <KaijuStage sp={sp} className="kj-meet-stage">
+      <KaijuStage
+        sp={formArt(sp, stageFor(sp, (S.kaiju.owned[sp.id] || {}).xp || 0))}
+        className="kj-meet-stage"
+      >
         <span className={"kj-rarity r-" + sp.rarity}>
           {sp.rarity.toUpperCase()}
         </span>
@@ -207,7 +211,10 @@ function MeetStep({ S, meet, update, onNext }) {
             return (
               <button key={id} className="kj-swap-b" onClick={() => add(id)}>
                 <span className="kj-swap-t">
-                  <KaijuThumb sp={s2} box={40} />
+                  <KaijuThumb
+                    sp={formArt(s2, stageFor(s2, S.kaiju.owned[id].xp))}
+                    box={40}
+                  />
                 </span>
                 {displayName(s2, S.kaiju.owned[id])}
               </button>
