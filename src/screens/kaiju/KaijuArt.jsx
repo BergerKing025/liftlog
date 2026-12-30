@@ -111,11 +111,51 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;
   let shadowY = PLATFORM_Y - 3 - Math.floor((SH_H - 5) / 2);
-  let shadowRows = Array.from({ length: SH_H }, (_, y) => {
-    let t = (y + 0.5 - SH_H / 2) / (SH_H / 2);
-    let half = Math.round((shadowW / 2) * Math.sqrt(1 - t * t));
-    return { y, x: shadowW / 2 - half, w: half * 2 };
-  });
+  // One flat pixel ellipse (scene pixels) as an SVG.
+  let ellipse = (key, x, y, w, hh) => {
+    let rows = Array.from({ length: hh }, (_, r) => {
+      let t = (r + 0.5 - hh / 2) / (hh / 2);
+      let half = Math.round((w / 2) * Math.sqrt(1 - t * t));
+      return { r, x: w / 2 - half, w: half * 2 };
+    });
+    return (
+      <svg
+        key={key}
+        className="kj-shadow"
+        viewBox={`0 0 ${w} ${hh}`}
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        style={{
+          left: pct(x, SCENE_W),
+          top: pct(y, SCENE_H),
+          width: pct(w, SCENE_W),
+          height: pct(hh, SCENE_H),
+        }}
+      >
+        {rows.map((q) => (
+          <rect key={q.r} x={q.x} y={q.r} width={q.w} height={1.02} />
+        ))}
+      </svg>
+    );
+  };
+  // A form that stands on several points (fists, feet at different depths)
+  // can list `contacts`: [centre x, width, bottom row] in its own canvas
+  // pixels. Each gets its own small shadow right under it.
+  let spriteLeft = PLATFORM_X - canvas / 2;
+  let shadows =
+    sp.art && sp.contacts
+      ? sp.contacts.map(([cx, w, yb], i) => {
+          w += w % 2;
+          return ellipse(
+            i,
+            spriteLeft + cx - w / 2 + 0.5,
+            spriteTop + yb - 1,
+            w,
+            4,
+          );
+        })
+      : [ellipse("s", shadowX, shadowY, shadowW, SH_H)];
   return (
     <div
       className={"kj-stage " + className}
@@ -126,23 +166,7 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
       >
         <img className="kj-px kj-bg" src="kaiju/scene.png" alt="" />
-        <svg
-          className="kj-shadow"
-          viewBox={`0 0 ${shadowW} ${SH_H}`}
-          preserveAspectRatio="none"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-          style={{
-            left: pct(shadowX, SCENE_W),
-            top: pct(shadowY, SCENE_H),
-            width: pct(shadowW, SCENE_W),
-            height: pct(SH_H, SCENE_H),
-          }}
-        >
-          {shadowRows.map((r) => (
-            <rect key={r.y} x={r.x} y={r.y} width={r.w} height={1.02} />
-          ))}
-        </svg>
+        {shadows}
         {sp.art ? (
           <img
             className="kj-px kj-sprite"
