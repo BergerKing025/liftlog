@@ -1303,7 +1303,7 @@ ${String(e&&(e.stack||e.message)||e).slice(0,700)}`),gi.default.createElement("b
 .ll .kj-h1{margin:0;font-size:32px;line-height:1.05}
 .ll .kj-progress{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
 .ll .kj-progress>i{display:block;height:100%;background:var(--solid);border-radius:3px}
-.ll .kj-filters{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.ll .kj-filters{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scrollbar-width:none}
 .ll .kj-filters::-webkit-scrollbar{display:none}
 .ll .kj-filter{flex:none;height:32px;padding:0 13px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ll .kj-filter.on{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
