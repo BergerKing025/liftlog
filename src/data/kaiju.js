@@ -96,7 +96,7 @@ export const KAIJU = [
     formSizes: [
       null,
       { tw: 38, th: 43, foot: 60 },
-      { tw: 64, th: 64, foot: 63 },
+      { tw: 64, th: 64, foot: 63, shadow: 70, shadowH: 7 },
     ],
     meet: "Something swung down from the pull-up bar…",
   }),

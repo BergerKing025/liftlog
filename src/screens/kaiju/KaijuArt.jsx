@@ -99,11 +99,16 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   // A pixel-art shadow on the platform, on the scene's own pixel grid: a bit
   // wider than the feet when standing, smaller when floating. Rows of a flat
   // ellipse, one even shade.
-  let shadowW = sp.art ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78)) : 24;
+  // A wide-stanced form can set its own `shadow` width (and `shadowH`).
+  let shadowW = sp.shadow
+    ? sp.shadow
+    : sp.art
+      ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78))
+      : 24;
   shadowW += shadowW % 2;
-  const SH_H = 5;
+  const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;
-  let shadowY = PLATFORM_Y - 3;
+  let shadowY = PLATFORM_Y - 3 - Math.floor((SH_H - 5) / 2);
   let shadowRows = Array.from({ length: SH_H }, (_, y) => {
     let t = (y + 0.5 - SH_H / 2) / (SH_H / 2);
     let half = Math.round((shadowW / 2) * Math.sqrt(1 - t * t));
