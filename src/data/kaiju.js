@@ -69,9 +69,9 @@ export const KAIJU = [
     starter: true,
     forms: ["Core 1", "Core 2", "Core 3"],
     art: "core1",
-    tw: 47,
-    th: 48,
-    foot: 62,
+    tw: 36,
+    th: 39,
+    foot: 60,
     artForms: [null, "core2", "core3"],
     formSizes: [
       null,
