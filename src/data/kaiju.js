@@ -92,7 +92,7 @@ export const KAIJU = [
     artForms: [null, "arms2", "arms3"],
     formSizes: [
       null,
-      { tw: 51, th: 50, foot: 60 },
+      { tw: 38, th: 43, foot: 60 },
       { tw: 50, th: 52, foot: 60 },
     ],
     meet: "Something swung down from the pull-up bar…",
