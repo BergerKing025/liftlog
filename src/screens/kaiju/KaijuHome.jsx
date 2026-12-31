@@ -18,7 +18,7 @@ import {
   stageFor,
 } from "../../logic/kaiju.js";
 import { navigate } from "../../lib/router.js";
-import { ChevronLeft, ChevronRight, X as XIcon } from "../../ui/icons.jsx";
+import { X as XIcon } from "../../ui/icons.jsx";
 import { KaijuThumb, TypeChip, kaijuSrc } from "./KaijuArt.jsx";
 import { today } from "../../lib/format.js";
 
@@ -256,6 +256,108 @@ export function CollectionScreen({ S, update, notify, pick }) {
   );
 }
 
+// The spotlit room behind the starters, drawn as pixel art: the scene is
+// worked out on a grid of 4-screen-pixel squares (the sprites' size) in a few
+// flat shades, with a checker dither where one shade meets the next.
+const SPOT_SHADES = [
+  "#0b0f0d",
+  "#101512",
+  "#151b18",
+  "#1c231f",
+  "#252d28",
+  "#303933",
+  "#3d4740",
+  "#4d574f",
+];
+const BAYER = [
+  [0, 0.5],
+  [0.75, 0.25],
+];
+function SpotScene() {
+  let ref = useRef(null);
+  useLayoutEffect(() => {
+    let cv = ref.current;
+    if (!cv) return;
+    let draw = () => {
+      let box = cv.parentElement.getBoundingClientRect();
+      let w = Math.max(1, Math.ceil(box.width / 4));
+      let h = Math.max(1, Math.ceil(box.height / 4));
+      cv.width = w;
+      cv.height = h;
+      let ctx = cv.getContext("2d");
+      let cx = (w - 1) / 2;
+      let fy = h * 0.82; // floor spot, under the front starter's feet
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          let t = y / h;
+          let L = 2.6 - 2.2 * t; // the room: lighter at the top
+          // The cone of light from above, widening downwards.
+          let half = w * (0.11 + 0.31 * Math.min(1, t / 0.85));
+          let edge = Math.min(1, Math.max(0, (half - Math.abs(x - cx)) / 3));
+          if (y < fy) L += edge * (2.6 - 1.4 * t);
+          // The lit spot on the floor.
+          let dx = (x - cx) / (w * 0.33);
+          let dy = (y - fy) / (h * 0.1);
+          let d = dx * dx + dy * dy;
+          if (d < 1) L += 3.6 * (1 - d);
+          let i = Math.floor(L + BAYER[y % 2][x % 2]);
+          ctx.fillStyle =
+            SPOT_SHADES[Math.max(0, Math.min(SPOT_SHADES.length - 1, i))];
+          ctx.fillRect(x, y, 1, 1);
+        }
+    };
+    draw();
+    let ro = new ResizeObserver(draw);
+    ro.observe(cv.parentElement);
+    return () => ro.disconnect();
+  }, []);
+  return <canvas ref={ref} className="kj-spot-scene" aria-hidden="true" />;
+}
+
+// A pixel-art arrow button face (10x10 grid, 4 px squares).
+function PixelArrow({ dir }) {
+  let pts = [
+    [6, 2],
+    [7, 2],
+    [5, 3],
+    [6, 3],
+    [4, 4],
+    [5, 4],
+    [4, 5],
+    [5, 5],
+    [5, 6],
+    [6, 6],
+    [6, 7],
+    [7, 7],
+  ];
+  if (dir === "r") pts = pts.map(([x, y]) => [9 - x, y]);
+  return (
+    <svg
+      viewBox="0 0 10 10"
+      width="40"
+      height="40"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path className="kj-pa-fill" d="M1 1h8v8H1z" />
+      <path
+        className="kj-pa-edge"
+        d="M1 0h8v1H1zM1 9h8v1H1zM0 1h1v8H0zM9 1h1v8H9z"
+      />
+      {pts.map(([x, y]) => (
+        <rect
+          key={x + "," + y}
+          className="kj-pa-ink"
+          x={x}
+          y={y}
+          width="1"
+          height="1"
+        />
+      ))}
+    </svg>
+  );
+}
+
 // The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
 // width, 5 rows, centred on its feet), at k times size.
 function PixelShadow({ sp, k }) {
@@ -333,8 +435,7 @@ export function StarterScreen({ S, update, notify }) {
         Your starter leads your team and grows with every workout.
       </p>
       <div className={"kj-spot" + (ask ? " asking" : "")} aria-label="Starters">
-        <div className="kj-spot-light" aria-hidden="true" />
-        <div className="kj-spot-floor" aria-hidden="true" />
+        <SpotScene />
         {STARTERS.map((x, i) => {
           let pos = (i - sel + n) % n; // 0 front, 1 back right, 2 back left
           let a = formArt(x, 0);
@@ -367,14 +468,14 @@ export function StarterScreen({ S, update, notify }) {
           aria-label="Previous starter"
           onClick={() => turn(-1)}
         >
-          <ChevronLeft size={22} />
+          <PixelArrow dir="l" />
         </button>
         <button
           className="kj-spot-arrow r"
           aria-label="Next starter"
           onClick={() => turn(1)}
         >
-          <ChevronRight size={22} />
+          <PixelArrow dir="r" />
         </button>
         <div className="kj-spot-dots" aria-hidden="true">
           {STARTERS.map((x, i) => (
@@ -387,7 +488,7 @@ export function StarterScreen({ S, update, notify }) {
           <span className="disp kj-starter-name">{sp.name}</span>
           <span className="kj-types">
             {sp.types.map((t) => (
-              <TypeChip key={t} type={t} small />
+              <TypeChip key={t} type={t} />
             ))}
           </span>
         </div>

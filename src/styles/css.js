@@ -1307,21 +1307,21 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .me-stat-link{text-decoration:none;display:block;cursor:pointer}
 .ll .kj-starter{display:flex;flex-direction:column;gap:10px}
 .ll .kj-starter .kj-lead{margin:-6px 0 0}
-.ll .kj-spot{position:relative;flex:1;min-height:180px;border-radius:20px;overflow:hidden;background:linear-gradient(#1d2421,#121715 58%,#0c100e)}
-.ll .kj-spot-light{position:absolute;left:50%;top:-10%;width:70%;height:95%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(255,250,235,.22),rgba(255,250,235,.06) 55%,transparent 75%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(6px)}
-.ll .kj-spot-floor{position:absolute;left:50%;bottom:11%;width:62%;height:18%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,250,235,.26),rgba(255,250,235,.08) 55%,transparent 72%)}
+.ll .kj-spot{position:relative;flex:1;min-height:180px;border-radius:20px;overflow:hidden;background:#101512}
+.ll .kj-spot-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .ll .kj-spot-k{position:absolute;bottom:18%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;transition:left .45s cubic-bezier(.4,0,.2,1),bottom .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),filter .45s,opacity .45s}
 .ll .kj-spot-k img{position:relative;z-index:1}
 .ll .kj-spot-sh{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);fill:#000;opacity:.5}
 .ll .kj-spot-k.p0{transform:translateX(-50%) scale(1);z-index:3;cursor:default}
 .ll .kj-spot-k.p1{left:79%;bottom:38%;transform:translateX(-50%) scale(.5);z-index:1;filter:brightness(.4) saturate(.7)}
 .ll .kj-spot-k.p2{left:21%;bottom:38%;transform:translateX(-50%) scale(.5);z-index:1;filter:brightness(.4) saturate(.7)}
-.ll .kj-spot-arrow{position:absolute;bottom:13%;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#EDF0ED;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4}
+.ll .kj-spot-arrow{position:absolute;bottom:13%;width:40px;height:40px;padding:0;border:0;background:none;display:block;cursor:pointer;z-index:4}.ll .kj-spot-arrow svg{display:block}.ll .kj-pa-fill{fill:#1c231f}.ll .kj-pa-edge{fill:#5a655d}.ll .kj-pa-ink{fill:#E3E8E3}.ll .kj-spot-arrow:active .kj-pa-fill{fill:#303933}
 .ll .kj-spot-arrow.l{left:10px}.ll .kj-spot-arrow.r{right:10px}
 .ll .kj-spot-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4}
-.ll .kj-spot-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}.ll .kj-spot-dots i.on{background:#EDF0ED}
+.ll .kj-spot-dots i{width:8px;height:8px;border-radius:0;background:#303933}.ll .kj-spot-dots i.on{background:#E3E8E3}
 .ll .kj-starter-info{display:flex;flex-direction:column;gap:6px}
 .ll .kj-starter-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ll .kj-starter-row .kj-type{height:28px;padding:0 12px;border-radius:14px;font-size:14px}
 .ll .kj-starter-name{font-size:26px;line-height:1.05}
 .ll .kj-starter-intro{margin:0;font-size:13px;line-height:1.45;height:57px;overflow:hidden}
 .ll .kj-starter-evo{display:flex;align-items:center;justify-content:center;gap:8px}
