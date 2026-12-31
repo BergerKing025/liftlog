@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { TYPE_COLORS } from "../../data/kaiju.js";
 import { KAIJU_FILES } from "../../data/kaijuFiles.js";
 
@@ -20,6 +20,9 @@ export function useKaijuFrame(sp) {
   let taps = (anim && anim.taps) || [];
   // `tap`: which tap reaction is playing (0 = none, n = taps[n - 1]).
   let [tap, setTap] = useState(0);
+  // `tapOrder` plays the taps in a fixed cycle instead of at random.
+  let tapNow = useRef(0);
+  let tapCount = useRef(0);
   let [state, setState] = useState({ tap: 0, i: 0 });
   let still =
     typeof window !== "undefined" &&
@@ -39,6 +42,7 @@ export function useKaijuFrame(sp) {
         if (i >= steps.length) {
           if (cur) {
             cur = 0;
+            tapNow.current = 0;
             setTap(0);
           }
           i = 0;
@@ -52,7 +56,15 @@ export function useKaijuFrame(sp) {
   }, [anim, still, tap]);
   let poke =
     taps.length && !still
-      ? () => setTap((p) => p || 1 + Math.floor(Math.random() * taps.length))
+      ? () => {
+          if (tapNow.current) return;
+          let order = anim.tapOrder;
+          let n = order
+            ? order[tapCount.current++ % order.length]
+            : Math.floor(Math.random() * taps.length);
+          tapNow.current = n + 1;
+          setTap(n + 1);
+        }
       : null;
   if (!anim || still) return [sp && sp.art, poke];
   let steps = state.tap ? taps[state.tap - 1] : anim.seq;

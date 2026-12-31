@@ -428,6 +428,8 @@ export const KAIJU = [
           "arms3-shut",
           "arms3-angry",
         ],
+        // Two groggy stirs, then the angry one: he's fed up with being poked.
+        tapOrder: [0, 0, 1],
         // Tap: he barely stirs, cracking his eyes half open, groggy, then
         // blinks twice and drifts back off.
         taps: [
@@ -441,13 +443,13 @@ export const KAIJU = [
             [7, 300],
             [0, 300],
           ],
-          // Or his bubble pops and he glares, furious at being woken, then
-          // grumbles back off to sleep.
+          // Tapped a third time, his bubble pops and he glares, furious at
+          // being woken again, then grumbles back off to sleep.
           [
             [8, 1600],
-            [4, 400],
-            [6, 220],
-            [7, 300],
+            [4, 200],
+            [6, 120],
+            [7, 160],
             [0, 300],
           ],
         ],
