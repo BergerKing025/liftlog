@@ -593,6 +593,7 @@ export const KAIJU = [
           "legs2-crouch-blink",
           "legs2-lick",
           "legs2-lick1",
+          "legs2-leap2",
         ],
         seq: [
           [1, 1800],
@@ -603,13 +604,14 @@ export const KAIJU = [
           [5, 100],
           [1, 1300],
         ],
-        // Tapped: a hop, crouch to spring to leap and back down. It waits
+        // Tapped: he hops, landing on one foot, then the other, and back down. It waits
         // until he isn't mid-blink or mid-lick.
         taps: [
           [
             [1, 120],
             [2, 130],
-            [0, 600],
+            [0, 450],
+            [6, 450],
             [2, 130],
             [1, 200],
           ],
@@ -619,6 +621,7 @@ export const KAIJU = [
         contactsBy: {
           "legs2-spring": [[54, 12, 56]],
           "legs2-leap": [[22.5, 14, 56]],
+          "legs2-leap2": [[47, 12, 56]],
           legs2: [
             [20.5, 12, 53],
             [35.5, 8, 56],

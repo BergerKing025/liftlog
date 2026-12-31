@@ -251,6 +251,8 @@ export const KAIJU_FILES = {
   "legs2-crouch-blink.png": "d1033364",
   "legs2-leap-t.png": "a8ff56b7",
   "legs2-leap.png": "daa0570d",
+  "legs2-leap2-t.png": "da6924b0",
+  "legs2-leap2.png": "1994e2e0",
   "legs2-lick-t.png": "5948b789",
   "legs2-lick.png": "b80dc851",
   "legs2-lick1-t.png": "bdb70d32",
