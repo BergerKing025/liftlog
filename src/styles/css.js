@@ -1489,7 +1489,7 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .kj-gba .kj-filter{height:34px;border:0;border-radius:0;background:#F8F4E8;color:var(--gba-ink);font:12px Silkscreen,monospace;padding:0 12px;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink)}
 .ll .kj-gba .kj-filter.on{background:#FFE08A;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink),inset 0 -3px 0 #D8A838}
 .ll .kj-gba .kj-grid{gap:18px;padding:4px}
-.ll .kj-gba .kj-tile{border:0;border-radius:0;background:#F8F4E8;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 3px #8FB4E8;padding:10px 8px 16px}
+.ll .kj-gba .kj-tile{color:var(--gba-ink);border:0;border-radius:0;background:#F8F4E8;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 3px #8FB4E8;padding:10px 8px 16px}
 .ll .kj-gba .kj-tile.unknown{background:#E4E8EE;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 3px #C8D2DE}
 .ll .kj-gba .kj-num{font:10px Silkscreen,monospace;color:#5E6880}
 .ll .kj-gba .kj-tile-name,.ll .kj-gba .kj-tile-name.long{font:700 15px "Pixelify Sans",monospace;letter-spacing:0;text-transform:uppercase}
@@ -1528,6 +1528,8 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .gba-copy-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ll .gba-q{font:700 28px "Pixelify Sans",monospace;color:#8A94A6}
 .ll .gba-btn.alt{background:#FFF;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 -4px 0 #C8D2DE}
+.ll .kj-gba .kj-tile.unknown .kj-tile-name,.ll .kj-gba .muted{color:#5E6880}
+.ll.dark .kj-gba .kj-sil{filter:brightness(0);opacity:.26}
 /* Starter screen */
 .ll .kj-gba.kj-starter{gap:16px}
 .ll .kj-gba .kj-spot{border-radius:0;margin:0 4px;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink)}
