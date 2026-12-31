@@ -414,6 +414,17 @@ export const KAIJU = [
           [1, 220],
         ],
       },
+      // Gurugutan sleeps: a snot bubble slowly swells and shrinks with
+      // each breath.
+      {
+        frames: ["arms3", "arms3-bub1", "arms3-bub2"],
+        seq: [
+          [0, 1400],
+          [1, 500],
+          [2, 1400],
+          [1, 500],
+        ],
+      },
     ],
     formSizes: [
       null,
