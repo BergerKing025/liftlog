@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   EVOLVE_AT,
   TYPE_COLORS,
@@ -18,13 +18,9 @@ import {
   stageFor,
 } from "../../logic/kaiju.js";
 import { navigate } from "../../lib/router.js";
-import { X as XIcon } from "../../ui/icons.jsx";
-import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
+import { ChevronLeft, ChevronRight, X as XIcon } from "../../ui/icons.jsx";
+import { KaijuThumb, TypeChip, kaijuSrc } from "./KaijuArt.jsx";
 import { today } from "../../lib/format.js";
-
-const STARTER_CROP = bannerCrop(
-  STARTERS.flatMap((sp) => sp.forms.map((_, i) => formArt(sp, i, false))),
-);
 
 // The Kaiju tab: Team (who comes to workouts), Collection (every kaiju you
 // own) and the Gymdex (every kaiju there is).
@@ -260,62 +256,104 @@ export function CollectionScreen({ S, update, notify, pick }) {
   );
 }
 
-// First visit to the Kaiju tab: pick one of the three starters. The chosen one
-// leads your team and grows with every workout.
+// First visit to the Kaiju tab: pick one of the three starters. All three
+// stand on one spotlit stage, as if on an invisible turntable; the arrows (or
+// tapping one at the back) turn it to bring another to the front.
 export function StarterScreen({ S, update, notify }) {
-  let [sel, setSel] = useState(STARTERS[0].id);
+  let [sel, setSel] = useState(0);
   let [ask, setAsk] = useState(false);
-  let sp = STARTERS.find((x) => x.id === sel) || STARTERS[0];
+  let n = STARTERS.length;
+  let sp = STARTERS[sel];
+  let turn = (d) => {
+    setSel((x) => (x + d + n) % n);
+    setAsk(false);
+  };
   let pick = () => {
     update((s) => chooseStarter(s, sp.id, today(), ""));
     notify(`${sp.name} joined your team!`);
   };
+  // Fill the screen down to the tab bar, whatever sits above (banners).
+  let ref = useRef(null);
+  useLayoutEffect(() => {
+    let fit = () => {
+      let el = ref.current;
+      if (!el) return;
+      let nav = document.querySelector(".nav");
+      let bottom = nav ? nav.getBoundingClientRect().height + 8 : 24;
+      let top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.height = Math.max(520, window.innerHeight - top - bottom) + "px";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
   return (
-    <div className="stack kj-page kj-starter">
-      <div className="kj-head">
-        <h1 className="disp kj-h1">Choose Your Starter</h1>
-      </div>
+    <div className="kj-page kj-starter" ref={ref}>
+      <h1 className="disp kj-h1">Choose Your Starter</h1>
       <p className="muted small kj-lead">
-        Your starter leads your team and grows with every workout. Each one
-        loves a different kind of training.
+        Your starter leads your team and grows with every workout.
       </p>
-      <div className="kj-starter-pick" role="radiogroup" aria-label="Starters">
-        {STARTERS.map((x) => (
-          <button
-            key={x.id}
-            role="radio"
-            aria-checked={x.id === sel}
-            className={"kj-starter-b" + (x.id === sel ? " on" : "")}
-            onClick={() => {
-              setSel(x.id);
-              setAsk(false);
-            }}
-          >
-            <span className="kj-starter-art">
-              <KaijuThumb sp={formArt(x, 0)} box={56} />
-            </span>
-            <span className="kj-starter-n">{x.name}</span>
-            <span className="kj-starter-t">{x.types.join(" · ")}</span>
-          </button>
-        ))}
-      </div>
-      <KaijuStage
-        key={sp.id}
-        sp={formArt(sp, 0)}
-        crop={STARTER_CROP}
-        className="kj-banner"
-      />
-      <div className="kj-starter-info">
-        <div className="kj-trow">
-          <span className="disp kj-starter-name">{sp.name}</span>
-        </div>
-        <div className="kj-types">
-          {sp.types.map((t) => (
-            <TypeChip key={t} type={t} />
+      <div className="kj-spot" aria-label="Starters">
+        <div className="kj-spot-light" aria-hidden="true" />
+        <div className="kj-spot-floor" aria-hidden="true" />
+        {STARTERS.map((x, i) => {
+          let pos = (i - sel + n) % n; // 0 front, 1 back right, 2 back left
+          let a = formArt(x, 0);
+          return (
+            <button
+              key={x.id}
+              className={"kj-spot-k p" + pos}
+              aria-label={x.name}
+              aria-current={pos === 0}
+              tabIndex={pos === 0 ? -1 : 0}
+              onClick={() => pos && turn(pos === 1 ? 1 : -1)}
+            >
+              <span className="kj-spot-sh" aria-hidden="true" />
+              {a.art ? (
+                <img
+                  className="kj-px"
+                  src={kaijuSrc(a.art + "-t.png")}
+                  alt=""
+                  height={a.th * 3}
+                  style={{ width: "auto" }}
+                />
+              ) : (
+                <KaijuThumb sp={a} box={72} />
+              )}
+            </button>
+          );
+        })}
+        <button
+          className="kj-spot-arrow l"
+          aria-label="Previous starter"
+          onClick={() => turn(-1)}
+        >
+          <ChevronLeft size={22} />
+        </button>
+        <button
+          className="kj-spot-arrow r"
+          aria-label="Next starter"
+          onClick={() => turn(1)}
+        >
+          <ChevronRight size={22} />
+        </button>
+        <div className="kj-spot-dots" aria-hidden="true">
+          {STARTERS.map((x, i) => (
+            <i key={x.id} className={i === sel ? "on" : ""} />
           ))}
         </div>
+      </div>
+      <div className="kj-starter-info">
+        <div className="kj-starter-row">
+          <span className="disp kj-starter-name">{sp.name}</span>
+          <span className="kj-types">
+            {sp.types.map((t) => (
+              <TypeChip key={t} type={t} small />
+            ))}
+          </span>
+        </div>
         <p className="kj-starter-intro">{sp.intro}</p>
-        <div className="kj-evo" aria-label="Evolution">
+        <div className="kj-starter-evo" aria-label="Evolution">
           {sp.forms.map((f, i) => (
             <React.Fragment key={i}>
               {i > 0 && (
@@ -323,18 +361,14 @@ export function StarterScreen({ S, update, notify }) {
                   ›
                 </span>
               )}
-              <div className={"kj-evo-step" + (i === 0 ? " cur" : "")}>
-                <span className="kj-evo-box">
-                  <KaijuThumb
-                    sp={formArt(sp, i, false)}
-                    box={56}
-                    silhouette={i > 0}
-                  />
-                </span>
-                <span className="kj-evo-l">
-                  {i ? "Lv " + EVOLVE_AT[i - 1] : f}
-                </span>
-              </div>
+              <span className={"kj-starter-evo-b" + (i === 0 ? " cur" : "")}>
+                <KaijuThumb
+                  sp={formArt(sp, i, false)}
+                  box={40}
+                  silhouette={i > 0}
+                />
+                <small>{i ? "Lv " + EVOLVE_AT[i - 1] : f}</small>
+              </span>
             </React.Fragment>
           ))}
         </div>
