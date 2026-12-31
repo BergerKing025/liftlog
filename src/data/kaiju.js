@@ -134,6 +134,28 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "core2", "core3"],
+    // Strugoo's idle: his sweat drops fly outward, and now and then he
+    // strains harder, eyes clenched and teeth bared.
+    formAnims: [
+      null,
+      {
+        frames: ["core2", "core2-sweat1", "core2-sweat2", "core2-strain"],
+        seq: [
+          [0, 450],
+          [1, 250],
+          [2, 250],
+          [0, 450],
+          [1, 250],
+          [2, 250],
+          [0, 300],
+          [3, 120],
+          [0, 80],
+          [3, 120],
+          [0, 80],
+          [3, 450],
+        ],
+      },
+    ],
     formSizes: [
       null,
       { tw: 54, th: 53, foot: 60, shadow: 46, shadowH: 5, shadowLift: 0 },
