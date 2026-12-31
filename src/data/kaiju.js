@@ -18,8 +18,8 @@
 //            minus 1), where it stands; float: hovers instead
 //   meet     the line shown when it appears
 //   anim     idle animation for the first form: { frames: [sprite files], seq:
-//            [[frame index, ms], ...] looping, taps: [steps, ...], one picked
-//            at random and played once when tapped } (still under Reduce Motion)
+//            [[frame index, ms], ...] looping, taps: [steps, ...], taking turns
+//            (or in tapOrder's order), each played once when tapped } (still under Reduce Motion)
 //   dex      Gymdex entry text, one per form
 
 export const KAIJU_TYPES = [
@@ -85,7 +85,7 @@ export const KAIJU = [
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
     // Idle: one slow squash (easing through a half squash, `sag`), a pause, a content blink with the mouth
-    // closing. Taps (one at random): it stretches up thin and holds at the top,
+    // closing. Taps (taking turns): it stretches up thin and holds at the top,
     // eyes squeezed shut and mouth open; or it melts down into a wide puddle,
     // eyes closed and content.
     // `box`: where the trimmed (-t) box sits on the 64 px frame; the tall
@@ -542,7 +542,7 @@ export const KAIJU = [
         "legs1-wagb",
         "legs1-rockf",
       ],
-      // Tapped: one of these plays, picked at random. Raises its head with
+      // Tapped: these take turns. Raises its head with
       // happy closed eyes, wags its tail and settles back down; or rocks back
       // and forth with happy eyes.
       taps: [

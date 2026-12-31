@@ -20,7 +20,7 @@ export function useKaijuFrame(sp) {
   let taps = (anim && anim.taps) || [];
   // `tap`: which tap reaction is playing (0 = none, n = taps[n - 1]).
   let [tap, setTap] = useState(0);
-  // `tapOrder` plays the taps in a fixed cycle instead of at random.
+  // Taps take turns; `tapOrder` sets a custom cycle.
   let tapNow = useRef(0);
   let tapCount = useRef(0);
   // `tapWhen[n]`: the idle steps tap n may start on. A tap that comes at any
@@ -79,9 +79,9 @@ export function useKaijuFrame(sp) {
       ? () => {
           if (tapNow.current) return;
           let order = anim.tapOrder;
-          let n = order
-            ? order[tapCount.current++ % order.length]
-            : Math.floor(Math.random() * taps.length);
+          // In turn (or in `tapOrder`'s order), never at random.
+          let k = tapCount.current++;
+          let n = order ? order[k % order.length] : k % taps.length;
           tapNow.current = n + 1;
           if (canStart(n, idleAt.current)) setTap(n + 1);
           else queued.current = n + 1;
