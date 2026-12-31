@@ -318,7 +318,8 @@ function Rarity({ r }) {
   );
 }
 
-// An evolution line in a window (just pictures, not links). `upTo`
+// An evolution line in a window: in the Gymdex each form opens its page; on
+// your own kaiju's page it's just pictures. `upTo`
 // (your copy's stage) hides later forms unless BETA_REVEAL; otherwise forms
 // you haven't reached show as silhouettes.
 function GbaEvo({ k, sp, stage, desk, upTo }) {
@@ -349,15 +350,30 @@ function GbaEvo({ k, sp, stage, desk, upTo }) {
                   <span className="gba-evo-name">???</span>
                 </span>
               ) : (
-                <span
-                  className={"gba-evo-step" + (i === stage ? " cur" : "")}
-                  aria-current={i === stage ? "true" : undefined}
-                >
-                  <span className="gba-evo-box">{box}</span>
+                React.createElement(
+                  // In your collection the row is just pictures; in the
+                  // Gymdex each form opens its page.
+                  upTo != null ? "span" : "a",
+                  {
+                    className: "gba-evo-step" + (i === stage ? " cur" : ""),
+                    ...(upTo != null
+                      ? { "aria-current": i === stage ? "true" : undefined }
+                      : {
+                          href: previewHref(sp.id, i),
+                          "aria-label":
+                            (see ? fname : "Unknown form") + " in the Gymdex",
+                          "aria-current": i === stage ? "page" : undefined,
+                          onClick: (ev) => {
+                            ev.preventDefault();
+                            navigate(previewHref(sp.id, i), { replace: true });
+                          },
+                        }),
+                  },
+                  <span className="gba-evo-box">{box}</span>,
                   <span className="gba-evo-name">
                     {see ? fname.toUpperCase() : "???"}
-                  </span>
-                </span>
+                  </span>,
+                )
               )}
             </React.Fragment>
           );
