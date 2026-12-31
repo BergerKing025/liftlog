@@ -222,6 +222,26 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "arms2", "arms3"],
+    // Later forms' own idles. Pumpanzee breathes (his upper body rises a
+    // pixel) and now and then closes his mouth for a couple of breaths.
+    formAnims: [
+      null,
+      {
+        frames: ["arms2", "arms2-in", "arms2-closed", "arms2-closed-in"],
+        box: [8, 7, 48],
+        reach: 1,
+        seq: [
+          [0, 900],
+          [1, 900],
+          [0, 900],
+          [1, 900],
+          [2, 900],
+          [3, 900],
+          [2, 900],
+          [3, 900],
+        ],
+      },
+    ],
     formSizes: [
       null,
       { tw: 48, th: 54, foot: 60 },
@@ -468,7 +488,7 @@ export function formArt(sp, stage, fallback = true) {
     return {
       ...sp,
       art,
-      anim: stage ? undefined : sp.anim,
+      anim: stage ? (sp.formAnims || [])[stage] : sp.anim,
       ...((sp.formSizes || [])[stage] || {}),
     };
   return fallback ? sp : { ...sp, art: null };
