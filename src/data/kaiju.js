@@ -85,7 +85,8 @@ export const KAIJU = [
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
     // Idle: a goo wobble (squash), a pause, a content blink with the mouth
-    // closing. Tap: a squash, then it stretches up thin and holds at the top.
+    // closing. Tap: a squash, then it stretches up thin and holds at the top,
+    // eyes squeezed shut and mouth open.
     // `box`: where the trimmed (-t) box sits on the 64 px frame; the tall
     // frame reaches above it, by `reach` rows.
     anim: {
@@ -96,6 +97,7 @@ export const KAIJU = [
         "core1-tall",
         "core1-half",
         "core1-shut",
+        "core1-tall-face",
       ],
       box: [10, 20, 44],
       reach: 6,
@@ -114,7 +116,8 @@ export const KAIJU = [
           [1, 140],
           [0, 90],
           [2, 90],
-          [3, 650],
+          [3, 80],
+          [6, 570],
           [2, 90],
           [0, 90],
           [1, 140],

@@ -19,6 +19,7 @@ export const KAIJU_FILES = {
   "core1-squash-t.png": "9cce9df1",
   "core1-squash.png": "7e8c3133",
   "core1-t.png": "8c011df1",
+  "core1-tall-face.png": "0a468151",
   "core1-tall.png": "30507279",
   "core1-thin.png": "90f682b2",
   "core1.png": "224adb43",
