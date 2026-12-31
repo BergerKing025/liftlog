@@ -433,9 +433,9 @@ export const KAIJU = [
           "arms3-surprise2",
           "arms3-surprise-blink",
         ],
-        // A groggy stir, then the bubble pop, then he's really angry: he's fed
-        // up with being poked.
-        tapOrder: [0, 1, 2],
+        // Two groggy stirs, the bubble pop, two more stirs, then he's really
+        // angry: he's fed up with being poked.
+        tapOrder: [0, 0, 1, 0, 0, 2],
         // The stirs only start while there's no bubble; the angry one only
         // once the bubble is full (its pop wakes him). A tap at another
         // moment waits for its turn.
