@@ -485,6 +485,7 @@ export const KAIJU = [
             [12, 160],
             [13, 120],
             [12, 1000],
+            [6, 220],
             [0, 300],
           ],
           // Then he gets really angry: his beard bristles up, spikes rising,
