@@ -77,13 +77,14 @@ export function MedalsSwitch({ on }) {
 
 // One Bestiary entry (one form of one kaiju). o is your highest-level copy;
 // n is how many copies you have.
-function Tile({ e, o, okey, n, onTeam }) {
+function Tile({ e, o, okey, n, onTeam, desk }) {
+  let g = desk ? 172 : 96;
   let { sp, stage, name, num } = e;
   let cur = o ? stageFor(sp, o.xp) : -1;
   if ((!o || cur < stage) && BETA_REVEAL)
     return (
       <a
-        className="kj-tile"
+        className="kj-tile big"
         href={previewHref(sp.id, stage)}
         onClick={(ev) => {
           ev.preventDefault();
@@ -92,12 +93,11 @@ function Tile({ e, o, okey, n, onTeam }) {
       >
         <span className="kj-num">{fmtDex(num)}</span>
         <span className="kj-tile-art">
-          <KaijuThumb sp={formArt(sp, stage, false)} />
+          <KaijuThumb sp={formArt(sp, stage, false)} grow={g} />
         </span>
         <span className={"kj-tile-name" + (name.length > 10 ? " long" : "")}>
           {name}
         </span>
-        <span className="kj-tile-lv muted">Not met</span>
         <span className="kj-stripe" aria-hidden="true">
           {sp.types.map((t) => (
             <i key={t} style={{ background: TYPE_COLORS[t] }} />
@@ -107,10 +107,10 @@ function Tile({ e, o, okey, n, onTeam }) {
     );
   if (!o || cur < stage)
     return (
-      <div className="kj-tile unknown">
+      <div className="kj-tile big unknown">
         <span className="kj-num">{fmtDex(num)}</span>
         <span className="kj-tile-art" aria-hidden="true">
-          <KaijuThumb sp={formArt(sp, stage, false)} silhouette />
+          <KaijuThumb sp={formArt(sp, stage, false)} silhouette grow={g} />
         </span>
         <span className="kj-tile-name">???</span>
         {sp.unlock ? (
@@ -129,7 +129,7 @@ function Tile({ e, o, okey, n, onTeam }) {
   let isCur = cur === stage;
   return (
     <a
-      className="kj-tile"
+      className="kj-tile big"
       href={previewHref(sp.id, stage)}
       onClick={(ev) => {
         ev.preventDefault();
@@ -138,7 +138,7 @@ function Tile({ e, o, okey, n, onTeam }) {
     >
       <span className="kj-num">{fmtDex(num)}</span>
       <span className="kj-tile-art">
-        <KaijuThumb sp={formArt(sp, stage)} />
+        <KaijuThumb sp={formArt(sp, stage)} grow={g} />
       </span>
       <span
         className={
@@ -147,9 +147,6 @@ function Tile({ e, o, okey, n, onTeam }) {
         }
       >
         {isCur ? displayName(sp, o) : name}
-      </span>
-      <span className="kj-tile-lv">
-        {isCur ? (n > 1 ? "Owned ×" + n : "Owned") : "Evolved"}
       </span>
       <span className="kj-stripe" aria-hidden="true">
         {sp.types.map((t) => (
@@ -225,6 +222,7 @@ function List({ S, desk }) {
               okey={okey}
               n={here.length}
               onTeam={here.some((c) => k.team.includes(c))}
+              desk={desk}
             />
           );
         })}

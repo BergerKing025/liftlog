@@ -64,7 +64,7 @@ function Placeholder({ sp, size, silhouette }) {
 // Trimmed sprite for lists and cards, sized to look about the same for
 // every kaiju (small sprites get 1.5x).
 // `silhouette`: a dark shape only, for kaiju not met yet.
-export function KaijuThumb({ sp, box = 64, silhouette }) {
+export function KaijuThumb({ sp, box = 64, silhouette, grow }) {
   if (!sp.art)
     return (
       <Placeholder
@@ -75,6 +75,21 @@ export function KaijuThumb({ sp, box = 64, silhouette }) {
     );
   // Sprites 46 px or bigger show at 1x, smaller ones at 1.5x.
   let k = Math.max(sp.tw, sp.th) >= 46 ? 1 : 1.5;
+  // `grow`: the biggest of 2x, 1.5x, 1x (crisp on 2x screens) that fits that
+  // many pixels; ignores `box` (a Gymdex tile).
+  if (grow && sp.art) {
+    let big = Math.max(sp.tw, sp.th);
+    k = [2, 1.5, 1].find((x) => big * x <= grow) || grow / big;
+    return (
+      <img
+        className={"kj-px" + (silhouette ? " kj-sil" : "")}
+        src={kaijuSrc(sp.art + "-t.png")}
+        alt=""
+        height={Math.round(sp.th * k)}
+        style={{ width: "auto" }}
+      />
+    );
+  }
   if (box >= 100) k *= 2;
   // Small boxes, or a sprite much bigger than its box: shrink to fit (a little
   // soft, but rare). Up to 8 px over the box is fine.

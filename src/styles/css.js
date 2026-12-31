@@ -1530,6 +1530,10 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .gba-btn.alt{background:#FFF;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 -4px 0 #C8D2DE}
 .ll .kj-gba .kj-tile.unknown .kj-tile-name,.ll .kj-gba .muted{color:#5E6880}
 .ll.dark .kj-gba .kj-sil{filter:brightness(0);opacity:.26}
+.ll .kj-gba .kj-tile.big{padding:10px 4px 16px}
+.ll .kj-gba .kj-tile.big .kj-tile-art{height:100px;margin-top:4px}
+.ll.desk .kj-gba .kj-tile.big .kj-tile-art{height:176px}
+.ll.desk .kj-gba .kj-tile.big .kj-tile-art img{zoom:1}
 /* Starter screen */
 .ll .kj-gba.kj-starter{gap:16px}
 .ll .kj-gba .kj-spot{border-radius:0;margin:0 4px;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink)}
