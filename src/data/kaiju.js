@@ -173,6 +173,7 @@ export const KAIJU = [
         "arms1-tilt2",
         "arms1-drum",
         "arms1-drum-mid",
+        "arms1-drum-hit",
       ],
       // The knuckle shadow shrinks under the raised fist.
       contactsBy: {
@@ -205,17 +206,17 @@ export const KAIJU = [
           [7, 130],
           [6, 140],
         ],
-        // Or he drums the ground with his knuckles, eyes squeezing shut on
-        // each hit.
+        // Or he drums the ground with his knuckles, watching his fist with a
+        // scrunched, focused mouth.
         [
           [10, 90],
           [9, 200],
           [10, 70],
-          [5, 120],
+          [11, 130],
           [10, 90],
           [9, 200],
           [10, 70],
-          [5, 140],
+          [11, 160],
           [0, 200],
         ],
       ],
