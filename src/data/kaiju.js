@@ -521,7 +521,7 @@ export const KAIJU = [
       "A skinny, hyper gibbon that never stops swinging. Arm days build it into a powerhouse, and then a wise old master.",
   }),
   // The legs starter: an orange frog whose legs grow from none to huge
-  // (legless tadpole → springy young frog mid-leap → thick-thighed frog in leg wraps).
+  // (legless tadpole → springy young frog that can't stop hopping → thick-thighed frog in leg wraps).
   K(20, "tadojo", "Tadojo", ["Quads", "Hamstrings"], "common", {
     starter: true,
     forms: ["Tadojo", "Hopitsu", "Ribbitsu"],
@@ -581,11 +581,27 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "legs2", "legs3"],
-    // Hopitsu can't stop hopping: lands in a crouch, springs back up.
+    // Hopitsu can't stop hopping: crouched (his base pose), he springs up
+    // into a leap and lands again.
     formAnims: [
       null,
       {
-        frames: ["legs2", "legs2-crouch", "legs2-spring", "legs2-crouch-blink"],
+        frames: [
+          "legs2-leap",
+          "legs2",
+          "legs2-spring",
+          "legs2-crouch-blink",
+          "legs2-lick",
+        ],
+        // Tapped: once he's landed in a crouch, he licks his eyeball.
+        taps: [
+          [
+            [1, 150],
+            [4, 900],
+            [1, 400],
+          ],
+        ],
+        tapWhen: [[0, 4, 6]],
         // Every other landing he blinks before springing again.
         seq: [
           [1, 900],
@@ -602,7 +618,8 @@ export const KAIJU = [
         box: [3, 9, 60],
         contactsBy: {
           "legs2-spring": [[54, 12, 56]],
-          "legs2-crouch": [
+          "legs2-leap": [[22.5, 14, 56]],
+          legs2: [
             [20.5, 12, 53],
             [35.5, 8, 56],
             [49.5, 12, 54],
@@ -612,18 +629,28 @@ export const KAIJU = [
             [35.5, 8, 56],
             [49.5, 12, 54],
           ],
+          "legs2-lick": [
+            [20.5, 12, 53],
+            [35.5, 8, 56],
+            [49.5, 12, 54],
+          ],
         },
       },
     ],
     formSizes: [
       null,
-      // Caught mid-leap: only the landing foot touches the ground.
+      // Crouched: both feet and a hand on the ground (the leap frames set
+      // their own shadows).
       {
         tw: 60,
         th: 48,
         foot: 56,
         shadow: 0,
-        contacts: [[22.5, 14, 56]],
+        contacts: [
+          [20.5, 12, 53],
+          [35.5, 8, 56],
+          [49.5, 12, 54],
+        ],
       },
       { tw: 64, th: 63, foot: 63, shadow: 60 },
     ],
