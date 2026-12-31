@@ -201,12 +201,14 @@ export const KAIJU = [
           [7, 130],
           [6, 140],
         ],
-        // Or he drums the ground with his knuckles, grinning.
+        // Or he drums the ground with his knuckles, eyes squeezing shut on
+        // each hit.
         [
           [9, 220],
-          [0, 110],
+          [5, 120],
           [9, 220],
-          [0, 250],
+          [5, 140],
+          [0, 200],
         ],
       ],
     },
