@@ -256,6 +256,33 @@ export function CollectionScreen({ S, update, notify, pick }) {
   );
 }
 
+// The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
+// width, 5 rows, centred on its feet), at k times size.
+function PixelShadow({ sp, k }) {
+  let w = sp.art ? Math.round(sp.tw * 0.78) : 24;
+  w += w % 2;
+  let h = 5;
+  let rows = Array.from({ length: h }, (_, r) => {
+    let t = (r + 0.5 - h / 2) / (h / 2);
+    let half = Math.round((w / 2) * Math.sqrt(1 - t * t));
+    return { r, x: w / 2 - half, w: half * 2 };
+  });
+  return (
+    <svg
+      className="kj-spot-sh"
+      viewBox={`0 0 ${w} ${h}`}
+      width={w * k}
+      height={h * k}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      {rows.map((q) => (
+        <rect key={q.r} x={q.x} y={q.r} width={q.w} height={1.02} />
+      ))}
+    </svg>
+  );
+}
+
 // First visit to the Kaiju tab: pick one of the three starters. All three
 // stand on one spotlit stage, as if on an invisible turntable; the arrows (or
 // tapping one at the back) turn it to bring another to the front.
@@ -320,7 +347,7 @@ export function StarterScreen({ S, update, notify }) {
               tabIndex={pos === 0 ? -1 : 0}
               onClick={() => pos && turn(pos === 1 ? 1 : -1)}
             >
-              <span className="kj-spot-sh" aria-hidden="true" />
+              <PixelShadow sp={a} k={3} />
               {a.art ? (
                 <img
                   className="kj-px"

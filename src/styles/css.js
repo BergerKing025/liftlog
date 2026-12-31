@@ -1312,7 +1312,7 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-spot-floor{position:absolute;left:50%;bottom:11%;width:62%;height:18%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,250,235,.26),rgba(255,250,235,.08) 55%,transparent 72%)}
 .ll .kj-spot-k{position:absolute;bottom:18%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;transition:left .45s cubic-bezier(.4,0,.2,1),bottom .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),filter .45s,opacity .45s}
 .ll .kj-spot-k img{position:relative;z-index:1}
-.ll .kj-spot-sh{position:absolute;bottom:-5px;left:50%;width:70%;height:10px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.45)}
+.ll .kj-spot-sh{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);fill:#000;opacity:.5}
 .ll .kj-spot-k.p0{transform:translateX(-50%) scale(1);z-index:3;cursor:default}
 .ll .kj-spot-k.p1{left:79%;bottom:38%;transform:translateX(-50%) scale(.55);z-index:1;filter:brightness(.4) saturate(.7)}
 .ll .kj-spot-k.p2{left:21%;bottom:38%;transform:translateX(-50%) scale(.55);z-index:1;filter:brightness(.4) saturate(.7)}
