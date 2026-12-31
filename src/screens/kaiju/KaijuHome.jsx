@@ -292,14 +292,21 @@ function SpotScene() {
           let t = y / h;
           let L = 2.6 - 2.2 * t; // the room: lighter at the top
           // The cone of light from above, widening downwards.
-          let half = w * (0.11 + 0.31 * Math.min(1, t / 0.85));
-          let edge = Math.min(1, Math.max(0, (half - Math.abs(x - cx)) / 3));
-          if (y < fy) L += edge * (2.6 - 1.4 * t);
+          let half = w * (0.11 + 0.31 * Math.min(1, t / 0.82));
+          let halfF = w * 0.42; // the cone's width where it meets the floor
+          let ry = h * 0.1;
+          let dx = x - cx;
+          let inCone =
+            y < fy
+              ? (half - Math.abs(dx)) / 3
+              : (1 - (dx / halfF) ** 2 - ((y - fy) / ry) ** 2) * 6;
+          let edge = Math.min(1, Math.max(0, inCone));
+          L += edge * (2.6 - 1.4 * Math.min(t, 0.82));
           // The lit spot on the floor.
-          let dx = (x - cx) / (w * 0.33);
-          let dy = (y - fy) / (h * 0.1);
-          let d = dx * dx + dy * dy;
-          if (d < 1) L += 3.6 * (1 - d);
+          let fx = dx / (w * 0.33);
+          let fz = (y - fy) / ry;
+          let d = fx * fx + fz * fz;
+          if (d < 1) L += 2.4 * (1 - d);
           let i = Math.floor(L + BAYER[y % 2][x % 2]);
           ctx.fillStyle =
             SPOT_SHADES[Math.max(0, Math.min(SPOT_SHADES.length - 1, i))];
@@ -317,18 +324,18 @@ function SpotScene() {
 // A pixel-art arrow button face (10x10 grid, 4 px squares).
 function PixelArrow({ dir }) {
   let pts = [
+    [5, 2],
     [6, 2],
-    [7, 2],
+    [4, 3],
     [5, 3],
-    [6, 3],
+    [3, 4],
     [4, 4],
-    [5, 4],
+    [3, 5],
     [4, 5],
-    [5, 5],
+    [4, 6],
     [5, 6],
-    [6, 6],
+    [5, 7],
     [6, 7],
-    [7, 7],
   ];
   if (dir === "r") pts = pts.map(([x, y]) => [9 - x, y]);
   return (
@@ -477,6 +484,9 @@ export function StarterScreen({ S, update, notify }) {
         >
           <PixelArrow dir="r" />
         </button>
+        <div className="kj-spot-name disp" aria-live="polite">
+          {sp.name}
+        </div>
         <div className="kj-spot-dots" aria-hidden="true">
           {STARTERS.map((x, i) => (
             <i key={x.id} className={i === sel ? "on" : ""} />
@@ -485,7 +495,6 @@ export function StarterScreen({ S, update, notify }) {
       </div>
       <div className="kj-starter-info">
         <div className="kj-starter-row">
-          <span className="disp kj-starter-name">{sp.name}</span>
           <span className="kj-types">
             {sp.types.map((t) => (
               <TypeChip key={t} type={t} />

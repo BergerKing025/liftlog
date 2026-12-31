@@ -1317,10 +1317,11 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-spot-k.p2{left:21%;bottom:38%;transform:translateX(-50%) scale(.5);z-index:1;filter:brightness(.4) saturate(.7)}
 .ll .kj-spot-arrow{position:absolute;bottom:13%;width:40px;height:40px;padding:0;border:0;background:none;display:block;cursor:pointer;z-index:4}.ll .kj-spot-arrow svg{display:block}.ll .kj-pa-fill{fill:#1c231f}.ll .kj-pa-edge{fill:#5a655d}.ll .kj-pa-ink{fill:#E3E8E3}.ll .kj-spot-arrow:active .kj-pa-fill{fill:#303933}
 .ll .kj-spot-arrow.l{left:10px}.ll .kj-spot-arrow.r{right:10px}
+.ll .kj-spot-name{position:absolute;left:0;right:0;bottom:calc(18% - 44px);text-align:center;color:#E3E8E3;font-size:26px;line-height:1;z-index:4;text-shadow:2px 2px 0 #0b0f0d;pointer-events:none}
 .ll .kj-spot-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4}
 .ll .kj-spot-dots i{width:8px;height:8px;border-radius:0;background:#303933}.ll .kj-spot-dots i.on{background:#E3E8E3}
 .ll .kj-starter-info{display:flex;flex-direction:column;gap:6px}
-.ll .kj-starter-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ll .kj-starter-row{display:flex;align-items:center;justify-content:center;gap:10px}
 .ll .kj-starter-row .kj-type{height:28px;padding:0 12px;border-radius:14px;font-size:14px}
 .ll .kj-starter-name{font-size:26px;line-height:1.05}
 .ll .kj-starter-intro{margin:0;font-size:13px;line-height:1.45;height:57px;overflow:hidden}
