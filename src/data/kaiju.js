@@ -521,7 +521,7 @@ export const KAIJU = [
       "A skinny, hyper gibbon that never stops swinging. Arm days build it into a powerhouse, and then a wise old master.",
   }),
   // The legs starter: an orange frog whose legs grow from none to huge
-  // (legless tadpole → skinny-legged froglet → thick-thighed frog in leg wraps).
+  // (legless tadpole → springy young frog mid-leap → thick-thighed frog in leg wraps).
   K(20, "tadojo", "Tadojo", ["Quads", "Hamstrings"], "common", {
     starter: true,
     forms: ["Tadojo", "Hopitsu", "Ribbitsu"],
@@ -583,16 +583,13 @@ export const KAIJU = [
     artForms: [null, "legs2", "legs3"],
     formSizes: [
       null,
+      // Caught mid-leap: only the landing foot touches the ground.
       {
-        tw: 56,
-        th: 32,
-        foot: 60,
+        tw: 60,
+        th: 48,
+        foot: 56,
         shadow: 0,
-        contacts: [
-          [22, 36, 60],
-          [8.5, 12, 58],
-          [46, 22, 59],
-        ],
+        contacts: [[22.5, 14, 56]],
       },
       { tw: 64, th: 63, foot: 63, shadow: 60 },
     ],
