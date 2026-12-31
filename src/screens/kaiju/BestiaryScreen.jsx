@@ -280,7 +280,10 @@ function Preview({ S, sp, stage, desk }) {
                         navigate(previewHref(sp.id, i), { replace: true });
                       }}
                     >
-                      <KaijuThumb sp={formArt(sp, i, false)} box={56} />
+                      <KaijuThumb
+                        sp={formArt(sp, i, false)}
+                        box={desk ? 128 : 56}
+                      />
                     </a>
                     <span className="kj-evo-l">
                       {i ? fname + " · Lv " + EVOLVE_AT[i - 1] : fname}
@@ -429,12 +432,18 @@ function Detail({ S, id, update, notify, desk }) {
                           navigate(previewHref(sp.id, i));
                         }}
                       >
-                        <KaijuThumb sp={formArt(sp, i, false)} box={56} />
+                        <KaijuThumb
+                          sp={formArt(sp, i, false)}
+                          box={desk ? 128 : 56}
+                        />
                       </a>
                     ) : (
                       <span className="kj-evo-box">
                         {i <= stage ? (
-                          <KaijuThumb sp={formArt(sp, i)} box={56} />
+                          <KaijuThumb
+                            sp={formArt(sp, i)}
+                            box={desk ? 128 : 56}
+                          />
                         ) : (
                           <span className="kj-q">?</span>
                         )}
