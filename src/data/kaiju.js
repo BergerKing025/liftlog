@@ -581,6 +581,25 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "legs2", "legs3"],
+    // Hopitsu can't stop hopping: lands in a crouch, springs back up.
+    formAnims: [
+      null,
+      {
+        frames: ["legs2", "legs2-crouch"],
+        seq: [
+          [1, 900],
+          [0, 600],
+        ],
+        box: [3, 9, 60],
+        contactsBy: {
+          "legs2-crouch": [
+            [20.5, 12, 53],
+            [35.5, 8, 56],
+            [49.5, 12, 54],
+          ],
+        },
+      },
+    ],
     formSizes: [
       null,
       // Caught mid-leap: only the landing foot touches the ground.

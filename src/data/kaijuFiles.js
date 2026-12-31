@@ -247,6 +247,8 @@ export const KAIJU_FILES = {
   "legs1-wagf-t.png": "97b59867",
   "legs1-wagf.png": "4719dd30",
   "legs1.png": "842b0a99",
+  "legs2-crouch-t.png": "74122351",
+  "legs2-crouch.png": "b4c7f7c5",
   "legs2-t.png": "a8ff56b7",
   "legs2.png": "daa0570d",
   "legs3-t.png": "88be42c9",
