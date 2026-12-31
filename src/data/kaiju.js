@@ -424,6 +424,7 @@ export const KAIJU = [
           "arms3-bub15",
           "arms3-tired",
           "arms3-tired-blink",
+          "arms3-drowsy",
         ],
         // Tap: he barely stirs, cracking his eyes half open, groggy, then
         // blinks twice and drifts back off.
@@ -434,6 +435,8 @@ export const KAIJU = [
             [4, 150],
             [5, 130],
             [4, 900],
+            [6, 220],
+            [5, 260],
             [0, 300],
           ],
         ],
