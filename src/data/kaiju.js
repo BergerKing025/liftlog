@@ -585,14 +585,29 @@ export const KAIJU = [
     formAnims: [
       null,
       {
-        frames: ["legs2", "legs2-crouch"],
+        frames: ["legs2", "legs2-crouch", "legs2-spring", "legs2-crouch-blink"],
+        // Every other landing he blinks before springing again.
         seq: [
           [1, 900],
+          [2, 130],
           [0, 600],
+          [2, 130],
+          [1, 450],
+          [3, 120],
+          [1, 380],
+          [2, 130],
+          [0, 600],
+          [2, 130],
         ],
         box: [3, 9, 60],
         contactsBy: {
+          "legs2-spring": [[54, 12, 56]],
           "legs2-crouch": [
+            [20.5, 12, 53],
+            [35.5, 8, 56],
+            [49.5, 12, 54],
+          ],
+          "legs2-crouch-blink": [
             [20.5, 12, 53],
             [35.5, 8, 56],
             [49.5, 12, 54],
