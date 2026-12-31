@@ -20,7 +20,7 @@ import {
 } from "../../logic/kaiju.js";
 import { navigate } from "../../lib/router.js";
 import { X as XIcon } from "../../ui/icons.jsx";
-import { KaijuThumb, TypeChip, kaijuSrc } from "./KaijuArt.jsx";
+import { KaijuThumb, TypeChip, kaijuSrc, useKaijuFrame } from "./KaijuArt.jsx";
 import { today } from "../../lib/format.js";
 
 // The Kaiju tab: Team (who comes to workouts), Collection (every kaiju you
@@ -525,6 +525,20 @@ function PixelArrow({ dir }) {
   );
 }
 
+// A starter's sprite at 4x, playing its idle animation if it has one.
+function StarterSprite({ a }) {
+  let frame = useKaijuFrame(a);
+  return (
+    <img
+      className="kj-px"
+      src={kaijuSrc(frame + "-t.png")}
+      alt=""
+      height={a.th * 4}
+      style={{ width: "auto" }}
+    />
+  );
+}
+
 // The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
 // width, 5 rows, centred on its feet), at k times size.
 function PixelShadow({ sp, k }) {
@@ -614,17 +628,7 @@ export function StarterScreen({ S, update, notify }) {
               onClick={() => pos && turn(pos === 1 ? 1 : -1)}
             >
               <PixelShadow sp={a} k={4} />
-              {a.art ? (
-                <img
-                  className="kj-px"
-                  src={kaijuSrc(a.art + "-t.png")}
-                  alt=""
-                  height={a.th * 4}
-                  style={{ width: "auto" }}
-                />
-              ) : (
-                <KaijuThumb sp={a} box={72} />
-              )}
+              {a.art ? <StarterSprite a={a} /> : <KaijuThumb sp={a} box={72} />}
             </button>
           );
         })}

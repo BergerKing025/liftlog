@@ -17,6 +17,8 @@
 //   foot     index of the lowest sprite row in the 64 x 64 image (bbox bottom
 //            minus 1), where it stands; float: hovers instead
 //   meet     the line shown when it appears
+//   anim     idle animation for the first form: { frames: [sprite files], seq:
+//            [[frame index, ms], ...] }, looping (still under Reduce Motion)
 //   dex      Gymdex entry text, one per form
 
 export const KAIJU_TYPES = [
@@ -138,6 +140,21 @@ export const KAIJU = [
     tw: 36,
     th: 25,
     foot: 60,
+    // Idle animation: frames (sprite files) and [frame, ms] steps, looping:
+    // a pause, a tail wag, a pause, a blink.
+    anim: {
+      frames: ["legs1", "legs1-tail", "legs1-half", "legs1-shut"],
+      seq: [
+        [0, 2500],
+        [1, 120],
+        [0, 120],
+        [1, 120],
+        [0, 2500],
+        [2, 60],
+        [3, 120],
+        [2, 60],
+      ],
+    },
     artForms: [null, "legs2", "legs3"],
     formSizes: [
       null,
@@ -296,6 +313,13 @@ export const fmtDex = (n) => "#" + String(n).padStart(3, "0");
 // first form's art, else none (a placeholder).
 export function formArt(sp, stage, fallback = true) {
   let art = stage ? (sp.artForms || [])[stage] : sp.art;
-  if (art) return { ...sp, art, ...((sp.formSizes || [])[stage] || {}) };
+  // An idle animation belongs to the form it was drawn for.
+  if (art)
+    return {
+      ...sp,
+      art,
+      anim: stage ? undefined : sp.anim,
+      ...((sp.formSizes || [])[stage] || {}),
+    };
   return fallback ? sp : { ...sp, art: null };
 }

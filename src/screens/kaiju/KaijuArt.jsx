@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { TYPE_COLORS } from "../../data/kaiju.js";
 import { KAIJU_FILES } from "../../data/kaijuFiles.js";
 
@@ -10,6 +10,35 @@ export const kaijuSrc = (f) =>
 // (the service worker keeps them).
 export function preloadKaiju() {
   for (let f of Object.keys(KAIJU_FILES)) new Image().src = kaijuSrc(f);
+}
+
+// The sprite file to show now for a kaiju with an idle animation (sp.anim):
+// steps through its frames on their timings, looping. Without one, or with
+// Reduce Motion on, it's just the sprite.
+export function useKaijuFrame(sp) {
+  let anim = sp && sp.art && sp.anim;
+  let [step, setStep] = useState(0);
+  let still =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    setStep(0);
+    if (!anim || still) return;
+    let i = 0;
+    let t;
+    let next = () => {
+      t = setTimeout(() => {
+        i = (i + 1) % anim.seq.length;
+        setStep(i);
+        next();
+      }, anim.seq[i][1]);
+    };
+    next();
+    return () => clearTimeout(t);
+  }, [anim, still]);
+  if (!anim || still) return sp && sp.art;
+  return anim.frames[anim.seq[step % anim.seq.length][0]];
 }
 
 // Sprites are drawn at 64 x 64 (a big final form can use a larger canvas,
@@ -133,6 +162,7 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
   let PLATFORM_X = plain ? PLAIN.px : PLATFORM_FULL_X;
   let PLATFORM_Y = plain ? PLAIN.py : PLATFORM_FULL_Y;
   if (plain) crop = 0;
+  let frame = useKaijuFrame(sp);
   let pct = (v, of) => (v / of) * 100 + "%";
   let canvas = sp.canvas || 64;
   let spriteTop = sp.art
@@ -224,7 +254,7 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
         {sp.art ? (
           <img
             className="kj-px kj-sprite"
-            src={kaijuSrc(sp.art + ".png")}
+            src={kaijuSrc(frame + ".png")}
             alt={sp.name}
             style={{
               left: pct(PLATFORM_X - canvas / 2, SCENE_W),
