@@ -32,7 +32,14 @@ import {
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
 import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
-import { ExpBar, GbaBar, KaijuSwitch, kaijuTeamHref } from "./KaijuHome.jsx";
+import {
+  BrowseArrows,
+  ExpBar,
+  GbaBar,
+  KaijuSwitch,
+  kaijuTeamHref,
+  setBrowse,
+} from "./KaijuHome.jsx";
 
 // Every banner uses the same crop, so the scene never changes size.
 const BANNER_CROP = bannerCrop(
@@ -77,7 +84,7 @@ export function MedalsSwitch({ on }) {
 
 // One Bestiary entry (one form of one kaiju). o is your highest-level copy;
 // n is how many copies you have.
-function Tile({ e, o, okey, n, onTeam, desk }) {
+function Tile({ e, o, okey, n, onTeam, desk, browse }) {
   let g = desk ? 172 : 96;
   let { sp, stage, name, num } = e;
   let cur = o ? stageFor(sp, o.xp) : -1;
@@ -88,6 +95,8 @@ function Tile({ e, o, okey, n, onTeam, desk }) {
         href={previewHref(sp.id, stage)}
         onClick={(ev) => {
           ev.preventDefault();
+          setBrowse(browse);
+          setBrowse(browse);
           navigate(previewHref(sp.id, stage));
         }}
       >
@@ -133,6 +142,7 @@ function Tile({ e, o, okey, n, onTeam, desk }) {
       href={previewHref(sp.id, stage)}
       onClick={(ev) => {
         ev.preventDefault();
+        setBrowse(browse);
         navigate(previewHref(sp.id, stage));
       }}
     >
@@ -207,7 +217,10 @@ function List({ S, desk }) {
         ))}
       </div>
       <div className="kj-grid">
-        {shown.map((e) => {
+        {shown.map((e, _i, all) => {
+          let browse = all
+            .filter((x) => BETA_REVEAL || has(x))
+            .map((x) => previewHref(x.sp.id, x.stage));
           let copies = copiesOf(k, e.sp.id);
           // Copies at this form (a team member first), else the best copy.
           let here = copies
@@ -223,6 +236,7 @@ function List({ S, desk }) {
               n={here.length}
               onTeam={here.some((c) => k.team.includes(c))}
               desk={desk}
+              browse={browse}
             />
           );
         })}
@@ -383,6 +397,7 @@ function DexPage({ S, sp, stage, desk }) {
             sp={formArt(sp, stage, false)}
             className={known ? "" : "kj-banner-sil"}
           />
+          <BrowseArrows />
         </div>
         <div className="gba-info">
           <div className="gba-win gba-plate">
@@ -463,6 +478,7 @@ function Detail({ S, id, update, notify, desk }) {
           <KaijuStage plain sp={formArt(sp, stage)}>
             {onTeam && <span className="gba-teamtag">ON TEAM</span>}
           </KaijuStage>
+          <BrowseArrows />
         </div>
         <div className="gba-info">
           <div className="gba-win gba-plate">

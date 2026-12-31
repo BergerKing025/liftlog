@@ -74,6 +74,62 @@ const gbaClass = (S, extra = "") =>
 
 const open = (key) => navigate("#/kaiju/" + key);
 
+// Browsing: the screen a kaiju page was opened from (Team, Collection, the
+// Gymdex) remembers its list, in the order shown, so the page can step to the
+// previous or next one with arrows (or the arrow keys).
+const BROWSE_KEY = "liftlog-kj-browse";
+export function setBrowse(hrefs) {
+  try {
+    sessionStorage.setItem(BROWSE_KEY, JSON.stringify(hrefs));
+  } catch (e) {}
+}
+export const ownHref = (key) => "#/kaiju/" + key;
+function readBrowse() {
+  try {
+    let list = JSON.parse(sessionStorage.getItem(BROWSE_KEY) || "[]");
+    let n = list.length;
+    let i = list.indexOf(window.location.hash);
+    if (i < 0 || n < 2) return null;
+    return { prev: list[(i - 1 + n) % n], next: list[(i + 1) % n] };
+  } catch (e) {
+    return null;
+  }
+}
+// Prev/next buttons for a kaiju page, over the sides of its scene window.
+export function BrowseArrows() {
+  let b = readBrowse();
+  useEffect(() => {
+    if (!b) return;
+    let onKey = (e) => {
+      let t = e.target;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (e.key === "ArrowLeft") navigate(b.prev, { replace: true });
+      if (e.key === "ArrowRight") navigate(b.next, { replace: true });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [b && b.prev, b && b.next]);
+  if (!b) return null;
+  return (
+    <>
+      <button
+        className="gba-arrow l"
+        aria-label="Previous kaiju"
+        onClick={() => navigate(b.prev, { replace: true })}
+      >
+        <PixelArrow dir="l" />
+      </button>
+      <button
+        className="gba-arrow r"
+        aria-label="Next kaiju"
+        onClick={() => navigate(b.next, { replace: true })}
+      >
+        <PixelArrow dir="r" />
+      </button>
+    </>
+  );
+}
+
 // A GBA-style EXP bar: a dark frame with a blue fill.
 export function ExpBar({ into, need }) {
   return (
@@ -86,7 +142,7 @@ export function ExpBar({ into, need }) {
   );
 }
 
-function TeamCard({ S, id, update, notify }) {
+function TeamCard({ S, id, update, notify, list }) {
   let k = S.kaiju;
   let [armed, setArmed] = useState(false);
   useEffect(() => {
@@ -103,7 +159,10 @@ function TeamCard({ S, id, update, notify }) {
       <button
         className="kj-teamopen"
         aria-label={"Open " + displayName(sp, o)}
-        onClick={() => open(id)}
+        onClick={() => {
+          setBrowse(list);
+          open(id);
+        }}
       >
         <div className="kj-tthumb">
           <KaijuThumb sp={formArt(sp, stage)} />
@@ -194,7 +253,14 @@ export function TeamScreen({ S, update, notify }) {
       </div>
       <div className="kj-teamlist">
         {team.map((id) => (
-          <TeamCard key={id} S={S} id={id} update={update} notify={notify} />
+          <TeamCard
+            key={id}
+            S={S}
+            id={id}
+            update={update}
+            notify={notify}
+            list={team.map(ownHref)}
+          />
         ))}
         {Array.from({ length: TEAM_SIZE - team.length }, (_, i) => (
           <button
@@ -314,7 +380,11 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
               key={id}
               className={"kj-tile" + (off ? " off" : "")}
               disabled={off}
-              onClick={() => (pick ? choose(id) : open(id))}
+              onClick={() => {
+                if (pick) return choose(id);
+                setBrowse(ids.map(ownHref));
+                open(id);
+              }}
             >
               <span className="kj-num">{fmtDex(dexNum(sp.id, stage))}</span>
               {onTeam && <span className="kj-teamtag">TEAM</span>}

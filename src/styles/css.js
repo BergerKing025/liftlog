@@ -1545,6 +1545,12 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .kj-gba .kj-tile.big .kj-tile-art{height:100px;margin-top:4px}
 .ll.desk .kj-gba .kj-tile.big .kj-tile-art{height:132px}
 .ll.desk .kj-gba .kj-tile.big .kj-tile-art img{zoom:1}
+.ll .gba-stagewin{position:relative}
+.ll .gba-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ll .gba-arrow.l{left:6px}.ll .gba-arrow.r{right:6px}
+.ll .gba-arrow .kj-pa-fill{fill:#FFF}.ll .gba-arrow .kj-pa-edge{fill:var(--gba-ink)}.ll .gba-arrow .kj-pa-ink{fill:var(--gba-ink)}
+.ll .gba-arrow:active .kj-pa-fill{fill:#FFE08A}
+.ll .gba-arrow:focus-visible{outline:3px solid #FFE08A}
 /* Starter screen */
 .ll .kj-gba.kj-starter{gap:16px}
 .ll .kj-gba .kj-spot{border-radius:0;margin:0 4px;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink)}

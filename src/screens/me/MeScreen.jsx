@@ -19,6 +19,7 @@ import { Menu } from "../../ui/icons.jsx";
 import { formArt } from "../../data/kaiju.js";
 import { displayName, speciesOf, stageFor } from "../../logic/kaiju.js";
 import { KaijuThumb } from "../kaiju/KaijuArt.jsx";
+import { setBrowse } from "../kaiju/KaijuHome.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
@@ -133,6 +134,7 @@ export function MeScreen({
                     aria-label={displayName(sp, o)}
                     onClick={(ev) => {
                       ev.preventDefault();
+                      setBrowse(team.map((m) => "#/kaiju/" + m.id));
                       navigate("#/kaiju/" + id);
                     }}
                   >
