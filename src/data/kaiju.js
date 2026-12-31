@@ -454,8 +454,7 @@ export const KAIJU = [
             [5, 130],
             [4, 900],
             [6, 220],
-            [7, 300],
-            [0, 300],
+            [0, 600],
           ],
           // Tapped again once his bubble is full, it pops: he's startled,
           // blinks a few times, and drifts back off.
@@ -468,7 +467,8 @@ export const KAIJU = [
             [12, 160],
             [13, 120],
             [12, 500],
-            [0, 520],
+            [13, 220],
+            [0, 300],
           ],
           // Then he gets really angry: his beard bristles up, spikes rising,
           // and waves against gravity before it settles.
