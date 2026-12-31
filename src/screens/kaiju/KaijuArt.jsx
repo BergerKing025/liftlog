@@ -20,6 +20,12 @@ const SCENE_W = 118;
 const SCENE_H = 125;
 const PLATFORM_Y = 101; // the platform's middle, in scene pixels
 const PLATFORM_X = 59;
+const [SCENE_FULL_W, SCENE_FULL_H, PLATFORM_FULL_X, PLATFORM_FULL_Y] = [
+  SCENE_W,
+  SCENE_H,
+  PLATFORM_X,
+  PLATFORM_Y,
+];
 
 export function TypeChip({ type, small }) {
   return (
@@ -102,7 +108,16 @@ export function bannerCrop(forms) {
   return Math.max(0, c);
 }
 
-export function KaijuStage({ sp, crop = 0, children, className = "" }) {
+// `plain`: a bare window (the Gymdex page's) instead of the city scene: a
+// wider grid of the same pixel size with the platform near the bottom.
+const PLAIN = { w: 90, h: 72, px: 45, py: 64 };
+
+export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
+  let SCENE_W = plain ? PLAIN.w : SCENE_FULL_W;
+  let SCENE_H = plain ? PLAIN.h : SCENE_FULL_H;
+  let PLATFORM_X = plain ? PLAIN.px : PLATFORM_FULL_X;
+  let PLATFORM_Y = plain ? PLAIN.py : PLATFORM_FULL_Y;
+  if (plain) crop = 0;
   let pct = (v, of) => (v / of) * 100 + "%";
   let canvas = sp.canvas || 64;
   let spriteTop = sp.art
@@ -122,7 +137,9 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
   shadowW += shadowW % 2;
   const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;
-  let shadowY = PLATFORM_Y - 3 - Math.floor((SH_H - 5) / 2);
+  // `shadowLift` moves it up that many rows (more of it behind the body).
+  let shadowY =
+    PLATFORM_Y - 3 - Math.floor((SH_H - 5) / 2) - (sp.shadowLift || 0);
   // The shadow is a set of scene pixels: flat ellipses merged into one shape,
   // drawn in one even shade (so overlaps don't get darker).
   let px = new Set();
@@ -185,7 +202,9 @@ export function KaijuStage({ sp, crop = 0, children, className = "" }) {
         className="kj-scene"
         style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
       >
-        <img className="kj-px kj-bg" src={kaijuSrc("scene.png")} alt="" />
+        {!plain && (
+          <img className="kj-px kj-bg" src={kaijuSrc("scene.png")} alt="" />
+        )}
         {shadows}
         {sp.art ? (
           <img

@@ -317,85 +317,97 @@ function DexPage({ S, sp, stage, desk }) {
     (c) => stageFor(sp, k.owned[c].xp) === stage,
   ).length;
   let rarity = sp.unlock ? "rare" : sp.rarity;
+  let num = String(dexNum(sp.id, stage)).padStart(3, "0");
+  // A GBA-style summary screen: pixel windows on a striped field.
   return (
-    <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
-      <button className="kj-back" onClick={goBack}>
-        <ChevronLeft size={18} aria-hidden="true" /> Back
-      </button>
-      <div className="kj-detail-grid">
-        <div className="kj-detail-art">
+    <div className={"kj-gba" + (desk ? " desk" : "")}>
+      <div className="gba-bar">
+        <button className="gba-back" onClick={goBack}>
+          ◀ BACK
+        </button>
+        <h1 className="gba-title">GYMDEX</h1>
+        <span className="gba-barnum" aria-hidden="true">
+          {num}
+        </span>
+      </div>
+      <div className="gba-grid">
+        <div className="gba-win gba-stagewin">
           <KaijuStage
+            plain
             sp={formArt(sp, stage, false)}
-            crop={BANNER_CROP}
-            className={"kj-banner" + (known ? "" : " kj-banner-sil")}
+            className={known ? "" : "kj-banner-sil"}
           />
         </div>
-        <div className="kj-detail-info">
-          <div className="kj-namerow">
-            <div>
-              <h1 className="disp kj-name">{name}</h1>
-              <div className="small muted">
-                {fmtDex(dexNum(sp.id, stage))}
+        <div className="gba-info">
+          <div className="gba-win gba-plate">
+            <div className="gba-namerow">
+              <h2 className="gba-name">{name.toUpperCase()}</h2>
+              <span className="gba-num">No.{num}</span>
+            </div>
+            <div className="gba-namerow">
+              <div className="kj-types">
+                {sp.types.map((t) => (
+                  <TypeChip key={t} type={t} />
+                ))}
               </div>
+              <span className="gba-rarity">
+                <RaritySymbol r={rarity} size={2} />
+                {rarity.toUpperCase()}
+              </span>
             </div>
           </div>
-          <div className="kj-types-row">
-            <div className="kj-types">
-              {sp.types.map((t) => (
-                <TypeChip key={t} type={t} />
-              ))}
-            </div>
-            <Rarity r={rarity} />
-          </div>
-          <p className="kj-dex-text">
-            {known
-              ? text || "No field notes on this one yet."
-              : "You haven't met this kaiju yet."}
-          </p>
           {sp.forms.length > 1 && (
-            <div>
-              <div className="kj-eyebrow">Evolution</div>
-              <div className="kj-evo">
+            <div className="gba-win gba-evowin">
+              <div className="gba-label">EVOLUTION</div>
+              <div className="gba-evo">
                 {sp.forms.map((fname, i) => {
                   let see = bestStage(k, sp) >= i || BETA_REVEAL;
                   return (
                     <React.Fragment key={i}>
                       {i > 0 && (
-                        <span className="kj-evo-lv">Lv {EVOLVE_AT[i - 1]}</span>
+                        <span className="gba-evo-lv">Lv{EVOLVE_AT[i - 1]}</span>
                       )}
-                      <div
-                        className={"kj-evo-step" + (i === stage ? " cur" : "")}
+                      <a
+                        className={"gba-evo-step" + (i === stage ? " cur" : "")}
+                        href={previewHref(sp.id, i)}
+                        aria-label={see ? fname : "Unknown form"}
+                        aria-current={i === stage ? "page" : undefined}
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          navigate(previewHref(sp.id, i), { replace: true });
+                        }}
                       >
-                        <a
-                          className="kj-evo-box"
-                          href={previewHref(sp.id, i)}
-                          aria-label={see ? fname : "Unknown form"}
-                          aria-current={i === stage ? "page" : undefined}
-                          onClick={(ev) => {
-                            ev.preventDefault();
-                            navigate(previewHref(sp.id, i), { replace: true });
-                          }}
-                        >
+                        <span className="gba-evo-box">
                           <KaijuThumb
                             sp={formArt(sp, i, false)}
-                            box={desk ? 128 : 56}
+                            box={desk ? 128 : 64}
                             silhouette={!see}
                           />
-                        </a>
-                        <span className="kj-evo-l">{see ? fname : "???"}</span>
-                      </div>
+                        </span>
+                        <span className="gba-evo-name">
+                          {see ? fname.toUpperCase() : "???"}
+                        </span>
+                      </a>
                     </React.Fragment>
                   );
                 })}
               </div>
             </div>
           )}
+          <div className="gba-win gba-text">
+            <p>
+              {known
+                ? text || "No field notes on this one yet."
+                : "You haven't met this kaiju yet."}
+            </p>
+          </div>
           <button
-            className="btn big ghost"
+            className="gba-btn"
             disabled={!here}
             onClick={() => navigate(collectionHref(sp.id, stage))}
           >
-            Collection ({here})
+            <span>▶ COLLECTION</span>
+            <span>×{here}</span>
           </button>
         </div>
       </div>

@@ -76,11 +76,13 @@ export const KAIJU = [
     th: 39,
     foot: 60,
     shadow: 42, // the goo spreads at the base
+    shadowH: 8,
+    shadowLift: 2, // mostly behind the body, one row in front
     artForms: [null, "core2", "core3"],
     formSizes: [
       null,
-      { tw: 54, th: 53, foot: 60, shadow: 46 },
-      { tw: 39, th: 63, foot: 63, shadow: 30 },
+      { tw: 54, th: 53, foot: 60, shadow: 46, shadowH: 5, shadowLift: 0 },
+      { tw: 39, th: 63, foot: 63, shadow: 30, shadowH: 5, shadowLift: 0 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
     dex: [
