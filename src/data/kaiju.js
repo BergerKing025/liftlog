@@ -239,15 +239,17 @@ export const KAIJU = [
           "arms2-upr",
         ],
         // Tap: a big gorilla chest pound: as one fist slams his chest the
-        // other swings up high, back and forth.
+        // other swings up high, back and forth; then he settles back into his
+        // flex with his mouth shut for a beat before it opens again.
         taps: [
           [
-            [7, 85],
-            [8, 85],
-            [7, 85],
-            [8, 85],
-            [7, 85],
-            [8, 100],
+            [7, 125],
+            [8, 125],
+            [7, 125],
+            [8, 125],
+            [7, 125],
+            [8, 125],
+            [1, 260],
           ],
         ],
         seq: [
