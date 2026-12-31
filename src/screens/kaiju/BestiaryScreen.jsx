@@ -335,8 +335,7 @@ function DexPage({ S, sp, stage, desk }) {
             <div>
               <h1 className="disp kj-name">{name}</h1>
               <div className="small muted">
-                Gymdex {fmtDex(dexNum(sp.id, stage))}
-                {found ? "" : " · Not met yet"}
+                {fmtDex(dexNum(sp.id, stage))}
               </div>
             </div>
           </div>
