@@ -147,11 +147,43 @@ function TeamCard({ S, id, update, notify }) {
   );
 }
 
+// Locks page scrolling while everything fits above the tab bar, so a screen
+// that fits doesn't drift or bounce (iPhones can scroll a page a little
+// even when it fits).
+function useFitLock(ref, deps) {
+  useLayoutEffect(() => {
+    let html = document.documentElement;
+    let prev = [html.style.overflow, document.body.style.overflow];
+    let check = () => {
+      let el = ref.current;
+      if (!el) return;
+      let nav = document.querySelector(".nav");
+      let navTop = nav
+        ? nav.getBoundingClientRect().top + 22
+        : window.innerHeight;
+      let bottom = el.getBoundingClientRect().bottom + window.scrollY;
+      let fits = bottom + 16 <= navTop;
+      html.style.overflow = fits ? "hidden" : prev[0];
+      document.body.style.overflow = fits ? "hidden" : prev[1];
+      if (fits) window.scrollTo(0, 0);
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("resize", check);
+      html.style.overflow = prev[0];
+      document.body.style.overflow = prev[1];
+    };
+  }, deps);
+}
+
 export function TeamScreen({ S, update, notify }) {
   let k = S.kaiju;
   let team = k.team.filter((t) => k.owned[t]);
+  let ref = useRef(null);
+  useFitLock(ref, [team.length, S.settings.layout]);
   return (
-    <div className={gbaClass(S)}>
+    <div className={gbaClass(S)} ref={ref}>
       <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} />
       <KaijuSwitch on="team" />
       <div className="gba-win gba-text gba-lead">

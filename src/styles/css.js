@@ -1455,7 +1455,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-btn:disabled{background:#D6DAE0;color:#7A8294;box-shadow:0 -4px 0 0 #7A8294,0 4px 0 0 #7A8294,-4px 0 0 0 #7A8294,4px 0 0 0 #7A8294,inset 0 -4px 0 #BCC2CA;cursor:default}
 .ll .gba-back:focus-visible,.ll .gba-btn:focus-visible,.ll .gba-evo-step:focus-visible{outline:3px solid #FFE08A;outline-offset:4px}
 .ll.desk .page:has(>.kj-gba){padding-bottom:24px}
-.ll:not(.desk) .page:has(>.kj-gba){padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.ll:not(.desk) .page:has(>.kj-gba){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ll .kj-gba.desk{max-width:1180px;margin:0 auto;width:100%}
 .ll .kj-gba.desk .gba-bar{margin:0}
 .ll .kj-gba.desk .gba-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(520px,6fr);gap:28px;align-items:start}
