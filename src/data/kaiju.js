@@ -598,9 +598,9 @@ export const KAIJU = [
           [1, 1800],
           [3, 130],
           [1, 1600],
-          [5, 65],
-          [4, 65],
-          [5, 65],
+          [5, 100],
+          [4, 260],
+          [5, 100],
           [1, 1300],
         ],
         // Tapped: a hop, crouch to spring to leap and back down. It waits
