@@ -602,9 +602,12 @@ function PixelShadow({ sp, k, frame }) {
       h,
     );
   if (sp.art && sp.contacts)
-    for (let [cx, cw, yb] of sp.contacts) {
+    for (let [cx, cw, yb, ch = 6] of (sp.anim &&
+      sp.anim.contactsBy &&
+      sp.anim.contactsBy[frame]) ||
+      sp.contacts) {
       cw += cw % 2;
-      ellipse(cx - cw / 2 + 0.5, yb - 4 - foot, cw, 6);
+      ellipse(cx - cw / 2 + 0.5, yb + 2 - ch - foot, cw, ch);
     }
   if (!px.length) return null;
   let x0 = Math.min(...px.map((q) => q.x));

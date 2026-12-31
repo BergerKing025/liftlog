@@ -223,13 +223,16 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
   // its contacts then make the whole shadow.
   if (sp.shadow !== 0) ellipse(shadowX, shadowY, shadowW, SH_H);
   // A form that stands on points at different depths (fists, feet) can list
-  // `contacts`: [centre x, width, bottom row] in its own canvas pixels. Each
+  // `contacts`: [centre x, width, bottom row, height = 6] in its own canvas pixels. Each
   // adds a small shadow right under it, joined to the body's shadow.
   let spriteLeft = PLATFORM_X - canvas / 2;
   if (sp.art && sp.contacts)
-    for (let [cx, w, yb] of sp.contacts) {
+    for (let [cx, w, yb, ch = 6] of (sp.anim &&
+      sp.anim.contactsBy &&
+      sp.anim.contactsBy[frame]) ||
+      sp.contacts) {
       w += w % 2;
-      ellipse(spriteLeft + cx - w / 2 + 0.5, spriteTop + yb - 4, w, 6);
+      ellipse(spriteLeft + cx - w / 2 + 0.5, spriteTop + yb + 2 - ch, w, ch);
     }
   let runs = [];
   for (let k of [...px].sort((p, q) => p - q)) {
