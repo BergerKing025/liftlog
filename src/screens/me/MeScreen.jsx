@@ -16,6 +16,9 @@ import {
   weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
 import { Menu } from "../../ui/icons.jsx";
+import { formArt } from "../../data/kaiju.js";
+import { displayName, speciesOf, stageFor } from "../../logic/kaiju.js";
+import { KaijuThumb } from "../kaiju/KaijuArt.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
@@ -61,6 +64,11 @@ export function MeScreen({
       : null,
     b ? "BMI " + fmtNum(b) : null,
   ].filter(Boolean);
+  let kj = t.kaiju;
+  let team = (kj && kj.picked !== false ? kj.team || [] : [])
+    .filter((id) => kj.owned[id])
+    .map((id) => ({ id, sp: speciesOf(kj, id), o: kj.owned[id] }))
+    .filter((m) => m.sp);
   let workouts = useMemo(
     () => new Set(t.log.filter((e) => e.ex !== "Run").map((e) => e.date)).size,
     [t.log],
@@ -114,6 +122,25 @@ export function MeScreen({
                 ))}
               </div>
             </div>
+            {team.length > 0 && (
+              <div className="me-team" aria-label="Your team">
+                {team.map(({ id, sp, o }) => (
+                  <a
+                    key={id}
+                    className="me-teammate"
+                    href={"#/bestiary/" + id}
+                    title={displayName(sp, o)}
+                    aria-label={displayName(sp, o)}
+                    onClick={(ev) => {
+                      ev.preventDefault();
+                      navigate("#/bestiary/" + id);
+                    }}
+                  >
+                    <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={48} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           {!part && (
             <div className="me-stats">

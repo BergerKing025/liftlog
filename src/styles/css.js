@@ -408,6 +408,11 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .ex-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .ll .me-top{display:flex;justify-content:flex-end;margin-bottom:-4px}
 .ll .me-head{display:flex;gap:14px;align-items:center}
+.ll .me-head{flex-wrap:wrap;row-gap:4px}
+.ll .me-team{display:flex;align-items:flex-end;gap:6px;flex:0 0 100%;padding-left:78px;box-sizing:border-box}
+.ll.desk .me-team{flex:none;padding-left:0}
+.ll .me-teammate{width:48px;height:48px;display:flex;align-items:flex-end;justify-content:center;border-radius:10px}
+.ll .me-teammate:hover{background:rgba(0,0,0,.05)}
 .ll .me-avatar{width:64px;height:64px;border-radius:16px;flex:none}
 .ll .me-name{font-size:30px;line-height:1.05;margin:0}
 .ll .mm-numbers{margin-top:14px}
