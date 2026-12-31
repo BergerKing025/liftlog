@@ -1546,7 +1546,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll.desk .kj-gba .kj-tile.big .kj-tile-art{height:132px}
 .ll.desk .kj-gba .kj-tile.big .kj-tile-art img{zoom:1}
 .ll .gba-stagewin{position:relative}
-.ll .gba-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ll .gba-arrow{position:absolute;bottom:12px;z-index:3;width:40px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ll .gba-arrow.l{left:6px}.ll .gba-arrow.r{right:6px}
 .ll .gba-arrow .kj-pa-fill{fill:#FFF}.ll .gba-arrow .kj-pa-edge{fill:var(--gba-ink)}.ll .gba-arrow .kj-pa-ink{fill:var(--gba-ink)}
 .ll .gba-arrow:active .kj-pa-fill{fill:#FFE08A}
