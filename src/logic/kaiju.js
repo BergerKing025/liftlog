@@ -1,5 +1,6 @@
 import { EVOLVE_AT, KAIJU, RENAMED_KINDS, kaijuById } from "../data/kaiju.js";
 import { getExerciseConfig } from "./exercises.js";
+import { runMinutes } from "./runs.js";
 
 // Kaiju: a team of up to three goes on every workout and earns XP, and each
 // finished workout brings an encounter. State lives in state.kaiju:
@@ -197,8 +198,18 @@ export function ensureKaiju(state, date) {
   return k === state.kaiju ? state : { ...state, kaiju: k };
 }
 
-const musclesOf = (state, ex) =>
-  (getExerciseConfig(ex, state) || {}).muscles || [];
+// A cardio exercise (a run, or a custom exercise of the Cardio type) counts
+// for the Cardio type.
+const musclesOf = (state, ex) => {
+  let c = getExerciseConfig(ex, state) || {};
+  let ms = c.muscles || [];
+  return c.type === "Cardio" || ex === "Run" ? [...ms, "Cardio"] : ms;
+};
+// A run counts as one set per 5 minutes (1 to 12), so a longer run earns more.
+const setsIn = (e) =>
+  e.ex === "Run"
+    ? Math.max(1, Math.min(12, Math.round((runMinutes(e.sets[0]) || 5) / 5)))
+    : e.sets.length;
 
 // Sets per muscle group in a workout, counting at most SET_CAP sets in the
 // order they were logged.
@@ -208,7 +219,7 @@ function countSets(state, entries) {
   let byMuscle = {};
   let perEx = [];
   entries.forEach((e) => {
-    let n = Math.min(left, e.sets.length);
+    let n = Math.min(left, setsIn(e));
     if (n <= 0) return;
     left -= n;
     total += n;
@@ -235,12 +246,15 @@ function pickEncounter(counts, rand) {
 
 function pickKind(counts, rand) {
   let pool = KAIJU.filter((k) => !k.unlock); // starters can show up too
+  // Cardio kaiju only ever show up after cardio (a run).
   let weights = pool.map(
     (k) =>
       RARITY_WEIGHT[k.rarity] *
       (setsOnTypes(counts, k.types) > 0
         ? 1 + setsOnTypes(counts, k.types)
-        : 0.15),
+        : k.types.includes("Cardio")
+          ? 0
+          : 0.15),
   );
   let sum = weights.reduce((a, b) => a + b, 0);
   let r = rand() * sum;

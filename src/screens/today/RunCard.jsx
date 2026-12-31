@@ -7,6 +7,7 @@ import {
 } from "../../logic/achievements.js";
 import { entriesFor } from "../../logic/exercises.js";
 import { computeBaselines } from "../../logic/medals.js";
+import { applyWorkout, displayName, speciesOf } from "../../logic/kaiju.js";
 import {
   fmtPace,
   hitsDistanceGoal,
@@ -96,6 +97,21 @@ export function RunCard({ S: t, update, notify }) {
       },
       today(),
     );
+    // A run counts for the kaiju too: the team earns EXP (Cardio kaiju get
+    // the type bonus) and a kaiju shows up, a Cardio one most likely.
+    let kj = t.kaiju
+      ? applyWorkout(
+          { ...t, log: [...t.log, d] },
+          {
+            entries: [d],
+            prs: [],
+            finishedPlan: false,
+            date: today(),
+            day: "",
+            unlockedAch: { ...(t.achSeen || {}), ...(D.state.achSeen || {}) },
+          },
+        )
+      : null;
     update((x) => {
       let T = {
         ...x,
@@ -106,10 +122,16 @@ export function RunCard({ S: t, update, notify }) {
         ...(x.achSeen || {}),
         ...(D.state.achSeen || {}),
       };
+      if (kj) T.kaiju = kj.state.kaiju;
       return T;
     });
     if (D.newly.length) {
       $ += " " + achievementToast(D.newly);
+    }
+    let met = kj && kj.result.meets.find((m) => !m.milestone);
+    if (met) {
+      let k2 = kj.state.kaiju;
+      $ += ` ${displayName(speciesOf(k2, met.id), k2.owned[met.id])} showed up!`;
     }
     notify($);
     u(false);

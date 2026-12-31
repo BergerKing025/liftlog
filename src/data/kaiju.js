@@ -2,7 +2,8 @@
 // (Core blob, Arms gibbon, Legs frog) have art so far; the rest are
 // placeholders (name, types, rarity) until their sprites are drawn.
 //
-//   types    muscle groups from the exercise library. Sets that work one of
+//   types    muscle groups from the exercise library, or Cardio (runs and other
+//            cardio exercises). Sets that work one of
 //            them earn this kaiju bonus XP, and training them makes it more
 //            likely to show up after a workout.
 //   rarity   common | uncommon | rare (how often it shows up)
@@ -31,6 +32,7 @@ export const KAIJU_TYPES = [
   "Core",
   "Traps",
   "Forearms",
+  "Cardio",
 ];
 
 export const TYPE_COLORS = {
@@ -46,6 +48,7 @@ export const TYPE_COLORS = {
   Core: "#8A6D3B",
   Traps: "#2F7D78",
   Forearms: "#5F7F2E",
+  Cardio: "#1F8FB8",
 };
 
 export const EVOLVE_AT = [15, 35];
@@ -230,6 +233,10 @@ export const KAIJU = [
       ach: "record-breaker",
       label: "Earn the Record Breaker achievement",
     },
+  }),
+  // Cardio: shows up only after cardio (runs). Placeholder name and art.
+  K(21, "marathon", "Marathon", ["Cardio"], "uncommon", {
+    meet: "Something jogged up beside you on the track…",
   }),
 ];
 
