@@ -254,11 +254,7 @@ export const KAIJU = [
           // Or a bodybuilder's "most muscular" crab flex, gritting his teeth.
           [
             [5, 130],
-            [9, 450],
-            [5, 70],
-            [9, 70],
-            [5, 70],
-            [9, 500],
+            [9, 1000],
             [5, 140],
           ],
         ],
