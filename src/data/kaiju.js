@@ -619,6 +619,7 @@ export const KAIJU = [
           "legs2-lick",
           "legs2-lick1",
           "legs2-leap2",
+          "legs2-land",
         ],
         seq: [
           [1, 1800],
@@ -637,7 +638,8 @@ export const KAIJU = [
             [2, 130],
             [0, 450],
             [6, 450],
-            [2, 240],
+            [2, 150],
+            [7, 160],
             [1, 200],
           ],
         ],
@@ -647,6 +649,10 @@ export const KAIJU = [
           "legs2-spring": [[54, 12, 56]],
           "legs2-leap": [[22.5, 14, 56]],
           "legs2-leap2": [[47, 12, 56]],
+          "legs2-land": [
+            [20.5, 12, 54],
+            [53, 12, 56],
+          ],
           legs2: [
             [20.5, 12, 53],
             [35.5, 8, 56],
