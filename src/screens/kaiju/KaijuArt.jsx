@@ -165,6 +165,8 @@ export function bannerCrop(forms) {
     if (!sp.art) continue;
     let headTop =
       PLATFORM_Y - sp.foot - (sp.float ? 7 : 0) + (sp.foot - sp.th + 1);
+    // An animation frame can reach higher than the trimmed box.
+    headTop -= (sp.anim && sp.anim.reach) || 0;
     c = Math.min(c, headTop - 2);
   }
   return Math.max(0, c);

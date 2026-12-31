@@ -1319,6 +1319,8 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-spot-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .ll .kj-spot-k{position:absolute;bottom:18%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;transition:left .45s cubic-bezier(.4,0,.2,1),bottom .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),filter .45s,opacity .45s}
 .ll .kj-spot-k img{position:relative;z-index:1}
+.kj-spr{position:relative;z-index:1;display:block;pointer-events:auto}
+.kj-spot-k .kj-spr img{position:absolute;max-width:none}
 .ll .kj-spot-sh{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);fill:#000;opacity:.5}
 .ll .kj-spot-k.p0{transform:translateX(-50%) scale(1);z-index:3;cursor:default}
 .ll .kj-spot-k.p1{left:79%;bottom:38%;transform:translateX(-50%) scale(.5);z-index:1;filter:brightness(.4) saturate(.7)}

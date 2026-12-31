@@ -528,10 +528,34 @@ function PixelArrow({ dir }) {
 // A starter's sprite at 4x, playing its idle animation if it has one.
 function StarterSprite({ a, front }) {
   let [frame, poke] = useKaijuFrame(a);
+  let box = a.anim && a.anim.box;
+  let click = front && poke ? poke : undefined;
+  // A frame that reaches past the trimmed box (a stretch) is drawn from the
+  // full 64 px file, placed so the box lines up and the rest overflows.
+  if (box)
+    return (
+      <span
+        className="kj-spr"
+        onClick={click}
+        style={{ width: box[2] * 4, height: a.th * 4 }}
+      >
+        <img
+          className="kj-px"
+          src={kaijuSrc(frame + ".png")}
+          alt=""
+          style={{
+            left: -box[0] * 4,
+            top: -box[1] * 4,
+            width: 256,
+            height: 256,
+          }}
+        />
+      </span>
+    );
   return (
     <img
       className="kj-px"
-      onClick={front && poke ? poke : undefined}
+      onClick={click}
       src={kaijuSrc(frame + "-t.png")}
       alt=""
       height={a.th * 4}

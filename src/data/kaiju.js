@@ -84,27 +84,42 @@ export const KAIJU = [
     shadow: 42, // the goo spreads at the base
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
-    // Idle: a goo wobble (squash, stretch), a pause, a content blink with the
-    // mouth closing.
+    // Idle: a goo wobble (squash), a pause, a content blink with the mouth
+    // closing. Tap: a squash, then it stretches up thin and holds at the top.
+    // `box`: where the trimmed (-t) box sits on the 64 px frame; the tall
+    // frame reaches above it, by `reach` rows.
     anim: {
       frames: [
         "core1",
         "core1-squash",
-        "core1-stretch",
+        "core1-thin",
+        "core1-tall",
         "core1-half",
         "core1-shut",
       ],
+      box: [10, 20, 44],
+      reach: 6,
       seq: [
         [0, 2200],
         [1, 150],
         [0, 150],
-        [2, 150],
-        [0, 150],
         [1, 150],
         [0, 2200],
-        [3, 70],
-        [4, 160],
-        [3, 70],
+        [4, 70],
+        [5, 160],
+        [4, 70],
+      ],
+      taps: [
+        [
+          [1, 140],
+          [0, 90],
+          [2, 90],
+          [3, 650],
+          [2, 90],
+          [0, 90],
+          [1, 140],
+          [0, 120],
+        ],
       ],
     },
     artForms: [null, "core2", "core3"],
