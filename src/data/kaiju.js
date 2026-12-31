@@ -302,7 +302,7 @@ export const KAIJU = [
     foot: 60,
     contacts: [[18.5, 10, 60]], // the knuckles on the ground
     // Idle: a rest, then he glances up as he notices an itch and scratches
-    // (the hand shifts back and forth), looks back down; later a blink.
+    // (his fingers rake and curl on his head), looks back down; later a blink.
     anim: {
       frames: [
         "arms1",
@@ -317,6 +317,8 @@ export const KAIJU = [
         "arms1-drum",
         "arms1-drum-mid",
         "arms1-drum-hit",
+        "arms1-rake",
+        "arms1-claw",
       ],
       // The knuckle shadow shrinks under the raised fist.
       contactsBy: {
@@ -328,11 +330,12 @@ export const KAIJU = [
       seq: [
         [0, 2200],
         [2, 450],
-        [3, 140],
-        [2, 140],
-        [3, 140],
-        [2, 140],
-        [3, 140],
+        [12, 140],
+        [13, 140],
+        [12, 140],
+        [13, 140],
+        [12, 140],
+        [13, 140],
         [2, 350],
         [0, 2600],
         [4, 60],
