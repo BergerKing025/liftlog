@@ -153,7 +153,10 @@ export const KAIJU = [
           "core2-ds3",
           "core2-ds4",
           "core2-ds5",
+          "core2-heave",
         ],
+        box: [4, 8, 54],
+        reach: 5,
         seq: [
           [0, 180],
           [1, 180],
@@ -185,6 +188,15 @@ export const KAIJU = [
           [9, 180],
           [10, 180],
           [11, 180],
+        ],
+        // Tap: the big heave. He grits his teeth and shoves himself up tall.
+        taps: [
+          [
+            [6, 120],
+            [12, 1000],
+            [6, 160],
+            [0, 150],
+          ],
         ],
       },
     ],

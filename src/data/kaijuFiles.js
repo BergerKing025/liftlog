@@ -91,6 +91,8 @@ export const KAIJU_FILES = {
   "core2-ds4.png": "5ba093f0",
   "core2-ds5-t.png": "96dde832",
   "core2-ds5.png": "fa1ac62f",
+  "core2-heave-t.png": "22d502d1",
+  "core2-heave.png": "ba3d3dfe",
   "core2-strain-t.png": "45e5b4fe",
   "core2-strain.png": "20e2c117",
   "core2-t.png": "7c0f8718",
