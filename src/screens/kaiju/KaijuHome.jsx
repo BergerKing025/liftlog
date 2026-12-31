@@ -29,17 +29,36 @@ export const kaijuTeamHref = "#/kaiju";
 export const kaijuCollectionHref = "#/kaiju/collection";
 export const kaijuPickHref = "#/kaiju/pick";
 
+// The red title bar every kaiju screen opens with (GBA style): an optional
+// Back on the left, the title in the middle, a short note on the right.
+export function GbaBar({ title, onBack, right }) {
+  return (
+    <div className="gba-bar">
+      {onBack ? (
+        <button className="gba-back" onClick={onBack}>
+          ◀ BACK
+        </button>
+      ) : (
+        <span />
+      )}
+      <h1 className="gba-title">{title}</h1>
+      <span className="gba-barnum">{right}</span>
+    </div>
+  );
+}
+
+// Team, Collection and Gymdex, as pixel tabs under the title bar.
 export function KaijuSwitch({ on }) {
   return (
-    <div className="seg viewseg" role="group" aria-label="Show">
+    <div className="gba-tabs" role="group" aria-label="Show">
       {[
-        ["team", "Team", kaijuTeamHref],
-        ["collection", "Collection", kaijuCollectionHref],
-        ["gymdex", "Gymdex", "#/gymdex"],
+        ["team", "TEAM", kaijuTeamHref],
+        ["collection", "COLLECTION", kaijuCollectionHref],
+        ["gymdex", "GYMDEX", "#/gymdex"],
       ].map(([k, label, href]) => (
         <button
           key={k}
-          className={"segb" + (on === k ? " on" : "")}
+          className={"gba-tab" + (on === k ? " on" : "")}
           aria-pressed={on === k}
           onClick={() => navigate(href)}
         >
@@ -49,8 +68,23 @@ export function KaijuSwitch({ on }) {
     </div>
   );
 }
+const isDesk = (S) => S.settings.layout === "desktop";
+const gbaClass = (S, extra = "") =>
+  "kj-gba" + (isDesk(S) ? " desk" : "") + (extra ? " " + extra : "");
 
 const open = (key) => navigate("#/kaiju/" + key);
+
+// A GBA-style EXP bar: a dark frame with a blue fill.
+export function ExpBar({ into, need }) {
+  return (
+    <div className="gba-exp" aria-hidden="true">
+      <span>EXP</span>
+      <i>
+        <b style={{ width: Math.min(100, (into / need) * 100) + "%" }} />
+      </i>
+    </div>
+  );
+}
 
 function TeamCard({ S, id, update, notify }) {
   let k = S.kaiju;
@@ -60,7 +94,7 @@ function TeamCard({ S, id, update, notify }) {
   let stage = stageFor(sp, o.xp);
   let next = stage < sp.forms.length - 1 ? EVOLVE_AT[stage] : null;
   return (
-    <div className="kj-tcard kj-teamcard">
+    <div className="gba-win kj-teamcard">
       <button
         className="kj-teamopen"
         aria-label={"Open " + displayName(sp, o)}
@@ -71,23 +105,18 @@ function TeamCard({ S, id, update, notify }) {
         </div>
         <div className="kj-tbody">
           <div className="kj-trow">
-            <span className="kj-tname">{displayName(sp, o)}</span>
-            <span className="kj-tlv">Lv {li.lv}</span>
+            <span className="kj-tname">{displayName(sp, o).toUpperCase()}</span>
+            <span className="kj-tlv">Lv{li.lv}</span>
           </div>
           <div className="kj-types">
             {sp.types.map((t) => (
               <TypeChip key={t} type={t} />
             ))}
           </div>
-          <div className="kj-bar" aria-hidden="true">
-            <i
-              className="kj-bar-old"
-              style={{ width: (li.into / li.need) * 100 + "%" }}
-            />
-          </div>
+          <ExpBar into={li.into} need={li.need} />
           <div className="kj-tsub">
-            {li.need - li.into} XP to Lv {li.lv + 1}
-            {next ? ` · evolves at Lv ${next}` : ""}
+            {li.need - li.into} EXP to Lv{li.lv + 1}
+            {next ? ` · evolves at Lv${next}` : ""}
           </div>
         </div>
       </button>
@@ -100,7 +129,7 @@ function TeamCard({ S, id, update, notify }) {
             notify(`${displayName(sp, o)} left your team.`);
           }}
         >
-          <XIcon size={16} />
+          ✕
         </button>
       )}
     </div>
@@ -111,18 +140,15 @@ export function TeamScreen({ S, update, notify }) {
   let k = S.kaiju;
   let team = k.team.filter((t) => k.owned[t]);
   return (
-    <div className="stack kj-page">
+    <div className={gbaClass(S)}>
+      <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} />
       <KaijuSwitch on="team" />
-      <div className="kj-head">
-        <h1 className="disp kj-h1">Your Team</h1>
-        <span className="small muted">
-          <b className="kj-ink">{team.length}</b> of {TEAM_SIZE}
-        </span>
+      <div className="gba-win gba-text gba-lead">
+        <p>
+          Your team comes to every workout and earns EXP. Sets that work a
+          kaiju's muscles earn it bonus EXP.
+        </p>
       </div>
-      <p className="muted small kj-lead">
-        Your team comes to every workout and earns XP. Sets that work a kaiju's
-        muscles earn it bonus XP.
-      </p>
       <div className="kj-teamlist">
         {team.map((id) => (
           <TeamCard key={id} S={S} id={id} update={update} notify={notify} />
@@ -130,14 +156,14 @@ export function TeamScreen({ S, update, notify }) {
         {Array.from({ length: TEAM_SIZE - team.length }, (_, i) => (
           <button
             key={"open" + i}
-            className="kj-open kj-openbtn"
+            className="gba-win kj-openbtn"
             onClick={() => navigate(kaijuPickHref)}
           >
             <span className="kj-open-plus" aria-hidden="true">
               +
             </span>
             <span>
-              <b>Open slot</b>
+              <b>OPEN SLOT</b>
               <br />
               Pick a kaiju from your collection.
             </span>
@@ -192,20 +218,21 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
     navigate(kaijuTeamHref, { replace: true });
   };
   return (
-    <div className="stack kj-page">
+    <div className={gbaClass(S)}>
+      <GbaBar
+        title={pick ? "PICK A KAIJU" : "COLLECTION"}
+        onBack={pick ? () => navigate(kaijuTeamHref, { replace: true }) : null}
+        right={"×" + ids.length}
+      />
       {!pick && <KaijuSwitch on="collection" />}
-      <div className="kj-head">
-        <h1 className="disp kj-h1">{pick ? "Pick a Kaiju" : "Collection"}</h1>
-        <span className="small muted">
-          <b className="kj-ink">{ids.length}</b> kaiju
-        </span>
-      </div>
       {pick && (
-        <p className="muted small kj-lead">
-          {full
-            ? "Your team is full. Take someone off it first."
-            : "Tap a kaiju to add it to your team."}
-        </p>
+        <div className="gba-win gba-text gba-lead">
+          <p>
+            {full
+              ? "Your team is full. Take someone off it first."
+              : "Tap a kaiju to add it to your team."}
+          </p>
+        </div>
       )}
       <div className="kj-filters" role="group" aria-label="Sort">
         {onlyForm && (
@@ -230,14 +257,6 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
             {label}
           </button>
         ))}
-        {pick && (
-          <button
-            className="kj-filter"
-            onClick={() => navigate(kaijuTeamHref, { replace: true })}
-          >
-            Cancel
-          </button>
-        )}
       </div>
       <div className="kj-grid">
         {ids.map((id) => {
@@ -264,7 +283,7 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
               >
                 {name}
               </span>
-              <span className="kj-tile-lv">Lv {levelInfo(o.xp).lv}</span>
+              <span className="kj-tile-lv">Lv{levelInfo(o.xp).lv}</span>
               <span className="kj-stripe" aria-hidden="true">
                 {sp.types.map((t) => (
                   <i key={t} style={{ background: TYPE_COLORS[t] }} />
@@ -459,11 +478,8 @@ export function StarterScreen({ S, update, notify }) {
     };
   }, []);
   return (
-    <div className="kj-page kj-starter" ref={ref}>
-      <h1 className="disp kj-h1">Choose Your Starter</h1>
-      <p className="muted small kj-lead">
-        Your starter leads your team and grows with every workout.
-      </p>
+    <div className={gbaClass(S, "kj-starter")} ref={ref}>
+      <GbaBar title="CHOOSE A STARTER" />
       <div className={"kj-spot" + (ask ? " asking" : "")} aria-label="Starters">
         <SpotScene />
         {STARTERS.map((x, i) => {
@@ -507,8 +523,8 @@ export function StarterScreen({ S, update, notify }) {
         >
           <PixelArrow dir="r" />
         </button>
-        <div className="kj-spot-name disp" aria-live="polite">
-          {sp.name}
+        <div className="kj-spot-name" aria-live="polite">
+          {sp.name.toUpperCase()}
         </div>
         <div className="kj-spot-dots" aria-hidden="true">
           {STARTERS.map((x, i) => (
@@ -516,7 +532,7 @@ export function StarterScreen({ S, update, notify }) {
           ))}
         </div>
       </div>
-      <div className="kj-starter-info">
+      <div className="gba-win gba-text kj-starter-text">
         <div className="kj-starter-row">
           <span className="kj-types">
             {sp.types.map((t) => (
@@ -525,26 +541,26 @@ export function StarterScreen({ S, update, notify }) {
           </span>
         </div>
         {ask ? (
-          <div className="kj-textbox kj-starter-ask" role="status">
-            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
-            kaiju?
-          </div>
+          <p role="status">
+            So you want {sp.name.toUpperCase()}, the{" "}
+            {sp.types.join(" and ").toLowerCase()} kaiju?
+          </p>
         ) : (
-          <p className="kj-starter-intro">{sp.intro}</p>
+          <p>{sp.intro}</p>
         )}
       </div>
       {ask ? (
         <div className="kj-starter-yn">
-          <button className="btn big" onClick={pick}>
-            Yes
+          <button className="gba-btn" onClick={pick}>
+            <span>▶ YES</span>
           </button>
-          <button className="btn big ghost" onClick={() => setAsk(false)}>
-            No
+          <button className="gba-btn alt" onClick={() => setAsk(false)}>
+            <span>▶ NO</span>
           </button>
         </div>
       ) : (
-        <button className="btn big" onClick={() => setAsk(true)}>
-          Choose {sp.name}
+        <button className="gba-btn" onClick={() => setAsk(true)}>
+          <span>▶ CHOOSE {sp.name.toUpperCase()}</span>
         </button>
       )}
     </div>

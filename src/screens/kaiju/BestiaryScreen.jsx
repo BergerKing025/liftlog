@@ -32,7 +32,7 @@ import {
 } from "../../logic/kaiju.js";
 import { ChevronLeft, Lock, Pencil } from "../../ui/icons.jsx";
 import { KaijuStage, KaijuThumb, TypeChip, bannerCrop } from "./KaijuArt.jsx";
-import { KaijuSwitch, kaijuTeamHref } from "./KaijuHome.jsx";
+import { ExpBar, GbaBar, KaijuSwitch, kaijuTeamHref } from "./KaijuHome.jsx";
 
 // Every banner uses the same crop, so the scene never changes size.
 const BANNER_CROP = bannerCrop(
@@ -185,16 +185,17 @@ function List({ S, desk }) {
         : e.sp.types.includes(f),
   );
   return (
-    <div className="stack kj-page">
+    <div className={"kj-gba" + (desk ? " desk" : "")}>
+      <GbaBar title="GYMDEX" right={found + "/" + DEX.length} />
       <KaijuSwitch on="gymdex" />
-      <div className="kj-head">
-        <h1 className="disp kj-h1">Gymdex</h1>
-        <span className="small muted">
-          <b className="kj-ink">{found}</b> of {DEX.length} found
+      <div className="gba-win gba-found">
+        <span>FOUND</span>
+        <i aria-hidden="true">
+          <b style={{ width: (found / DEX.length) * 100 + "%" }} />
+        </i>
+        <span>
+          {found}/{DEX.length}
         </span>
-      </div>
-      <div className="kj-progress" aria-hidden="true">
-        <i style={{ width: (found / DEX.length) * 100 + "%" }} />
       </div>
       <div className="kj-filters" role="group" aria-label="Filter">
         {[["all", "All"], ...types.map((t) => [t, t])].map(([id, label]) => (
@@ -305,6 +306,61 @@ function Rarity({ r }) {
   );
 }
 
+// An evolution line in a window: each form opens its Gymdex page. `upTo`
+// (your copy's stage) hides later forms unless BETA_REVEAL; otherwise forms
+// you haven't reached show as silhouettes.
+function GbaEvo({ k, sp, stage, desk, upTo }) {
+  return (
+    <div className="gba-win gba-evowin">
+      <div className="gba-label">EVOLUTION</div>
+      <div className="gba-evo">
+        {sp.forms.map((fname, i) => {
+          let reached = upTo != null ? i <= upTo : bestStage(k, sp) >= i;
+          let see = reached || BETA_REVEAL;
+          let box = (
+            <KaijuThumb
+              sp={formArt(sp, i, upTo != null && i <= upTo)}
+              box={desk ? 128 : 64}
+              silhouette={!see}
+            />
+          );
+          return (
+            <React.Fragment key={i}>
+              {i > 0 && (
+                <span className="gba-evo-lv">Lv{EVOLVE_AT[i - 1]}</span>
+              )}
+              {upTo != null && !see ? (
+                <span className="gba-evo-step">
+                  <span className="gba-evo-box">
+                    <span className="gba-q">?</span>
+                  </span>
+                  <span className="gba-evo-name">???</span>
+                </span>
+              ) : (
+                <a
+                  className={"gba-evo-step" + (i === stage ? " cur" : "")}
+                  href={previewHref(sp.id, i)}
+                  aria-label={(see ? fname : "Unknown form") + " in the Gymdex"}
+                  aria-current={i === stage ? "page" : undefined}
+                  onClick={(ev) => {
+                    ev.preventDefault();
+                    navigate(previewHref(sp.id, i), { replace: true });
+                  }}
+                >
+                  <span className="gba-evo-box">{box}</span>
+                  <span className="gba-evo-name">
+                    {see ? fname.toUpperCase() : "???"}
+                  </span>
+                </a>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 // One form's Gymdex page: general facts about it, the same for everyone.
 function DexPage({ S, sp, stage, desk }) {
   let k = S.kaiju;
@@ -321,15 +377,7 @@ function DexPage({ S, sp, stage, desk }) {
   // A GBA-style summary screen: pixel windows on a striped field.
   return (
     <div className={"kj-gba" + (desk ? " desk" : "")}>
-      <div className="gba-bar">
-        <button className="gba-back" onClick={goBack}>
-          ◀ BACK
-        </button>
-        <h1 className="gba-title">GYMDEX</h1>
-        <span className="gba-barnum" aria-hidden="true">
-          {num}
-        </span>
-      </div>
+      <GbaBar title="GYMDEX" onBack={goBack} right={num} />
       <div className="gba-grid">
         <div className="gba-win gba-stagewin">
           <KaijuStage
@@ -357,42 +405,7 @@ function DexPage({ S, sp, stage, desk }) {
             </div>
           </div>
           {sp.forms.length > 1 && (
-            <div className="gba-win gba-evowin">
-              <div className="gba-label">EVOLUTION</div>
-              <div className="gba-evo">
-                {sp.forms.map((fname, i) => {
-                  let see = bestStage(k, sp) >= i || BETA_REVEAL;
-                  return (
-                    <React.Fragment key={i}>
-                      {i > 0 && (
-                        <span className="gba-evo-lv">Lv{EVOLVE_AT[i - 1]}</span>
-                      )}
-                      <a
-                        className={"gba-evo-step" + (i === stage ? " cur" : "")}
-                        href={previewHref(sp.id, i)}
-                        aria-label={see ? fname : "Unknown form"}
-                        aria-current={i === stage ? "page" : undefined}
-                        onClick={(ev) => {
-                          ev.preventDefault();
-                          navigate(previewHref(sp.id, i), { replace: true });
-                        }}
-                      >
-                        <span className="gba-evo-box">
-                          <KaijuThumb
-                            sp={formArt(sp, i, false)}
-                            box={desk ? 128 : 64}
-                            silhouette={!see}
-                          />
-                        </span>
-                        <span className="gba-evo-name">
-                          {see ? fname.toUpperCase() : "???"}
-                        </span>
-                      </a>
-                    </React.Fragment>
-                  );
-                })}
-              </div>
-            </div>
+            <GbaEvo k={k} sp={sp} stage={stage} desk={desk} />
           )}
           <div className="gba-win gba-text">
             <p>
@@ -441,228 +454,195 @@ function Detail({ S, id, update, notify, desk }) {
     setEditing(false);
     notify(nick.trim() ? "Nickname saved." : "Nickname cleared.");
   };
+  let rarity = sp.unlock ? "rare" : sp.rarity;
+  let copies = copiesOf(k, sp.id);
+  let num = String(dexNum(sp.id, stage)).padStart(3, "0");
   return (
-    <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
-      <button className="kj-back" onClick={goBack}>
-        <ChevronLeft size={18} aria-hidden="true" /> Back
-      </button>
-      <div className="kj-detail-grid">
-        <div className="kj-detail-art">
-          <KaijuStage
-            sp={formArt(sp, stage)}
-            crop={BANNER_CROP}
-            className="kj-banner"
-          >
-            {onTeam && <span className="kj-teamtag big">ON TEAM</span>}
+    <div className={"kj-gba" + (desk ? " desk" : "")}>
+      <GbaBar title="KAIJU" onBack={goBack} right={"Lv" + li.lv} />
+      <div className="gba-grid">
+        <div className="gba-win gba-stagewin">
+          <KaijuStage plain sp={formArt(sp, stage)}>
+            {onTeam && <span className="gba-teamtag">ON TEAM</span>}
           </KaijuStage>
         </div>
-        <div className="kj-detail-info">
-          {editing ? (
-            <form className="kj-rename" onSubmit={saveNick}>
-              <label className="field grow">
-                Nickname
+        <div className="gba-info">
+          <div className="gba-win gba-plate">
+            {editing ? (
+              <form className="gba-rename" onSubmit={saveNick}>
+                <label className="gba-label" htmlFor="kj-nick">
+                  NICKNAME
+                </label>
                 <input
-                  className="inp"
+                  id="kj-nick"
+                  className="gba-input"
                   value={nick}
                   maxLength={24}
                   autoFocus
                   placeholder={formName(sp, o.xp)}
                   onChange={(e) => setNick(e.target.value)}
                 />
-              </label>
-              <div className="row">
-                <button className="btn sm" type="submit">
-                  Save
-                </button>
-                <button
-                  className="btn sm ghost"
-                  type="button"
-                  onClick={() => {
-                    setNick(o.nick || "");
-                    setEditing(false);
-                  }}
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          ) : (
-            <div className="kj-namerow">
-              <div>
-                <h1 className="disp kj-name">{displayName(sp, o)}</h1>
-                <div className="small muted">
-                  {formName(sp, o.xp)} · {fmtDex(dexNum(sp.id, stage))}
+                <div className="gba-row">
+                  <button className="gba-sbtn" type="submit">
+                    SAVE
+                  </button>
+                  <button
+                    className="gba-sbtn alt"
+                    type="button"
+                    onClick={() => {
+                      setNick(o.nick || "");
+                      setEditing(false);
+                    }}
+                  >
+                    CANCEL
+                  </button>
                 </div>
-              </div>
-              <button className="btn sm ghost" onClick={() => setEditing(true)}>
-                <Pencil size={14} aria-hidden="true" /> Rename
-              </button>
-            </div>
-          )}
-          <div className="kj-types">
-            {sp.types.map((t) => (
-              <TypeChip key={t} type={t} />
-            ))}
-          </div>
-          <div>
-            <div className="kj-lvrow">
-              <b>Lv {li.lv}</b>
-              <span className="small muted">
-                {fmtThousands(li.into)} / {fmtThousands(li.need)} XP to Lv{" "}
-                {li.lv + 1}
-              </span>
-            </div>
-            <div className="kj-bar">
-              <i
-                className="kj-bar-old"
-                style={{ width: (li.into / li.need) * 100 + "%" }}
-              />
-            </div>
-          </div>
-          <div>
-            <div className="kj-eyebrow">Evolution</div>
-            <div className="kj-evo">
-              {sp.forms.map((name, i) => (
-                <React.Fragment key={i}>
-                  {i > 0 && (
-                    <span className="kj-evo-arrow" aria-hidden="true">
-                      ›
-                    </span>
-                  )}
-                  <div className={"kj-evo-step" + (i === stage ? " cur" : "")}>
-                    {i <= stage || BETA_REVEAL ? (
-                      <a
-                        className="kj-evo-box"
-                        href={previewHref(sp.id, i)}
-                        aria-label={name + " in the Gymdex"}
-                        onClick={(ev) => {
-                          ev.preventDefault();
-                          navigate(previewHref(sp.id, i), { replace: true });
-                        }}
-                      >
-                        <KaijuThumb
-                          sp={formArt(sp, i, i <= stage)}
-                          box={desk ? 128 : 56}
-                        />
-                      </a>
-                    ) : (
-                      <span className="kj-evo-box">
-                        <span className="kj-q">?</span>
-                      </span>
-                    )}
-                    <span className="kj-evo-l">
-                      {i <= stage ? name : "Lv " + EVOLVE_AT[i - 1]}
-                    </span>
+              </form>
+            ) : (
+              <>
+                <div className="gba-namerow">
+                  <h2 className="gba-name">
+                    {displayName(sp, o).toUpperCase()}
+                  </h2>
+                  <button
+                    className="gba-sbtn alt"
+                    onClick={() => setEditing(true)}
+                  >
+                    RENAME
+                  </button>
+                </div>
+                <div className="gba-namerow">
+                  <div className="kj-types">
+                    {sp.types.map((t) => (
+                      <TypeChip key={t} type={t} />
+                    ))}
                   </div>
-                </React.Fragment>
-              ))}
-            </div>
+                  <span className="gba-rarity">
+                    <RaritySymbol r={rarity} size={2} />
+                    {o.nick ? formName(sp, o.xp).toUpperCase() + " · " : ""}
+                    No.{num}
+                  </span>
+                </div>
+                <div className="gba-lvrow">
+                  <b className="gba-lv">Lv{li.lv}</b>
+                  <ExpBar into={li.into} need={li.need} />
+                  <span className="gba-num">
+                    {fmtThousands(li.into)}/{fmtThousands(li.need)}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
-          <div className="kj-stats">
+          {sp.forms.length > 1 && (
+            <GbaEvo k={k} sp={sp} stage={stage} desk={desk} upTo={stage} />
+          )}
+          <div className="gba-win gba-stats">
             <div>
-              <span>Workouts together</span>
+              <span>WORKOUTS</span>
               <b>{st.workouts}</b>
             </div>
             <div>
-              <span>Total XP</span>
+              <span>TOTAL EXP</span>
               <b>{fmtThousands(st.xp)}</b>
             </div>
             <div>
-              <span>Met</span>
-              <b>
-                {st.met ? formatShortDate(st.met) : "—"}
-                {st.metDay ? " · " + st.metDay : ""}
-              </b>
+              <span>MET</span>
+              <b>{st.met ? formatShortDate(st.met) : "—"}</b>
             </div>
             <div>
-              <span>Favorite lift</span>
+              <span>FAVORITE LIFT</span>
               <b>{st.fav || "—"}</b>
             </div>
           </div>
-          {copiesOf(k, sp.id).length > 1 && (
-            <div>
-              <div className="kj-eyebrow">
-                Your {sp.name} ({copiesOf(k, sp.id).length})
+          {copies.length > 1 && (
+            <div className="gba-win gba-copies">
+              <div className="gba-label">
+                YOUR {sp.name.toUpperCase()} ({copies.length})
               </div>
-              <div className="kj-copies">
-                {copiesOf(k, sp.id).map((c) => {
-                  let oc = k.owned[c];
-                  return (
-                    <button
-                      key={c}
-                      className={"kj-copy" + (c === id ? " on" : "")}
-                      aria-pressed={c === id}
-                      onClick={() => navigate(kaijuHref(c), { replace: true })}
-                    >
-                      <span className="kj-copy-art">
-                        <KaijuThumb
-                          sp={formArt(sp, stageFor(sp, oc.xp))}
-                          box={40}
-                        />
-                      </span>
-                      <span className="kj-copy-name">
-                        {displayName(sp, oc)}
-                      </span>
-                      <span className="kj-copy-lv">
-                        Lv {levelInfo(oc.xp).lv}
-                        {k.team.includes(c) ? " · Team" : ""}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              {copies.map((c) => {
+                let oc = k.owned[c];
+                return (
+                  <button
+                    key={c}
+                    className={"gba-copy" + (c === id ? " on" : "")}
+                    aria-pressed={c === id}
+                    onClick={() => navigate(kaijuHref(c), { replace: true })}
+                  >
+                    <span className="gba-copy-art">
+                      <KaijuThumb
+                        sp={formArt(sp, stageFor(sp, oc.xp))}
+                        box={40}
+                      />
+                    </span>
+                    <span className="gba-copy-name">
+                      {c === id ? "▶ " : ""}
+                      {displayName(sp, oc).toUpperCase()}
+                    </span>
+                    <span className="gba-num">
+                      Lv{levelInfo(oc.xp).lv}
+                      {k.team.includes(c) ? " · TEAM" : ""}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           )}
           {swap ? (
-            <div className="kj-swap light">
-              <div className="kj-swap-h">Your team is full. Who sits out?</div>
+            <div className="gba-win gba-copies">
+              <div className="gba-label">TEAM IS FULL. WHO SITS OUT?</div>
               {k.team.map((t) => {
                 let s2 = speciesOf(k, t);
                 return (
                   <button
                     key={t}
-                    className="kj-swap-b"
+                    className="gba-copy"
                     onClick={() => {
                       update((s) => addToTeam(s, id, t));
                       setSwap(false);
                       notify(`${displayName(sp, o)} joined your team.`);
                     }}
                   >
-                    <span className="kj-swap-t">
+                    <span className="gba-copy-art">
                       <KaijuThumb
                         sp={formArt(s2, stageFor(s2, k.owned[t].xp))}
                         box={40}
                       />
                     </span>
-                    {displayName(s2, k.owned[t])}
+                    <span className="gba-copy-name">
+                      {displayName(s2, k.owned[t]).toUpperCase()}
+                    </span>
                   </button>
                 );
               })}
-              <button className="btn sm ghost" onClick={() => setSwap(false)}>
-                Cancel
+              <button className="gba-sbtn alt" onClick={() => setSwap(false)}>
+                CANCEL
               </button>
             </div>
           ) : onTeam ? (
             <button
-              className="btn big ghost"
+              className="gba-btn"
               disabled={k.team.length <= 1}
               onClick={() => {
                 update((s) => removeFromTeam(s, id));
                 notify(`${displayName(sp, o)} left your team.`);
               }}
             >
-              {k.team.length <= 1 ? "Your Only Team Member" : "Take Off Team"}
+              <span>
+                {k.team.length <= 1
+                  ? "YOUR ONLY TEAM MEMBER"
+                  : "▶ TAKE OFF TEAM"}
+              </span>
             </button>
           ) : (
             <button
-              className="btn big"
+              className="gba-btn"
               onClick={() => {
                 if (k.team.length >= TEAM_SIZE) return setSwap(true);
                 update((s) => addToTeam(s, id));
                 notify(`${displayName(sp, o)} joined your team.`);
               }}
             >
-              Add to Team
+              <span>▶ ADD TO TEAM</span>
             </button>
           )}
         </div>
