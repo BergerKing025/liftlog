@@ -434,6 +434,7 @@ export const KAIJU = [
           "arms3-surprise-blink",
           "arms3-bristle1",
           "arms3-bristle2",
+          "arms3-bristle3",
         ],
         // Two groggy stirs, the bubble pop, two more stirs, then he's really
         // angry: he's fed up with being poked.
@@ -469,10 +470,16 @@ export const KAIJU = [
             [13, 220],
             [0, 300],
           ],
-          // Then he gets really angry: his beard bristles up, spikes rising.
+          // Then he gets really angry: his beard bristles up, spikes rising,
+          // and waves against gravity before it settles.
           [
             [14, 150],
-            [15, 1200],
+            [15, 220],
+            [16, 220],
+            [15, 220],
+            [16, 220],
+            [15, 220],
+            [16, 220],
             [14, 160],
             [8, 300],
             [9, 200],
