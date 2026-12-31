@@ -235,16 +235,20 @@ export const KAIJU = [
           "arms2-blink",
           "arms2-pound",
           "arms2-up",
+          "arms2-upl",
+          "arms2-upr",
         ],
-        // Tap: a big gorilla chest pound: both fists swing up high, then
-        // slam into his chest, three times.
+        // Tap: a big gorilla chest pound: fists take turns swinging up high
+        // and slamming into his chest.
         taps: [
           [
-            [6, 200],
-            [5, 150],
-            [6, 200],
-            [5, 150],
-            [6, 200],
+            [7, 170],
+            [5, 120],
+            [8, 170],
+            [5, 120],
+            [7, 170],
+            [5, 120],
+            [8, 170],
             [5, 260],
           ],
         ],
