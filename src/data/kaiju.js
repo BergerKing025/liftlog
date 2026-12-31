@@ -169,8 +169,9 @@ export const KAIJU = [
     forms: ["Chonk", "Chonkhorn", "Chonkaiju"],
     art: "chonk",
     tw: 60,
-    th: 60,
+    th: 61,
     foot: 61,
+    contacts: [[56, 10, 58]], // the tail
     meet: "A little kaiju rolled off an ab mat…",
     dex: [
       "A round little kaiju that rolls between the ab mats. Its belly plates are still soft.",
