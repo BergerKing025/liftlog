@@ -154,9 +154,11 @@ export const KAIJU = [
           "core2-ds4",
           "core2-ds5",
           "core2-heave",
+          "core2-collapse",
         ],
         box: [4, 8, 54],
         reach: 5,
+        shadows: { "core2-collapse": 62 },
         seq: [
           [0, 180],
           [1, 180],
@@ -196,6 +198,12 @@ export const KAIJU = [
             [12, 1000],
             [6, 160],
             [0, 150],
+          ],
+          // Collapse: he gives up and melts into a dizzy puddle, tongue out.
+          [
+            [6, 100],
+            [13, 1100],
+            [0, 200],
           ],
         ],
       },
