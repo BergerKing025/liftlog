@@ -170,6 +170,7 @@ export const KAIJU = [
         "arms1-shut",
         "arms1-knee",
         "arms1-tilt",
+        "arms1-tilt2",
       ],
       // The hand-on-knee frames reach 1 px past the trimmed box.
       box: [16, 23, 32],
@@ -187,12 +188,14 @@ export const KAIJU = [
         [5, 130],
         [4, 60],
       ],
-      // Tap: the hand comes down to his knee and he tilts his head at you
-      // like a confused puppy.
+      // Tap: the hand comes down to his knee and he tilts his head at you,
+      // then further, like a very confused puppy.
       taps: [
         [
           [6, 140],
-          [7, 1100],
+          [7, 130],
+          [8, 1000],
+          [7, 130],
           [6, 140],
         ],
       ],
