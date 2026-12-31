@@ -178,9 +178,15 @@ function TeamCard({ S, id, update, notify, list }) {
             ))}
           </div>
           <ExpBar into={li.into} need={li.need} />
-          <div className="kj-tsub">
-            {li.need - li.into} EXP to Lv{li.lv + 1}
-          </div>
+          {armed ? (
+            <div className="kj-tsub warn" role="status">
+              Tap ✕ again to remove
+            </div>
+          ) : (
+            <div className="kj-tsub">
+              {li.need - li.into} EXP to Lv{li.lv + 1}
+            </div>
+          )}
         </div>
       </button>
       {k.team.length > 1 && (
@@ -199,7 +205,7 @@ function TeamCard({ S, id, update, notify, list }) {
           }}
           onBlur={() => setArmed(false)}
         >
-          {armed ? "REMOVE?" : "✕"}
+          ✕
         </button>
       )}
     </div>

@@ -1,7 +1,5 @@
 export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/noto-sans-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/noto-sans-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/pixelify-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-display:swap;font-weight:700;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Jersey 10";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jersey-10-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Silkscreen";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Silkscreen";font-style:normal;font-display:swap;font-weight:700;src:url(fonts/silkscreen-latin-700-normal.woff2) format("woff2")}
 
@@ -1423,7 +1421,7 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 html:has(.kj-gba),body:has(.kj-gba){overscroll-behavior-y:none;scrollbar-width:none}
 html:has(.kj-gba){background:#E8584A}
 html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{display:none;width:0;height:0}
-.ll .kj-gba{--gba-ink:#2A3348;--gba-red:#E8584A;font-family:"Pixelify Sans",monospace;color:var(--gba-ink);display:flex;flex-direction:column;gap:18px}
+.ll .kj-gba{--gba-ink:#2A3348;--gba-red:#E8584A;font-family:"Jersey 10",monospace;color:var(--gba-ink);display:flex;flex-direction:column;gap:18px}
 .ll .kj-gba .gba-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--gba-red);box-shadow:inset 0 -4px 0 #A8322A;padding:10px 16px 12px;margin:0 -14px}
 .ll .page>.kj-gba:first-child .gba-bar{margin-top:calc(-18px - env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .ll .gba-back{justify-self:start;background:none;border:0;padding:8px 0;font:14px Silkscreen,monospace;color:#FFF;text-shadow:2px 2px 0 #A8322A;cursor:pointer}
@@ -1449,7 +1447,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-evo-name{font:9px Silkscreen,monospace;white-space:nowrap}
 .ll .gba-evo-lv{font:10px Silkscreen,monospace;color:#5E6880;margin-top:32px;flex:none}
 .ll .gba-text{background:#FFF;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 4px var(--gba-red);padding:14px 16px}
-.ll .gba-text p{margin:0;font-size:18px;line-height:1.45}
+.ll .gba-text p{margin:0;font-size:22px;line-height:1.2}
 .ll .gba-btn{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 8px);margin:0 4px;border:0;background:#FFE08A;color:var(--gba-ink);padding:14px 18px;font:17px Silkscreen,monospace;cursor:pointer;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 -4px 0 #D8A838}
 .ll .gba-btn:active:not(:disabled){box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 4px 0 #D8A838}
 .ll .gba-btn:disabled{background:#D6DAE0;color:#7A8294;box-shadow:0 -4px 0 0 #7A8294,0 4px 0 0 #7A8294,-4px 0 0 0 #7A8294,4px 0 0 0 #7A8294,inset 0 -4px 0 #BCC2CA;cursor:default}
@@ -1464,13 +1462,13 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .kj-gba.desk .gba-evo-lv{font-size:13px;margin-top:62px}
 .ll .kj-gba.desk .gba-name{font-size:26px}
 .ll .kj-gba.desk .gba-num{font-size:15px}
-.ll .kj-gba.desk .gba-text p{font-size:20px}
+.ll .kj-gba.desk .gba-text p{font-size:24px}
 
 /* The rest of the Kaiju tab in the same GBA style */
 .ll .kj-gba .gba-tabs{display:flex;gap:10px;margin:0 4px}
 .ll .gba-tab{flex:1;height:40px;border:0;background:#C8D8F0;color:var(--gba-ink);font:13px Silkscreen,monospace;cursor:pointer;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink)}
 .ll .gba-tab.on{background:#FFE08A;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink),inset 0 -3px 0 #D8A838}
-.ll .gba-lead p{font-size:16px}
+.ll .gba-lead p{font-size:20px}
 .ll .gba-text p{margin:0}
 .ll .gba-exp{display:flex;align-items:center;gap:6px}
 .ll .gba-exp>span{font:10px Silkscreen,monospace;color:#E89838}
@@ -1486,12 +1484,12 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .kj-gba .kj-tname{font:16px Silkscreen,monospace}
 .ll .kj-gba .kj-tlv{font:13px Silkscreen,monospace}
 .ll .kj-gba .kj-tsub{font:10px Silkscreen,monospace;color:#5E6880}
-.ll .kj-gba .kj-teamx{top:10px;right:10px;width:30px;height:30px;border:0;border-radius:0;background:#E8584A;color:#FFF;font:700 14px "Pixelify Sans",monospace;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
-.ll .kj-gba .kj-teamcard.armed .kj-tlv{visibility:hidden}
-.ll .kj-gba .kj-teamx.armed{width:auto;padding:0 10px;font:12px Silkscreen,monospace;background:#C8302C}
-.ll .kj-gba .kj-openbtn{width:auto;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border:0;background:#E4E8EE;color:#5E6880;font:15px "Pixelify Sans",monospace;line-height:1.4;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 4px #C8D2DE}
+.ll .kj-gba .kj-teamx{top:10px;right:10px;width:30px;height:30px;border:0;border-radius:0;background:#E8584A;color:#FFF;font:14px Silkscreen,monospace;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
+.ll .kj-gba .kj-teamx.armed{background:#A8221E;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink),0 0 0 4px #FFE08A}
+.ll .kj-gba .kj-tsub.warn{color:#C8302C}
+.ll .kj-gba .kj-openbtn{width:auto;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border:0;background:#E4E8EE;color:#5E6880;font:19px/1.15 "Jersey 10",monospace;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 4px #C8D2DE}
 .ll .kj-gba .kj-openbtn b{color:var(--gba-ink);font:13px Silkscreen,monospace}
-.ll .kj-gba .kj-open-plus{width:44px;height:44px;border-radius:0;background:#FFF;color:var(--gba-ink);font:700 26px "Pixelify Sans",monospace;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
+.ll .kj-gba .kj-open-plus{width:44px;height:44px;border-radius:0;background:#FFF;color:var(--gba-ink);font:30px "Jersey 10",monospace;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
 .ll .kj-gba .kj-filters{margin:0;padding:6px 4px;gap:12px}
 .ll .kj-gba .kj-filter{height:34px;border:0;border-radius:0;background:#F8F4E8;color:var(--gba-ink);font:12px Silkscreen,monospace;padding:0 12px;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink)}
 .ll .kj-gba .kj-filter.on{background:#FFE08A;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink),inset 0 -3px 0 #D8A838}
@@ -1527,7 +1525,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-row{display:flex;gap:12px}
 .ll .gba-rename{display:flex;flex-direction:column;gap:8px}
 .ll .gba-rename .gba-label{margin:0}
-.ll .gba-input{height:40px;border:0;background:#FFF;color:var(--gba-ink);font:700 18px "Pixelify Sans",monospace;padding:0 10px;margin:2px;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink);border-radius:0}
+.ll .gba-input{height:40px;border:0;background:#FFF;color:var(--gba-ink);font:22px "Jersey 10",monospace;padding:0 10px;margin:2px;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink);border-radius:0}
 .ll .gba-input:focus{outline:3px solid #FFE08A;outline-offset:2px}
 .ll .gba-copies{padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .ll .gba-copies .gba-label{margin-bottom:4px}
@@ -1536,7 +1534,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-copy.on{background:#FFE08A}
 .ll .gba-copy-art{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
 .ll .gba-copy-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ll .gba-q{font:700 28px "Pixelify Sans",monospace;color:#8A94A6}
+.ll .gba-q{font:32px "Jersey 10",monospace;color:#8A94A6}
 .ll .gba-btn.alt{background:#FFF;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 -4px 0 #C8D2DE}
 .ll .kj-gba .kj-tile.unknown .kj-tile-name,.ll .kj-gba .muted{color:#5E6880}
 .ll.dark .kj-gba .kj-sil{filter:brightness(0);opacity:.26}
@@ -1556,7 +1554,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .kj-gba .kj-spot{border-radius:0;margin:0 4px;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink)}
 .ll .kj-gba .kj-spot-name{font:22px Silkscreen,monospace;letter-spacing:1px}
 .ll .kj-starter-text{padding:10px 14px;display:flex;flex-direction:column;gap:8px;height:118px;box-sizing:border-box;flex:none}
-.ll .kj-starter-text p{font-size:16px;line-height:1.4}
+.ll .kj-starter-text p{font-size:20px;line-height:1.2}
 .ll .kj-gba .kj-starter-row{justify-content:flex-start}
 .ll .kj-gba .kj-starter-row .kj-type{height:24px;padding:0 10px;font-size:14px;border-radius:0}
 .ll .kj-gba .kj-starter-yn{gap:16px;margin:0 4px}
