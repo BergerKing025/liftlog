@@ -444,6 +444,8 @@ export const KAIJU = [
           "arms3-angry-shut-v",
           "arms3-angry-shut-calm",
           "arms3-relax",
+          "arms3-tendril1",
+          "arms3-tendril2",
         ],
         // Two groggy stirs, the bubble pop, two more stirs, then he's really
         // angry: he's fed up with being poked.
@@ -479,22 +481,25 @@ export const KAIJU = [
             [0, 300],
           ],
           // Then he gets really angry: his beard bristles up, spikes rising,
-          // and waves against gravity before it settles; veins pop on his arms
+          // then grows into wavy tendrils that sway before it settles; veins pop on
+          // his arms
           // and fade a beat after the rest of him calms down.
           [
             [8, 600],
             [14, 70],
             [20, 110],
-            [18, 180],
-            [19, 180],
-            [18, 180],
-            [19, 180],
-            [18, 180],
-            [19, 180],
-            [18, 180],
-            [19, 180],
-            [18, 180],
-            [19, 180],
+            [18, 110],
+            [26, 180],
+            [27, 180],
+            [26, 180],
+            [27, 180],
+            [26, 180],
+            [27, 180],
+            [26, 180],
+            [27, 180],
+            [26, 180],
+            [27, 180],
+            [18, 110],
             [22, 110],
             [23, 110],
             [0, 300],
