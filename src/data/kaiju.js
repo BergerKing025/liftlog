@@ -139,7 +139,7 @@ export const KAIJU = [
     forms: ["Tadojo", "Hopitsu", "Ribbitsu"],
     art: "legs1",
     tw: 36,
-    th: 27, // the trimmed frames share one box (the rocking frames reach higher)
+    th: 28, // the trimmed frames share one box (the rocking frames reach higher)
     foot: 60,
     // Idle animation: frames (sprite files) and [frame, ms] steps, looping:
     // a pause, a tail wag, a pause, a blink.
