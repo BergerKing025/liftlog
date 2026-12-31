@@ -581,8 +581,8 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "legs2", "legs3"],
-    // Hopitsu can't stop hopping: crouched (his base pose), he springs up
-    // into a leap and lands again.
+    // Hopitsu's idle: crouched (his base pose), he blinks and now and then
+    // licks his eyeball like a real frog. Tapped, he hops.
     formAnims: [
       null,
       {
@@ -593,28 +593,25 @@ export const KAIJU = [
           "legs2-crouch-blink",
           "legs2-lick",
         ],
-        // Tapped: once he's landed in a crouch, he licks his eyeball.
+        seq: [
+          [1, 1800],
+          [3, 130],
+          [1, 1600],
+          [4, 800],
+          [1, 1300],
+        ],
+        // Tapped: a hop, crouch to spring to leap and back down. It waits
+        // until he isn't mid-blink or mid-lick.
         taps: [
           [
-            [1, 150],
-            [4, 900],
-            [1, 400],
+            [1, 120],
+            [2, 130],
+            [0, 600],
+            [2, 130],
+            [1, 200],
           ],
         ],
-        tapWhen: [[0, 4, 6]],
-        // Every other landing he blinks before springing again.
-        seq: [
-          [1, 900],
-          [2, 130],
-          [0, 600],
-          [2, 130],
-          [1, 450],
-          [3, 120],
-          [1, 380],
-          [2, 130],
-          [0, 600],
-          [2, 130],
-        ],
+        tapWhen: [[0, 2, 4]],
         box: [3, 9, 60],
         contactsBy: {
           "legs2-spring": [[54, 12, 56]],
