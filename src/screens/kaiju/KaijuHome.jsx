@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   EVOLVE_AT,
   TYPE_COLORS,
@@ -88,13 +88,18 @@ export function ExpBar({ into, need }) {
 
 function TeamCard({ S, id, update, notify }) {
   let k = S.kaiju;
+  let [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    let t = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(t);
+  }, [armed]);
   let sp = speciesOf(k, id);
   let o = k.owned[id];
   let li = levelInfo(o.xp);
   let stage = stageFor(sp, o.xp);
-  let next = stage < sp.forms.length - 1 ? EVOLVE_AT[stage] : null;
   return (
-    <div className="gba-win kj-teamcard">
+    <div className={"gba-win kj-teamcard" + (armed ? " armed" : "")}>
       <button
         className="kj-teamopen"
         aria-label={"Open " + displayName(sp, o)}
@@ -116,20 +121,26 @@ function TeamCard({ S, id, update, notify }) {
           <ExpBar into={li.into} need={li.need} />
           <div className="kj-tsub">
             {li.need - li.into} EXP to Lv{li.lv + 1}
-            {next ? ` · evolves at Lv${next}` : ""}
           </div>
         </div>
       </button>
       {k.team.length > 1 && (
         <button
-          className="kj-teamx"
-          aria-label={"Take " + displayName(sp, o) + " off the team"}
+          className={"kj-teamx" + (armed ? " armed" : "")}
+          aria-label={
+            armed
+              ? "Tap again to take " + displayName(sp, o) + " off the team"
+              : "Take " + displayName(sp, o) + " off the team"
+          }
           onClick={() => {
+            // First tap asks; a second tap within a few seconds removes.
+            if (!armed) return setArmed(true);
             update((s) => removeFromTeam(s, id));
             notify(`${displayName(sp, o)} left your team.`);
           }}
+          onBlur={() => setArmed(false)}
         >
-          ✕
+          {armed ? "REMOVE?" : "✕"}
         </button>
       )}
     </div>

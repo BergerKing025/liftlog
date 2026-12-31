@@ -1419,6 +1419,9 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 /* Gymdex page: GBA summary screen */
 .ll:has(.kj-gba){background-color:#5FA8D8;background-image:repeating-linear-gradient(135deg,#6FB8E6 0 12px,#5FA8D8 12px 24px)}
 .ll:has(.kj-gba) .page{background:transparent}
+html:has(.kj-gba),body:has(.kj-gba){overscroll-behavior-y:none;scrollbar-width:none}
+html:has(.kj-gba){background:#E8584A}
+html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{display:none;width:0;height:0}
 .ll .kj-gba{--gba-ink:#2A3348;--gba-red:#E8584A;font-family:"Pixelify Sans",monospace;color:var(--gba-ink);display:flex;flex-direction:column;gap:18px}
 .ll .kj-gba .gba-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--gba-red);box-shadow:inset 0 -4px 0 #A8322A;padding:10px 16px 12px;margin:0 -14px}
 .ll .page>.kj-gba:first-child .gba-bar{margin-top:calc(-18px - env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px))}
@@ -1482,6 +1485,8 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .kj-gba .kj-tlv{font:13px Silkscreen,monospace}
 .ll .kj-gba .kj-tsub{font:10px Silkscreen,monospace;color:#5E6880}
 .ll .kj-gba .kj-teamx{top:10px;right:10px;width:30px;height:30px;border:0;border-radius:0;background:#E8584A;color:#FFF;font:700 14px "Pixelify Sans",monospace;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
+.ll .kj-gba .kj-teamcard.armed .kj-tlv{visibility:hidden}
+.ll .kj-gba .kj-teamx.armed{width:auto;padding:0 10px;font:12px Silkscreen,monospace;background:#C8302C}
 .ll .kj-gba .kj-openbtn{width:auto;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border:0;background:#E4E8EE;color:#5E6880;font:15px "Pixelify Sans",monospace;line-height:1.4;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 4px #C8D2DE}
 .ll .kj-gba .kj-openbtn b{color:var(--gba-ink)}
 .ll .kj-gba .kj-open-plus{width:44px;height:44px;border-radius:0;background:#FFF;color:var(--gba-ink);font:700 26px "Pixelify Sans",monospace;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 -2px 0 0 var(--gba-ink),0 2px 0 0 var(--gba-ink),-2px 0 0 0 var(--gba-ink),2px 0 0 0 var(--gba-ink)}
