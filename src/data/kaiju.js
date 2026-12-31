@@ -16,6 +16,7 @@
 //   foot     index of the lowest sprite row in the 64 x 64 image (bbox bottom
 //            minus 1), where it stands; float: hovers instead
 //   meet     the line shown when it appears
+//   dex      Gymdex entry text, one per form
 
 export const KAIJU_TYPES = [
   "Chest",
@@ -82,6 +83,11 @@ export const KAIJU = [
       { tw: 39, th: 63, foot: 63 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
+    dex: [
+      "A soft, squishy blob that lives on the ab mats. It wobbles for minutes after every crunch.",
+      "Halfway between goo and gains. It strains so hard to hold its shape that sweat drips off its brow.",
+      "Its goo has set as hard as marble. It holds a pose like a museum statue, flexing for no one in particular.",
+    ],
     intro:
       "A soft, squishy blob that lives on the ab mats. Every core set firms it up, until one day it looks carved from marble.",
   }),
@@ -110,6 +116,11 @@ export const KAIJU = [
       },
     ],
     meet: "Something swung down from the pull-up bar…",
+    dex: [
+      "A skinny, hyper gibbon that never stops swinging from the pull-up bar. Its arms are too thin to hang on for long.",
+      "Its arms have outgrown its body, so it walks on its knuckles. It picks a fight with anything that has a handle.",
+      "A bearded old master with arms as thick as tree trunks. It speaks rarely, and only between sets.",
+    ],
     intro:
       "A skinny, hyper gibbon that never stops swinging. Arm days build it into a powerhouse, and then a wise old master.",
   }),
@@ -139,6 +150,11 @@ export const KAIJU = [
       { tw: 64, th: 63, foot: 63, shadow: 60 },
     ],
     meet: "Something wriggled out of the water fountain…",
+    dex: [
+      "A tadpole with no legs yet, fresh in the dojo. It trains anyway, wriggling through every drill.",
+      "Its new legs are thin but springy. It can't stop hopping, even when it's meant to be resting.",
+      "A martial-arts master with thighs like tree stumps. One kick from it can tip over a squat rack.",
+    ],
     intro:
       "A tadpole with no legs yet, fresh in the dojo. Leg days grow it into a martial-arts master with legs of steel.",
   }),
@@ -151,6 +167,11 @@ export const KAIJU = [
     th: 60,
     foot: 61,
     meet: "A little kaiju rolled off an ab mat…",
+    dex: [
+      "A round little kaiju that rolls between the ab mats. Its belly plates are still soft.",
+      "A horn has sprouted, and its belly plates are starting to firm up.",
+      "Fully grown, with belly plates as hard as armor.",
+    ],
   }),
   // Two forms only: the pair fuses into one stone kettlebell at Lv 15.
   K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
@@ -162,6 +183,10 @@ export const KAIJU = [
     th: 41,
     foot: 60,
     meet: "Two kettlebells clanked across the floor…",
+    dex: [
+      "Two kettlebells that never leave each other's side. They clank across the gym looking for someone to swing them.",
+      "The pair has fused into one stone kettlebell, ancient and heavy as an island statue.",
+    ],
   }),
   K(3, "plato", "Plato", ["Hamstrings", "Back"], "uncommon", {
     art: "plato",
@@ -170,6 +195,9 @@ export const KAIJU = [
     foot: 54,
     float: true,
     meet: "Something floated up from the deadlift platform…",
+    dex: [
+      "A weight plate that floats above the deadlift platform. It drifts toward anyone working their hamstrings.",
+    ],
   }),
   // Placeholders: names and types only for now.
   K(4, "pecktide", "Pecktide", ["Chest"], "common"),

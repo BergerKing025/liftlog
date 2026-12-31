@@ -1346,6 +1346,20 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .kj-stripe>i{flex:1}
 .ll .kj-back{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--hold);cursor:pointer}
 .ll .kj-banner{border-radius:18px}
+.ll .kj-banner-sil .kj-sprite{filter:brightness(0);opacity:.55}
+.ll .kj-dex-text{margin:0;font-size:14px;line-height:1.5}
+.ll .kj-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ll .kj-facts>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.ll .kj-facts span{font-size:11px;color:var(--muted)}
+.ll .kj-facts b{font-size:14px;margin-top:1px;line-height:1.3}
+.ll .kj-detail.desk .kj-dex-text{font-size:17px}
+.ll .kj-detail.desk .kj-facts{gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.ll .kj-detail.desk .kj-detail-art>div+div{margin-top:16px}
+.ll .kj-detail.desk .kj-detail-art .kj-copies{flex-direction:row;flex-wrap:wrap}
+.ll .kj-detail.desk .kj-detail-art .kj-copy{flex:1 1 220px}
+.ll .kj-detail.desk .kj-facts>div{padding:12px 14px;border-radius:14px}
+.ll .kj-detail.desk .kj-facts span{font-size:13px}
+.ll .kj-detail.desk .kj-facts b{font-size:17px}
 .ll .kj-namerow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .ll .kj-name{margin:0;font-size:28px;line-height:1.05}
 .ll .kj-rename{display:flex;flex-direction:column;gap:8px}
