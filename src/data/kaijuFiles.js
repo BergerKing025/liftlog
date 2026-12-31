@@ -2,6 +2,8 @@
 export const KAIJU_FILES = {
   "arms1-half-t.png": "ef3b113a",
   "arms1-half.png": "7a1a2eed",
+  "arms1-knee-t.png": "0cca5f01",
+  "arms1-knee.png": "2de82972",
   "arms1-scratch-t.png": "12ba7b38",
   "arms1-scratch-up-t.png": "ee809856",
   "arms1-scratch-up.png": "c862b3fc",
@@ -9,6 +11,8 @@ export const KAIJU_FILES = {
   "arms1-shut-t.png": "e6fa0528",
   "arms1-shut.png": "9391fdf9",
   "arms1-t.png": "ddcd056c",
+  "arms1-tilt-t.png": "34306666",
+  "arms1-tilt.png": "cc6cdb07",
   "arms1-up-t.png": "e03c5262",
   "arms1-up.png": "a04b99be",
   "arms1.png": "3b953dd9",

@@ -168,7 +168,11 @@ export const KAIJU = [
         "arms1-scratch-up",
         "arms1-half",
         "arms1-shut",
+        "arms1-knee",
+        "arms1-tilt",
       ],
+      // The hand-on-knee frames reach 1 px past the trimmed box.
+      box: [16, 23, 32],
       seq: [
         [0, 2200],
         [2, 450],
@@ -182,6 +186,15 @@ export const KAIJU = [
         [4, 60],
         [5, 130],
         [4, 60],
+      ],
+      // Tap: the hand comes down to his knee and he tilts his head at you
+      // like a confused puppy.
+      taps: [
+        [
+          [6, 140],
+          [7, 1100],
+          [6, 140],
+        ],
       ],
     },
     artForms: [null, "arms2", "arms3"],
