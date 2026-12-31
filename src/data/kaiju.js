@@ -474,6 +474,7 @@ export const KAIJU = [
           // Then he gets really angry: his beard bristles up, spikes rising,
           // and waves against gravity before it settles.
           [
+            [8, 250],
             [14, 150],
             [15, 220],
             [16, 220],
