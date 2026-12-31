@@ -233,6 +233,20 @@ export const KAIJU = [
           "arms2-pump",
           "arms2-pump-closed",
           "arms2-blink",
+          "arms2-pound",
+          "arms2-pound2",
+        ],
+        // Tap: he pounds his chest, roaring.
+        taps: [
+          [
+            [5, 160],
+            [6, 140],
+            [5, 140],
+            [6, 140],
+            [5, 140],
+            [6, 140],
+            [5, 220],
+          ],
         ],
         seq: [
           [0, 1200],
