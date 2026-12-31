@@ -85,7 +85,7 @@ export const KAIJU = [
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
     // Idle: one slow squash (easing through a half squash, `sag`), a pause, a content blink with the mouth
-    // closing. Tap: a squash, then it stretches up thin and holds at the top,
+    // closing. Tap: it stretches up thin and holds at the top,
     // eyes squeezed shut and mouth open.
     // `box`: where the trimmed (-t) box sits on the 64 px frame; the tall
     // frame reaches above it, by `reach` rows.
@@ -114,14 +114,10 @@ export const KAIJU = [
       ],
       taps: [
         [
-          [1, 140],
-          [0, 90],
-          [2, 90],
+          [2, 110],
           [6, 650],
           [2, 110],
-          [0, 90],
-          [7, 150],
-          [0, 200],
+          [0, 150],
         ],
       ],
     },
