@@ -237,6 +237,7 @@ export const KAIJU = [
           "arms2-up",
           "arms2-upl",
           "arms2-upr",
+          "arms2-crab",
         ],
         // Tap: a big gorilla chest pound: as one fist slams his chest the
         // other swings up high, back and forth. His right arm's "up" is his
@@ -249,6 +250,16 @@ export const KAIJU = [
             [8, 125],
             [7, 125],
             [8, 160],
+          ],
+          // Or a bodybuilder's "most muscular" crab flex, gritting his teeth.
+          [
+            [5, 130],
+            [9, 450],
+            [5, 70],
+            [9, 70],
+            [5, 70],
+            [9, 500],
+            [5, 140],
           ],
         ],
         seq: [
