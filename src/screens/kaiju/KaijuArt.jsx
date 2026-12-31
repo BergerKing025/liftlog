@@ -23,6 +23,12 @@ export function useKaijuFrame(sp) {
   // `tapOrder` plays the taps in a fixed cycle instead of at random.
   let tapNow = useRef(0);
   let tapCount = useRef(0);
+  // `tapWhen[n]`: the idle steps tap n may start on. A tap that comes at any
+  // other moment waits (queued) until the idle reaches one of them.
+  let queued = useRef(0);
+  let idleAt = useRef(0);
+  let canStart = (n, i) =>
+    !anim.tapWhen || !anim.tapWhen[n] || anim.tapWhen[n].includes(i);
   let [state, setState] = useState({ tap: 0, i: 0 });
   let still =
     typeof window !== "undefined" &&
@@ -35,6 +41,16 @@ export function useKaijuFrame(sp) {
     let i = 0;
     let t;
     setState({ tap: cur, i });
+    let startQueued = () => {
+      if (cur || !queued.current || !canStart(queued.current - 1, i))
+        return false;
+      let q = queued.current;
+      queued.current = 0;
+      setTap(q);
+      return true;
+    };
+    if (!cur) idleAt.current = 0;
+    if (startQueued()) return;
     let next = () => {
       let steps = cur ? taps[cur - 1] : anim.seq;
       t = setTimeout(() => {
@@ -46,6 +62,10 @@ export function useKaijuFrame(sp) {
             setTap(0);
           }
           i = 0;
+        }
+        if (!cur) {
+          idleAt.current = i;
+          if (startQueued()) return;
         }
         setState({ tap: cur, i });
         next();
@@ -63,7 +83,8 @@ export function useKaijuFrame(sp) {
             ? order[tapCount.current++ % order.length]
             : Math.floor(Math.random() * taps.length);
           tapNow.current = n + 1;
-          setTap(n + 1);
+          if (canStart(n, idleAt.current)) setTap(n + 1);
+          else queued.current = n + 1;
         }
       : null;
   if (!anim || still) return [sp && sp.art, poke];

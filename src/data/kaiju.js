@@ -428,9 +428,14 @@ export const KAIJU = [
           "arms3-shut",
           "arms3-angry",
           "arms3-angry-shut",
+          "arms3-pop",
         ],
         // Two groggy stirs, then the angry one: he's fed up with being poked.
         tapOrder: [0, 0, 1],
+        // The stirs only start while there's no bubble; the angry one only
+        // once the bubble is full (its pop wakes him). A tap at another
+        // moment waits for its turn.
+        tapWhen: [[0], [3]],
         // Tap: he barely stirs, cracking his eyes half open, groggy, then
         // blinks twice and drifts back off.
         taps: [
@@ -447,6 +452,8 @@ export const KAIJU = [
           // Tapped a third time, his bubble pops and he glares, furious at
           // being woken again, then grumbles back off to sleep.
           [
+            [2, 400],
+            [10, 130],
             [8, 1600],
             [9, 200],
             [0, 300],
