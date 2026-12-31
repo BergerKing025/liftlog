@@ -158,17 +158,30 @@ export const KAIJU = [
     th: 38,
     foot: 60,
     contacts: [[18.5, 10, 60]], // the knuckles on the ground
-    // Idle: scratching his head (the hand shifts back and forth), a pause.
+    // Idle: a rest, then he glances up as he notices an itch and scratches
+    // (the hand shifts back and forth), looks back down; later a blink.
     anim: {
-      frames: ["arms1", "arms1-scratch"],
+      frames: [
+        "arms1",
+        "arms1-scratch",
+        "arms1-up",
+        "arms1-scratch-up",
+        "arms1-half",
+        "arms1-shut",
+      ],
       seq: [
-        [0, 2400],
-        [1, 140],
-        [0, 140],
-        [1, 140],
-        [0, 140],
-        [1, 140],
-        [0, 2400],
+        [0, 2200],
+        [2, 450],
+        [3, 140],
+        [2, 140],
+        [3, 140],
+        [2, 140],
+        [3, 140],
+        [2, 350],
+        [0, 2600],
+        [4, 60],
+        [5, 130],
+        [4, 60],
       ],
     },
     artForms: [null, "arms2", "arms3"],
