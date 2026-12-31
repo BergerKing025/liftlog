@@ -222,23 +222,14 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "arms2", "arms3"],
-    // Later forms' own idles. Pumpanzee breathes (his upper body rises a
-    // pixel) and now and then closes his mouth for a couple of breaths.
+    // Later forms' own idles. Pumpanzee closes his mouth now and then.
     formAnims: [
       null,
       {
-        frames: ["arms2", "arms2-in", "arms2-closed", "arms2-closed-in"],
-        box: [8, 7, 48],
-        reach: 1,
+        frames: ["arms2", "arms2-closed"],
         seq: [
-          [0, 900],
-          [1, 900],
-          [0, 900],
-          [1, 900],
-          [2, 900],
-          [3, 900],
-          [2, 900],
-          [3, 900],
+          [0, 2600],
+          [1, 1400],
         ],
       },
     ],
