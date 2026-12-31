@@ -448,6 +448,7 @@ export const KAIJU = [
           "arms3-tendril2",
           "arms3-spike1",
           "arms3-spike2",
+          "arms3-puff1",
         ],
         // Two groggy stirs, the bubble pop, two more stirs, then he's really
         // angry: he's fed up with being poked.
@@ -502,7 +503,9 @@ export const KAIJU = [
             [29, 180],
             [18, 110],
             [20, 110],
-            [8, 600],
+            [8, 400],
+            [30, 300],
+            [8, 400],
             [9, 110],
             [0, 300],
           ],
