@@ -1401,19 +1401,20 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .kj-detail.desk .kj-detail-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(500px,6fr);gap:40px;align-items:start}
 .ll .kj-detail .kj-types .kj-type{height:30px;padding:0 15px;border-radius:15px;font-size:15px;letter-spacing:.04em}
 .ll .kj-detail.desk .kj-types .kj-type{height:36px;padding:0 18px;border-radius:18px;font-size:18px}
-.ll .kj-detail.desk .kj-name{font-size:44px}
-.ll .kj-detail.desk .kj-detail-info{gap:20px}
+.ll .kj-detail.desk .kj-name{font-size:40px}
+.ll .kj-detail.desk .kj-detail-info{gap:14px}
+.ll.desk .page:has(>.kj-detail.desk){padding-bottom:24px}
 .ll .kj-detail.desk .kj-namerow .small{font-size:15px}
 .ll .kj-detail.desk .kj-lvrow{font-size:16px}
 .ll .kj-detail.desk .kj-lvrow .small{font-size:15px}
 .ll .kj-detail.desk .kj-bar{height:14px;border-radius:7px}
 .ll .kj-detail.desk .kj-eyebrow{font-size:14px}
-.ll .kj-detail.desk .kj-evo-box{width:144px;height:144px;border-radius:20px}
+.ll .kj-detail.desk .kj-evo-box{width:136px;height:136px;border-radius:20px}
 .ll .kj-detail.desk .kj-evo-l{font-size:14px}
-.ll .kj-detail.desk .kj-evo-arrow{font-size:22px;margin-top:60px}
-.ll .kj-detail.desk .kj-stats{gap:12px}
-.ll .kj-detail.desk .kj-stats>div{padding:12px 16px;border-radius:14px}
-.ll .kj-detail.desk .kj-stats span{font-size:14px}
+.ll .kj-detail.desk .kj-evo-arrow{font-size:22px;margin-top:56px}
+.ll .kj-detail.desk .kj-stats{gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ll .kj-detail.desk .kj-stats>div{padding:12px 14px;border-radius:14px}
+.ll .kj-detail.desk .kj-stats span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ll .kj-detail.desk .kj-stats b{font-size:22px;margin-top:2px}
 .ll .kj-detail.desk .kj-detail-art{position:sticky;top:84px}
 .ll .kj-stats-line{display:flex;gap:14px;margin-top:6px;color:var(--muted)} .ll .kj-stats-line b{color:var(--ink)}
