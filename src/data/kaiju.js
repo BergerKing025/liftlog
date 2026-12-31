@@ -222,8 +222,8 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "arms2", "arms3"],
-    // Later forms' own idles. Pumpanzee pumps his flexed bicep, closing his
-    // mouth on each pump; a blink while he rests.
+    // Later forms' own idles. Pumpanzee pumps his flexed bicep, keeping his
+    // mouth closed through the pumps; a blink while he rests.
     formAnims: [
       null,
       {
@@ -239,7 +239,7 @@ export const KAIJU = [
           [4, 140],
           [0, 1000],
           [3, 280],
-          [0, 220],
+          [1, 220],
           [3, 280],
         ],
       },
