@@ -79,11 +79,34 @@ export const KAIJU = [
     forms: ["Pudgemallow", "Strugoo", "Goolympian"],
     art: "core1",
     tw: 36,
-    th: 39,
+    th: 41, // the trimmed frames share one box (the squash and stretch reach out)
     foot: 60,
     shadow: 42, // the goo spreads at the base
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
+    // Idle: a goo wobble (squash, stretch), a pause, a content blink with the
+    // mouth closing.
+    anim: {
+      frames: [
+        "core1",
+        "core1-squash",
+        "core1-stretch",
+        "core1-half",
+        "core1-shut",
+      ],
+      seq: [
+        [0, 2200],
+        [1, 150],
+        [0, 150],
+        [2, 150],
+        [0, 150],
+        [1, 150],
+        [0, 2200],
+        [3, 70],
+        [4, 160],
+        [3, 70],
+      ],
+    },
     artForms: [null, "core2", "core3"],
     formSizes: [
       null,
