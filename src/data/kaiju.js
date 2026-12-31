@@ -150,17 +150,23 @@ export const KAIJU = [
         "legs1-half",
         "legs1-shut",
         "legs1-rockb",
-        "legs1-rockf",
+        "legs1-wagf",
+        "legs1-wagb",
       ],
-      // Tapped: rocks back and forth with happy closed eyes, then idles again.
+      // Tapped: raises its head with happy closed eyes, wags its tail back and
+      // forth, then settles back down.
       tap: [
         [3, 80],
-        [4, 140],
-        [3, 80],
-        [5, 140],
-        [3, 80],
-        [4, 140],
-        [3, 120],
+        [4, 160],
+        [5, 110],
+        [4, 110],
+        [6, 110],
+        [4, 110],
+        [5, 110],
+        [4, 110],
+        [6, 110],
+        [4, 120],
+        [3, 100],
       ],
       seq: [
         [0, 2500],
