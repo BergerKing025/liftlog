@@ -305,8 +305,8 @@ export const KAIJU_FILES = {
   "legs2-spring.png": "ad62547f",
   "legs2-t.png": "74122351",
   "legs2.png": "b4c7f7c5",
-  "legs3-t.png": "207ee85f",
-  "legs3.png": "b630c35f",
+  "legs3-t.png": "da38cdfd",
+  "legs3.png": "6e75a963",
   "plato-t.png": "10a86483",
   "plato.png": "2c1fbefa",
   "scene.png": "19371eaf"
