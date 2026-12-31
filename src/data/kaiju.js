@@ -427,6 +427,7 @@ export const KAIJU = [
           "arms3-drowsy",
           "arms3-shut",
           "arms3-angry",
+          "arms3-angry-shut",
         ],
         // Two groggy stirs, then the angry one: he's fed up with being poked.
         tapOrder: [0, 0, 1],
@@ -447,9 +448,7 @@ export const KAIJU = [
           // being woken again, then grumbles back off to sleep.
           [
             [8, 1600],
-            [4, 90],
-            [6, 70],
-            [7, 90],
+            [9, 200],
             [0, 300],
           ],
         ],

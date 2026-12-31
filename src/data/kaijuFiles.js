@@ -46,6 +46,8 @@ export const KAIJU_FILES = {
   "arms2-upr-t.png": "9c0ae888",
   "arms2-upr.png": "ba90676f",
   "arms2.png": "5d505216",
+  "arms3-angry-shut-t.png": "1ad2341d",
+  "arms3-angry-shut.png": "1ad2341d",
   "arms3-angry-t.png": "6ea8e189",
   "arms3-angry.png": "6ea8e189",
   "arms3-bub1-t.png": "fd5a9d12",
