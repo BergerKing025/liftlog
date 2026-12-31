@@ -349,12 +349,6 @@ export function StarterScreen({ S, update, notify }) {
         >
           <ChevronRight size={22} />
         </button>
-        {ask && (
-          <div className="kj-textbox kj-starter-ask" role="status">
-            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
-            kaiju?
-          </div>
-        )}
         <div className="kj-spot-dots" aria-hidden="true">
           {STARTERS.map((x, i) => (
             <i key={x.id} className={i === sel ? "on" : ""} />
@@ -370,7 +364,14 @@ export function StarterScreen({ S, update, notify }) {
             ))}
           </span>
         </div>
-        <p className="kj-starter-intro">{sp.intro}</p>
+        {ask ? (
+          <div className="kj-textbox kj-starter-ask" role="status">
+            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
+            kaiju?
+          </div>
+        ) : (
+          <p className="kj-starter-intro">{sp.intro}</p>
+        )}
       </div>
       {ask ? (
         <div className="kj-starter-yn">

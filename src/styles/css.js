@@ -1323,13 +1323,13 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-starter-info{display:flex;flex-direction:column;gap:6px}
 .ll .kj-starter-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ll .kj-starter-name{font-size:26px;line-height:1.05}
-.ll .kj-starter-intro{margin:0;font-size:13px;line-height:1.45;min-height:4.35em}
+.ll .kj-starter-intro{margin:0;font-size:13px;line-height:1.45;height:57px;overflow:hidden}
 .ll .kj-starter-evo{display:flex;align-items:center;justify-content:center;gap:8px}
 .ll .kj-starter-evo-b{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:12px;background:var(--track);border:1px dashed var(--line)}
 .ll .kj-starter-evo-b.cur{background:var(--card);border:1px solid var(--solid)}
 .ll .kj-starter-evo-b small{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}.ll .kj-starter-evo-b.cur small{color:var(--ink)}
 .ll .kj-starter-evo .kj-evo-arrow{margin:0}
-.ll .kj-starter-ask{position:absolute;left:12px;right:12px;top:12px;z-index:5;padding:10px 14px}
+.ll .kj-starter-ask{box-sizing:border-box;height:57px;padding:4px 12px;font-size:12.5px;line-height:1.4;display:flex;align-items:center}
 .ll .kj-spot.asking .kj-spot-arrow{visibility:hidden}
 .ll .kj-starter-yn{display:flex;gap:10px}.ll .kj-starter-yn .btn{flex:1;margin:0}
 body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
