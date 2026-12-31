@@ -438,6 +438,7 @@ export const KAIJU = [
           "arms3-bristle1-shut",
           "arms3-bristle2-v",
           "arms3-bristle3-v",
+          "arms3-bristle1-v",
         ],
         // Two groggy stirs, the bubble pop, two more stirs, then he's really
         // angry: he's fed up with being poked.
@@ -476,7 +477,8 @@ export const KAIJU = [
           // and waves against gravity before it settles; veins pop on his arms.
           [
             [8, 500],
-            [14, 150],
+            [14, 130],
+            [20, 180],
             [18, 220],
             [19, 220],
             [18, 220],
