@@ -447,9 +447,9 @@ export const KAIJU = [
           // being woken again, then grumbles back off to sleep.
           [
             [8, 1600],
-            [4, 200],
-            [6, 120],
-            [7, 160],
+            [4, 90],
+            [6, 70],
+            [7, 90],
             [0, 300],
           ],
         ],
