@@ -134,14 +134,17 @@ export const KAIJU = [
       ],
     },
     artForms: [null, "core2", "core3"],
-    // Strugoo's idle: a rest, then one long wince, eyes clenched and teeth
-    // bared.
+    // Strugoo's idle: a bead of sweat runs down his face, then one long
+    // wince, eyes clenched and teeth bared.
     formAnims: [
       null,
       {
-        frames: ["core2", "core2-strain"],
+        frames: ["core2", "core2-strain", "core2-drip1", "core2-drip2"],
         seq: [
-          [0, 2200],
+          [0, 1400],
+          [2, 350],
+          [3, 650],
+          [0, 900],
           [1, 900],
         ],
       },
