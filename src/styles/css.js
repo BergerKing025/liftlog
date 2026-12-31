@@ -1347,6 +1347,14 @@ body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll .kj-back{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--hold);cursor:pointer}
 .ll .kj-banner{border-radius:18px}
 .ll .kj-banner-sil .kj-sprite{filter:brightness(0);opacity:.55}
+.ll .kj-types-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ll .kj-rare{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.ll .kj-rsym{fill:currentColor;flex:none}
+.ll .kj-rsym.common{fill:#8A949A}.ll .kj-rsym.uncommon{fill:#3F8FD8}.ll .kj-rsym.rare{fill:#E0A400}
+.ll .kj-detail.desk .kj-rare{font-size:17px}
+.ll .kj-evo-lv{align-self:flex-start;margin-top:26px;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.ll .kj-detail.desk .kj-evo-lv{margin-top:60px;font-size:14px}
+.ll .kj-only{display:inline-flex;align-items:center;gap:4px}
 .ll .kj-dex-text{margin:0;font-size:14px;line-height:1.5}
 .ll .kj-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ll .kj-facts>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}

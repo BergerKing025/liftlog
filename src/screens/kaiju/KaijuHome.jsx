@@ -3,6 +3,7 @@ import {
   EVOLVE_AT,
   TYPE_COLORS,
   formArt,
+  formBySlug,
   dexNum,
   fmtDex,
 } from "../../data/kaiju.js";
@@ -153,10 +154,19 @@ const SORTS = [
   ["dex", "Gymdex #"],
 ];
 
-export function CollectionScreen({ S, update, notify, pick }) {
+export function CollectionScreen({ S, update, notify, pick, only }) {
   let k = S.kaiju;
   let [sort, setSort] = useState("level");
-  let ids = Object.keys(k.owned).filter((id) => speciesOf(k, id));
+  // `only`: a form's link name (from its Gymdex page); shows just that form.
+  let onlyForm = only && formBySlug(only);
+  let ids = Object.keys(k.owned).filter((id) => {
+    let sp = speciesOf(k, id);
+    if (!sp) return false;
+    if (!onlyForm) return true;
+    return (
+      sp === onlyForm.sp && stageFor(sp, k.owned[id].xp) === onlyForm.stage
+    );
+  });
   let dexOf = (id) => {
     let sp = speciesOf(k, id);
     return dexNum(sp.id, stageFor(sp, k.owned[id].xp));
@@ -198,6 +208,18 @@ export function CollectionScreen({ S, update, notify, pick }) {
         </p>
       )}
       <div className="kj-filters" role="group" aria-label="Sort">
+        {onlyForm && (
+          <button
+            className="kj-filter on kj-only"
+            aria-label={
+              "Showing only " + onlyForm.sp.forms[onlyForm.stage] + ". Show all"
+            }
+            onClick={() => navigate(kaijuCollectionHref, { replace: true })}
+          >
+            {onlyForm.sp.forms[onlyForm.stage]}{" "}
+            <XIcon size={13} aria-hidden="true" />
+          </button>
+        )}
         {SORTS.map(([id, label]) => (
           <button
             key={id}

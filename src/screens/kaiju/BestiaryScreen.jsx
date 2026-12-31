@@ -241,70 +241,82 @@ function bestStage(k, sp) {
   );
 }
 
+// The collection filtered to one form: "#/kaiju/collection/strugoo".
+export const collectionHref = (spId, stage) =>
+  "#/kaiju/collection/" + formSlug(kaijuById(spId), stage);
+
+// Rarity as a pixel symbol: circle (common), square (uncommon), star (rare).
+const RARITY_PX = {
+  common: [
+    "..###..",
+    ".#####.",
+    "#######",
+    "#######",
+    "#######",
+    ".#####.",
+    "..###..",
+  ],
+  uncommon: [
+    ".......",
+    ".#####.",
+    ".#####.",
+    ".#####.",
+    ".#####.",
+    ".#####.",
+    ".......",
+  ],
+  rare: [
+    "...#...",
+    "..###..",
+    "#######",
+    ".#####.",
+    "..###..",
+    ".##.##.",
+    ".#...#.",
+  ],
+};
+export function RaritySymbol({ r, size = 3 }) {
+  let rows = RARITY_PX[r] || RARITY_PX.common;
+  let d = "";
+  rows.forEach((row, y) =>
+    [...row].forEach((c, x) => {
+      if (c === "#") d += `M${x} ${y}h1v1h-1z`;
+    }),
+  );
+  return (
+    <svg
+      className={"kj-rsym " + r}
+      viewBox="0 0 7 7"
+      width={7 * size}
+      height={7 * size}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+function Rarity({ r }) {
+  return (
+    <span className="kj-rare" title="Rarity">
+      <RaritySymbol r={r} />
+      {r[0].toUpperCase() + r.slice(1)}
+    </span>
+  );
+}
+
 // One form's Gymdex page: general facts about it, the same for everyone.
 function DexPage({ S, sp, stage, desk }) {
   let k = S.kaiju;
   let found = bestStage(k, sp) >= stage;
   let known = found || BETA_REVEAL;
   let name = known ? sp.forms[stage] || sp.name : "???";
-  let mine = copiesOf(k, sp.id);
-  let last = sp.forms.length - 1;
   let text = (sp.dex || [])[stage];
-  let facts = [
-    [
-      "Found",
-      stage
-        ? "Evolve " + sp.forms[stage - 1]
-        : sp.starter
-          ? "Chosen at the start"
-          : sp.unlock
-            ? sp.unlock.label
-            : "After workouts",
-    ],
-    [
-      "Rarity",
-      sp.starter ? "Starter" : sp.rarity[0].toUpperCase() + sp.rarity.slice(1),
-    ],
-    ["Bonus XP", sp.types.join(" & ") + " sets"],
-    [
-      "Evolves",
-      stage < last
-        ? "Lv " +
-          EVOLVE_AT[stage] +
-          " → " +
-          (known ? sp.forms[stage + 1] : "???")
-        : last
-          ? "Final form"
-          : "Doesn't evolve",
-    ],
-  ];
-  // Your copies of this kind (under the scene on desktop).
-  let collection = mine.length > 0 && (
-    <div>
-      <div className="kj-eyebrow">In your collection ({mine.length})</div>
-      <div className="kj-copies">
-        {mine.map((c) => {
-          let oc = k.owned[c];
-          return (
-            <button
-              key={c}
-              className="kj-copy"
-              onClick={() => navigate(kaijuHref(c), { replace: true })}
-            >
-              <span className="kj-copy-art">
-                <KaijuThumb sp={formArt(sp, stageFor(sp, oc.xp))} box={40} />
-              </span>
-              <span className="kj-copy-name">{displayName(sp, oc)}</span>
-              <span className="kj-copy-lv">
-                Lv {levelInfo(oc.xp).lv}
-                {k.team.includes(c) ? " · Team" : ""}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+  // Your copies at this form; the button opens the collection filtered to it.
+  let here = copiesOf(k, sp.id).filter(
+    (c) => stageFor(sp, k.owned[c].xp) === stage,
+  ).length;
+  let rarity = sp.unlock ? "rare" : sp.rarity;
   return (
     <div className={"stack kj-page kj-detail" + (desk ? " desk" : "")}>
       <button className="kj-back" onClick={goBack}>
@@ -317,7 +329,6 @@ function DexPage({ S, sp, stage, desk }) {
             crop={BANNER_CROP}
             className={"kj-banner" + (known ? "" : " kj-banner-sil")}
           />
-          {desk && collection}
         </div>
         <div className="kj-detail-info">
           <div className="kj-namerow">
@@ -329,24 +340,19 @@ function DexPage({ S, sp, stage, desk }) {
               </div>
             </div>
           </div>
-          <div className="kj-types">
-            {sp.types.map((t) => (
-              <TypeChip key={t} type={t} />
-            ))}
+          <div className="kj-types-row">
+            <div className="kj-types">
+              {sp.types.map((t) => (
+                <TypeChip key={t} type={t} />
+              ))}
+            </div>
+            <Rarity r={rarity} />
           </div>
           <p className="kj-dex-text">
             {known
               ? text || "No field notes on this one yet."
               : "You haven't met this kaiju yet."}
           </p>
-          <div className="kj-facts">
-            {facts.map(([l, v]) => (
-              <div key={l}>
-                <span>{l}</span>
-                <b>{v}</b>
-              </div>
-            ))}
-          </div>
           {sp.forms.length > 1 && (
             <div>
               <div className="kj-eyebrow">Evolution</div>
@@ -356,9 +362,7 @@ function DexPage({ S, sp, stage, desk }) {
                   return (
                     <React.Fragment key={i}>
                       {i > 0 && (
-                        <span className="kj-evo-arrow" aria-hidden="true">
-                          ›
-                        </span>
+                        <span className="kj-evo-lv">Lv {EVOLVE_AT[i - 1]}</span>
                       )}
                       <div
                         className={"kj-evo-step" + (i === stage ? " cur" : "")}
@@ -387,7 +391,13 @@ function DexPage({ S, sp, stage, desk }) {
               </div>
             </div>
           )}
-          {!desk && collection}
+          <button
+            className="btn big ghost"
+            disabled={!here}
+            onClick={() => navigate(collectionHref(sp.id, stage))}
+          >
+            Collection ({here})
+          </button>
         </div>
       </div>
     </div>

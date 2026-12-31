@@ -4,7 +4,8 @@
 //   #/exercises             Exercise list
 //   #/medals                Medals
 //   #/kaiju                 Your kaiju team; #/kaiju/collection, #/kaiju/pick,
-//                           #/kaiju/<key> one of yours (e.g. #/kaiju/pudgemallow)
+//                           #/kaiju/<key> one of yours (e.g. #/kaiju/pudgemallow),
+//                           #/kaiju/collection/<form> only that form
 //   #/gymdex                Gymdex (every form); #/gymdex/strugoo one form
 //                           (old #/bestiary links still work)
 //   #/log                   Log (this month)
@@ -53,7 +54,8 @@ export function parseRoute(hash) {
     return { tab: "exercises", sub: null };
   if (head === "log" && sub && /^\d{4}-\d{2}-\d{2}$/.test(sub))
     return { tab: "day", sub };
-  if (TABS.includes(head)) return { tab: head, sub: sub || null };
+  if (TABS.includes(head))
+    return { tab: head, sub: sub || null, extra: extra || null };
   return { tab: "today", sub: null };
 }
 

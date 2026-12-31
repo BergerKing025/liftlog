@@ -1277,11 +1277,12 @@ export function App() {
               <StarterScreen S={t} update={v} notify={N} />
             ) : pr.sub === "collection" || pr.sub === "pick" ? (
               <CollectionScreen
-                key={pr.sub}
+                key={pr.sub + (pr.extra || "")}
                 S={t}
                 update={v}
                 notify={N}
                 pick={pr.sub === "pick"}
+                only={pr.sub === "collection" ? pr.extra : null}
               />
             ) : pr.sub ? (
               <BestiaryScreen S={t} mine={pr.sub} update={v} notify={N} />
