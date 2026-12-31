@@ -240,11 +240,13 @@ export const KAIJU = [
   // Placeholder name.
   K(21, "marathon", "Marathon", ["Cardio"], "uncommon", {
     art: "cardio1",
-    tw: 52,
-    th: 61,
+    tw: 34,
+    th: 40,
     foot: 62,
+    shadow: 34, // both feet, wide apart
+    shadowH: 5,
     artForms: [null, "cardio2"],
-    formSizes: [null, { tw: 64, th: 48, foot: 62 }],
+    formSizes: [null, { tw: 64, th: 48, foot: 62, shadow: 50 }],
     meet: "Something jogged up beside you on the track…",
   }),
 ];
