@@ -347,13 +347,13 @@ export function StarterScreen({ S, update, notify }) {
               tabIndex={pos === 0 ? -1 : 0}
               onClick={() => pos && turn(pos === 1 ? 1 : -1)}
             >
-              <PixelShadow sp={a} k={3} />
+              <PixelShadow sp={a} k={4} />
               {a.art ? (
                 <img
                   className="kj-px"
                   src={kaijuSrc(a.art + "-t.png")}
                   alt=""
-                  height={a.th * 3}
+                  height={a.th * 4}
                   style={{ width: "auto" }}
                 />
               ) : (
