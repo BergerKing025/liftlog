@@ -7,8 +7,11 @@ import {
   KAIJU_TYPES,
   TYPE_COLORS,
   dexNum,
+  RENAMED_KINDS,
   fmtDex,
   formArt,
+  formBySlug,
+  formSlug,
   kaijuById,
 } from "../../data/kaiju.js";
 import { formatShortDate, fmtThousands } from "../../lib/format.js";
@@ -22,6 +25,7 @@ import {
   kaijuStats,
   levelInfo,
   removeFromTeam,
+  renamedKey,
   setNickname,
   speciesOf,
   stageFor,
@@ -35,9 +39,11 @@ const BANNER_CROP = bannerCrop(
   KAIJU.flatMap((sp) => sp.forms.map((_, i) => formArt(sp, i, false))),
 );
 
-export const kaijuHref = (id) => "#/bestiary" + (id ? "/" + id : "");
-// A form's Gymdex page (general facts, not your copy): "<kind id>@<stage>".
-export const previewHref = (spId, stage) => kaijuHref(spId + "@" + stage);
+// One of your kaiju: "#/kaiju/<key>".
+export const kaijuHref = (key) => "#/kaiju/" + key;
+// A form's Gymdex page (general facts, not your copy): "#/gymdex/strugoo".
+export const previewHref = (spId, stage) =>
+  "#/gymdex/" + formSlug(kaijuById(spId), stage);
 
 // Back to wherever the kaiju pages were opened from (Team, Collection, the
 // Gymdex or Me); straight to the team if opened directly. Moving between kaiju
@@ -644,28 +650,37 @@ function Detail({ S, id, update, notify, desk }) {
   );
 }
 
-export function BestiaryScreen({ S, id, update, notify }) {
+// #/gymdex/<form> is a Gymdex page; #/kaiju/<key> (`mine`) is one of yours.
+// Old links (#/bestiary/<key>, "<id>@<stage>", renamed ids) still land.
+export function BestiaryScreen({ S, id, mine, update, notify }) {
   let desk = S.settings.layout === "desktop";
   if (!S.kaiju) return null;
-  if (id && id.includes("@")) {
-    let [spId, st] = id.split("@");
-    let sp = kaijuById(spId);
-    let stage = Math.max(
-      0,
-      Math.min(Number(st) || 0, ((sp && sp.forms.length) || 1) - 1),
-    );
-    if (sp) return <DexPage key={id} S={S} sp={sp} stage={stage} desk={desk} />;
-  }
-  return id ? (
+  let owned = (key) =>
+    !!key && (S.kaiju.owned[key] || S.kaiju.owned[renamedKey(key)]);
+  let detail = (key) => (
     <Detail
-      key={id}
+      key={key}
       S={S}
-      id={id}
+      id={S.kaiju.owned[key] ? key : renamedKey(key)}
       update={update}
       notify={notify}
       desk={desk}
     />
-  ) : (
-    <List S={S} desk={desk} />
   );
+  if (mine) return detail(mine);
+  if (!id) return <List S={S} desk={desk} />;
+  let f = formBySlug(id);
+  if (!f && id.includes("@")) {
+    let [spId, st] = id.split("@");
+    let sp = kaijuById(RENAMED_KINDS[spId] || spId);
+    if (sp)
+      f = {
+        sp,
+        stage: Math.max(0, Math.min(Number(st) || 0, sp.forms.length - 1)),
+      };
+  }
+  if (f)
+    return <DexPage key={id} S={S} sp={f.sp} stage={f.stage} desk={desk} />;
+  if (owned(id)) return detail(id);
+  return <List S={S} desk={desk} />;
 }

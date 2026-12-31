@@ -124,7 +124,7 @@ const WIDE_TABS = [
   "today",
   "me",
   "medals",
-  "bestiary",
+  "gymdex",
   "kaiju",
   "routines",
   "routine",
@@ -1283,10 +1283,12 @@ export function App() {
                 notify={N}
                 pick={pr.sub === "pick"}
               />
+            ) : pr.sub ? (
+              <BestiaryScreen S={t} mine={pr.sub} update={v} notify={N} />
             ) : (
               <TeamScreen S={t} update={v} notify={N} />
             ))}
-          {pn === "bestiary" && (
+          {pn === "gymdex" && (
             <BestiaryScreen S={t} id={pr.sub} update={v} notify={N} />
           )}
           {pn === "log" && (

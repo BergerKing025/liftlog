@@ -128,12 +128,12 @@ export function MeScreen({
                   <a
                     key={id}
                     className="me-teammate"
-                    href={"#/bestiary/" + id}
+                    href={"#/kaiju/" + id}
                     title={displayName(sp, o)}
                     aria-label={displayName(sp, o)}
                     onClick={(ev) => {
                       ev.preventDefault();
-                      navigate("#/bestiary/" + id);
+                      navigate("#/kaiju/" + id);
                     }}
                   >
                     <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={48} />

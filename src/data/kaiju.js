@@ -68,19 +68,19 @@ export const KAIJU = [
   // Starters (a pick screen for arms, legs and core comes once the legs
   // starter is drawn; until then the first one listed starts new accounts).
   // The ab blob: a fat, dopey blob with a gut that gains abs at each stage
-  // (names to come). Keeps the "coregon" id so saved data carries over.
-  K(1, "coregon", "Pudgemallow", ["Core"], "common", {
+  K(1, "pudgemallow", "Pudgemallow", ["Core"], "common", {
     starter: true,
     forms: ["Pudgemallow", "Strugoo", "Goolympian"],
     art: "core1",
     tw: 36,
     th: 39,
     foot: 60,
+    shadow: 42, // the goo spreads at the base
     artForms: [null, "core2", "core3"],
     formSizes: [
       null,
       { tw: 54, th: 53, foot: 60, shadow: 46 },
-      { tw: 39, th: 63, foot: 63 },
+      { tw: 39, th: 63, foot: 63, shadow: 30 },
     ],
     meet: "A wobbly blob in a sweatband bounced in from the ab mats…",
     dex: [
@@ -93,7 +93,7 @@ export const KAIJU = [
   }),
   // The arms starter: a teal gibbon whose arms grow until it walks on them
   // (lanky leaper → knuckle-walking bruiser → bearded sage on anchor arms).
-  K(19, "armsgon", "Scrawnee", ["Biceps", "Triceps"], "common", {
+  K(19, "scrawnee", "Scrawnee", ["Biceps", "Triceps"], "common", {
     starter: true,
     forms: ["Scrawnee", "Pumpanzee", "Gurugutan"],
     art: "arms1",
@@ -126,7 +126,7 @@ export const KAIJU = [
   }),
   // The legs starter: an orange frog whose legs grow from none to huge
   // (legless tadpole → skinny-legged froglet → thick-thighed frog in leg wraps).
-  K(20, "legsgon", "Tadojo", ["Quads", "Hamstrings"], "common", {
+  K(20, "tadojo", "Tadojo", ["Quads", "Hamstrings"], "common", {
     starter: true,
     forms: ["Tadojo", "Hopitsu", "Ribbitsu"],
     art: "legs1",
@@ -174,7 +174,7 @@ export const KAIJU = [
     ],
   }),
   // Two forms only: the pair fuses into one stone kettlebell at Lv 15.
-  K(2, "kettlebells", "Kettle & Bell", ["Forearms", "Traps"], "common", {
+  K(2, "kettle-bell", "Kettle & Bell", ["Forearms", "Traps"], "common", {
     forms: ["Kettle & Bell", "Kettle & Bell II"],
     art: "kettlebells",
     artForms: [null, "kettlebells2"],
@@ -232,6 +232,29 @@ export const KAIJU = [
 ];
 
 export const kaijuById = (id) => KAIJU.find((k) => k.id === id);
+
+// Kinds renamed once they got real names (old id → new id). Saved data and
+// old links are moved over (see renameKinds in logic/kaiju.js).
+export const RENAMED_KINDS = {
+  coregon: "pudgemallow",
+  armsgon: "scrawnee",
+  legsgon: "tadojo",
+  kettlebells: "kettle-bell",
+};
+
+// Each form's name in links: "Kettle & Bell II" → "kettle-bell-ii".
+export const formSlug = (sp, stage) =>
+  String(sp.forms[stage] || sp.name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+// The kind and form a link names, or null.
+export function formBySlug(slug) {
+  for (let sp of KAIJU)
+    for (let i = 0; i < sp.forms.length; i++)
+      if (formSlug(sp, i) === slug) return { sp, stage: i };
+  return null;
+}
 
 // Bestiary entries: one per form, numbered in order (Chonk #001,
 // Chonkhorn #002, Chonkaiju #003, Kettle & Bell #004...).

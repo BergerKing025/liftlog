@@ -3,8 +3,10 @@
 //   #/                      Today
 //   #/exercises             Exercise list
 //   #/medals                Medals
-//   #/kaiju                 Your kaiju team; #/kaiju/collection, #/kaiju/pick
-//   #/bestiary              Gymdex (every kaiju); #/bestiary/<id> one kaiju
+//   #/kaiju                 Your kaiju team; #/kaiju/collection, #/kaiju/pick,
+//                           #/kaiju/<key> one of yours (e.g. #/kaiju/pudgemallow)
+//   #/gymdex                Gymdex (every form); #/gymdex/strugoo one form
+//                           (old #/bestiary links still work)
 //   #/log                   Log (this month)
 //   #/log/2026-10           Log, calendar on October 2026
 //   #/log/2026-10-12        One day
@@ -19,7 +21,7 @@ export const TABS = [
   "home",
   "exercises",
   "medals",
-  "bestiary",
+  "gymdex",
   "kaiju",
   "routines",
   "log",
@@ -46,6 +48,7 @@ export function parseRoute(hash) {
   if (head === "exercises" && sub === "new")
     return { tab: "newexercise", sub: extra || null };
   if (head === "progress") return { tab: "me", sub: null };
+  if (head === "bestiary") return { tab: "gymdex", sub: sub || null };
   if (head === "settings" && sub === "exercises")
     return { tab: "exercises", sub: null };
   if (head === "log" && sub && /^\d{4}-\d{2}-\d{2}$/.test(sub))
@@ -64,7 +67,7 @@ export const navTabOf = (route) =>
         ? "log"
         : route.tab === "settings"
           ? "me"
-          : route.tab === "bestiary"
+          : route.tab === "gymdex"
             ? "kaiju"
             : route.tab === "medals"
               ? "me"

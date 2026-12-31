@@ -34,7 +34,7 @@ export function KaijuSwitch({ on }) {
       {[
         ["team", "Team", kaijuTeamHref],
         ["collection", "Collection", kaijuCollectionHref],
-        ["gymdex", "Gymdex", "#/bestiary"],
+        ["gymdex", "Gymdex", "#/gymdex"],
       ].map(([k, label, href]) => (
         <button
           key={k}
@@ -49,7 +49,7 @@ export function KaijuSwitch({ on }) {
   );
 }
 
-const open = (key) => navigate("#/bestiary/" + key);
+const open = (key) => navigate("#/kaiju/" + key);
 
 function TeamCard({ S, id, update, notify }) {
   let k = S.kaiju;
@@ -368,7 +368,8 @@ function PixelArrow({ dir }) {
 // The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
 // width, 5 rows, centred on its feet), at k times size.
 function PixelShadow({ sp, k }) {
-  let w = sp.art ? Math.round(sp.tw * 0.78) : 24;
+  // Same width rule as the Gymdex stage (a form may set its own `shadow`).
+  let w = sp.shadow > 0 ? sp.shadow : sp.art ? Math.round(sp.tw * 0.78) : 24;
   w += w % 2;
   let h = 5;
   let rows = Array.from({ length: h }, (_, r) => {

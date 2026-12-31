@@ -1,4 +1,4 @@
-import { EVOLVE_AT, KAIJU, kaijuById } from "../data/kaiju.js";
+import { EVOLVE_AT, KAIJU, RENAMED_KINDS, kaijuById } from "../data/kaiju.js";
 import { getExerciseConfig } from "./exercises.js";
 
 // Kaiju: a team of up to three goes on every workout and earns XP, and each
@@ -125,12 +125,44 @@ export function chooseStarter(state, spId, date, day) {
 // Chonk leaves the team; he can still be met after workouts. Runs only while
 // Chonk is owned and Core 1 isn't, so meeting Chonk later doesn't undo it.
 export function migrateStarter(k) {
-  if (!k || !k.owned || !k.owned.chonk || k.owned.coregon) return k;
+  k = renameKinds(k);
+  if (!k || !k.owned || !k.owned.chonk || k.owned.pudgemallow) return k;
   let { chonk, ...rest } = k.owned;
   return {
     ...k,
-    owned: { coregon: chonk, ...rest },
-    team: (k.team || []).map((id) => (id === "chonk" ? "coregon" : id)),
+    owned: { pudgemallow: chonk, ...rest },
+    team: (k.team || []).map((id) => (id === "chonk" ? "pudgemallow" : id)),
+  };
+}
+
+// Moves kinds that were renamed (RENAMED_KINDS) to their new ids: copy keys
+// ("coregon", "coregon~…"), each copy's sp, the team and the starter.
+export const renamedKey = (key) => {
+  let [id, ...rest] = String(key).split("~");
+  return RENAMED_KINDS[id] ? [RENAMED_KINDS[id], ...rest].join("~") : key;
+};
+export function renameKinds(k) {
+  if (!k || !k.owned) return k;
+  let keys = Object.keys(k.owned);
+  let stale = (key) =>
+    renamedKey(key) !== key || !!RENAMED_KINDS[k.owned[key].sp];
+  if (
+    !keys.some(stale) &&
+    !(k.team || []).some((t) => renamedKey(t) !== t) &&
+    !RENAMED_KINDS[k.starter]
+  )
+    return k;
+  let owned = {};
+  keys.forEach((key) => {
+    let o = k.owned[key];
+    owned[renamedKey(key)] =
+      o.sp && RENAMED_KINDS[o.sp] ? { ...o, sp: RENAMED_KINDS[o.sp] } : o;
+  });
+  return {
+    ...k,
+    owned,
+    team: (k.team || []).map(renamedKey),
+    ...(k.starter ? { starter: RENAMED_KINDS[k.starter] || k.starter } : {}),
   };
 }
 
