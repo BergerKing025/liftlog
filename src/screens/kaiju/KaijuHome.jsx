@@ -570,7 +570,10 @@ function PixelShadow({ sp, k }) {
   // Same width rule as the Gymdex stage (a form may set its own `shadow`).
   let w = sp.shadow > 0 ? sp.shadow : sp.art ? Math.round(sp.tw * 0.78) : 24;
   w += w % 2;
-  let h = 5;
+  // Same height and lift as the stage (`shadowH`, `shadowLift`), so its
+  // bottom edge sits as far below the feet as there.
+  let h = sp.shadowH || 5;
+  let below = h - 4 - Math.floor((h - 5) / 2) - (sp.shadowLift || 0);
   let rows = Array.from({ length: h }, (_, r) => {
     let t = (r + 0.5 - h / 2) / (h / 2);
     let half = Math.round((w / 2) * Math.sqrt(1 - t * t));
@@ -582,6 +585,7 @@ function PixelShadow({ sp, k }) {
       viewBox={`0 0 ${w} ${h}`}
       width={w * k}
       height={h * k}
+      style={{ bottom: -below * k }}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
