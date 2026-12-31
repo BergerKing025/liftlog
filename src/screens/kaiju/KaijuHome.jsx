@@ -530,45 +530,55 @@ function StarterSprite({ a, front }) {
   let [frame, poke] = useKaijuFrame(a);
   let box = a.anim && a.anim.box;
   let click = front && poke ? poke : undefined;
+  let shadow = <PixelShadow sp={a} k={4} frame={frame} />;
   // A frame that reaches past the trimmed box (a stretch) is drawn from the
   // full 64 px file, placed so the box lines up and the rest overflows.
   if (box)
     return (
-      <span
-        className="kj-spr"
-        onClick={click}
-        style={{ width: box[2] * 4, height: a.th * 4 }}
-      >
-        <img
-          className="kj-px"
-          src={kaijuSrc(frame + ".png")}
-          alt=""
-          style={{
-            left: -box[0] * 4,
-            top: -box[1] * 4,
-            width: 256,
-            height: 256,
-          }}
-        />
-      </span>
+      <>
+        {shadow}
+        <span
+          className="kj-spr"
+          onClick={click}
+          style={{ width: box[2] * 4, height: a.th * 4 }}
+        >
+          <img
+            className="kj-px"
+            src={kaijuSrc(frame + ".png")}
+            alt=""
+            style={{
+              left: -box[0] * 4,
+              top: -box[1] * 4,
+              width: 256,
+              height: 256,
+            }}
+          />
+        </span>
+      </>
     );
   return (
-    <img
-      className="kj-px"
-      onClick={click}
-      src={kaijuSrc(frame + "-t.png")}
-      alt=""
-      height={a.th * 4}
-      style={{ width: "auto" }}
-    />
+    <>
+      {shadow}
+      <img
+        className="kj-px"
+        onClick={click}
+        src={kaijuSrc(frame + "-t.png")}
+        alt=""
+        height={a.th * 4}
+        style={{ width: "auto" }}
+      />
+    </>
   );
 }
 
 // The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
 // width, 5 rows, centred on its feet), at k times size.
-function PixelShadow({ sp, k }) {
-  // Same width rule as the Gymdex stage (a form may set its own `shadow`).
-  let w = sp.shadow > 0 ? sp.shadow : sp.art ? Math.round(sp.tw * 0.78) : 24;
+function PixelShadow({ sp, k, frame }) {
+  // Same width rule as the Gymdex stage (a form may set its own `shadow`, an
+  // animation frame its own width).
+  let w =
+    (sp.anim && sp.anim.shadows && sp.anim.shadows[frame]) ||
+    (sp.shadow > 0 ? sp.shadow : sp.art ? Math.round(sp.tw * 0.78) : 24);
   w += w % 2;
   // Same height and lift as the stage (`shadowH`, `shadowLift`), so its
   // bottom edge sits as far below the feet as there.
@@ -656,11 +666,13 @@ export function StarterScreen({ S, update, notify }) {
               tabIndex={pos === 0 ? -1 : 0}
               onClick={() => pos && turn(pos === 1 ? 1 : -1)}
             >
-              <PixelShadow sp={a} k={4} />
               {a.art ? (
                 <StarterSprite a={a} front={pos === 0} />
               ) : (
-                <KaijuThumb sp={a} box={72} />
+                <>
+                  <PixelShadow sp={a} k={4} />
+                  <KaijuThumb sp={a} box={72} />
+                </>
               )}
             </button>
           );

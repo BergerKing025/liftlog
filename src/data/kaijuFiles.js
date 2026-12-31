@@ -14,6 +14,7 @@ export const KAIJU_FILES = {
   "chonk.png": "791cfd2c",
   "core1-half-t.png": "ccde0c3a",
   "core1-half.png": "25a1fa1e",
+  "core1-melt.png": "502ee619",
   "core1-sag.png": "2c4544c4",
   "core1-shut-t.png": "b50cee92",
   "core1-shut.png": "048cfa55",

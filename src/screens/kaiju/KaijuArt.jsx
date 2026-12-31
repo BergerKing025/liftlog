@@ -194,11 +194,12 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
   // ellipse, one even shade.
   // A wide-stanced form can set its own `shadow` width (and `shadowH`).
   let shadowW =
-    sp.shadow > 0
+    (sp.anim && sp.anim.shadows && sp.anim.shadows[frame]) ||
+    (sp.shadow > 0
       ? sp.shadow
       : sp.art
         ? Math.round(sp.tw * (sp.float ? 0.6 : 0.78))
-        : 24;
+        : 24);
   shadowW += shadowW % 2;
   const SH_H = sp.shadowH || 5;
   let shadowX = PLATFORM_X - shadowW / 2 + 1;

@@ -85,8 +85,9 @@ export const KAIJU = [
     shadowH: 8,
     shadowLift: 2, // mostly behind the body, one row in front
     // Idle: one slow squash (easing through a half squash, `sag`), a pause, a content blink with the mouth
-    // closing. Tap: it stretches up thin and holds at the top,
-    // eyes squeezed shut and mouth open.
+    // closing. Taps (one at random): it stretches up thin and holds at the top,
+    // eyes squeezed shut and mouth open; or it melts down into a wide puddle,
+    // eyes closed and content.
     // `box`: where the trimmed (-t) box sits on the 64 px frame; the tall
     // frame reaches above it, by `reach` rows.
     anim: {
@@ -99,7 +100,10 @@ export const KAIJU = [
         "core1-shut",
         "core1-tall-face",
         "core1-sag",
+        "core1-melt",
       ],
+      // The shadow widens with frames that spread at the base.
+      shadows: { "core1-sag": 46, "core1-squash": 48, "core1-melt": 56 },
       box: [10, 20, 44],
       reach: 6,
       seq: [
@@ -117,6 +121,14 @@ export const KAIJU = [
           [2, 110],
           [6, 650],
           [2, 110],
+          [0, 150],
+        ],
+        [
+          [7, 130],
+          [1, 130],
+          [8, 750],
+          [1, 130],
+          [7, 130],
           [0, 150],
         ],
       ],
