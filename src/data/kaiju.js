@@ -487,7 +487,6 @@ export const KAIJU = [
           // his arms
           // and fade a beat after the rest of him calms down.
           [
-            [8, 600],
             [14, 70],
             [20, 110],
             [18, 110],
@@ -502,8 +501,9 @@ export const KAIJU = [
             [28, 180],
             [29, 180],
             [18, 110],
-            [22, 110],
-            [23, 110],
+            [20, 110],
+            [8, 600],
+            [9, 110],
             [0, 300],
           ],
         ],
