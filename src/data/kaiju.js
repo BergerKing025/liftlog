@@ -691,7 +691,17 @@ export const KAIJU = [
           [49.5, 12, 54],
         ],
       },
-      { tw: 64, th: 63, foot: 63, shadow: 60 },
+      // Sumo squat, feet planted wide.
+      {
+        tw: 52,
+        th: 54,
+        foot: 63,
+        shadow: 0,
+        contacts: [
+          [17.5, 14, 62],
+          [46, 16, 63],
+        ],
+      },
     ],
     meet: "Something wriggled out of the water fountain…",
     dex: [
