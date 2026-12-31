@@ -235,13 +235,16 @@ export const KAIJU = [
       label: "Earn the Record Breaker achievement",
     },
   }),
-  // Cardio: a roadrunner in goggles; shows up only after cardio (runs).
+  // Cardio: a goggled chick that grows into a roadrunner; shows up only
+  // after cardio (runs).
   // Placeholder name.
   K(21, "marathon", "Marathon", ["Cardio"], "uncommon", {
     art: "cardio1",
-    tw: 64,
-    th: 48,
+    tw: 52,
+    th: 61,
     foot: 62,
+    artForms: [null, "cardio2"],
+    formSizes: [null, { tw: 64, th: 48, foot: 62 }],
     meet: "Something jogged up beside you on the track…",
   }),
 ];
