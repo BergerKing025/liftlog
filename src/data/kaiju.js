@@ -155,6 +155,8 @@ export const KAIJU = [
           "core2-ds5",
           "core2-heave",
           "core2-collapse",
+          "core2-sag1",
+          "core2-sag2",
         ],
         box: [4, 8, 54],
         reach: 5,
@@ -199,10 +201,14 @@ export const KAIJU = [
             [6, 160],
             [0, 150],
           ],
-          // Collapse: he gives up and melts into a dizzy puddle, tongue out.
+          // Collapse: he gives up and sags down into a dizzy puddle, tongue out,
+          // then pulls himself back up.
           [
-            [6, 100],
-            [13, 1100],
+            [14, 130],
+            [15, 130],
+            [13, 1000],
+            [15, 140],
+            [14, 140],
             [0, 200],
           ],
         ],
