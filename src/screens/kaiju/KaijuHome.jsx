@@ -571,8 +571,10 @@ function StarterSprite({ a, front }) {
   );
 }
 
-// The same pixel-ellipse shadow the Gymdex stage draws (78% of the sprite's
-// width, 5 rows, centred on its feet), at k times size.
+// The same pixel shadow the Gymdex stage draws (body ellipse plus any
+// `contacts` under fists or feet), at k times size. Drawn in the sprite's
+// canvas pixels, with the button's centre as canvas x 32 and the bottom row of
+// the feet (`foot`) as row 0.
 function PixelShadow({ sp, k, frame }) {
   // Same width rule as the Gymdex stage (a form may set its own `shadow`, an
   // animation frame its own width).
@@ -580,27 +582,51 @@ function PixelShadow({ sp, k, frame }) {
     (sp.anim && sp.anim.shadows && sp.anim.shadows[frame]) ||
     (sp.shadow > 0 ? sp.shadow : sp.art ? Math.round(sp.tw * 0.78) : 24);
   w += w % 2;
-  // Same height and lift as the stage (`shadowH`, `shadowLift`), so its
-  // bottom edge sits as far below the feet as there.
   let h = sp.shadowH || 5;
-  let below = h - 4 - Math.floor((h - 5) / 2) - (sp.shadowLift || 0);
-  let rows = Array.from({ length: h }, (_, r) => {
-    let t = (r + 0.5 - h / 2) / (h / 2);
-    let half = Math.round((w / 2) * Math.sqrt(1 - t * t));
-    return { r, x: w / 2 - half, w: half * 2 };
-  });
+  let foot = sp.foot || 60;
+  let px = [];
+  let ellipse = (x, y, ew, eh) => {
+    x = Math.round(x);
+    y = Math.round(y);
+    for (let r = 0; r < eh; r++) {
+      let t = (r + 0.5 - eh / 2) / (eh / 2);
+      let half = Math.round((ew / 2) * Math.sqrt(1 - t * t));
+      if (half > 0) px.push({ x: x + ew / 2 - half, y: y + r, w: half * 2 });
+    }
+  };
+  if (sp.shadow !== 0)
+    ellipse(
+      32 - w / 2 + 1,
+      -3 - Math.floor((h - 5) / 2) - (sp.shadowLift || 0),
+      w,
+      h,
+    );
+  if (sp.art && sp.contacts)
+    for (let [cx, cw, yb] of sp.contacts) {
+      cw += cw % 2;
+      ellipse(cx - cw / 2 + 0.5, yb - 4 - foot, cw, 6);
+    }
+  if (!px.length) return null;
+  let x0 = Math.min(...px.map((q) => q.x));
+  let x1 = Math.max(...px.map((q) => q.x + q.w));
+  let y0 = Math.min(...px.map((q) => q.y));
+  let y1 = Math.max(...px.map((q) => q.y));
   return (
     <svg
       className="kj-spot-sh"
-      viewBox={`0 0 ${w} ${h}`}
-      width={w * k}
-      height={h * k}
-      style={{ bottom: -below * k }}
+      viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0 + 1}`}
+      width={(x1 - x0) * k}
+      height={(y1 - y0 + 1) * k}
+      style={{
+        bottom: -y1 * k,
+        left: `calc(50% + ${(x0 - 32) * k}px)`,
+        transform: "none",
+      }}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      {rows.map((q) => (
-        <rect key={q.r} x={q.x} y={q.r} width={q.w} height={1.02} />
+      {px.map((q, n) => (
+        <rect key={n} x={q.x} y={q.y} width={q.w} height={1.02} />
       ))}
     </svg>
   );

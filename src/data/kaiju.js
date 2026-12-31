@@ -155,8 +155,22 @@ export const KAIJU = [
     forms: ["Scrawnee", "Pumpanzee", "Gurugutan"],
     art: "arms1",
     tw: 31,
-    th: 43,
+    th: 38,
     foot: 60,
+    contacts: [[18.5, 10, 60]], // the knuckles on the ground
+    // Idle: scratching his head (the hand shifts back and forth), a pause.
+    anim: {
+      frames: ["arms1", "arms1-scratch"],
+      seq: [
+        [0, 2400],
+        [1, 140],
+        [0, 140],
+        [1, 140],
+        [0, 140],
+        [1, 140],
+        [0, 2400],
+      ],
+    },
     artForms: [null, "arms2", "arms3"],
     formSizes: [
       null,
