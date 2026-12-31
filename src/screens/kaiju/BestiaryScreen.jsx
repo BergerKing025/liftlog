@@ -318,7 +318,7 @@ function Rarity({ r }) {
   );
 }
 
-// An evolution line in a window: each form opens its Gymdex page. `upTo`
+// An evolution line in a window (just pictures, not links). `upTo`
 // (your copy's stage) hides later forms unless BETA_REVEAL; otherwise forms
 // you haven't reached show as silhouettes.
 function GbaEvo({ k, sp, stage, desk, upTo }) {
@@ -349,21 +349,15 @@ function GbaEvo({ k, sp, stage, desk, upTo }) {
                   <span className="gba-evo-name">???</span>
                 </span>
               ) : (
-                <a
+                <span
                   className={"gba-evo-step" + (i === stage ? " cur" : "")}
-                  href={previewHref(sp.id, i)}
-                  aria-label={(see ? fname : "Unknown form") + " in the Gymdex"}
-                  aria-current={i === stage ? "page" : undefined}
-                  onClick={(ev) => {
-                    ev.preventDefault();
-                    navigate(previewHref(sp.id, i), { replace: true });
-                  }}
+                  aria-current={i === stage ? "true" : undefined}
                 >
                   <span className="gba-evo-box">{box}</span>
                   <span className="gba-evo-name">
                     {see ? fname.toUpperCase() : "???"}
                   </span>
-                </a>
+                </span>
               )}
             </React.Fragment>
           );
