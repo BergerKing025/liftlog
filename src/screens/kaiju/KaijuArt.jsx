@@ -17,28 +17,42 @@ export function preloadKaiju() {
 // Reduce Motion on, it's just the sprite.
 export function useKaijuFrame(sp) {
   let anim = sp && sp.art && sp.anim;
-  let [step, setStep] = useState(0);
+  let [state, setState] = useState({ list: "seq", i: 0 });
+  let [pokes, setPokes] = useState(0);
   let still =
     typeof window !== "undefined" &&
     window.matchMedia &&
     matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
-    setStep(0);
     if (!anim || still) return;
+    // A tap plays anim.tap once, then the idle loop starts over.
+    let list = pokes && anim.tap ? "tap" : "seq";
     let i = 0;
     let t;
+    setState({ list, i });
     let next = () => {
+      let steps = anim[list];
       t = setTimeout(() => {
-        i = (i + 1) % anim.seq.length;
-        setStep(i);
+        i += 1;
+        if (i >= steps.length) {
+          if (list === "tap") {
+            list = "seq";
+            setPokes(0);
+          }
+          i = 0;
+        }
+        setState({ list, i });
         next();
-      }, anim.seq[i][1]);
+      }, steps[i][1]);
     };
     next();
     return () => clearTimeout(t);
-  }, [anim, still]);
-  if (!anim || still) return sp && sp.art;
-  return anim.frames[anim.seq[step % anim.seq.length][0]];
+  }, [anim, still, pokes]);
+  let poke =
+    anim && anim.tap && !still ? () => setPokes((p) => (p ? p : 1)) : null;
+  if (!anim || still) return [sp && sp.art, poke];
+  let steps = anim[state.list] || anim.seq;
+  return [anim.frames[steps[state.i % steps.length][0]], poke];
 }
 
 // Sprites are drawn at 64 x 64 (a big final form can use a larger canvas,
@@ -162,7 +176,7 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
   let PLATFORM_X = plain ? PLAIN.px : PLATFORM_FULL_X;
   let PLATFORM_Y = plain ? PLAIN.py : PLATFORM_FULL_Y;
   if (plain) crop = 0;
-  let frame = useKaijuFrame(sp);
+  let [frame, poke] = useKaijuFrame(sp);
   let pct = (v, of) => (v / of) * 100 + "%";
   let canvas = sp.canvas || 64;
   let spriteTop = sp.art
@@ -240,8 +254,9 @@ export function KaijuStage({ sp, crop = 0, plain, children, className = "" }) {
   );
   return (
     <div
-      className={"kj-stage " + className}
+      className={"kj-stage " + className + (poke ? " pokable" : "")}
       style={{ aspectRatio: `${SCENE_W} / ${h}` }}
+      onClick={poke || undefined}
     >
       <div
         className="kj-scene"

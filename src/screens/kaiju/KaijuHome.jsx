@@ -526,11 +526,12 @@ function PixelArrow({ dir }) {
 }
 
 // A starter's sprite at 4x, playing its idle animation if it has one.
-function StarterSprite({ a }) {
-  let frame = useKaijuFrame(a);
+function StarterSprite({ a, front }) {
+  let [frame, poke] = useKaijuFrame(a);
   return (
     <img
       className="kj-px"
+      onClick={front && poke ? poke : undefined}
       src={kaijuSrc(frame + "-t.png")}
       alt=""
       height={a.th * 4}
@@ -628,7 +629,11 @@ export function StarterScreen({ S, update, notify }) {
               onClick={() => pos && turn(pos === 1 ? 1 : -1)}
             >
               <PixelShadow sp={a} k={4} />
-              {a.art ? <StarterSprite a={a} /> : <KaijuThumb sp={a} box={72} />}
+              {a.art ? (
+                <StarterSprite a={a} front={pos === 0} />
+              ) : (
+                <KaijuThumb sp={a} box={72} />
+              )}
             </button>
           );
         })}
