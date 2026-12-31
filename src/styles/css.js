@@ -1329,8 +1329,10 @@ export const CSS = `@font-face{font-family:"Noto Sans";font-style:normal;font-di
 .ll .kj-starter-evo-b.cur{background:var(--card);border:1px solid var(--solid)}
 .ll .kj-starter-evo-b small{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}.ll .kj-starter-evo-b.cur small{color:var(--ink)}
 .ll .kj-starter-evo .kj-evo-arrow{margin:0}
-.ll .kj-starter-ask{padding:10px 14px}.ll .kj-starter-ask p{margin:0 0 8px}
-.ll .kj-starter-yn{display:flex;gap:10px}.ll .kj-starter-yn .btn{flex:1}
+.ll .kj-starter-ask{position:absolute;left:12px;right:12px;top:12px;z-index:5;padding:10px 14px}
+.ll .kj-spot.asking .kj-spot-arrow{visibility:hidden}
+.ll .kj-starter-yn{display:flex;gap:10px}.ll .kj-starter-yn .btn{flex:1;margin:0}
+body.kj-noscroll{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
 .ll.desk .kj-starter{max-width:640px;margin:0 auto}
 .ll.desk .kj-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.ll.desk .kj-tile{padding:10px 8px 16px}.ll.desk .kj-tile-art{height:140px}.ll.desk .kj-tile-art img{zoom:2}.ll.desk .kj-tile-name,.ll.desk .kj-tile-name.long{font-size:18px;line-height:1.2;letter-spacing:0}.ll.desk .kj-tile-lv{font-size:12px}
 .ll .kj-lock{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}

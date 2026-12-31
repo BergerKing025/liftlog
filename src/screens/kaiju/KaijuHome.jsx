@@ -280,12 +280,24 @@ export function StarterScreen({ S, update, notify }) {
       if (!el) return;
       let nav = document.querySelector(".nav");
       let bottom = nav ? nav.getBoundingClientRect().height + 8 : 24;
-      let top = el.getBoundingClientRect().top + window.scrollY;
-      el.style.height = Math.max(520, window.innerHeight - top - bottom) + "px";
+      window.scrollTo(0, 0);
+      let top = el.getBoundingClientRect().top;
+      el.style.height = Math.max(420, window.innerHeight - top - bottom) + "px";
     };
+    // The whole screen fits, so the page itself doesn't scroll or bounce.
+    let html = document.documentElement;
+    let prev = [html.style.overflow, document.body.style.overflow];
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("kj-noscroll");
     fit();
     window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      html.style.overflow = prev[0];
+      document.body.style.overflow = prev[1];
+      document.body.classList.remove("kj-noscroll");
+    };
   }, []);
   return (
     <div className="kj-page kj-starter" ref={ref}>
@@ -293,7 +305,7 @@ export function StarterScreen({ S, update, notify }) {
       <p className="muted small kj-lead">
         Your starter leads your team and grows with every workout.
       </p>
-      <div className="kj-spot" aria-label="Starters">
+      <div className={"kj-spot" + (ask ? " asking" : "")} aria-label="Starters">
         <div className="kj-spot-light" aria-hidden="true" />
         <div className="kj-spot-floor" aria-hidden="true" />
         {STARTERS.map((x, i) => {
@@ -337,6 +349,12 @@ export function StarterScreen({ S, update, notify }) {
         >
           <ChevronRight size={22} />
         </button>
+        {ask && (
+          <div className="kj-textbox kj-starter-ask" role="status">
+            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
+            kaiju?
+          </div>
+        )}
         <div className="kj-spot-dots" aria-hidden="true">
           {STARTERS.map((x, i) => (
             <i key={x.id} className={i === sel ? "on" : ""} />
@@ -353,40 +371,15 @@ export function StarterScreen({ S, update, notify }) {
           </span>
         </div>
         <p className="kj-starter-intro">{sp.intro}</p>
-        <div className="kj-starter-evo" aria-label="Evolution">
-          {sp.forms.map((f, i) => (
-            <React.Fragment key={i}>
-              {i > 0 && (
-                <span className="kj-evo-arrow" aria-hidden="true">
-                  ›
-                </span>
-              )}
-              <span className={"kj-starter-evo-b" + (i === 0 ? " cur" : "")}>
-                <KaijuThumb
-                  sp={formArt(sp, i, false)}
-                  box={40}
-                  silhouette={i > 0}
-                />
-                <small>{i ? "Lv " + EVOLVE_AT[i - 1] : f}</small>
-              </span>
-            </React.Fragment>
-          ))}
-        </div>
       </div>
       {ask ? (
-        <div className="kj-textbox kj-starter-ask">
-          <p>
-            So you want {sp.name}, the {sp.types.join(" and ").toLowerCase()}{" "}
-            kaiju?
-          </p>
-          <div className="kj-starter-yn">
-            <button className="btn" onClick={pick}>
-              Yes
-            </button>
-            <button className="btn ghost" onClick={() => setAsk(false)}>
-              No
-            </button>
-          </div>
+        <div className="kj-starter-yn">
+          <button className="btn big" onClick={pick}>
+            Yes
+          </button>
+          <button className="btn big ghost" onClick={() => setAsk(false)}>
+            No
+          </button>
         </div>
       ) : (
         <button className="btn big" onClick={() => setAsk(true)}>
