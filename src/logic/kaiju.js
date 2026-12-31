@@ -19,6 +19,10 @@ export const SET_CAP = 25; // sets counted per workout
 export const PR_BONUS = 20;
 export const PLAN_BONUS = 10;
 export const TYPE_BONUS = 10; // per counted set that works the kaiju's muscles
+// A kind with one type earns its type bonus twice over, so it doesn't level
+// slower than kinds whose two types match more of your sets.
+export const typeBonusFor = (sp) =>
+  TYPE_BONUS * ((sp.types || []).length === 1 ? 2 : 1);
 // Chance an encounter is a kind's second form (met at the level it evolves
 // at). Final forms are never met: you level up to them.
 export const STAGE2_CHANCE = 0.25;
@@ -287,7 +291,7 @@ export function applyWorkout(
     .map((id) => {
       let sp = speciesOf(k, id);
       let typeSets = setsOnTypes(counts, sp.types);
-      let bonus = typeSets * TYPE_BONUS;
+      let bonus = typeSets * typeBonusFor(sp);
       let before = owned[id].xp || 0;
       owned[id] = {
         ...gain(owned[id], base + bonus),

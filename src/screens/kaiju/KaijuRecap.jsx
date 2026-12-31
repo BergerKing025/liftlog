@@ -150,6 +150,10 @@ function TeamStep({ S, result, onNext }) {
           <span>Type bonus: each set on its muscles</span>
           <b>+{TYPE_BONUS}</b>
         </div>
+        <div className="kj-break-note">
+          <span>One-type kaiju: each set on its muscle</span>
+          <b>+{TYPE_BONUS * 2}</b>
+        </div>
       </div>
       <button className="btn big" onClick={onNext}>
         Continue
