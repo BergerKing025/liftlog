@@ -235,8 +235,13 @@ export const KAIJU = [
       label: "Earn the Record Breaker achievement",
     },
   }),
-  // Cardio: shows up only after cardio (runs). Placeholder name and art.
+  // Cardio: a roadrunner in goggles; shows up only after cardio (runs).
+  // Placeholder name.
   K(21, "marathon", "Marathon", ["Cardio"], "uncommon", {
+    art: "cardio1",
+    tw: 64,
+    th: 48,
+    foot: 62,
     meet: "Something jogged up beside you on the track…",
   }),
 ];
