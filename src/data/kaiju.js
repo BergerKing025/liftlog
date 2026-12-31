@@ -18,8 +18,8 @@
 //            minus 1), where it stands; float: hovers instead
 //   meet     the line shown when it appears
 //   anim     idle animation for the first form: { frames: [sprite files], seq:
-//            [[frame index, ms], ...] looping, tap: steps played once when
-//            tapped } (still under Reduce Motion)
+//            [[frame index, ms], ...] looping, taps: [steps, ...], one picked
+//            at random and played once when tapped } (still under Reduce Motion)
 //   dex      Gymdex entry text, one per form
 
 export const KAIJU_TYPES = [
@@ -152,21 +152,34 @@ export const KAIJU = [
         "legs1-rockb",
         "legs1-wagf",
         "legs1-wagb",
+        "legs1-rockf",
       ],
-      // Tapped: raises its head with happy closed eyes, wags its tail back and
-      // forth, then settles back down.
-      tap: [
-        [3, 80],
-        [4, 160],
-        [5, 110],
-        [4, 110],
-        [6, 110],
-        [4, 110],
-        [5, 110],
-        [4, 110],
-        [6, 110],
-        [4, 120],
-        [3, 100],
+      // Tapped: one of these plays, picked at random. Raises its head with
+      // happy closed eyes, wags its tail and settles back down; or rocks back
+      // and forth with happy eyes.
+      taps: [
+        [
+          [3, 80],
+          [4, 160],
+          [5, 110],
+          [4, 110],
+          [6, 110],
+          [4, 110],
+          [5, 110],
+          [4, 110],
+          [6, 110],
+          [4, 120],
+          [3, 100],
+        ],
+        [
+          [3, 80],
+          [4, 140],
+          [3, 80],
+          [7, 140],
+          [3, 80],
+          [4, 140],
+          [3, 120],
+        ],
       ],
       seq: [
         [0, 2500],

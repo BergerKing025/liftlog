@@ -17,41 +17,45 @@ export function preloadKaiju() {
 // Reduce Motion on, it's just the sprite.
 export function useKaijuFrame(sp) {
   let anim = sp && sp.art && sp.anim;
-  let [state, setState] = useState({ list: "seq", i: 0 });
-  let [pokes, setPokes] = useState(0);
+  let taps = (anim && anim.taps) || [];
+  // `tap`: which tap reaction is playing (0 = none, n = taps[n - 1]).
+  let [tap, setTap] = useState(0);
+  let [state, setState] = useState({ tap: 0, i: 0 });
   let still =
     typeof window !== "undefined" &&
     window.matchMedia &&
     matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
     if (!anim || still) return;
-    // A tap plays anim.tap once, then the idle loop starts over.
-    let list = pokes && anim.tap ? "tap" : "seq";
+    // A tap plays its reaction once, then the idle loop starts over.
+    let cur = tap;
     let i = 0;
     let t;
-    setState({ list, i });
+    setState({ tap: cur, i });
     let next = () => {
-      let steps = anim[list];
+      let steps = cur ? taps[cur - 1] : anim.seq;
       t = setTimeout(() => {
         i += 1;
         if (i >= steps.length) {
-          if (list === "tap") {
-            list = "seq";
-            setPokes(0);
+          if (cur) {
+            cur = 0;
+            setTap(0);
           }
           i = 0;
         }
-        setState({ list, i });
+        setState({ tap: cur, i });
         next();
       }, steps[i][1]);
     };
     next();
     return () => clearTimeout(t);
-  }, [anim, still, pokes]);
+  }, [anim, still, tap]);
   let poke =
-    anim && anim.tap && !still ? () => setPokes((p) => (p ? p : 1)) : null;
+    taps.length && !still
+      ? () => setTap((p) => p || 1 + Math.floor(Math.random() * taps.length))
+      : null;
   if (!anim || still) return [sp && sp.art, poke];
-  let steps = anim[state.list] || anim.seq;
+  let steps = state.tap ? taps[state.tap - 1] : anim.seq;
   return [anim.frames[steps[state.i % steps.length][0]], poke];
 }
 
