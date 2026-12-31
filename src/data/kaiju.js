@@ -630,7 +630,7 @@ export const KAIJU = [
           [5, 100],
           [1, 1300],
         ],
-        // Tapped: he hops, landing on one foot, then the other, and back down. It waits
+        // Tapped: he hops, his left foot up, then his right, then his left again, and back down. It waits
         // until he isn't mid-blink or mid-lick.
         taps: [
           [
@@ -638,6 +638,7 @@ export const KAIJU = [
             [2, 130],
             [0, 450],
             [6, 450],
+            [0, 450],
             [2, 150],
             [7, 160],
             [1, 200],
