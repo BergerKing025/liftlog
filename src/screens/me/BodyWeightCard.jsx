@@ -342,7 +342,13 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
             Weigh-Ins ({F.length}
             {")"}
           </h3>
-          {be.map((j) =>
+          <div className="wl-head" aria-hidden="true">
+            <span>DATE</span>
+            <span>WEIGHT</span>
+            <span>CHANGE</span>
+            <span />
+          </div>
+          {be.map((j, ji) =>
             w === j.id ? (
               <div className="logrow editw" key={j.id}>
                 <div className="grow">
@@ -393,38 +399,63 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                 </div>
               </div>
             ) : (
-              <div className="logrow" key={j.id}>
-                <div className="grow">
-                  <p className="small strong">
-                    {fmtNum(j.w)}
-                    {" lb"}
-                  </p>
-                  <p className="small muted">
-                    {parseDate(j.date).toLocaleDateString("en-US", {
+              <div className="wl-row" key={j.id}>
+                <span className="wl-date">
+                  {parseDate(j.date)
+                    .toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
                       ...(j.date.slice(0, 4) === l.slice(0, 4)
                         ? {}
-                        : { year: "numeric" }),
-                    })}
-                    {", trend "}
-                    {fmtNum(j.trend)}
-                  </p>
-                </div>
-                <button
-                  className="link"
-                  onClick={() => Z(j)}
-                  aria-label={"Edit weigh-in from " + formatShortDate(j.date)}
-                >
-                  <Pencil size={16} />
-                </button>
-                <button
-                  className={"link danger" + (k === j.id ? " confirm" : "")}
-                  onClick={() => I(j.id)}
-                  aria-label={"Delete weigh-in from " + formatShortDate(j.date)}
-                >
-                  {k === j.id ? "Tap to confirm" : <Trash2 size={16} />}
-                </button>
+                        : { year: "2-digit" }),
+                    })
+                    .toUpperCase()}
+                </span>
+                <span className="wl-w">
+                  {fmtNum(j.w)}
+                  <small> lb</small>
+                </span>
+                {(() => {
+                  let prev = be[ji + 1];
+                  if (!prev) return <span className="wl-ch">–</span>;
+                  let d = Math.round((j.w - prev.w) * 10) / 10;
+                  return (
+                    <span
+                      className={
+                        "wl-ch" + (d > 0 ? " up" : d < 0 ? " down" : "")
+                      }
+                      aria-label={
+                        d === 0
+                          ? "No change"
+                          : (d > 0 ? "Up " : "Down ") +
+                            fmtNum(Math.abs(d)) +
+                            " lb"
+                      }
+                    >
+                      {d === 0
+                        ? "="
+                        : (d > 0 ? "▲ " : "▼ ") + fmtNum(Math.abs(d))}
+                    </span>
+                  );
+                })()}
+                <span className="wl-act">
+                  <button
+                    className="wl-btn"
+                    onClick={() => Z(j)}
+                    aria-label={"Edit weigh-in from " + formatShortDate(j.date)}
+                  >
+                    <Pencil size={15} />
+                  </button>
+                  <button
+                    className={"wl-btn danger" + (k === j.id ? " confirm" : "")}
+                    onClick={() => I(j.id)}
+                    aria-label={
+                      "Delete weigh-in from " + formatShortDate(j.date)
+                    }
+                  >
+                    {k === j.id ? "SURE?" : <Trash2 size={15} />}
+                  </button>
+                </span>
               </div>
             ),
           )}
