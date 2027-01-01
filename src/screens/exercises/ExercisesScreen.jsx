@@ -77,7 +77,7 @@ function ExercisesMobile({ S: t, update }) {
   }
   return (
     <div className="kj-gba me-gba exs-gba">
-      <GbaBar title="EXERCISES" tab />
+      <GbaBar title="EXERCISES" tab menu />
       <div className="ex-top">
         <label className="ex-search">
           <Search size={16} aria-hidden="true" />

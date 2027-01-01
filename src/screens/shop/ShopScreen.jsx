@@ -12,6 +12,7 @@ export function ShopScreen({ S }) {
       <GbaBar
         title="SHOP"
         tab
+        menu
         right={
           <span className="shop-coins" aria-label={`${coins.toLocaleString()} coins`}>
             <CoinIcon size={14} />

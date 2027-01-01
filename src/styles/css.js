@@ -1993,4 +1993,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .me-gba .rt-exlist{border:0;border-radius:0}
 /* keep the GBA screens light even in dark mode */
 .ll.gba-app .me-gba,.ll.gba-app .set-modal{--ink:#2A3348;--muted:#5E6880;--card:#F8F4E8;--paper:#F8F4E8;--line:#C8D2DE;--field:#FFFFFF;--field-line:#2A3348;--track:#E4E8EE;--solid:#2A3348;--on-solid:#FFFFFF;color:#2A3348}
+.ll .me-card-team.center,.ll .me-toprow .me-card-team{justify-content:center}
+.ll .gba-barnum{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.ll .gba-set{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:0;background:#FFF;color:#2A3348;cursor:pointer;text-shadow:none;box-shadow:0 -3px 0 #2A3348,0 3px 0 #2A3348,-3px 0 0 #2A3348,3px 0 0 #2A3348;margin:3px}
 `;

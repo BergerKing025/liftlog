@@ -120,21 +120,7 @@ export function MeScreen({
   };
   return (
     <div className={part ? "stack" : "kj-gba me-gba"}>
-      {!part && (
-        <GbaBar
-          title="TRAINER"
-          tab
-          right={
-            <button
-              className="gba-set"
-              aria-label="Settings"
-              onClick={() => navigate(hrefFor.settings())}
-            >
-              <Menu size={20} aria-hidden="true" />
-            </button>
-          }
-        />
-      )}
+      {!part && <GbaBar title="TRAINER" tab menu />}
       {!part && (
         <div className="me-toprow">
           <div className="gba-win me-card">

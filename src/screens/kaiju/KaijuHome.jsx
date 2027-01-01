@@ -27,7 +27,7 @@ import {
   speciesOf,
   stageFor,
 } from "../../logic/kaiju.js";
-import { navigate } from "../../lib/router.js";
+import { hrefFor, navigate } from "../../lib/router.js";
 import { X as XIcon } from "../../ui/icons.jsx";
 import { KaijuThumb, TypeChip, kaijuSrc, useKaijuFrame } from "./KaijuArt.jsx";
 import { today } from "../../lib/format.js";
@@ -42,7 +42,7 @@ export const kaijuPickHref = "#/kaiju/pick";
 
 // The red title bar every kaiju screen opens with (GBA style): an optional
 // Back on the left, the title in the middle, a short note on the right.
-export function GbaBar({ title, onBack, right, tab, noDemo }) {
+export function GbaBar({ title, onBack, right, tab, noDemo, menu }) {
   const demo = useContext(DemoCtx);
   // On desktop the red header already names the tab, so a tab's own bar hides.
   if (tab && demo && demo.desk)
@@ -64,7 +64,18 @@ export function GbaBar({ title, onBack, right, tab, noDemo }) {
         >
           {title}
         </h1>
-        <span className="gba-barnum">{right}</span>
+        <span className="gba-barnum">
+          {right}
+          {menu && !(demo && demo.desk) && (
+            <button
+              className="gba-set"
+              aria-label="Settings"
+              onClick={() => navigate(hrefFor.settings())}
+            >
+              <PixelIcon name="menu" px={3} />
+            </button>
+          )}
+        </span>
       </div>
       {!noDemo && demo && demo.demo && <DemoBox demo={demo} />}
     </React.Fragment>
@@ -303,9 +314,8 @@ export function TeamScreen({ S, update, notify }) {
   useFitLock(ref, [team.length, S.settings.layout]);
   return (
     <div className={gbaClass(S)} ref={ref}>
-      <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} />
+      <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} menu />
       <KaijuSwitch on="team" />
-      <Wallet S={S} />
       <div className="gba-win gba-text gba-lead">
         <p>
           Your team comes to every workout and earns EXP. Sets that work a
@@ -393,6 +403,7 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
         title={pick ? "PICK A KAIJU" : "COLLECTION"}
         onBack={pick ? () => navigate(kaijuTeamHref, { replace: true }) : null}
         right={"×" + ids.length}
+        menu={!pick}
       />
       {!pick && <KaijuSwitch on="collection" />}
       {pick && (

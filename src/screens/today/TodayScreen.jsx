@@ -148,20 +148,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           onDone={() => setKr(null)}
         />
       )}
-      <GbaBar
-        title={String(l.day || "TRAIN").toUpperCase()}
-        right={
-          !desk && (
-            <button
-              className="gba-set"
-              aria-label="Settings"
-              onClick={() => navigate(hrefFor.settings())}
-            >
-              <Menu size={20} aria-hidden="true" />
-            </button>
-          )
-        }
-      />
+      <GbaBar title={String(l.day || "TRAIN").toUpperCase()} menu />
       <div className="gba-win today-top">
         <div className="today-pills" role="tablist" aria-label="Choose workout">
           {routineChoices(t, l.day).map((d) => (
@@ -200,7 +187,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             </span>
           </div>
         </div>
-        <TeamRow S={t} />
+        <TeamRow S={t} label={false} center />
       </div>
       {f && (
         <div className="notice warn" role="alert">

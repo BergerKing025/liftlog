@@ -193,7 +193,7 @@ function List({ S, desk }) {
   );
   return (
     <div className={"kj-gba" + (desk ? " desk" : "")}>
-      <GbaBar title="GYMDEX" right={found + "/" + DEX.length} />
+      <GbaBar title="GYMDEX" right={found + "/" + DEX.length} menu />
       <KaijuSwitch on="gymdex" />
       <div className="gba-win gba-found">
         <span>FOUND</span>

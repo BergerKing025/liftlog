@@ -6,7 +6,7 @@ import { KaijuThumb } from "../screens/kaiju/KaijuArt.jsx";
 import { kaijuPickHref, setBrowse } from "../screens/kaiju/KaijuHome.jsx";
 
 // Your kaiju team as small pixel tiles, with open slots that lead to the picker.
-export function TeamRow({ S, box = 44 }) {
+export function TeamRow({ S, box = 44, label = true, center }) {
   const kj = S.kaiju;
   if (!kj || kj.picked === false) return null;
   const team = (kj.team || [])
@@ -19,8 +19,11 @@ export function TeamRow({ S, box = 44 }) {
     navigate("#/kaiju/" + id);
   };
   return (
-    <div className="me-card-team" aria-label="Your team">
-      <span className="me-card-lbl">TEAM</span>
+    <div
+      className={"me-card-team" + (center ? " center" : "")}
+      aria-label="Your team"
+    >
+      {label && <span className="me-card-lbl">TEAM</span>}
       {team.map(({ id, sp, o }) => (
         <a
           key={id}
