@@ -191,15 +191,6 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
               </button>
             ))}
           </div>
-          {f && (
-            <p className="muted small tier-note">
-              {"Showing "}
-              {f}
-              {" medals only. Tap "}
-              {f}
-              {" again to show everything."}
-            </p>
-          )}
           <div className="medal-tools">
             {!(l.ageSet && l.weightSet) && (
               <p className="muted small medal-note">

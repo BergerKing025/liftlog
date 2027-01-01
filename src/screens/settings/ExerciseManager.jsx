@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import React, { useEffect, useState } from "react";
 import { CommitField, NumberField } from "../../components/inputs.jsx";
 import { DEFAULT_REP_GOAL, MUSCLES } from "../../constants.js";
@@ -184,7 +185,7 @@ export function NewExerciseForm({
       <div className="exgrid">
         <label className="field">
           Main muscle
-          <select
+          <GSelect
             className="inp"
             value={i.muscle}
             onChange={(d) =>
@@ -199,11 +200,11 @@ export function NewExerciseForm({
               <option key={d}>{d}</option>
             ))}
             <option value="">Not counted</option>
-          </select>
+          </GSelect>
         </label>
         <label className="field">
           Equipment
-          <select
+          <GSelect
             className="inp"
             value={i.type}
             onChange={(d) =>
@@ -220,7 +221,7 @@ export function NewExerciseForm({
             {EXERCISE_TYPES.map((d) => (
               <option key={d}>{d}</option>
             ))}
-          </select>
+          </GSelect>
         </label>
       </div>
       <HelperMusclePicker
@@ -305,7 +306,7 @@ export function NewExerciseForm({
       </div>
       <label className="field">
         Add to a routine
-        <select
+        <GSelect
           className="inp"
           value={i.routine}
           onChange={(d) =>
@@ -319,7 +320,7 @@ export function NewExerciseForm({
           {Object.keys(t.plan).map((d) => (
             <option key={d}>{d}</option>
           ))}
-        </select>
+        </GSelect>
       </label>
       <div className="row">
         <button className="btn sm" onClick={$}>
@@ -596,7 +597,7 @@ export function ExerciseSettingsPanel({
       <div className="exgrid">
         <label className="field">
           Main muscle
-          <select
+          <GSelect
             className="inp"
             value={x.muscles[0] || ""}
             onChange={(I) => F(D, I.target.value)}
@@ -605,11 +606,11 @@ export function ExerciseSettingsPanel({
               <option key={I}>{I}</option>
             ))}
             <option value="">Not counted</option>
-          </select>
+          </GSelect>
         </label>
         <label className="field">
           Equipment
-          <select
+          <GSelect
             className="inp"
             value={EXERCISE_TYPES.includes(x.type) ? x.type : "Other"}
             onChange={(I) =>
@@ -621,7 +622,7 @@ export function ExerciseSettingsPanel({
             {EXERCISE_TYPES.map((I) => (
               <option key={I}>{I}</option>
             ))}
-          </select>
+          </GSelect>
         </label>
       </div>
       <H

@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import { demoLocked } from "../../logic/demoLock.jsx";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -83,7 +84,7 @@ function NewProgram({ t, update, notify, onClose }) {
       </label>
       <label className="field">
         Start from
-        <select
+        <GSelect
           className="inp"
           value={form.from}
           onChange={(e) => setForm({ ...form, from: e.target.value })}
@@ -95,7 +96,7 @@ function NewProgram({ t, update, notify, onClose }) {
           ))}
           <option value="copy">{`A copy of ${programName(t)}`}</option>
           <option value="empty">An empty program</option>
-        </select>
+        </GSelect>
       </label>
       {tpl && <p className="small muted pg-blurb">{tpl.blurb}</p>}
       <SwitchRow

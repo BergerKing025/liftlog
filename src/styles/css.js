@@ -2035,4 +2035,23 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .psel-opt:active{background:#FFF6D6}
 .ll .psel-cur{width:16px;color:#E8584A;font-size:14px}
 .ll .me-gba .medal-tools{overflow:visible}
+/* medal detail tiers, pixel style */
+.ll .me-gba .mdetail{border:0;border-radius:0;background:#FFF;margin:10px 3px 3px;box-shadow:0 -3px 0 #2A3348,0 3px 0 #2A3348,-3px 0 0 #2A3348,3px 0 0 #2A3348}
+.ll .me-gba .mdetail-h{font:700 12px Silkscreen,monospace;text-transform:uppercase}
+.ll .me-gba .mdetail-h .muted,.ll .me-gba .mdetail-n,.ll .me-gba .mdetail p{font:16px "Jersey 10",monospace}
+.ll .me-gba .mdetail-bar{height:10px;box-shadow:0 0 0 2px #2A3348;margin:12px 2px 8px;background:#E4E8EE}
+.ll .me-gba .mdetail-bar i{background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.55) 6px 8px)}
+.ll .me-gba .mdetail-tiers{gap:10px;margin-top:16px}
+.ll .me-gba .mdetail-t{border:0;border-radius:0;margin:3px;padding:10px 2px;gap:4px;background:#E4E8EE;box-shadow:0 -3px 0 #2A3348,0 3px 0 #2A3348,-3px 0 0 #2A3348,3px 0 0 #2A3348}
+.ll .me-gba .mdetail-t.got{border:0;box-shadow:0 -3px 0 #2A3348,0 3px 0 #2A3348,-3px 0 0 #2A3348,3px 0 0 #2A3348,inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.3)}
+.ll .me-gba .mdetail-t.next{background:#FFF6D6;box-shadow:0 -3px 0 var(--tc),0 3px 0 var(--tc),-3px 0 0 var(--tc),3px 0 0 var(--tc)}
+.ll .me-gba .mdetail-t span.small{font:9px Silkscreen,monospace;text-transform:uppercase}
+.ll .me-gba .mdetail-t b.small{font:18px "Jersey 10",monospace;font-weight:400}
+.ll .psel-menu{left:2px;right:auto;min-width:calc(100% - 4px);max-width:calc(100vw - 40px);overflow-y:auto}
+.ll .psel .psel-btn{width:100%}
+.ll .psel-btn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.ll .psel-btn:disabled{opacity:.5}
+.ll .field .psel{margin:4px 0 0}
+.ll .me-gba .medal-tools .psel-menu{left:auto;right:2px}
+.ll .psel-menu.up{top:auto;bottom:calc(100% + 8px)}
 `;

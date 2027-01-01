@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useMemo, useState } from "react";
@@ -113,7 +114,7 @@ function NewRoutine({ t, update, notify, onClose }) {
       </label>
       <label className="field">
         Start from
-        <select
+        <GSelect
           className="inp"
           value={form.from}
           onChange={(e) => setForm({ ...form, from: e.target.value })}
@@ -124,7 +125,7 @@ function NewRoutine({ t, update, notify, onClose }) {
               {"A copy of " + r}
             </option>
           ))}
-        </select>
+        </GSelect>
       </label>
       <SwitchRow
         label="In rotation"

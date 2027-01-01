@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import React, { useEffect, useState } from "react";
 import { Pencil } from "../../ui/icons.jsx";
 import { chime, unlockAudio } from "../../lib/sound.js";
@@ -302,14 +303,18 @@ export function TodayScreen({ S: t, update, notify, userName }) {
       <div className="gba-win today-add">
         <label className="field grow">
           Add another exercise
-          <select className="inp" value={c} onChange={(d) => W(d.target.value)}>
+          <GSelect
+            className="inp"
+            value={c}
+            onChange={(d) => W(d.target.value)}
+          >
             <option value="">Choose one</option>
             {$.map((d) => (
               <option key={d} value={d}>
                 {d}
               </option>
             ))}
-          </select>
+          </GSelect>
         </label>
       </div>
       <button className="gba-btn today-finish" onClick={z}>

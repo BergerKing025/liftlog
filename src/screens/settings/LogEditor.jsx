@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import React, { useMemo, useState } from "react";
 import {
   fmtHoldTimes,
@@ -264,7 +265,7 @@ export function LogEditor({ S: t, update, notify, date }) {
               </label>
               <label className="field">
                 Exercise
-                <select
+                <GSelect
                   className="inp"
                   value={N.ex}
                   onChange={(T) =>
@@ -277,7 +278,7 @@ export function LogEditor({ S: t, update, notify, date }) {
                   {w.map((T) => (
                     <option key={T}>{T}</option>
                   ))}
-                </select>
+                </GSelect>
               </label>
               <div className="setgrid">
                 <span />
@@ -401,11 +402,15 @@ export function LogEditor({ S: t, update, notify, date }) {
         <h2 className="disp">Add an Entry</h2>
         <label className="field">
           Exercise
-          <select className="inp" value={r} onChange={(x) => f(x.target.value)}>
+          <GSelect
+            className="inp"
+            value={r}
+            onChange={(x) => f(x.target.value)}
+          >
             {w.map((x) => (
               <option key={x}>{x}</option>
             ))}
-          </select>
+          </GSelect>
         </label>
         <div className="setgrid">
           <span />

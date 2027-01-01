@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { NumberInput } from "../../components/inputs.jsx";
@@ -700,7 +701,7 @@ export function SettingsScreen({
               </p>
               <label className="field">
                 Exercise
-                <select
+                <GSelect
                   className="inp"
                   value={delEx ? delEx.name : ""}
                   onChange={(e) =>
@@ -717,7 +718,7 @@ export function SettingsScreen({
                       {n}
                     </option>
                   ))}
-                </select>
+                </GSelect>
               </label>
               {delEx &&
                 (() => {

@@ -1,3 +1,4 @@
+import { GSelect } from "../../components/PixelSelect.jsx";
 import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useState } from "react";
 import { formatShortDate } from "../../lib/format.js";
@@ -100,7 +101,7 @@ export function RoutinesList({ S: t, update, notify }) {
           </label>
           <label className="field">
             Start from
-            <select
+            <GSelect
               className="inp"
               value={form.from}
               onChange={(e) => setForm({ ...form, from: e.target.value })}
@@ -111,7 +112,7 @@ export function RoutinesList({ S: t, update, notify }) {
                   {"A copy of " + r}
                 </option>
               ))}
-            </select>
+            </GSelect>
           </label>
           <SwitchRow
             label="In rotation"
