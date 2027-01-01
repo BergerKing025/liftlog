@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { CoinIcon } from "../../components/CoinIcon.jsx";
 import { Pencil } from "../../ui/icons.jsx";
 import { chime, unlockAudio } from "../../lib/sound.js";
 import {
@@ -233,6 +234,25 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             {fmtThousands(i.vol)}
             {" lb moved."}
           </p>
+          {i.coins && i.coins.total > 0 && (
+            <p className="small coinline">
+              <CoinIcon size={16} />
+              <b>+{fmtThousands(i.coins.total)} coins</b>
+              {(i.coins.ach || i.coins.medals) > 0 && (
+                <span className="muted">
+                  {" ("}
+                  {[
+                    i.coins.sets && `${i.coins.sets} from sets`,
+                    i.coins.ach && `${i.coins.ach} from achievements`,
+                    i.coins.medals && `${i.coins.medals} from medals`,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
+                  {")"}
+                </span>
+              )}
+            </p>
+          )}
           {(i.ach || []).length > 0 && (
             <div className="unlocks">
               {i.ach.map((d) => (

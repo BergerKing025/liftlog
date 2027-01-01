@@ -1,4 +1,5 @@
 import { applyWorkout } from "./kaiju.js";
+import { workoutCoins } from "./coins.js";
 import { DEFAULT_ROTATION, MEDAL_TIERS } from "../constants.js";
 import { ALL_ACHIEVEMENTS } from "./achievements.js";
 import { nowISO, today } from "../lib/format.js";
@@ -161,6 +162,8 @@ export function finishWorkout(t) {
       name: k.name,
       label: k.label,
       tier: MEDAL_TIERS[k.level - 1],
+      from: f[k.key] || 0,
+      level: k.level,
     }));
   let c = a.map((k) => {
     let v = suggestFor(o, k.ex, s.day, n);
@@ -204,10 +207,11 @@ export function finishWorkout(t) {
     unlockedAch: o.achSeen || {},
   });
   o = kj.state;
+  let wc = workoutCoins({ sets: kj.result.sets, ach: r, unlocks: h });
   return {
     state: o,
     summary: {
-      kaiju: kj.result,
+      kaiju: { ...kj.result, coins: wc.total },
       prs: C,
       day: s.day,
       count: a.length,
@@ -215,6 +219,7 @@ export function finishWorkout(t) {
       vol: p,
       unlocks: h,
       ach: r,
+      coins: wc,
       next: c,
     },
   };

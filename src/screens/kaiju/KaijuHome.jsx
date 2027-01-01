@@ -1,4 +1,10 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   EVOLVE_AT,
   TYPE_COLORS,
@@ -22,6 +28,8 @@ import { navigate } from "../../lib/router.js";
 import { X as XIcon } from "../../ui/icons.jsx";
 import { KaijuThumb, TypeChip, kaijuSrc, useKaijuFrame } from "./KaijuArt.jsx";
 import { today } from "../../lib/format.js";
+import { computeCoins } from "../../logic/coins.js";
+import { CoinIcon } from "../../components/CoinIcon.jsx";
 
 // The Kaiju tab: Team (who comes to workouts), Collection (every kaiju you
 // own) and the Gymdex (every kaiju there is).
@@ -242,6 +250,22 @@ function useFitLock(ref, deps) {
   }, deps);
 }
 
+// Your coin balance, as a pixel window.
+export function Wallet({ S }) {
+  let c = useMemo(() => computeCoins(S), [S.log, S.achSeen, S.coinsSpent]);
+  return (
+    <div
+      className="gba-win kj-wallet"
+      aria-label={`${c.balance} coins`}
+      title={`${c.setCoins} from sets, ${c.achCoins} from achievements, ${c.medalCoins} from medals`}
+    >
+      <CoinIcon size={18} />
+      <span className="kj-wallet-n">{c.balance.toLocaleString()}</span>
+      <span className="kj-wallet-l">COINS</span>
+    </div>
+  );
+}
+
 export function TeamScreen({ S, update, notify }) {
   let k = S.kaiju;
   let team = k.team.filter((t) => k.owned[t]);
@@ -251,6 +275,7 @@ export function TeamScreen({ S, update, notify }) {
     <div className={gbaClass(S)} ref={ref}>
       <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} />
       <KaijuSwitch on="team" />
+      <Wallet S={S} />
       <div className="gba-win gba-text gba-lead">
         <p>
           Your team comes to every workout and earns EXP. Sets that work a

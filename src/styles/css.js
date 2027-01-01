@@ -1471,6 +1471,13 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-tab{flex:1;height:40px;border:0;background:#C8D8F0;color:var(--gba-ink);font:13px Silkscreen,monospace;cursor:pointer;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink)}
 .ll .gba-tab.on{background:#FFE08A;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink),inset 0 -3px 0 #D8A838}
 .ll .gba-lead p{font-size:20px}
+.ll .kj-wallet{display:flex;align-items:center;gap:8px;padding:8px 14px;font:13px Silkscreen,monospace;color:var(--gba-ink)}
+.ll .kj-wallet .coin-ico{flex:none}
+.ll .kj-wallet-n{font-size:18px}
+.ll .kj-wallet-l{font-size:11px;color:#8a6a2a}
+.ll .kj-coins{display:inline-flex;align-items:center;gap:4px}
+.ll .coinline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ll .coin-ico{image-rendering:pixelated}
 .ll .gba-text p{margin:0}
 .ll .gba-exp{display:flex;align-items:center;gap:6px}
 .ll .gba-exp>span{font:10px Silkscreen,monospace;color:#E89838}

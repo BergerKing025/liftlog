@@ -16,6 +16,7 @@ import {
   stageFor,
 } from "../../logic/kaiju.js";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
+import { CoinIcon } from "../../components/CoinIcon.jsx";
 
 // Plays after Finish Workout: the team's XP, then each kaiju met.
 
@@ -60,6 +61,12 @@ function TeamStep({ S, result, onNext }) {
           {result.pr && (
             <span>
               <b>{result.prs}</b> {result.prs === 1 ? "PR" : "PRs"}
+            </span>
+          )}
+          {result.coins > 0 && (
+            <span className="kj-coins">
+              <CoinIcon size={13} />
+              <b>+{result.coins}</b> coins
             </span>
           )}
         </div>
