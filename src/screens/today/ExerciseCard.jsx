@@ -1,3 +1,4 @@
+import { TypeChip } from "../kaiju/KaijuArt.jsx";
 import React from "react";
 import { chime, unlockAudio } from "../../lib/sound.js";
 import { NoteText } from "./ExerciseNote.jsx";
@@ -169,11 +170,12 @@ export function ExerciseCard({
               {item.name}
             </a>
           </h3>
-          <p className="muted small">
-            {cfg.muscles.join(", ") || "Custom"}
-            {" | "}
-            {cfg.type}
-          </p>
+          <div className="exp-types ex-types">
+            {(cfg.muscles.length ? cfg.muscles : ["Custom"]).map((m) => (
+              <TypeChip key={m} type={m} small />
+            ))}
+            <span className="kj-type sm exp-equip">{cfg.type}</span>
+          </div>
         </div>
         <WeightBadge
           weight={(p && !tw) || ro ? sug.target : sug.weight}
