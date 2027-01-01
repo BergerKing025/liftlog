@@ -1992,9 +1992,11 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .me-gba .home-li{border-bottom:3px dotted #C8D2DE;font:17px "Jersey 10",monospace}
 .ll .me-gba .rt-exlist{border:0;border-radius:0}
 /* keep the GBA screens light even in dark mode */
-.ll.gba-app .me-gba,.ll.gba-app .set-modal{--ink:#2A3348;--muted:#5E6880;--card:#F8F4E8;--paper:#F8F4E8;--line:#C8D2DE;--field:#FFFFFF;--field-line:#2A3348;--track:#E4E8EE;--solid:#2A3348;--on-solid:#FFFFFF;color:#2A3348}
+.ll.gba-app .me-gba,.ll.gba-app .set-modal{--ink:#2A3348;--muted:#5E6880;--card:#F8F4E8;--paper:#F8F4E8;--line:#C8D2DE;--field:#FFFFFF;--field-line:#2A3348;--track:#E4E8EE;--solid:#2A3348;--on-solid:#FFFFFF;--notice-bg:#FFF6D6;--warn-bg:#FFD0C8;--done-bg:#E6F2E2;--done-line:#3FA34D;color:#2A3348}
 .ll .me-card-team.center,.ll .me-toprow .me-card-team{justify-content:center}
 .ll .gba-barnum{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .ll .gba-set{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:0;background:#FFF;color:#2A3348;cursor:pointer;text-shadow:none;box-shadow:0 -3px 0 #2A3348,0 3px 0 #2A3348,-3px 0 0 #2A3348,3px 0 0 #2A3348;margin:3px}
 .ll .today-gba .ex-types{margin:8px 0 0}
+.ll .me-gba .usernote{background:#FFF6D6;color:#2A3348;border:0;border-radius:0;margin:10px 3px;padding:8px 12px;font:18px/1.2 "Jersey 10",monospace;box-shadow:0 -2px 0 #2A3348,0 2px 0 #2A3348,-2px 0 0 #2A3348,2px 0 0 #2A3348}
+.ll .me-gba .usernote .strong{font:11px Silkscreen,monospace;color:#5E6880;margin-right:4px}
 `;
