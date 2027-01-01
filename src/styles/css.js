@@ -1471,6 +1471,38 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-tab{flex:1;height:40px;border:0;background:#C8D8F0;color:var(--gba-ink);font:13px Silkscreen,monospace;cursor:pointer;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink)}
 .ll .gba-tab.on{background:#FFE08A;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink),inset 0 -3px 0 #D8A838}
 .ll .gba-lead p{font-size:20px}
+.ll .kj-recap.kj-recap-gba{background-color:#5FA8D8;background-image:repeating-linear-gradient(135deg,#6FB8E6 0 12px,#5FA8D8 12px 24px);padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+.ll .kj-rc{max-width:460px;margin:0 auto;padding:0 14px 8px}
+.ll .kj-rc .gba-bar{margin:0 -14px}
+.ll .kj-rc-lead{padding:12px 16px}
+.ll .kj-rc-lead p{font-size:20px}
+.ll .kj-rc .kj-rc-card .kj-teamopen{display:flex;gap:12px;align-items:center;padding:12px;width:100%;box-sizing:border-box}
+.ll .kj-rc .kj-tbody{flex:1;min-width:0}
+.ll .kj-rc-exp{margin:6px 0 4px}
+.ll .kj-rc-up{color:#2E8B3E}
+.ll .kj-rc-evolved{font:11px Silkscreen,monospace;color:#C8302C;margin-top:4px}
+.ll .kj-rc-rows{padding:10px 16px;font:18px/1.35 "Jersey 10",monospace}
+.ll .kj-rc-rows.flat{padding:4px 0 0;box-shadow:none;background:none}
+.ll .kj-rc-rows>div{display:flex;justify-content:space-between;gap:10px}
+.ll .kj-rc-rows b{font:14px Silkscreen,monospace}
+.ll .kj-rc-sum{border-top:3px solid #C8D2DE;margin-top:4px;padding-top:4px}
+.ll .kj-rc-note{color:#5E6880}
+.ll .kj-rc-coins{padding:12px 16px}
+.ll .kj-rc-coinhead{display:flex;align-items:center;gap:10px}
+.ll .kj-rc-coinn{font:700 26px Silkscreen,monospace}
+.ll .kj-rc-coinl{font:13px Silkscreen,monospace;color:#8a6a2a}
+.ll .kj-rc-list{padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.ll .kj-rc-h{font:13px Silkscreen,monospace;color:#5E6880}
+.ll .kj-rc-item{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.15}
+.ll .kj-rc-item.col{flex-direction:column;align-items:flex-start;gap:0}
+.ll .kj-rc-item>b{margin-left:auto;font:13px Silkscreen,monospace}
+.ll .kj-rc-t{flex:1;min-width:0}
+.ll .kj-rc-item.col .kj-rc-t{font:12px Silkscreen,monospace}
+.ll .kj-rc-s{color:#5E6880}
+.ll .kj-rc-star{color:#D8A838;font-size:18px}
+.ll .kj-rc-tier{flex:none;font:10px Silkscreen,monospace;color:var(--gba-ink);padding:3px 6px;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink)}
+.ll .kj-rc-k-up,.ll .kj-rc-k-upweight{color:#2E8B3E}
+.ll .kj-rc-k-down,.ll .kj-rc-k-stall{color:#C8302C}
 .ll .kj-wallet{display:flex;align-items:center;gap:8px;padding:8px 14px;font:13px Silkscreen,monospace;color:var(--gba-ink)}
 .ll .kj-wallet .coin-ico{flex:none}
 .ll .kj-wallet-n{font-size:18px}

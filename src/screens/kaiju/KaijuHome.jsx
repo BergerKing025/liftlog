@@ -674,7 +674,6 @@ export function StarterScreen({ S, update, notify }) {
   };
   let pick = () => {
     update((s) => chooseStarter(s, sp.id, today(), ""));
-    notify(`${sp.name} joined your team!`);
   };
   // Fill the screen down to the tab bar, whatever sits above (banners).
   let ref = useRef(null);

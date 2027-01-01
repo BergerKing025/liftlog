@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { CoinIcon } from "../../components/CoinIcon.jsx";
 import { Pencil } from "../../ui/icons.jsx";
 import { chime, unlockAudio } from "../../lib/sound.js";
-import {
-  fmtThousands,
-  formatShortDate,
-  pad2,
-  today,
-} from "../../lib/format.js";
+import { formatShortDate, pad2, today } from "../../lib/format.js";
 import {
   buildDraft,
   buildDraftItem,
@@ -17,10 +11,8 @@ import {
   toggleFreeze,
 } from "../../logic/draft.js";
 import { allExerciseNames, getExerciseConfig } from "../../logic/exercises.js";
-import { describeNext } from "../../logic/progression.js";
-import { describePR } from "../../logic/records.js";
 import { activeVacation, weeksSinceDeload } from "../../logic/schedule.js";
-import { Medal, Timer, Trophy } from "../../ui/icons.jsx";
+import { Timer } from "../../ui/icons.jsx";
 import { Confetti } from "./Confetti.jsx";
 import { ExerciseCard } from "./ExerciseCard.jsx";
 import { ExerciseNote } from "./ExerciseNote.jsx";
@@ -30,7 +22,6 @@ import { KaijuRecap } from "../kaiju/KaijuRecap.jsx";
 export function TodayScreen({ S: t, update, notify, userName }) {
   let l = t.draft;
   let [o, u] = useState(0);
-  let [i, r] = useState(null);
   let [f, h] = useState(null);
   let [c, p] = useState("");
   let [C, k] = useState(null);
@@ -106,8 +97,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
       return;
     }
     update(() => d.state);
-    r(d.summary);
-    if (d.summary.kaiju) setKr(d.summary.kaiju);
+    setKr(d.summary);
     u(0);
     if (t.settings.confetti !== false) {
       k((D) => ({
@@ -143,7 +133,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
       {kr && (
         <KaijuRecap
           S={t}
-          result={kr}
+          summary={kr}
           update={update}
           onDone={() => setKr(null)}
         />
@@ -219,97 +209,6 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             {"."}
           </p>
         </div>
-      )}
-      {i && (
-        <section className="card summary" aria-live="polite">
-          <h2 className="disp">
-            {i.day}
-            {" Logged"}
-          </h2>
-          <p className="small">
-            {i.count}
-            {" exercises, "}
-            {i.sets}
-            {" sets, "}
-            {fmtThousands(i.vol)}
-            {" lb moved."}
-          </p>
-          {i.coins && i.coins.total > 0 && (
-            <p className="small coinline">
-              <CoinIcon size={16} />
-              <b>+{fmtThousands(i.coins.total)} coins</b>
-              {(i.coins.ach || i.coins.medals) > 0 && (
-                <span className="muted">
-                  {" ("}
-                  {[
-                    i.coins.sets && `${i.coins.sets} from sets`,
-                    i.coins.ach && `${i.coins.ach} from achievements`,
-                    i.coins.medals && `${i.coins.medals} from medals`,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}
-                  {")"}
-                </span>
-              )}
-            </p>
-          )}
-          {(i.ach || []).length > 0 && (
-            <div className="unlocks">
-              {i.ach.map((d) => (
-                <span key={d.id} className="achchip">
-                  <Trophy size={14} aria-hidden="true" />
-                  {"Achievement unlocked: "}
-                  {d.title}
-                  {" (+"}
-                  {d.pts}
-                  {")"}
-                </span>
-              ))}
-            </div>
-          )}
-          {i.unlocks.length > 0 && (
-            <div className="unlocks">
-              {i.unlocks.map((d, D) => (
-                <span key={D} className={"medal m-" + d.tier}>
-                  <Medal size={14} aria-hidden="true" />
-                  {d.tier}
-                  {": "}
-                  {d.name}
-                  {", "}
-                  {d.label}
-                </span>
-              ))}
-            </div>
-          )}
-          {i.prs && i.prs.length > 0 && (
-            <React.Fragment>
-              <p className="small strong prh">
-                <Trophy size={15} aria-hidden="true" />
-                New Personal Bests ({i.prs.length}
-                {")"}
-              </p>
-              <ul className="prlist">
-                {i.prs.map((d) => (
-                  <li key={d.name} className="small">
-                    <span className="strong">{d.name}</span> {describePR(d)}
-                  </li>
-                ))}
-              </ul>
-            </React.Fragment>
-          )}
-          <p className="small strong">What Changes Next Time</p>
-          <ul className="nextlist">
-            {i.next.map((d) => (
-              <li key={d.name} className="small">
-                <span>{d.name}</span>
-                <span className={"nx k-" + d.kind}>{describeNext(d)}</span>
-              </li>
-            ))}
-          </ul>
-          <button className="btn sm ghost" onClick={() => r(null)}>
-            Dismiss
-          </button>
-        </section>
       )}
       <div className="today-cards">
         {l.items.map((d, D) => (
