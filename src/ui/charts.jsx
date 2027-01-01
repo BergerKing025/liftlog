@@ -129,8 +129,23 @@ function LineChart({ data, width, height, children }) {
     >
       {E.map((D, w) => (
         <g key={w}>
-          <line x1={L} x2={width - R} y1={A(D)} y2={A(D)} stroke={c} />
-          <text x={L - 6} y={A(D) + 4} fontSize="11" fill={f} textAnchor="end">
+          <line
+            x1={L}
+            x2={width - R}
+            y1={A(D)}
+            y2={A(D)}
+            stroke={c}
+            strokeDasharray="4 4"
+            strokeWidth="2"
+          />
+          <text
+            x={L - 6}
+            y={A(D) + 4}
+            fontSize="9"
+            fontFamily="Silkscreen, monospace"
+            fill={f}
+            textAnchor="end"
+          >
             {S(D)}
           </text>
         </g>
@@ -214,23 +229,24 @@ function LineChart({ data, width, height, children }) {
                 fill="none"
                 stroke={D.props.stroke}
                 strokeWidth={D.props.strokeWidth || 2.5}
-                strokeLinejoin="round"
+                strokeLinejoin="miter"
               />
             )}
             {k &&
               data.map((q, ul) =>
                 typeof q[x] == "number" ? (
-                  <circle
+                  <rect
                     key={ul}
-                    cx={y(ul)}
-                    cy={A(q[x])}
-                    r={q.deload ? J - 0.75 : J}
+                    x={y(ul) - J}
+                    y={A(q[x]) - J}
+                    width={J * 2}
+                    height={J * 2}
                     fill={q.deload ? "var(--card)" : B}
                     stroke={q.deload ? B : "none"}
-                    strokeWidth={q.deload ? 1.5 : 0}
+                    strokeWidth={q.deload ? 2 : 0}
                   >
                     <title>{`${q[p]}: ${q[x]}${q.deload ? " (deload)" : ""}`}</title>
-                  </circle>
+                  </rect>
                 ) : null,
               )}
           </g>
@@ -242,7 +258,8 @@ function LineChart({ data, width, height, children }) {
             key={"x" + w}
             x={y(w)}
             y={height - 6}
-            fontSize="11"
+            fontSize="9"
+            fontFamily="Silkscreen, monospace"
             fill={f}
             textAnchor={
               y(w) < 24 ? "start" : y(w) > width - 24 ? "end" : "middle"

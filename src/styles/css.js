@@ -2014,4 +2014,25 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .me-tile-l{font:700 10px Silkscreen,monospace;letter-spacing:0}
 .ll .me-tile-n{font:17px/1 "Jersey 10",monospace}
 .ll .me-tile-n small{font-size:14px}
+/* ===== pixel charts ===== */
+.ll .me-gba .stp-bars{gap:8px;border-bottom:3px solid #2A3348}
+.ll .me-gba .stp-bar{border-radius:0;background:#4A78C8;box-shadow:inset 0 5px 0 #7FA8E8}
+.ll .me-gba .stp-bar.hit{background:#3FA34D;box-shadow:inset 0 5px 0 #7FC888}
+.ll .me-gba .stp-bar.partial{background:repeating-linear-gradient(135deg,#F4B0A8 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #E8584A}
+.ll .me-gba .stp-bar.partial.hit{background:#3FA34D;box-shadow:inset 0 5px 0 #7FC888,inset 0 0 0 3px #E8584A}
+.ll .me-gba .stp-goal{border-top:2px dashed #2A3348;opacity:.55}
+.ll .me-gba .stp-x span{font:9px Silkscreen,monospace;color:#5E6880;text-transform:uppercase}
+.ll .me-gba button.stp-col:focus-visible{border-radius:0}
+.ll .me-gba .recharts-text{font-family:Silkscreen,monospace}
+.ll .me-gba .recharts-default-tooltip{border-radius:0!important;border:0!important;box-shadow:0 0 0 3px #2A3348;font-family:"Jersey 10",monospace}
+/* ===== pixel select menu ===== */
+.ll .psel{position:relative;display:flex;align-items:center;gap:12px;margin:0 3px}
+.ll .psel-l{font:11px Silkscreen,monospace;color:#2A3348;flex:none}
+.ll .psel-btn{flex:1;display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 12px;margin:2px;border:0;border-radius:0;background:#FFF;color:#2A3348;font:20px "Jersey 10",monospace;cursor:pointer;box-shadow:0 -2px 0 #2A3348,0 2px 0 #2A3348,-2px 0 0 #2A3348,2px 0 0 #2A3348}
+.ll .psel-menu{position:absolute;right:2px;left:auto;top:calc(100% + 8px);z-index:20;min-width:240px;display:flex;flex-direction:column;padding:8px 6px;background:#F8F4E8;box-shadow:0 -4px 0 #2A3348,0 4px 0 #2A3348,-4px 0 0 #2A3348,4px 0 0 #2A3348,inset 0 0 0 4px #8FB4E8,6px 8px 0 rgba(42,51,72,.35)}
+.ll .psel-opt{display:flex;align-items:center;gap:4px;border:0;background:none;text-align:left;padding:9px 10px;font:20px "Jersey 10",monospace;color:#2A3348;cursor:pointer;border-radius:0}
+.ll .psel-opt.on{background:#FFE08A}
+.ll .psel-opt:active{background:#FFF6D6}
+.ll .psel-cur{width:16px;color:#E8584A;font-size:14px}
+.ll .me-gba .medal-tools{overflow:visible}
 `;

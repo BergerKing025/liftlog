@@ -1,3 +1,4 @@
+import { PixelSelect } from "../../components/PixelSelect.jsx";
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { goBack } from "../../lib/router.js";
 import React, { useEffect, useMemo, useState } from "react";
@@ -206,28 +207,17 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
                 targets that fit you.
               </p>
             )}
-            <label className="field sortfield">
-              Sort by
-              <select
-                className="inp"
-                value={c}
-                onChange={(w) =>
-                  update((b) => ({
-                    ...b,
-                    settings: {
-                      ...b.settings,
-                      medalSort: w.target.value,
-                    },
-                  }))
-                }
-              >
-                {MEDAL_SORTS.map(([w, b]) => (
-                  <option key={w} value={w}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <PixelSelect
+              label="SORT BY"
+              value={c}
+              options={MEDAL_SORTS}
+              onChange={(k) =>
+                update((b) => ({
+                  ...b,
+                  settings: { ...b.settings, medalSort: k },
+                }))
+              }
+            />
           </div>
           {v.length === 0 && (
             <p className="muted small emptymsg">

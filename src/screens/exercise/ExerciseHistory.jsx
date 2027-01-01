@@ -1,3 +1,9 @@
+import {
+  GBA_GRID,
+  GBA_TICK,
+  GBA_TREND,
+  SquareDot,
+} from "../../ui/gbaChart.jsx";
 import React, { useEffect, useState } from "react";
 import { hrefFor } from "../../lib/router.js";
 import { KindChip } from "../../components/KindChip.jsx";
@@ -262,13 +268,10 @@ export function ExerciseHistory({
               left: -4,
             }}
           >
-            <CartesianGrid stroke={o.grid} vertical={false} />
+            <CartesianGrid {...GBA_GRID} vertical={false} />
             <XAxis
               dataKey="d"
-              tick={{
-                fontSize: 11,
-                fill: o.tick,
-              }}
+              tick={GBA_TICK}
               tickLine={false}
               axisLine={false}
               minTickGap={24}
@@ -277,10 +280,7 @@ export function ExerciseHistory({
               ticks={z}
               domain={[z[0], z[z.length - 1]]}
               tickFormatter={(E) => fmtThousands(E)}
-              tick={{
-                fontSize: 11,
-                fill: o.tick,
-              }}
+              tick={GBA_TICK}
               tickLine={false}
               axisLine={false}
             />
@@ -290,18 +290,14 @@ export function ExerciseHistory({
               dataKey={C}
               name={L[C]}
               stroke="none"
-              dot={{
-                r: 3.5,
-                fill: o.dot,
-              }}
+              dot={{ r: 4, fill: "#8FA0B8" }}
               isAnimationActive={false}
             />
             <Line
-              type="monotone"
+              {...GBA_TREND}
               dataKey={"t" + C}
               name="Trend"
-              stroke={o.line}
-              strokeWidth={2.5}
+
               dot={false}
               isAnimationActive={false}
             />

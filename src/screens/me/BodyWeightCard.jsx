@@ -1,3 +1,9 @@
+import {
+  GBA_GRID,
+  GBA_TICK,
+  GBA_TREND,
+  SquareDot,
+} from "../../ui/gbaChart.jsx";
 import { Modal } from "../../components/Modal.jsx";
 import React, { useMemo, useState } from "react";
 import {
@@ -278,13 +284,10 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                     left: -4,
                   }}
                 >
-                  <CartesianGrid stroke={a.grid} vertical={false} />
+                  <CartesianGrid {...GBA_GRID} vertical={false} />
                   <XAxis
                     dataKey="d"
-                    tick={{
-                      fontSize: 11,
-                      fill: a.tick,
-                    }}
+                    tick={GBA_TICK}
                     tickLine={false}
                     axisLine={false}
                     minTickGap={24}
@@ -293,10 +296,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                     ticks={D}
                     domain={[D[0], D[D.length - 1]]}
                     tickFormatter={(j) => fmtThousands(j)}
-                    tick={{
-                      fontSize: 11,
-                      fill: a.tick,
-                    }}
+                    tick={GBA_TICK}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -306,18 +306,14 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
                     dataKey="raw"
                     name="Weigh-in"
                     stroke="none"
-                    dot={{
-                      r: 3.5,
-                      fill: a.dot,
-                    }}
+                    dot={{ r: 4, fill: "#8FA0B8" }}
                     isAnimationActive={false}
                   />
                   <Line
-                    type="monotone"
+                    {...GBA_TREND}
                     dataKey="trend"
                     name="Trend"
-                    stroke={a.line}
-                    strokeWidth={2.5}
+
                     dot={false}
                     isAnimationActive={false}
                   />
