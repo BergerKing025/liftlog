@@ -181,6 +181,14 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
           </button>
         </div>
         <div className="day-tiles">
+          <div className="day-tile">
+            <b>{weighIn ? fmtNum(weighIn.w) : "\u2013"}</b>
+            <span>WEIGHT LB</span>
+          </div>
+          <div className="day-tile">
+            <b>{steps != null ? steps.toLocaleString("en-US") : "\u2013"}</b>
+            <span>STEPS</span>
+          </div>
           {lifts.length > 0 && (
             <div className="day-tile">
               <b>{totalSets}</b>
@@ -193,14 +201,6 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
               <span>VOLUME LB</span>
             </div>
           )}
-          <div className="day-tile">
-            <b>{weighIn ? fmtNum(weighIn.w) : "\u2013"}</b>
-            <span>WEIGHT LB</span>
-          </div>
-          <div className="day-tile">
-            <b>{steps != null ? steps.toLocaleString("en-US") : "\u2013"}</b>
-            <span>STEPS</span>
-          </div>
         </div>
         {!editing && entries.length === 0 && (
           <p className="small muted day-empty">
