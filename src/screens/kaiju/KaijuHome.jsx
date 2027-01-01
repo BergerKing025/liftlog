@@ -1,5 +1,6 @@
 import { DemoCtx } from "../../lib/demoCtx.js";
 import { PixelIcon } from "../../components/PixelIcon.jsx";
+import { StarIcon } from "../../components/StarIcon.jsx";
 import React, {
   useContext,
   useEffect,
@@ -460,6 +461,11 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
             >
               <span className="kj-num">{fmtDex(dexNum(sp.id, stage))}</span>
               {onTeam && <span className="kj-teamtag">TEAM</span>}
+              {o.fav && (
+                <span className="kj-favtag" aria-label="Favorite">
+                  <StarIcon size={14} />
+                </span>
+              )}
               <span className="kj-tile-art">
                 <KaijuThumb sp={formArt(sp, stage)} />
               </span>

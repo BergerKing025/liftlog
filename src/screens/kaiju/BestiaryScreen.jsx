@@ -14,7 +14,8 @@ import {
   formSlug,
   kaijuById,
 } from "../../data/kaiju.js";
-import { formatShortDate, fmtThousands } from "../../lib/format.js";
+import { formatShortDate, fmtThousands, today } from "../../lib/format.js";
+import { StarIcon } from "../../components/StarIcon.jsx";
 import { navigate } from "../../lib/router.js";
 import {
   TEAM_SIZE,
@@ -27,6 +28,13 @@ import {
   removeFromTeam,
   renamedKey,
   setNickname,
+  toggleFavorite,
+  releaseKaiju,
+  releaseBlock,
+  feedToken,
+  tokensFor,
+  dexStage,
+  XP_TOKEN,
   speciesOf,
   stageFor,
 } from "../../logic/kaiju.js";
@@ -171,10 +179,7 @@ function List({ S, desk }) {
   let k = S.kaiju;
   let [f, setF] = useState("all");
   let best = (e) => copiesOf(k, e.sp.id)[0];
-  let has = (e) => {
-    let key = best(e);
-    return !!key && stageFor(e.sp, k.owned[key].xp) >= e.stage;
-  };
+  let has = (e) => dexStage(k, e.sp) >= e.stage;
   let found = DEX.filter(has).length;
   let types = KAIJU_TYPES.filter((t) =>
     KAIJU.some((sp) => sp.types.includes(t)),
@@ -248,10 +253,7 @@ function List({ S, desk }) {
 // How far a kind has got in your collection: the highest form of any copy
 // (-1 if you've never met one).
 function bestStage(k, sp) {
-  return Math.max(
-    -1,
-    ...copiesOf(k, sp.id).map((c) => stageFor(sp, k.owned[c].xp)),
-  );
+  return dexStage(k, sp);
 }
 
 // The collection filtered to one form: "#/kaiju/collection/strugoo".
@@ -458,6 +460,7 @@ function Detail({ S, id, update, notify, desk }) {
   let [editing, setEditing] = useState(false);
   let [nick, setNick] = useState((o && o.nick) || "");
   let [swap, setSwap] = useState(false);
+  let [asking, setAsking] = useState(false);
   if (!sp || !o)
     return (
       <div className="stack kj-page">
@@ -528,12 +531,29 @@ function Detail({ S, id, update, notify, desk }) {
                   <h2 className="gba-name">
                     {displayName(sp, o).toUpperCase()}
                   </h2>
-                  <button
-                    className="gba-sbtn alt"
-                    onClick={() => setEditing(true)}
-                  >
-                    RENAME
-                  </button>
+                  <span className="gba-namebtns">
+                    <button
+                      className={"gba-fav" + (o.fav ? " on" : "")}
+                      aria-pressed={!!o.fav}
+                      aria-label={o.fav ? "Remove from favorites" : "Favorite"}
+                      onClick={() => {
+                        update((s) => toggleFavorite(s, id));
+                        notify(
+                          o.fav
+                            ? `${displayName(sp, o)} is no longer a favorite.`
+                            : `${displayName(sp, o)} is a favorite. Favorites can't be released.`,
+                        );
+                      }}
+                    >
+                      <StarIcon size={18} />
+                    </button>
+                    <button
+                      className="gba-sbtn alt"
+                      onClick={() => setEditing(true)}
+                    >
+                      RENAME
+                    </button>
+                  </span>
                 </div>
                 <div className="gba-namerow">
                   <div className="kj-types">
@@ -669,6 +689,71 @@ function Detail({ S, id, update, notify, desk }) {
               <span>▶ ADD TO TEAM</span>
             </button>
           )}
+          {tokensFor(k, sp.id) > 0 && (
+            <div className="gba-win gba-tokens">
+              <div className="gba-label">
+                {sp.name.toUpperCase()} XP TOKENS ×{tokensFor(k, sp.id)}
+              </div>
+              <button
+                className="gba-btn"
+                onClick={() => {
+                  update((s) => feedToken(s, id));
+                  notify(
+                    `${displayName(sp, o)} ate an XP token: +${XP_TOKEN} EXP.`,
+                  );
+                }}
+              >
+                <span>▶ FEED TOKEN (+{XP_TOKEN} EXP)</span>
+              </button>
+            </div>
+          )}
+          {(() => {
+            let block = releaseBlock(k, id);
+            let why = {
+              favorite: "FAVORITES CAN'T BE RELEASED",
+              team: "TAKE OFF TEAM TO RELEASE",
+              last: "YOUR LAST KAIJU",
+            }[block];
+            if (asking && !block)
+              return (
+                <div className="gba-win gba-release">
+                  <p>
+                    Release {displayName(sp, o)}? This can't be undone. You'll
+                    get 1 {sp.name} XP token to feed another {sp.name} (+
+                    {XP_TOKEN} EXP).
+                  </p>
+                  <div className="gba-row">
+                    <button
+                      className="gba-sbtn danger"
+                      onClick={() => {
+                        let name = displayName(sp, o);
+                        setAsking(false);
+                        update((s) => releaseKaiju(s, id, today()));
+                        notify(`You released ${name}. +1 ${sp.name} XP token.`);
+                        goBack();
+                      }}
+                    >
+                      YES, RELEASE
+                    </button>
+                    <button
+                      className="gba-sbtn alt"
+                      onClick={() => setAsking(false)}
+                    >
+                      NO
+                    </button>
+                  </div>
+                </div>
+              );
+            return (
+              <button
+                className="gba-btn alt gba-releasebtn"
+                disabled={!!block}
+                onClick={() => setAsking(true)}
+              >
+                <span>{why || "▶ RELEASE"}</span>
+              </button>
+            );
+          })()}
         </div>
       </div>
     </div>

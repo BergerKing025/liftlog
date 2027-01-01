@@ -63,8 +63,9 @@ export const copiesOf = (k, spId) =>
     .filter((key) => speciesId(key, k.owned[key]) === spId)
     .sort((a, b) => (k.owned[b].xp || 0) - (k.owned[a].xp || 0));
 // A free key for a new copy.
-function newKey(owned, spId, date, rand) {
-  if (!owned[spId]) return spId;
+function newKey(owned, spId, date, rand, released) {
+  let taken = (key) => owned[key] || (released && released[key] != null);
+  if (!taken(spId)) return spId;
   let key;
   do
     key =
@@ -74,7 +75,7 @@ function newKey(owned, spId, date, rand) {
       Math.floor(rand() * 1679616)
         .toString(36)
         .padStart(4, "0");
-  while (owned[key]);
+  while (taken(key));
   return key;
 }
 
@@ -105,7 +106,7 @@ export function chooseStarter(state, spId, date, day) {
       metDay: trial ? day || "" : mine.metDay,
     };
   } else {
-    key = newKey(owned, spId, date, Math.random);
+    key = newKey(owned, spId, date, Math.random, k.released);
     owned[key] = {
       sp: spId,
       xp: 0,
@@ -174,7 +175,11 @@ export function renameKinds(k) {
 // Adds the first form of every kind not owned yet (TRIAL_UNLOCK_ALL).
 function trialUnlock(k, date) {
   let missing = KAIJU.filter(
-    (sp) => !sp.unlock && !copiesOf(k, sp.id).length && !k.owned[sp.id],
+    (sp) =>
+      !sp.unlock &&
+      !copiesOf(k, sp.id).length &&
+      !k.owned[sp.id] &&
+      !(k.dex && k.dex[sp.id] != null),
   );
   if (!missing.length) return k;
   let owned = { ...k.owned };
@@ -330,7 +335,7 @@ export function applyWorkout(
   if (counts.total > 0) {
     let { sp, stage } = pickEncounter(counts, rand);
     let dup = copiesOf({ owned }, sp.id).length > 0;
-    let key = newKey(owned, sp.id, date, rand);
+    let key = newKey(owned, sp.id, date, rand, k.released);
     owned[key] = {
       sp: sp.id,
       xp: stage ? xpForLevel(EVOLVE_AT[stage - 1]) : 0,
@@ -396,6 +401,82 @@ export const removeFromTeam = (state, id) =>
     k.team.length > 1 ? { ...k, team: k.team.filter((t) => t !== id) } : k,
   );
 
+// ---- Favorites, releasing and XP tokens ----------------------------------
+//
+// A favorite can't be released, and neither can a team member or your last
+// kaiju. Releasing one gives an XP token for its kind, which feeds another
+// kaiju of the same kind for XP_TOKEN XP. Released keys are remembered so a
+// sync with an older copy doesn't bring them back, and k.dex keeps the best
+// form you reached so the Gymdex still counts it.
+export const XP_TOKEN = 60;
+
+export const toggleFavorite = (state, id) =>
+  withKaiju(state, (k) =>
+    k.owned[id]
+      ? {
+          ...k,
+          owned: {
+            ...k.owned,
+            [id]: { ...k.owned[id], fav: !k.owned[id].fav },
+          },
+        }
+      : k,
+  );
+
+// Why this kaiju can't be released, or null if it can.
+export function releaseBlock(k, id) {
+  if (!k || !k.owned[id]) return "missing";
+  if (k.owned[id].fav) return "favorite";
+  if (k.team.includes(id)) return "team";
+  if (Object.keys(k.owned).length <= 1) return "last";
+  return null;
+}
+
+export const tokensFor = (k, spId) => (k && k.tokens && k.tokens[spId]) || 0;
+
+// The best form reached of a kind, counting released kaiju (-1: not yet).
+export function dexStage(k, sp) {
+  let best = Math.max(
+    -1,
+    ...copiesOf(k, sp.id).map((c) => stageFor(sp, k.owned[c].xp)),
+  );
+  let seen = k && k.dex && k.dex[sp.id];
+  return seen != null ? Math.max(best, seen) : best;
+}
+
+export const releaseKaiju = (state, id, date) =>
+  withKaiju(state, (k) => {
+    if (releaseBlock(k, id)) return k;
+    let o = k.owned[id];
+    let spId = speciesId(id, o);
+    let sp = kaijuById(spId);
+    let owned = { ...k.owned };
+    delete owned[id];
+    let stage = sp ? stageFor(sp, o.xp) : 0;
+    let dex = { ...(k.dex || {}) };
+    dex[spId] = Math.max(dex[spId] != null ? dex[spId] : -1, stage);
+    return {
+      ...k,
+      owned,
+      dex,
+      released: { ...(k.released || {}), [id]: date || "" },
+      tokens: { ...(k.tokens || {}), [spId]: tokensFor(k, spId) + 1 },
+    };
+  });
+
+export const feedToken = (state, id) =>
+  withKaiju(state, (k) => {
+    let o = k.owned[id];
+    if (!o) return k;
+    let spId = speciesId(id, o);
+    if (tokensFor(k, spId) < 1) return k;
+    return {
+      ...k,
+      owned: { ...k.owned, [id]: { ...o, xp: (o.xp || 0) + XP_TOKEN } },
+      tokens: { ...k.tokens, [spId]: tokensFor(k, spId) - 1 },
+    };
+  });
+
 // Merge two copies (two devices): every kaiju either copy has, with the
 // higher XP for each; nicknames and the team come from the newer copy.
 export function mergeKaiju(newer, older) {
@@ -404,6 +485,11 @@ export function mergeKaiju(newer, older) {
   if (!newer || !newer.owned) return older || newer;
   if (!older || !older.owned) return newer;
   let owned = { ...older.owned };
+  let released = { ...(older.released || {}), ...(newer.released || {}) };
+  let dex = { ...(older.dex || {}) };
+  Object.keys(newer.dex || {}).forEach(
+    (sp) => (dex[sp] = Math.max(dex[sp] != null ? dex[sp] : -1, newer.dex[sp])),
+  );
   Object.keys(newer.owned).forEach((id) => {
     let a = newer.owned[id];
     let b = owned[id];
@@ -418,11 +504,15 @@ export function mergeKaiju(newer, older) {
         }
       : a;
   });
+  Object.keys(released).forEach((id) => delete owned[id]);
   let picked = !!(newer.picked || older.picked);
   let team = newer.team && newer.team.length ? newer.team : older.team || [];
+  team = team.filter((id) => owned[id]);
   return {
     ...newer,
     owned,
+    released,
+    dex,
     team,
     picked,
     starter: newer.starter || older.starter,
