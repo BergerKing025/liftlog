@@ -2113,4 +2113,9 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .psel{position:static}
 .ll.gba-app .toast{background:#F8F4E8;color:#2A3348;border:0;border-radius:0;font:19px/1.2 "Jersey 10",monospace;padding:12px 16px;box-shadow:0 -4px 0 #2A3348,0 4px 0 #2A3348,-4px 0 0 #2A3348,4px 0 0 #2A3348,inset 0 0 0 4px #8FB4E8,6px 8px 0 rgba(26,32,48,.35)}
 .ll.gba-app .toast::after{content:" ▼";color:#E8584A;font-size:14px}
+.ll .gba-pop .gba-swap{display:flex;flex-direction:column;gap:4px;padding:0;background:none;box-shadow:none}
+.ll .gba-pop .gba-swap .gba-copy{padding:8px 6px}
+.ll .gba-pop .gba-swap>.gba-sbtn{align-self:stretch;margin:12px 3px 3px;padding:12px}
+.ll .gba-pop .gba-confirm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.ll .gba-pop .gba-confirm .gba-sbtn{padding:14px 8px;font-size:13px;margin:3px}
 `;

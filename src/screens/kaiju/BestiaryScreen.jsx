@@ -632,38 +632,43 @@ function Detail({ S, id, update, notify, desk }) {
               })}
             </div>
           )}
-          {swap ? (
-            <div className="gba-win gba-copies">
-              <div className="gba-label">TEAM IS FULL. WHO SITS OUT?</div>
-              {k.team.map((t) => {
-                let s2 = speciesOf(k, t);
-                return (
-                  <button
-                    key={t}
-                    className="gba-copy"
-                    onClick={() => {
-                      update((s) => addToTeam(s, id, t));
-                      setSwap(false);
-                      notify(`${displayName(sp, o)} joined your team.`);
-                    }}
-                  >
-                    <span className="gba-copy-art">
-                      <KaijuThumb
-                        sp={formArt(s2, stageFor(s2, k.owned[t].xp))}
-                        box={40}
-                      />
-                    </span>
-                    <span className="gba-copy-name">
-                      {displayName(s2, k.owned[t]).toUpperCase()}
-                    </span>
-                  </button>
-                );
-              })}
-              <button className="gba-sbtn alt" onClick={() => setSwap(false)}>
-                CANCEL
-              </button>
-            </div>
-          ) : onTeam ? (
+          {swap && (
+            <GbaPopup
+              title="TEAM IS FULL. WHO SITS OUT?"
+              onClose={() => setSwap(false)}
+            >
+              <div className="gba-copies gba-swap">
+                {k.team.map((t) => {
+                  let s2 = speciesOf(k, t);
+                  return (
+                    <button
+                      key={t}
+                      className="gba-copy"
+                      onClick={() => {
+                        update((s) => addToTeam(s, id, t));
+                        setSwap(false);
+                        notify(`${displayName(sp, o)} joined your team.`);
+                      }}
+                    >
+                      <span className="gba-copy-art">
+                        <KaijuThumb
+                          sp={formArt(s2, stageFor(s2, k.owned[t].xp))}
+                          box={40}
+                        />
+                      </span>
+                      <span className="gba-copy-name">
+                        {displayName(s2, k.owned[t]).toUpperCase()}
+                      </span>
+                    </button>
+                  );
+                })}
+                <button className="gba-sbtn alt" onClick={() => setSwap(false)}>
+                  CANCEL
+                </button>
+              </div>
+            </GbaPopup>
+          )}
+          {onTeam ? (
             <button
               className="gba-btn"
               disabled={k.team.length <= 1}
@@ -736,7 +741,13 @@ function Detail({ S, id, update, notify, desk }) {
                         {sp.name} (+
                         {XP_TOKEN} EXP).
                       </p>
-                      <div className="gba-row">
+                      <div className="gba-row gba-confirm">
+                        <button
+                          className="gba-sbtn alt"
+                          onClick={() => setAsking(false)}
+                        >
+                          NO
+                        </button>
                         <button
                           className="gba-sbtn danger"
                           onClick={() => {
@@ -750,12 +761,6 @@ function Detail({ S, id, update, notify, desk }) {
                           }}
                         >
                           YES, RELEASE
-                        </button>
-                        <button
-                          className="gba-sbtn alt"
-                          onClick={() => setAsking(false)}
-                        >
-                          NO
                         </button>
                       </div>
                     </div>
