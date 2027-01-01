@@ -686,23 +686,26 @@ export const KAIJU = [
           "legs3-slam",
           "legs3-dust",
           "legs3-relax",
+          "legs3-rise",
         ],
         seq: [[0, 4000]],
         taps: [
           [
-            [1, 140],
+            [1, 120],
+            [6, 110],
             [2, 1000],
-            [1, 50],
+            [6, 50],
             [3, 300],
             [4, 180],
             [5, 80],
             [0, 200],
           ],
         ],
-        box: [1, 4, 58],
+        box: [0, 4, 59],
         contactsBy: {
           "legs3-lift": [[46, 16, 63]],
           "legs3-shiko": [[46, 16, 63]],
+          "legs3-rise": [[46, 16, 63]],
         },
       },
     ],
@@ -724,7 +727,7 @@ export const KAIJU = [
       // Sumo squat in a mawashi, feet planted wide (the box also fits the
       // leg-raise frames).
       {
-        tw: 58,
+        tw: 59,
         th: 60,
         foot: 63,
         shadow: 0,
