@@ -1279,6 +1279,7 @@ export function App() {
             {pn === "exercises" && <ExercisesScreen S={t} update={v} />}
             {pn === "me" && (
               <MeScreen
+                sub={pr.sub}
                 S={t}
                 dark={ee}
                 update={v}

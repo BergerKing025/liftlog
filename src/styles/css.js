@@ -1999,4 +1999,14 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .today-gba .ex-types{margin:8px 0 0}
 .ll .me-gba .usernote{background:#FFF6D6;color:#2A3348;border:0;border-radius:0;margin:10px 3px;padding:8px 12px;font:18px/1.2 "Jersey 10",monospace;box-shadow:0 -2px 0 #2A3348,0 2px 0 #2A3348,-2px 0 0 #2A3348,2px 0 0 #2A3348}
 .ll .me-gba .usernote .strong{font:11px Silkscreen,monospace;color:#5E6880;margin-right:4px}
+/* ===== Trainer tiles (mobile) ===== */
+.ll .me-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 2px}
+.ll .me-tile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#2A3348}
+.ll .me-tile:active{background:#FFF6D6}
+.ll .me-tile-l{font:700 13px Silkscreen,monospace;letter-spacing:1px}
+.ll .me-tile-n{font:19px/1 "Jersey 10",monospace}
+.ll .me-tile-n small{font-size:16px;color:#5E6880}
+.ll .me-card-av-link{position:relative;text-decoration:none}
+.ll .me-card-av-go{position:absolute;right:-7px;bottom:-7px;background:#FFE08A;color:#2A3348;font:9px Silkscreen,monospace;padding:2px 4px;box-shadow:0 0 0 2px #2A3348}
+.ll .me-hub .me-card-lbl{display:none}
 `;

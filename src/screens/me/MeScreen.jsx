@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { DEFAULT_WEEKLY_SET_GOALS, MUSCLES } from "../../constants.js";
 import { appIconSvg, svgDataUrl } from "../../data/appIcons.js";
 import { fmtNum, today } from "../../lib/format.js";
-import { hrefFor, navigate } from "../../lib/router.js";
+import { goBack, hrefFor, navigate } from "../../lib/router.js";
 import { bmi } from "../../logic/bodyweight.js";
 import { daysSinceTrained, muscleFatigue } from "../../logic/fatigue.js";
 import {
@@ -33,6 +33,8 @@ import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
 import { TeamRow } from "../../components/TeamRow.jsx";
 import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
+import { TrainerPic } from "./TrainerPic.jsx";
+import { useAllSteps } from "../../logic/health.js";
 
 // The Me tab: who you are, your body numbers and how recovered you are.
 export function MeScreen({
@@ -44,9 +46,11 @@ export function MeScreen({
   part,
   extraStats,
   headAction,
+  sub,
 }) {
   let show = (k) => !part || part === k;
   let l = today();
+  let allSteps = useAllSteps(t.uid);
   // Selecting a muscle swaps Sets per Muscle for that muscle's details.
   let desk = true;
   let [mSel, setMSel] = useState(null);
@@ -118,21 +122,97 @@ export function MeScreen({
     setBrowse(team.map((m) => "#/kaiju/" + m.id));
     navigate("#/kaiju/" + id);
   };
+  // Mobile: the Trainer tab is a set of tiles, each opening its own page.
+  let mob = !part && t.settings.layout !== "desktop";
+  let view = !mob
+    ? "all"
+    : ["steps", "weight", "calendar", "fatigue"].includes(sub)
+      ? sub
+      : "hub";
+  let stepDay = Object.keys(allSteps)
+    .filter((d) => d <= l && allSteps[d] != null)
+    .sort()
+    .pop();
+  let stepsToday = stepDay ? allSteps[stepDay] : null;
+  let stepsWhen = !stepDay
+    ? "today"
+    : stepDay === l
+      ? "today"
+      : new Date(stepDay + "T12:00:00").toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        });
+  let toHub = () => goBack(hrefFor.tab("me"));
+  let pageTitle = {
+    steps: "STEPS",
+    weight: "WEIGHT",
+    calendar: "CALENDAR",
+    fatigue: "MUSCLE FATIGUE",
+  };
+  let tiles = [
+    [
+      "steps",
+      "STEPS",
+      stepsToday != null ? stepsToday.toLocaleString("en-US") : "–",
+      stepsWhen,
+      "#/me/steps",
+    ],
+    ["weight", "WEIGHT", lw ? fmtNum(lw.w) : "–", "lb", "#/me/weight"],
+    [
+      "calendar",
+      "CALENDAR",
+      `${thisWeek}/${goal}`,
+      "this week",
+      "#/me/calendar",
+    ],
+    ["challenges", "CHALLENGES", String(medals), "medals", "#/medals"],
+  ];
   return (
-    <div className={part ? "stack" : "kj-gba me-gba"}>
-      {!part && <GbaBar title="TRAINER" tab menu />}
-      {!part && (
+    <div
+      className={
+        part ? "stack" : "kj-gba me-gba" + (view === "hub" ? " me-hub" : "")
+      }
+    >
+      {!part && (view === "all" || view === "hub") && (
+        <GbaBar title="TRAINER" tab menu />
+      )}
+      {!part && view !== "all" && view !== "hub" && (
+        <GbaBar title={pageTitle[view]} onBack={toHub} />
+      )}
+      {!part && (view === "all" || view === "hub") && (
         <div className="me-toprow">
           <div className="gba-win me-card">
             <div className="me-card-top">
-              <div className="me-card-av">
-                <img
-                  src={svgDataUrl(appIconSvg(me.icon))}
-                  alt=""
-                  width="64"
-                  height="64"
-                />
-              </div>
+              {view === "hub" ? (
+                <a
+                  className="me-card-av me-card-av-link"
+                  href="#/me/fatigue"
+                  aria-label="Muscle fatigue"
+                  onClick={(ev) => {
+                    ev.preventDefault();
+                    navigate("#/me/fatigue");
+                  }}
+                >
+                  <img
+                    src={svgDataUrl(appIconSvg(me.icon))}
+                    alt=""
+                    width="64"
+                    height="64"
+                  />
+                  <span className="me-card-av-go" aria-hidden="true">
+                    ▶
+                  </span>
+                </a>
+              ) : (
+                <div className="me-card-av">
+                  <img
+                    src={svgDataUrl(appIconSvg(me.icon))}
+                    alt=""
+                    width="64"
+                    height="64"
+                  />
+                </div>
+              )}
               <div className="grow">
                 <div className="me-card-namerow">
                   <h2 className="me-card-name">{me.name.toUpperCase()}</h2>
@@ -188,47 +268,70 @@ export function MeScreen({
               </div>
             )}
           </div>
-          <div className="me-gstats">
-            <div className="gba-win me-gstat">
-              <b>{workouts}</b>
-              <span>WORKOUTS</span>
+          {view === "all" && (
+            <div className="me-gstats">
+              <div className="gba-win me-gstat">
+                <b>{workouts}</b>
+                <span>WORKOUTS</span>
+              </div>
+              <div className="gba-win me-gstat">
+                <b>
+                  {thisWeek}
+                  <small>/{goal}</small>
+                </b>
+                <span>THIS WEEK</span>
+              </div>
+              <a
+                className="gba-win me-gstat tap"
+                href="#/gymdex"
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate("#/gymdex");
+                }}
+              >
+                <b>
+                  {dexFound}
+                  <small>/{DEX.length}</small>
+                </b>
+                <span>DEX ▶</span>
+              </a>
+              <a
+                className="gba-win me-gstat tap"
+                href="#/medals"
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate("#/medals");
+                }}
+              >
+                <b>{medals}</b>
+                <span>CHALLENGES ▶</span>
+              </a>
             </div>
-            <div className="gba-win me-gstat">
-              <b>
-                {thisWeek}
-                <small>/{goal}</small>
-              </b>
-              <span>THIS WEEK</span>
-            </div>
-            <a
-              className="gba-win me-gstat tap"
-              href="#/gymdex"
-              onClick={(ev) => {
-                ev.preventDefault();
-                navigate("#/gymdex");
-              }}
-            >
-              <b>
-                {dexFound}
-                <small>/{DEX.length}</small>
-              </b>
-              <span>DEX ▶</span>
-            </a>
-            <a
-              className="gba-win me-gstat tap"
-              href="#/medals"
-              onClick={(ev) => {
-                ev.preventDefault();
-                navigate("#/medals");
-              }}
-            >
-              <b>{medals}</b>
-              <span>CHALLENGES ▶</span>
-            </a>
-          </div>
+          )}
         </div>
       )}
-      {!part && (
+      {view === "hub" && (
+        <div className="me-tiles">
+          {tiles.map(([k, label, n, unit, href]) => (
+            <a
+              key={k}
+              className="gba-win me-tile"
+              href={href}
+              onClick={(ev) => {
+                ev.preventDefault();
+                navigate(href);
+              }}
+            >
+              <TrainerPic name={k} />
+              <span className="me-tile-l">{label}</span>
+              <span className="me-tile-n">
+                {n} <small>{unit}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+      {!part && (view === "all" || view === "calendar") && (
         <div className="me-cal">
           <WorkoutCalendar S={t} update={update} local />
         </div>
@@ -274,7 +377,17 @@ export function MeScreen({
           {headAction}
         </div>
       )}
-      {show("body") && (
+      {view === "weight" && (
+        <BodyWeightCard
+          S={t}
+          update={update}
+          notify={notify}
+          C={o}
+          hideAdd={false}
+        />
+      )}
+      {view === "steps" && <StepsCard S={t} />}
+      {show("body") && (view === "all" || part) && (
         <div className="me-pair">
           <BodyWeightCard
             S={t}
@@ -286,7 +399,7 @@ export function MeScreen({
           <StepsCard S={t} />
         </div>
       )}
-      {show("fatigue") && (
+      {show("fatigue") && (view === "all" || view === "fatigue" || part) && (
         <section className="card">
           <h2 className="disp">Muscle Fatigue</h2>
           <div className="me-fat">
