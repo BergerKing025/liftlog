@@ -166,6 +166,7 @@ export function MeScreen({
       "#/me/calendar",
     ],
     ["challenges", "CHALLENGES", String(medals), "medals", "#/medals"],
+    ["gymdex", "GYMDEX", `${dexFound}/${DEX.length}`, "found", "#/gymdex"],
   ];
   return (
     <div
@@ -322,7 +323,7 @@ export function MeScreen({
                 navigate(href);
               }}
             >
-              <TrainerPic name={k} />
+              <TrainerPic name={k} size={56} />
               <span className="me-tile-l">{label}</span>
               <span className="me-tile-n">
                 {n} <small>{unit}</small>
