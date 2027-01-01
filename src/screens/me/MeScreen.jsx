@@ -16,10 +16,16 @@ import {
   weeklyWorkoutCounts,
 } from "../../logic/schedule.js";
 import { Menu } from "../../ui/icons.jsx";
-import { formArt } from "../../data/kaiju.js";
-import { displayName, speciesOf, stageFor } from "../../logic/kaiju.js";
+import { DEX, formArt } from "../../data/kaiju.js";
+import {
+  TEAM_SIZE,
+  copiesOf,
+  displayName,
+  speciesOf,
+  stageFor,
+} from "../../logic/kaiju.js";
 import { KaijuThumb } from "../kaiju/KaijuArt.jsx";
-import { GbaBar, setBrowse } from "../kaiju/KaijuHome.jsx";
+import { GbaBar, kaijuPickHref, setBrowse } from "../kaiju/KaijuHome.jsx";
 import { computeCoins } from "../../logic/coins.js";
 import { CoinIcon } from "../../components/CoinIcon.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
@@ -95,6 +101,16 @@ export function MeScreen({
     () => computeCoins(t).balance,
     [t.log, t.achSeen, t.coinsSpent],
   );
+  let dexFound = useMemo(
+    () =>
+      kj
+        ? DEX.filter((e) => {
+            let key = copiesOf(kj, e.sp.id)[0];
+            return !!key && stageFor(e.sp, kj.owned[key].xp) >= e.stage;
+          }).length
+        : 0,
+    [kj],
+  );
   let openTeammate = (id) => (ev) => {
     ev.preventDefault();
     setBrowse(team.map((m) => "#/kaiju/" + m.id));
@@ -117,84 +133,110 @@ export function MeScreen({
         />
       )}
       {!part && (
-        <div className="gba-win me-card">
-          <div className="me-card-top">
-            <div className="me-card-av">
-              <img
-                src={svgDataUrl(appIconSvg(me.icon))}
-                alt=""
-                width="64"
-                height="64"
-              />
-            </div>
-            <div className="grow">
-              <h2 className="me-card-name">{me.name.toUpperCase()}</h2>
-              <div className="me-card-chips">
-                {chips.map((c) => (
-                  <span key={c} className="me-card-chip">
-                    {c}
+        <div className="me-toprow">
+          <div className="gba-win me-card">
+            <div className="me-card-top">
+              <div className="me-card-av">
+                <img
+                  src={svgDataUrl(appIconSvg(me.icon))}
+                  alt=""
+                  width="64"
+                  height="64"
+                />
+              </div>
+              <div className="grow">
+                <div className="me-card-namerow">
+                  <h2 className="me-card-name">{me.name.toUpperCase()}</h2>
+                  <span
+                    className="me-card-coins"
+                    aria-label={`${coins.toLocaleString()} coins`}
+                  >
+                    <CoinIcon size={16} />
+                    {coins.toLocaleString()}
                   </span>
-                ))}
+                </div>
+                <div className="me-card-chips">
+                  {chips.map((c) => (
+                    <span key={c} className="me-card-chip">
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
+            {kj && kj.picked !== false && (
+              <div className="me-card-team" aria-label="Your team">
+                <span className="me-card-lbl">TEAM</span>
+                {team.map(({ id, sp, o }) => (
+                  <a
+                    key={id}
+                    className="me-card-mate"
+                    href={"#/kaiju/" + id}
+                    title={displayName(sp, o)}
+                    aria-label={displayName(sp, o)}
+                    onClick={openTeammate(id)}
+                  >
+                    <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={44} />
+                  </a>
+                ))}
+                {Array.from(
+                  { length: Math.max(0, TEAM_SIZE - team.length) },
+                  (_, i) => (
+                    <a
+                      key={"open" + i}
+                      className="me-card-open"
+                      href={kaijuPickHref}
+                      aria-label="Open team slot: add a kaiju"
+                      onClick={(ev) => {
+                        ev.preventDefault();
+                        navigate(kaijuPickHref);
+                      }}
+                    >
+                      +
+                    </a>
+                  ),
+                )}
+              </div>
+            )}
           </div>
-          {team.length > 0 && (
-            <div className="me-card-team" aria-label="Your team">
-              <span className="me-card-lbl">TEAM</span>
-              {team.map(({ id, sp, o }) => (
-                <a
-                  key={id}
-                  className="me-card-mate"
-                  href={"#/kaiju/" + id}
-                  title={displayName(sp, o)}
-                  aria-label={displayName(sp, o)}
-                  onClick={openTeammate(id)}
-                >
-                  <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={44} />
-                </a>
-              ))}
+          <div className="me-gstats">
+            <div className="gba-win me-gstat">
+              <b>{workouts}</b>
+              <span>WORKOUTS</span>
             </div>
-          )}
-        </div>
-      )}
-      {!part && (
-        <div className="me-gstats">
-          <div className="gba-win me-gstat">
-            <b>{workouts}</b>
-            <span>WORKOUTS</span>
+            <div className="gba-win me-gstat">
+              <b>
+                {thisWeek}
+                <small>/{goal}</small>
+              </b>
+              <span>THIS WEEK</span>
+            </div>
+            <a
+              className="gba-win me-gstat tap"
+              href="#/gymdex"
+              onClick={(ev) => {
+                ev.preventDefault();
+                navigate("#/gymdex");
+              }}
+            >
+              <b>
+                {dexFound}
+                <small>/{DEX.length}</small>
+              </b>
+              <span>DEX ▶</span>
+            </a>
+            <a
+              className="gba-win me-gstat tap"
+              href="#/medals"
+              onClick={(ev) => {
+                ev.preventDefault();
+                navigate("#/medals");
+              }}
+            >
+              <b>{medals}</b>
+              <span>CHALLENGES ▶</span>
+            </a>
           </div>
-          <div className="gba-win me-gstat">
-            <b>
-              {thisWeek}
-              <small>/{goal}</small>
-            </b>
-            <span>THIS WEEK</span>
-          </div>
-          <a
-            className="gba-win me-gstat tap"
-            href="#/medals"
-            onClick={(ev) => {
-              ev.preventDefault();
-              navigate("#/medals");
-            }}
-          >
-            <b>{medals}</b>
-            <span>MEDALS ▶</span>
-          </a>
-          <a
-            className="gba-win me-gstat tap"
-            href="#/kaiju"
-            onClick={(ev) => {
-              ev.preventDefault();
-              navigate("#/kaiju");
-            }}
-          >
-            <b className="me-gcoin">
-              <CoinIcon size={16} />
-              {coins.toLocaleString()}
-            </b>
-            <span>COINS ▶</span>
-          </a>
         </div>
       )}
       {part && show("head") && (

@@ -118,6 +118,7 @@ const DESK_NAV = [
   ["exercises", "Exercises"],
   ["medals", "Medals"],
   ["kaiju", "Kaiju"],
+  ["me", "Me"],
 ];
 const WIDE_TABS = [
   "home",
