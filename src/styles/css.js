@@ -2102,4 +2102,15 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .gba-btn.gba-releasebtn:disabled span{color:#8FA0B8}
 .ll .gba-btn:disabled{cursor:default}
 .ll .kj-teamtag~.kj-favtag{top:32px;right:8px}
+/* GBA popup + toast */
+.ll .gba-pop-back{position:fixed;inset:0;z-index:50;background:rgba(26,32,48,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.ll .gba-pop{width:100%;max-width:340px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;background:#F8F4E8;color:#2A3348;padding:14px 12px 12px;box-shadow:0 -4px 0 #2A3348,0 4px 0 #2A3348,-4px 0 0 #2A3348,4px 0 0 #2A3348,inset 0 0 0 4px #8FB4E8,8px 10px 0 rgba(26,32,48,.45)}
+.ll .gba-pop-t{font:700 12px Silkscreen,monospace;letter-spacing:1px;text-transform:uppercase;padding:2px 8px 10px;border-bottom:3px solid #C8D2DE;margin-bottom:6px}
+.ll .gba-pop .psel-menu{position:static;min-width:0;max-width:none;max-height:none;box-shadow:none;background:none;padding:0;overflow-y:auto}
+.ll .gba-pop .gba-release{display:flex;flex-direction:column;gap:14px;padding:6px 6px 2px}
+.ll .gba-pop .gba-release p{margin:0;font:20px/1.2 "Jersey 10",monospace}
+.ll .gba-pop .gba-row{justify-content:flex-end}
+.ll .psel{position:static}
+.ll.gba-app .toast{background:#F8F4E8;color:#2A3348;border:0;border-radius:0;font:19px/1.2 "Jersey 10",monospace;padding:12px 16px;box-shadow:0 -4px 0 #2A3348,0 4px 0 #2A3348,-4px 0 0 #2A3348,4px 0 0 #2A3348,inset 0 0 0 4px #8FB4E8,6px 8px 0 rgba(26,32,48,.35)}
+.ll.gba-app .toast::after{content:" ▼";color:#E8584A;font-size:14px}
 `;

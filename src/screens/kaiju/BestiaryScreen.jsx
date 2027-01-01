@@ -16,6 +16,7 @@ import {
 } from "../../data/kaiju.js";
 import { formatShortDate, fmtThousands, today } from "../../lib/format.js";
 import { StarIcon } from "../../components/StarIcon.jsx";
+import { GbaPopup } from "../../components/GbaPopup.jsx";
 import { navigate } from "../../lib/router.js";
 import {
   TEAM_SIZE,
@@ -714,37 +715,7 @@ function Detail({ S, id, update, notify, desk }) {
               team: "TAKE OFF TEAM TO RELEASE",
               last: "YOUR LAST KAIJU",
             }[block];
-            if (asking && !block)
-              return (
-                <div className="gba-win gba-release">
-                  <p>
-                    Release {displayName(sp, o)}? This can't be undone. You'll
-                    get 1 {sp.name} XP token to feed another {sp.name} (+
-                    {XP_TOKEN} EXP).
-                  </p>
-                  <div className="gba-row">
-                    <button
-                      className="gba-sbtn danger"
-                      onClick={() => {
-                        let name = displayName(sp, o);
-                        setAsking(false);
-                        update((s) => releaseKaiju(s, id, today()));
-                        notify(`You released ${name}. +1 ${sp.name} XP token.`);
-                        goBack();
-                      }}
-                    >
-                      YES, RELEASE
-                    </button>
-                    <button
-                      className="gba-sbtn alt"
-                      onClick={() => setAsking(false)}
-                    >
-                      NO
-                    </button>
-                  </div>
-                </div>
-              );
-            return (
+            let btn = (
               <button
                 className="gba-btn alt gba-releasebtn"
                 disabled={!!block}
@@ -753,6 +724,45 @@ function Detail({ S, id, update, notify, desk }) {
                 <span>{why || "▶ RELEASE"}</span>
               </button>
             );
+            if (asking && !block)
+              return (
+                <React.Fragment>
+                  {btn}
+                  <GbaPopup label="Release" onClose={() => setAsking(false)}>
+                    <div className="gba-release">
+                      <p>
+                        Release {displayName(sp, o)}? This can't be undone.
+                        You'll get 1 {sp.name} XP token to feed another{" "}
+                        {sp.name} (+
+                        {XP_TOKEN} EXP).
+                      </p>
+                      <div className="gba-row">
+                        <button
+                          className="gba-sbtn danger"
+                          onClick={() => {
+                            let name = displayName(sp, o);
+                            setAsking(false);
+                            update((s) => releaseKaiju(s, id, today()));
+                            notify(
+                              `You released ${name}. +1 ${sp.name} XP token.`,
+                            );
+                            goBack();
+                          }}
+                        >
+                          YES, RELEASE
+                        </button>
+                        <button
+                          className="gba-sbtn alt"
+                          onClick={() => setAsking(false)}
+                        >
+                          NO
+                        </button>
+                      </div>
+                    </div>
+                  </GbaPopup>
+                </React.Fragment>
+              );
+            return btn;
           })()}
         </div>
       </div>
