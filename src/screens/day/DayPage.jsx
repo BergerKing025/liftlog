@@ -1,4 +1,5 @@
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { PixelIcon } from "../../components/PixelIcon.jsx";
 import { useSteps } from "../../logic/health.js";
 import React, { useMemo, useState } from "react";
 import {
@@ -109,9 +110,19 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
       )}
     </div>
   );
-  let barTitle = new Date(date + "T12:00:00")
-    .toLocaleDateString("en-US", { month: "short", day: "numeric" })
-    .toUpperCase();
+  let barDay = new Date(date + "T12:00:00");
+  let barTitle =
+    barDay
+      .toLocaleDateString("en-US", {
+        ...(date.slice(0, 4) === today().slice(0, 4)
+          ? { weekday: "short" }
+          : {}),
+        month: "short",
+        day: "numeric",
+      })
+      .replace(/,/g, "")
+      .toUpperCase() +
+    (date.slice(0, 4) === today().slice(0, 4) ? "" : " '" + date.slice(2, 4));
   return (
     <div className={"kj-gba me-gba day-gba" + (desk && !onDate ? " desk" : "")}>
       {onDate ? (
@@ -132,7 +143,7 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
         <div className="day-head">
           <div className="grow">
             <p className="small muted day-date">
-              {shortDate}
+              {onDate && shortDate}
               {routines.some((w) => w.deload) && (
                 <span className="tag tag-deload">Deload</span>
               )}
@@ -140,7 +151,7 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
                 <span className="tag tag-deload">Vacation</span>
               ) : null}
             </p>
-            <h1 className="disp page-title">
+            <h1 className="disp page-title day-title">
               {routines.length
                 ? routines.map((w) => w.day).join(" + ")
                 : lifts.length
@@ -153,22 +164,6 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
                         ? "Today"
                         : "Rest Day"}
             </h1>
-            <p
-              className="day-steps"
-              aria-label={weighIn ? undefined : "No weigh-in"}
-            >
-              <Scale size={15} aria-hidden="true" />
-              {weighIn ? `${fmtNum(weighIn.w)} lb` : "\u2013"}
-            </p>
-            <p
-              className="day-steps"
-              aria-label={steps != null ? undefined : "No steps"}
-            >
-              <Footprints size={15} aria-hidden="true" />
-              {steps != null
-                ? `${steps.toLocaleString("en-US")} ${steps === 1 ? "step" : "steps"}`
-                : "\u2013"}
-            </p>
           </div>
           <button
             className="btn ghost sm"
@@ -185,18 +180,28 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
             )}
           </button>
         </div>
-        {lifts.length > 0 && (
-          <div className="stats two day-stats">
-            <div className="stat">
-              <span className="disp stat-n">{totalSets}</span>
-              <span className="small muted">Sets</span>
+        <div className="day-tiles">
+          {lifts.length > 0 && (
+            <div className="day-tile">
+              <b>{totalSets}</b>
+              <span>SETS</span>
             </div>
-            <div className="stat">
-              <span className="disp stat-n">{fmtThousands(volume)}</span>
-              <span className="small muted">Volume (lb)</span>
+          )}
+          {lifts.length > 0 && (
+            <div className="day-tile">
+              <b>{fmtThousands(volume)}</b>
+              <span>VOLUME LB</span>
             </div>
+          )}
+          <div className="day-tile">
+            <b>{weighIn ? fmtNum(weighIn.w) : "\u2013"}</b>
+            <span>WEIGHT LB</span>
           </div>
-        )}
+          <div className="day-tile">
+            <b>{steps != null ? steps.toLocaleString("en-US") : "\u2013"}</b>
+            <span>STEPS</span>
+          </div>
+        </div>
         {!editing && entries.length === 0 && (
           <p className="small muted day-empty">
             {isToday ? "Nothing logged yet today." : "Nothing logged this day."}
@@ -214,7 +219,7 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
                   ) : null}
                 </span>
               </span>
-              <ChevronRight size={16} aria-hidden="true" />
+              <PixelIcon name="fwd" px={2} />
             </a>
           ))}
         {!editing &&
@@ -226,7 +231,7 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
                   {`${fmtNum(e.sets[0].w)} mi in ${fmtPace(runMinutes(e.sets[0]))}`}
                 </span>
               </span>
-              <ChevronRight size={16} aria-hidden="true" />
+              <PixelIcon name="fwd" px={2} />
             </a>
           ))}
       </section>
