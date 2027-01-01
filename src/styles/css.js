@@ -1493,9 +1493,10 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .me-gba .card{background:#F8F4E8;border:0;border-radius:0;box-shadow:0 -4px 0 0 var(--gba-ink),0 4px 0 0 var(--gba-ink),-4px 0 0 0 var(--gba-ink),4px 0 0 0 var(--gba-ink),inset 0 0 0 4px #8FB4E8;margin:0 4px;padding:18px 16px;color:var(--gba-ink)}
 .ll .me-gba .card h2,.ll .me-gba .card .disp.tbl-h{font:700 17px Silkscreen,monospace;letter-spacing:.5px;text-transform:uppercase;color:var(--gba-ink)}
 .ll .me-gba .stat{background:#FFF;border:0;border-radius:0;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink);margin:3px}
-.ll .me-gba .stat-n{font:26px/1 "Jersey 10",monospace;color:var(--gba-ink)}
+.ll .me-gba .stat{padding:6px 4px 5px;gap:0;justify-content:center}
+.ll .me-gba .stat-n{font:30px/1 "Jersey 10",monospace;color:var(--gba-ink)}
 .ll .me-gba .stat-unit{font:15px "Jersey 10",monospace;color:#5E6880}
-.ll .me-gba .stat>.small{font-family:"Jersey 10",monospace;font-size:15px;color:#5E6880}
+.ll .me-gba .stat>.small{font:15px/1.1 "Jersey 10",monospace;color:#5E6880;margin:0}
 .ll .me-gba .stats{gap:12px}
 .ll .me-gba .seg{border:0;border-radius:0;gap:6px;overflow:visible;margin:12px 3px}
 .ll .me-gba .segb{border:0;border-radius:0;background:#E4E8EE;color:#5E6880;font:12px Silkscreen,monospace;box-shadow:0 -3px 0 0 var(--gba-ink),0 3px 0 0 var(--gba-ink),-3px 0 0 0 var(--gba-ink),3px 0 0 0 var(--gba-ink);padding:8px 4px}
