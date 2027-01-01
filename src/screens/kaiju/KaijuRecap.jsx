@@ -17,9 +17,9 @@ import {
 } from "../../logic/kaiju.js";
 import { KaijuStage, KaijuThumb, TypeChip } from "./KaijuArt.jsx";
 import { CoinIcon } from "../../components/CoinIcon.jsx";
+import { StarIcon } from "../../components/StarIcon.jsx";
 import { GbaBar } from "./KaijuHome.jsx";
 import { computeCoins } from "../../logic/coins.js";
-import { describeNext } from "../../logic/progression.js";
 import { describePR } from "../../logic/records.js";
 
 // Plays after Finish Workout: the team's XP, then each kaiju met.
@@ -161,14 +161,13 @@ const TIER_COLORS = {
   Platinum: "#9CE0EC",
 };
 
-// Page 2: coins, achievements, medals, PRs and what changes next time.
+// Page 2: coins, achievements, medals and PRs.
 function ResultsStep({ S, summary, onNext }) {
   let c = summary.coins || { total: 0, sets: 0, ach: 0, medals: 0 };
   let balance = computeCoins(S).balance;
   let ach = summary.ach || [];
   let medals = summary.unlocks || [];
   let prs = summary.prs || [];
-  let next = summary.next || [];
   return (
     <div className="kj-gba kj-rc">
       <GbaBar title="RESULTS" right={(summary.day || "").toUpperCase()} />
@@ -206,9 +205,7 @@ function ResultsStep({ S, summary, onNext }) {
           <div className="kj-rc-h">ACHIEVEMENTS</div>
           {ach.map((a) => (
             <div key={a.id} className="kj-rc-item">
-              <span className="kj-rc-star" aria-hidden="true">
-                ★
-              </span>
+              <StarIcon size={18} className="kj-rc-star" />
               <span className="kj-rc-t">{a.title}</span>
               <b>+{a.pts}</b>
             </div>
@@ -240,19 +237,6 @@ function ResultsStep({ S, summary, onNext }) {
             <div key={d.name} className="kj-rc-item col">
               <span className="kj-rc-t">{d.name}</span>
               <span className="kj-rc-s">{describePR(d)}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {next.length > 0 && (
-        <div className="gba-win kj-rc-list">
-          <div className="kj-rc-h">NEXT TIME</div>
-          {next.map((d) => (
-            <div key={d.name} className="kj-rc-item col">
-              <span className="kj-rc-t">{d.name}</span>
-              <span className={"kj-rc-s kj-rc-k-" + d.kind}>
-                {describeNext(d)}
-              </span>
             </div>
           ))}
         </div>

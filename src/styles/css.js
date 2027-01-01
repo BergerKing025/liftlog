@@ -1499,7 +1499,7 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .kj-rc-t{flex:1;min-width:0}
 .ll .kj-rc-item.col .kj-rc-t{font:12px Silkscreen,monospace}
 .ll .kj-rc-s{color:#5E6880}
-.ll .kj-rc-star{color:#D8A838;font-size:18px}
+.ll .kj-rc-star{flex:none}
 .ll .kj-rc-tier{flex:none;font:10px Silkscreen,monospace;color:var(--gba-ink);padding:3px 6px;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink)}
 .ll .kj-rc-k-up,.ll .kj-rc-k-upweight{color:#2E8B3E}
 .ll .kj-rc-k-down,.ll .kj-rc-k-stall{color:#C8302C}
