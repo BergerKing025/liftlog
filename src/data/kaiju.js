@@ -676,17 +676,26 @@ export const KAIJU = [
         },
       },
       // Ribbitsu holds his sumo squat. Tapped, he does a sumo leg raise
-      // (shiko): his leg swings up, holds at the top, and slams back down,
-      // sinking into the stomp.
+      // (shiko): his leg swings up, holds at the top, and slams back down in a
+      // puff of dust, holds the glare while the dust settles, then relaxes.
       {
-        frames: ["legs3", "legs3-lift", "legs3-shiko", "legs3-slam"],
+        frames: [
+          "legs3",
+          "legs3-lift",
+          "legs3-shiko",
+          "legs3-slam",
+          "legs3-dust",
+          "legs3-relax",
+        ],
         seq: [[0, 4000]],
         taps: [
           [
             [1, 140],
             [2, 700],
             [1, 50],
-            [3, 550],
+            [3, 300],
+            [4, 300],
+            [5, 160],
             [0, 200],
           ],
         ],
