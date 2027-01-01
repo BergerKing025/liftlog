@@ -313,6 +313,8 @@ export const KAIJU_FILES = {
   "legs3-relax.png": "d2608222",
   "legs3-rise-t.png": "7d977069",
   "legs3-rise.png": "3ec8bafb",
+  "legs3-shiko-calm-t.png": "94a25732",
+  "legs3-shiko-calm.png": "8699ccdc",
   "legs3-shiko-t.png": "26368150",
   "legs3-shiko.png": "b63e5d3c",
   "legs3-slam-t.png": "9eb1aac6",
