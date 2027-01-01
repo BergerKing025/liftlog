@@ -19,7 +19,9 @@ import { Menu } from "../../ui/icons.jsx";
 import { formArt } from "../../data/kaiju.js";
 import { displayName, speciesOf, stageFor } from "../../logic/kaiju.js";
 import { KaijuThumb } from "../kaiju/KaijuArt.jsx";
-import { setBrowse } from "../kaiju/KaijuHome.jsx";
+import { GbaBar, setBrowse } from "../kaiju/KaijuHome.jsx";
+import { computeCoins } from "../../logic/coins.js";
+import { CoinIcon } from "../../components/CoinIcon.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
@@ -89,21 +91,113 @@ export function MeScreen({
         Math.max(D[E] || 0, (x[E] || DEFAULT_WEEKLY_SET_GOALS[E] || [0, 0])[1]),
       ),
     ) * 1.2;
+  let coins = useMemo(
+    () => computeCoins(t).balance,
+    [t.log, t.achSeen, t.coinsSpent],
+  );
+  let openTeammate = (id) => (ev) => {
+    ev.preventDefault();
+    setBrowse(team.map((m) => "#/kaiju/" + m.id));
+    navigate("#/kaiju/" + id);
+  };
   return (
-    <div className="stack">
+    <div className={part ? "stack" : "kj-gba me-gba"}>
       {!part && (
-        <div className="me-top">
-          <h1 className="sr-only">Me</h1>
-          <button
-            className="iconbtn"
-            aria-label="Settings"
-            onClick={() => navigate(hrefFor.settings())}
-          >
-            <Menu size={20} aria-hidden="true" />
-          </button>
+        <GbaBar
+          title="ME"
+          right={
+            <button
+              className="gba-set"
+              aria-label="Settings"
+              onClick={() => navigate(hrefFor.settings())}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+          }
+        />
+      )}
+      {!part && (
+        <div className="gba-win me-card">
+          <div className="me-card-top">
+            <div className="me-card-av">
+              <img
+                src={svgDataUrl(appIconSvg(me.icon))}
+                alt=""
+                width="64"
+                height="64"
+              />
+            </div>
+            <div className="grow">
+              <h2 className="me-card-name">{me.name.toUpperCase()}</h2>
+              <div className="me-card-chips">
+                {chips.map((c) => (
+                  <span key={c} className="me-card-chip">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          {team.length > 0 && (
+            <div className="me-card-team" aria-label="Your team">
+              <span className="me-card-lbl">TEAM</span>
+              {team.map(({ id, sp, o }) => (
+                <a
+                  key={id}
+                  className="me-card-mate"
+                  href={"#/kaiju/" + id}
+                  title={displayName(sp, o)}
+                  aria-label={displayName(sp, o)}
+                  onClick={openTeammate(id)}
+                >
+                  <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={44} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
-      {show("head") && (
+      {!part && (
+        <div className="me-gstats">
+          <div className="gba-win me-gstat">
+            <b>{workouts}</b>
+            <span>WORKOUTS</span>
+          </div>
+          <div className="gba-win me-gstat">
+            <b>
+              {thisWeek}
+              <small>/{goal}</small>
+            </b>
+            <span>THIS WEEK</span>
+          </div>
+          <a
+            className="gba-win me-gstat tap"
+            href="#/medals"
+            onClick={(ev) => {
+              ev.preventDefault();
+              navigate("#/medals");
+            }}
+          >
+            <b>{medals}</b>
+            <span>MEDALS ▶</span>
+          </a>
+          <a
+            className="gba-win me-gstat tap"
+            href="#/kaiju"
+            onClick={(ev) => {
+              ev.preventDefault();
+              navigate("#/kaiju");
+            }}
+          >
+            <b className="me-gcoin">
+              <CoinIcon size={16} />
+              {coins.toLocaleString()}
+            </b>
+            <span>COINS ▶</span>
+          </a>
+        </div>
+      )}
+      {part && show("head") && (
         <div className="me-headrow">
           <div className="me-head">
             <img
