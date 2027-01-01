@@ -63,7 +63,7 @@ export function RoutinesList({ S: t, update, notify }) {
   };
   return (
     <React.Fragment>
-      <h1 className="disp page-title">Routines</h1>
+      <h1 className="disp page-title rl-title">Routines</h1>
       <DemoLockNote />
       <section className="card pg-card">
         <ProgramPicker S={t} update={update} notify={notify} />

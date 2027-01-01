@@ -55,7 +55,7 @@ function TeamStep({ S, result, onNext }) {
   let owned = S.kaiju.owned;
   return (
     <div className="kj-gba kj-rc">
-      <GbaBar title="WORKOUT" right={(result.day || "").toUpperCase()} />
+      <GbaBar noDemo title="WORKOUT" right={(result.day || "").toUpperCase()} />
       <div className="gba-win gba-text kj-rc-lead">
         <p>
           {result.day || "Workout"} complete! {result.sets}{" "}
@@ -170,7 +170,11 @@ function ResultsStep({ S, summary, onNext }) {
   let prs = summary.prs || [];
   return (
     <div className="kj-gba kj-rc">
-      <GbaBar title="RESULTS" right={(summary.day || "").toUpperCase()} />
+      <GbaBar
+        noDemo
+        title="RESULTS"
+        right={(summary.day || "").toUpperCase()}
+      />
       <div className="gba-win kj-rc-coins">
         <div className="kj-rc-coinhead">
           <CoinIcon size={28} />

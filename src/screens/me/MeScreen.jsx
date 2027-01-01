@@ -31,6 +31,8 @@ import { CoinIcon } from "../../components/CoinIcon.jsx";
 import { BodyWeightCard } from "./BodyWeightCard.jsx";
 import { StepsCard } from "./StepsCard.jsx";
 import { MuscleMap } from "./MuscleMap.jsx";
+import { TeamRow } from "../../components/TeamRow.jsx";
+import { WorkoutCalendar } from "../log/WorkoutCalendar.jsx";
 
 // The Me tab: who you are, your body numbers and how recovered you are.
 export function MeScreen({
@@ -120,7 +122,8 @@ export function MeScreen({
     <div className={part ? "stack" : "kj-gba me-gba"}>
       {!part && (
         <GbaBar
-          title="ME"
+          title="TRAINER"
+          tab
           right={
             <button
               className="gba-set"
@@ -239,84 +242,49 @@ export function MeScreen({
           </div>
         </div>
       )}
+      {!part && (
+        <div className="me-cal">
+          <WorkoutCalendar S={t} update={update} local />
+        </div>
+      )}
       {part && show("head") && (
-        <div className="me-headrow">
-          <div className="me-head">
-            <img
-              className="me-avatar"
-              src={svgDataUrl(appIconSvg(me.icon))}
-              alt=""
-              width="64"
-              height="64"
-            />
-            <div className="grow">
-              <h2 className="disp me-name">{me.name}</h2>
-              <div className="me-chips">
-                {chips.map((c) => (
-                  <span key={c} className="me-chip">
-                    {c}
-                  </span>
-                ))}
+        <div className="home-head">
+          <div className="home-top">
+            <div className="gba-win me-card">
+              <div className="me-card-top">
+                <div className="me-card-av">
+                  <img
+                    src={svgDataUrl(appIconSvg(me.icon))}
+                    alt=""
+                    width="64"
+                    height="64"
+                  />
+                </div>
+                <div className="grow">
+                  <div className="me-card-namerow">
+                    <h2 className="me-card-name">{me.name.toUpperCase()}</h2>
+                    <span
+                      className="me-card-coins"
+                      aria-label={`${coins.toLocaleString()} coins`}
+                    >
+                      <CoinIcon size={16} />
+                      {coins.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="me-card-chips">
+                    {chips.map((c) => (
+                      <span key={c} className="me-card-chip">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-            {team.length > 0 && (
-              <div className="me-team" aria-label="Your team">
-                {team.map(({ id, sp, o }) => (
-                  <a
-                    key={id}
-                    className="me-teammate"
-                    href={"#/kaiju/" + id}
-                    title={displayName(sp, o)}
-                    aria-label={displayName(sp, o)}
-                    onClick={(ev) => {
-                      ev.preventDefault();
-                      setBrowse(team.map((m) => "#/kaiju/" + m.id));
-                      navigate("#/kaiju/" + id);
-                    }}
-                  >
-                    <KaijuThumb sp={formArt(sp, stageFor(sp, o.xp))} box={48} />
-                  </a>
-                ))}
-              </div>
-            )}
+            <div className="gba-win home-team">
+              <TeamRow S={t} box={48} />
+            </div>
           </div>
-          {!part && (
-            <div className="me-stats">
-              <div className="me-stat">
-                <b>{workouts}</b>
-                <span>Workouts</span>
-              </div>
-              {!part && (
-                <div className="me-stat">
-                  <b>
-                    {thisWeek}
-                    <small>/{goal}</small>
-                  </b>
-                  <span>This Week</span>
-                </div>
-              )}
-              <a
-                className="me-stat me-stat-link"
-                href="#/medals"
-                onClick={(ev) => {
-                  ev.preventDefault();
-                  navigate("#/medals");
-                }}
-              >
-                <b>{medals}</b>
-                <span>Medals ›</span>
-              </a>
-              {(extraStats || []).map((x) => (
-                <div className="me-stat" key={x.label}>
-                  <b>
-                    {x.v}
-                    {x.small && <small>{x.small}</small>}
-                  </b>
-                  <span>{x.label}</span>
-                </div>
-              ))}
-            </div>
-          )}
           {headAction}
         </div>
       )}

@@ -435,21 +435,6 @@ export function ExerciseHistory({
             {v ? "Show Fewer" : "Show All Sessions"}
           </button>
         )}
-        {W && !compact && (
-          <div className="why">
-            <KindChip kind={W.kind} timed={w} repsOnly={rr} />
-            <p className="small">
-              <span className="strong">
-                {w
-                  ? `Next time: ${fmtDuration(W.target)} on every set.`
-                  : rr
-                    ? `Next time: ${W.target} reps on every set.`
-                    : `Next time: ${W.weight == null ? "pick a weight" : fmtNum(W.weight) + " lb"}, goal ${H.goal} on every set.`}
-              </span>
-              {W.why ? " " + W.why : ""}
-            </p>
-          </div>
-        )}
         {p && !compact && <p className="small">{suggestRun(t, l).why}</p>}
       </div>
     </React.Fragment>

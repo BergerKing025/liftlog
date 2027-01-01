@@ -1,3 +1,5 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { PixelIcon } from "../../components/PixelIcon.jsx";
 import React, { useMemo, useState } from "react";
 import { MUSCLES } from "../../constants.js";
 import { hrefFor, navigate } from "../../lib/router.js";
@@ -74,8 +76,8 @@ function ExercisesMobile({ S: t, update }) {
     if (rest.length) groups.push(["Not in a Routine", rest]);
   }
   return (
-    <div className="stack">
-      <h1 className="sr-only">Exercises</h1>
+    <div className="kj-gba me-gba exs-gba">
+      <GbaBar title="EXERCISES" tab />
       <div className="ex-top">
         <label className="ex-search">
           <Search size={16} aria-hidden="true" />
@@ -96,11 +98,11 @@ function ExercisesMobile({ S: t, update }) {
         </button>
       </div>
       {!s && (
-        <div className="pills" role="group" aria-label="Group exercises">
+        <div className="exs-seg" role="group" aria-label="Group exercises">
           {SORTS.map(([k, label]) => (
             <button
               key={k}
-              className={"pill" + (sort === k ? " on" : "")}
+              className={"exs-segb" + (sort === k ? " on" : "")}
               aria-pressed={sort === k}
               onClick={() =>
                 update((x) => ({
@@ -115,8 +117,8 @@ function ExercisesMobile({ S: t, update }) {
         </div>
       )}
       {groups.map(([g, list], i) => (
-        <div key={(g || "") + i}>
-          {g && <h2 className="ex-grp">{g}</h2>}
+        <div key={(g || "") + i} className="gba-win exs-grp">
+          {g && <h2 className="exs-grp-t">{g.toUpperCase()}</h2>}
           {list.length ? (
             <div className="ex-list">
               {list.map((n) => (
@@ -129,7 +131,7 @@ function ExercisesMobile({ S: t, update }) {
                     <span className="ex-nm">{n}</span>
                     <span className="ex-sub">{info(n).sub}</span>
                   </span>
-                  <ChevronRight size={16} aria-hidden="true" />
+                  <PixelIcon name="fwd" px={2} />
                 </button>
               ))}
             </div>
@@ -305,75 +307,81 @@ function ExercisesDesk({ S: t, update }) {
     );
   };
   return (
-    <div className="md-wrap exd-wrap">
-      <h1 className="sr-only">Exercises</h1>
-      <aside className="md-side">
-        <label className="ex-search">
-          <Search size={16} aria-hidden="true" />
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={`Search ${names.length} exercises`}
-            aria-label="Search exercises"
-          />
-        </label>
-        <button
-          className="dash-btn"
-          onClick={() => navigate(hrefFor.newExercise())}
-        >
-          <Plus size={16} aria-hidden="true" />
-          New Exercise
-        </button>
-        <div>
-          <h4 className="md-h">Group By</h4>
-          {SORTS.map(([k, label]) =>
-            opt(sort === k, label.replace(/^By /, ""), null, () => setSort(k)),
-          )}
-        </div>
-        <div>
-          <h4 className="md-h">Muscle</h4>
-          {opt(mus === "All", "All", null, () => setMus("All"))}
-          {muscles.map((m) =>
-            opt(mus === m, m, count("muscle", m), () =>
-              setMus(mus === m ? "All" : m),
-            ),
-          )}
-        </div>
-        <div>
-          <h4 className="md-h">Equipment</h4>
-          {opt(type === "All", "All", null, () => setType("All"))}
-          {types.map((m) =>
-            opt(type === m, m, count("type", m), () =>
-              setType(type === m ? "All" : m),
-            ),
-          )}
-        </div>
-      </aside>
-      <div className="exd-main">
-        {groups.length ? (
-          groups.map(([g, list], i) => (
-            <section key={(g || "") + i} className="card exd-card">
-              <div className="card-head">
-                <h2 className="disp">{g || "All Exercises"}</h2>
-                <span className="small muted">{`${list.length} ${list.length === 1 ? "exercise" : "exercises"}`}</span>
-              </div>
-              <div className="exd-cols small muted" aria-hidden="true">
-                <span>Exercise</span>
-                <span>Equipment</span>
-                <span>Routines</span>
-                <span>Last Time</span>
-                <span>Medals</span>
-                <span />
-              </div>
-              <div className="exd-list">{list.map(row)}</div>
+    <div className="kj-gba me-gba desk exsd-gba">
+      <GbaBar title="EXERCISES" tab />
+      <div className="md-wrap exd-wrap">
+        <aside className="md-side">
+          <label className="ex-search">
+            <Search size={16} aria-hidden="true" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={`Search ${names.length} exercises`}
+              aria-label="Search exercises"
+            />
+          </label>
+          <button
+            className="dash-btn"
+            onClick={() => navigate(hrefFor.newExercise())}
+          >
+            <Plus size={16} aria-hidden="true" />
+            New Exercise
+          </button>
+          <div>
+            <h4 className="md-h">Group By</h4>
+            {SORTS.map(([k, label]) =>
+              opt(sort === k, label.replace(/^By /, ""), null, () =>
+                setSort(k),
+              ),
+            )}
+          </div>
+          <div>
+            <h4 className="md-h">Muscle</h4>
+            {opt(mus === "All", "All", null, () => setMus("All"))}
+            {muscles.map((m) =>
+              opt(mus === m, m, count("muscle", m), () =>
+                setMus(mus === m ? "All" : m),
+              ),
+            )}
+          </div>
+          <div>
+            <h4 className="md-h">Equipment</h4>
+            {opt(type === "All", "All", null, () => setType("All"))}
+            {types.map((m) =>
+              opt(type === m, m, count("type", m), () =>
+                setType(type === m ? "All" : m),
+              ),
+            )}
+          </div>
+        </aside>
+        <div className="exd-main">
+          {groups.length ? (
+            groups.map(([g, list], i) => (
+              <section key={(g || "") + i} className="card exd-card">
+                <div className="card-head">
+                  <h2 className="disp exs-grp-t">
+                    {(g || "All Exercises").toUpperCase()}
+                  </h2>
+                  <span className="small muted">{`${list.length} ${list.length === 1 ? "exercise" : "exercises"}`}</span>
+                </div>
+                <div className="exd-cols small muted" aria-hidden="true">
+                  <span>Exercise</span>
+                  <span>Equipment</span>
+                  <span>Routines</span>
+                  <span>Last Time</span>
+                  <span>Medals</span>
+                  <span />
+                </div>
+                <div className="exd-list">{list.map(row)}</div>
+              </section>
+            ))
+          ) : (
+            <section className="card">
+              <p className="muted">No exercises match.</p>
             </section>
-          ))
-        ) : (
-          <section className="card">
-            <p className="muted">No exercises match.</p>
-          </section>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useEffect, useState } from "react";
 import { Stepper, Switch, SwitchRow } from "../../components/controls.jsx";
@@ -391,11 +392,8 @@ export function RoutinePage({ slug, S: t, update, notify }) {
     navigate(hrefFor.routine(n), { replace: true });
   };
   return (
-    <div className="stack">
-      <button className="back" onClick={back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Routines
-      </button>
+    <div className="kj-gba me-gba set-gba rp-gba">
+      <GbaBar title={name.toUpperCase()} onBack={back} />
       <DemoLockNote />
       {renaming !== null ? (
         <div className="row">

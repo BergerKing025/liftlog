@@ -1,3 +1,5 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { goBack, hrefFor } from "../../lib/router.js";
 import React, { useMemo } from "react";
 import { today } from "../../lib/format.js";
 import { weeklyWorkoutCounts } from "../../logic/schedule.js";
@@ -15,10 +17,9 @@ import { WorkoutCalendar } from "./WorkoutCalendar.jsx";
 
 export function LogScreen({ S, update, dark, month }) {
   return (
-    <div className="stack">
-      <h1 className="sr-only">Log</h1>
+    <div className="kj-gba me-gba log-gba">
+      <GbaBar title="LOG" onBack={() => goBack(hrefFor.tab("me"))} />
       <WorkoutCalendar S={S} update={update} month={month} />
-      <WeeklyWorkoutsCard S={S} dark={dark} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { DemoLockNote, demoLocked } from "../../logic/demoLock.jsx";
 import React, { useMemo, useState } from "react";
 import { Modal } from "../../components/Modal.jsx";
@@ -463,89 +464,91 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
     rot[0] ||
     Object.keys(t.plan)[0];
   return (
-    <div className="md-wrap rt-wrap">
-      <h1 className="sr-only">Routines</h1>
-      <aside className="md-side rt-side">
-        <ProgramPicker S={t} update={update} notify={notify} />
-        <div>
-          <div className="rt-sh">
-            <span>In Rotation</span>
-            {rot.length > 1 && !demoLocked() && <span>Drag to Reorder</span>}
-          </div>
-          <div className="rt-slist">
-            {drag.order.map((r, i) => (
-              <SideRow
-                key={r}
-                r={r}
-                n={i + 1}
-                sel={!overview && r === name}
-                t={t}
-                drag={demoLocked() ? undefined : drag}
-              />
-            ))}
-            {!rot.length && (
-              <p className="small muted rt-empty">No routines in rotation.</p>
-            )}
-          </div>
-        </div>
-        {others.length > 0 && (
+    <div className="kj-gba me-gba desk rtd-gba">
+      <GbaBar title="ROUTINES" tab />
+      <div className="md-wrap rt-wrap">
+        <aside className="md-side rt-side">
+          <ProgramPicker S={t} update={update} notify={notify} />
           <div>
             <div className="rt-sh">
-              <span>Not in Rotation</span>
+              <span>In Rotation</span>
+              {rot.length > 1 && !demoLocked() && <span>Drag to Reorder</span>}
             </div>
             <div className="rt-slist">
-              {others.map((r) => (
-                <SideRow key={r} r={r} sel={!overview && r === name} t={t} />
+              {drag.order.map((r, i) => (
+                <SideRow
+                  key={r}
+                  r={r}
+                  n={i + 1}
+                  sel={!overview && r === name}
+                  t={t}
+                  drag={demoLocked() ? undefined : drag}
+                />
               ))}
+              {!rot.length && (
+                <p className="small muted rt-empty">No routines in rotation.</p>
+              )}
             </div>
           </div>
-        )}
-        <button
-          hidden={demoLocked()}
-          className="dash-btn"
-          onClick={() => setCreating(true)}
-        >
-          <Plus size={16} aria-hidden="true" />
-          New Routine
-        </button>
-      </aside>
-      {overview ? (
-        <ProgramOverview S={t} />
-      ) : name ? (
-        <Detail
-          key={name}
-          name={name}
-          t={t}
-          update={update}
-          notify={notify}
-          onDay={setDayOpen}
-        />
-      ) : (
-        <p className="muted">No routines yet.</p>
-      )}
-      {creating && (
-        <Modal title="New Routine" onClose={() => setCreating(false)}>
-          <NewRoutine
+          {others.length > 0 && (
+            <div>
+              <div className="rt-sh">
+                <span>Not in Rotation</span>
+              </div>
+              <div className="rt-slist">
+                {others.map((r) => (
+                  <SideRow key={r} r={r} sel={!overview && r === name} t={t} />
+                ))}
+              </div>
+            </div>
+          )}
+          <button
+            hidden={demoLocked()}
+            className="dash-btn"
+            onClick={() => setCreating(true)}
+          >
+            <Plus size={16} aria-hidden="true" />
+            New Routine
+          </button>
+        </aside>
+        {overview ? (
+          <ProgramOverview S={t} />
+        ) : name ? (
+          <Detail
+            key={name}
+            name={name}
             t={t}
             update={update}
             notify={notify}
-            onClose={() => setCreating(false)}
+            onDay={setDayOpen}
           />
-        </Modal>
-      )}
-      {dayOpen && (
-        <Modal title={dayOpen} hideTitle onClose={() => setDayOpen(null)}>
-          <DayPage
-            key={dayOpen}
-            date={dayOpen}
-            S={t}
-            update={update}
-            notify={notify}
-            onDate={setDayOpen}
-            only={name ? [...sessionsOf(t, name)].sort() : null}
-          />
-        </Modal>
-      )}
+        ) : (
+          <p className="muted">No routines yet.</p>
+        )}
+        {creating && (
+          <Modal title="New Routine" onClose={() => setCreating(false)}>
+            <NewRoutine
+              t={t}
+              update={update}
+              notify={notify}
+              onClose={() => setCreating(false)}
+            />
+          </Modal>
+        )}
+        {dayOpen && (
+          <Modal title={dayOpen} hideTitle onClose={() => setDayOpen(null)}>
+            <DayPage
+              key={dayOpen}
+              date={dayOpen}
+              S={t}
+              update={update}
+              notify={notify}
+              onDate={setDayOpen}
+              only={name ? [...sessionsOf(t, name)].sort() : null}
+            />
+          </Modal>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { NumberInput } from "../../components/inputs.jsx";
 import {
@@ -330,8 +331,18 @@ export function SettingsScreen({
       `Added ${J.length} ${J.length === 1 ? "entry" : "entries"}. ${g.length - J.length} already in the app ${g.length - J.length === 1 ? "was" : "were"} skipped.`,
     );
   };
+  let barTitle = (
+    Q === null ? "Settings" : te ? te.title : j[Q] || "Settings"
+  ).toUpperCase();
+  let barBack = () =>
+    Q === null
+      ? navigate(hrefFor.tab(t.settings.layout === "desktop" ? "home" : "me"))
+      : te
+        ? be(null)
+        : be(me);
   return (
-    <div className="stack">
+    <div className={"kj-gba me-gba set-gba" + (modal ? " in-modal" : "")}>
+      {!modal && <GbaBar title={barTitle} onBack={barBack} />}
       {Q === null ? (
         <React.Fragment>
           {!modal && (

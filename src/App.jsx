@@ -23,6 +23,10 @@ import { isNativeApp, readNativeSteps } from "./logic/nativeHealth.js";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DeskMenu } from "./components/DeskMenu.jsx";
+import { PixelIcon, PixelBarbell } from "./components/PixelIcon.jsx";
+import { DemoCtx } from "./lib/demoCtx.js";
+import { GbaBar } from "./screens/kaiju/KaijuHome.jsx";
+import { ShopScreen } from "./screens/shop/ShopScreen.jsx";
 import { Modal } from "./components/Modal.jsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { APP_ICONS, applyAppIcon } from "./data/appIcons.js";
@@ -98,19 +102,27 @@ import {
   stateHash,
   usersHash,
 } from "./sync/sync.js";
-import {
-  ClipboardList,
-  Dumbbell,
-  Ghost,
-  ListIcon,
-  Medal,
-  Menu,
-  User,
-  X as XIcon,
-  ChevronLeft,
-} from "./ui/icons.jsx";
+import { X as XIcon, ChevronLeft } from "./ui/icons.jsx";
 
 const DEMO_MODE_KEY = "liftlog-demo-mode";
+// Screens that draw the GBA title bar, which shows the demo banner itself.
+const GBA_TABS = [
+  "today",
+  "home",
+  "exercises",
+  "exercise",
+  "newexercise",
+  "me",
+  "medals",
+  "kaiju",
+  "gymdex",
+  "log",
+  "day",
+  "routines",
+  "routine",
+  "settings",
+  "shop",
+];
 
 const DESK_NAV = [
   ["home", "Dashboard"],
@@ -118,7 +130,8 @@ const DESK_NAV = [
   ["exercises", "Exercises"],
   ["medals", "Medals"],
   ["kaiju", "Kaiju"],
-  ["me", "Me"],
+  ["shop", "Shop"],
+  ["me", "Trainer"],
 ];
 const WIDE_TABS = [
   "home",
@@ -132,11 +145,11 @@ const WIDE_TABS = [
   "exercises",
 ];
 const NAV_ITEMS = [
-  ["exercises", "Exercises", ListIcon],
-  ["kaiju", "Kaiju", Ghost],
-  ["today", "Today", Dumbbell],
-  ["log", "Log", ClipboardList],
-  ["me", "Me", User],
+  ["exercises", "Exercises", "list"],
+  ["kaiju", "Kaiju", "ghost"],
+  ["today", "Train", null],
+  ["shop", "Shop", "shop"],
+  ["me", "Trainer", "trainer"],
 ];
 
 export function App() {
@@ -1175,241 +1188,212 @@ export function App() {
       </div>
     );
   return t ? (
-    <div
-      className={"ll" + (ee ? " dark" : "") + (desk ? " desk" : "")}
-      style={me}
+    <DemoCtx.Provider
+      value={{
+        demo: !!(cloud && !acct && demoMode),
+        signIn: () => setDemoMode(false),
+        desk,
+      }}
     >
-      <style>{CSS}</style>
-      {desk && (
-        <header className="topbar">
-          <div className="topbar-in">
-            <a
-              className="disp topbar-logo"
-              href="#/home"
-              onClick={(ev) => {
-                ev.preventDefault();
-                navigate("#/home");
-              }}
-            >
-              LiftLog
-            </a>
-            <nav className="topbar-nav" aria-label="Sections">
-              {DESK_NAV.map(([M, P]) => (
-                <a
-                  key={M}
-                  href={hrefFor.tab(M)}
-                  className={"topb" + (navOn === M ? " on" : "")}
-                  aria-current={navOn === M ? "page" : void 0}
-                  onClick={(ev) => {
-                    ev.preventDefault();
-                    navigate(hrefFor.tab(M));
-                    if (window.scrollTo) window.scrollTo(0, 0);
-                  }}
-                >
-                  {P}
-                </a>
-              ))}
-            </nav>
-            <DeskMenu
-              S={t}
-              user={be}
-              users={1}
-              openSlug={n === "settings" ? route.sub || "" : null}
-            />
-          </div>
-        </header>
-      )}
-      <main
-        className={"page" + (desk && WIDE_TABS.includes(pn) ? " wide" : "")}
+      <div
+        className={"ll gba-app" + (ee ? " dark" : "") + (desk ? " desk" : "")}
+        style={me}
       >
-        {cloud && !acct && demoMode && (
-          <div className="demo-bar" role="status">
-            <span>
-              <b>You're trying the demo.</b> Sign in to start your own log.
-            </span>
-            <button className="btn sm" onClick={() => setDemoMode(false)}>
-              Sign In
-            </button>
-          </div>
-        )}
-        <ErrorBoundary
-          key={
-            pn +
-            (pn === "log" ? "" : pr.sub || "") +
-            (pn === "settings" ? l : "")
-          }
-        >
-          {pn === "today" && (
-            <TodayScreen S={t} update={v} notify={N} userName="" />
-          )}
-          {pn === "home" && (
-            <HomeScreen
-              S={t}
-              dark={ee}
-              update={v}
-              notify={N}
-              U={{
-                users: liveUsers(f.users),
-                current: f.current,
-                switchTo: x,
-                busy: p,
-              }}
-            />
-          )}
-          {pn === "exercises" && <ExercisesScreen S={t} update={v} />}
-          {pn === "me" && (
-            <MeScreen
-              S={t}
-              dark={ee}
-              update={v}
-              notify={N}
-              U={{
-                users: liveUsers(f.users),
-                current: f.current,
-                switchTo: x,
-                busy: p,
-              }}
-            />
-          )}
-          {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
-          {pn === "kaiju" &&
-            t.kaiju &&
-            (needsStarter(t.kaiju) ? (
-              <StarterScreen S={t} update={v} notify={N} />
-            ) : pr.sub === "collection" || pr.sub === "pick" ? (
-              <CollectionScreen
-                key={pr.sub + (pr.extra || "")}
+        <style>{CSS}</style>
+        {desk && (
+          <header className="topbar">
+            <div className="topbar-in">
+              <a
+                className="topbar-logo"
+                href="#/home"
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate("#/home");
+                }}
+              >
+                LIFTLOG
+              </a>
+              <nav className="topbar-nav" aria-label="Sections">
+                {DESK_NAV.map(([M, P]) => (
+                  <a
+                    key={M}
+                    href={hrefFor.tab(M)}
+                    className={"topb" + (navOn === M ? " on" : "")}
+                    aria-current={navOn === M ? "page" : void 0}
+                    onClick={(ev) => {
+                      ev.preventDefault();
+                      navigate(hrefFor.tab(M));
+                      if (window.scrollTo) window.scrollTo(0, 0);
+                    }}
+                  >
+                    {P}
+                  </a>
+                ))}
+              </nav>
+              <DeskMenu
                 S={t}
-                update={v}
-                notify={N}
-                pick={pr.sub === "pick"}
-                only={pr.sub === "collection" ? pr.extra : null}
+                user={be}
+                users={1}
+                openSlug={n === "settings" ? route.sub || "" : null}
               />
-            ) : pr.sub ? (
-              <BestiaryScreen S={t} mine={pr.sub} update={v} notify={N} />
-            ) : (
-              <TeamScreen S={t} update={v} notify={N} />
-            ))}
-          {pn === "gymdex" && (
-            <BestiaryScreen S={t} id={pr.sub} update={v} notify={N} />
+            </div>
+          </header>
+        )}
+        <main
+          className={"page" + (desk && WIDE_TABS.includes(pn) ? " wide" : "")}
+        >
+          {cloud && !acct && demoMode && !GBA_TABS.includes(pn) && (
+            <div className="demo-bar" role="status">
+              <span>
+                <b>You're trying the demo.</b> Sign in to start your own log.
+              </span>
+              <button className="btn sm" onClick={() => setDemoMode(false)}>
+                Sign In
+              </button>
+            </div>
           )}
-          {pn === "log" && (
-            <LogScreen S={t} update={v} dark={ee} month={pr.sub} />
-          )}
-          {pn === "day" && (
-            <DayPage date={pr.sub} S={t} update={v} notify={N} />
-          )}
-          {desk && (pn === "routine" || pn === "routines") && (
-            <RoutinesDesk
-              slug={pn === "routine" ? pr.sub : null}
-              overview={pn === "routines" && pr.sub === "overview"}
-              S={t}
-              update={v}
-              notify={N}
-            />
-          )}
-          {!desk && pn === "routines" && pr.sub !== "overview" && (
-            <RoutinesList S={t} update={v} notify={N} />
-          )}
-          {!desk && pn === "routines" && pr.sub === "overview" && (
-            <ProgramOverview
-              S={t}
-              back={
-                <button
-                  className="back"
-                  onClick={() => goBack(hrefFor.settings("routines"))}
-                >
-                  <ChevronLeft size={18} aria-hidden="true" />
-                  Routines
-                </button>
-              }
-            />
-          )}
-          {!desk && pn === "routine" && (
-            <RoutinePage slug={pr.sub} S={t} update={v} notify={N} />
-          )}
-          {pn === "newexercise" && (
-            <NewExercisePage routineSlug={pr.sub} S={t} update={v} notify={N} />
-          )}
-          {exModal && (
-            <Modal title="New Exercise" onClose={closeSettings}>
-              <NewExercisePage
-                routineSlug={route.sub}
+          <ErrorBoundary
+            key={
+              pn +
+              (pn === "log" ? "" : pr.sub || "") +
+              (pn === "settings" ? l : "")
+            }
+          >
+            {pn === "today" && (
+              <TodayScreen S={t} update={v} notify={N} userName="" />
+            )}
+            {pn === "home" && (
+              <HomeScreen
+                S={t}
+                dark={ee}
+                update={v}
+                notify={N}
+                U={{
+                  users: liveUsers(f.users),
+                  current: f.current,
+                  switchTo: x,
+                  busy: p,
+                }}
+              />
+            )}
+            {pn === "exercises" && <ExercisesScreen S={t} update={v} />}
+            {pn === "me" && (
+              <MeScreen
+                S={t}
+                dark={ee}
+                update={v}
+                notify={N}
+                U={{
+                  users: liveUsers(f.users),
+                  current: f.current,
+                  switchTo: x,
+                  busy: p,
+                }}
+              />
+            )}
+            {pn === "medals" && <MedalsScreen S={t} update={v} tier={pr.sub} />}
+            {pn === "kaiju" &&
+              t.kaiju &&
+              (needsStarter(t.kaiju) ? (
+                <StarterScreen S={t} update={v} notify={N} />
+              ) : pr.sub === "collection" || pr.sub === "pick" ? (
+                <CollectionScreen
+                  key={pr.sub + (pr.extra || "")}
+                  S={t}
+                  update={v}
+                  notify={N}
+                  pick={pr.sub === "pick"}
+                  only={pr.sub === "collection" ? pr.extra : null}
+                />
+              ) : pr.sub ? (
+                <BestiaryScreen S={t} mine={pr.sub} update={v} notify={N} />
+              ) : (
+                <TeamScreen S={t} update={v} notify={N} />
+              ))}
+            {pn === "gymdex" && (
+              <BestiaryScreen S={t} id={pr.sub} update={v} notify={N} />
+            )}
+            {pn === "shop" && <ShopScreen S={t} />}
+            {pn === "log" && (
+              <LogScreen S={t} update={v} dark={ee} month={pr.sub} />
+            )}
+            {pn === "day" && (
+              <DayPage date={pr.sub} S={t} update={v} notify={N} />
+            )}
+            {desk && (pn === "routine" || pn === "routines") && (
+              <RoutinesDesk
+                slug={pn === "routine" ? pr.sub : null}
+                overview={pn === "routines" && pr.sub === "overview"}
                 S={t}
                 update={v}
                 notify={N}
-                modal
+              />
+            )}
+            {!desk && pn === "routines" && pr.sub !== "overview" && (
+              <div className="kj-gba me-gba set-gba">
+                <GbaBar
+                  title="ROUTINES"
+                  onBack={() => goBack(hrefFor.settings())}
+                />
+                <RoutinesList S={t} update={v} notify={N} />
+              </div>
+            )}
+            {!desk && pn === "routines" && pr.sub === "overview" && (
+              <div className="kj-gba me-gba set-gba">
+                <GbaBar
+                  title="PROGRAM"
+                  onBack={() => goBack(hrefFor.settings("routines"))}
+                />
+                <ProgramOverview S={t} />
+              </div>
+            )}
+            {!desk && pn === "routine" && (
+              <RoutinePage slug={pr.sub} S={t} update={v} notify={N} />
+            )}
+            {pn === "newexercise" && (
+              <NewExercisePage
+                routineSlug={pr.sub}
+                S={t}
+                update={v}
+                notify={N}
+              />
+            )}
+            {exModal && (
+              <Modal title="New Exercise" onClose={closeSettings}>
+                <NewExercisePage
+                  routineSlug={route.sub}
+                  S={t}
+                  update={v}
+                  notify={N}
+                  modal
+                  onClose={closeSettings}
+                />
+              </Modal>
+            )}
+            {pn === "exercise" && (
+              <ExercisePage
+                slug={pr.sub}
+                S={t}
+                update={v}
+                notify={N}
+                dark={ee}
+              />
+            )}
+            {exPage && (
+              <ExercisePage
+                key={route.sub}
+                slug={route.sub}
+                S={t}
+                update={v}
+                notify={N}
+                dark={ee}
                 onClose={closeSettings}
               />
-            </Modal>
-          )}
-          {pn === "exercise" && (
-            <ExercisePage slug={pr.sub} S={t} update={v} notify={N} dark={ee} />
-          )}
-          {exPage && (
-            <ExercisePage
-              key={route.sub}
-              slug={route.sub}
-              S={t}
-              update={v}
-              notify={N}
-              dark={ee}
-              onClose={closeSettings}
-            />
-          )}
-          {pn === "settings" && (
-            <SettingsScreen
-              key={l}
-              page={pr.sub}
-              S={t}
-              update={v}
-              notify={N}
-              U={{
-                users: liveUsers(f.users),
-                current: f.current,
-                switchTo: x,
-                add: T,
-                edit: E,
-                remove: I,
-                busy: p,
-              }}
-              sync={{ ...S, on: !!acct }}
-              saveSync={d}
-              syncState={U}
-              runSync={D}
-              leave={leave}
-              signIn={() => setDemoMode(false)}
-            />
-          )}
-        </ErrorBoundary>
-      </main>
-      {setModal && (
-        <div
-          className="set-modal-bg"
-          onMouseDown={(ev) => {
-            if (ev.target === ev.currentTarget) closeSettings();
-          }}
-        >
-          <div
-            className="set-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Settings"
-            ref={setModalRef}
-          >
-            <button
-              className="set-modal-x iconbtn"
-              aria-label="Close settings"
-              onClick={closeSettings}
-            >
-              <XIcon size={20} aria-hidden="true" />
-            </button>
-            <ErrorBoundary key={"settings" + (route.sub || "") + l}>
+            )}
+            {pn === "settings" && (
               <SettingsScreen
                 key={l}
-                page={route.sub}
-                modal
-                onClose={closeSettings}
+                page={pr.sub}
                 S={t}
                 update={v}
                 notify={N}
@@ -1429,49 +1413,101 @@ export function App() {
                 leave={leave}
                 signIn={() => setDemoMode(false)}
               />
-            </ErrorBoundary>
-          </div>
-        </div>
-      )}
-      {u && (
-        <div className="toast" role="status">
-          {u}
-        </div>
-      )}
-      {!desk && (
-        <nav className="nav" aria-label="Sections">
-          {NAV_ITEMS.map(([M, P, Icon]) => (
-            <button
-              key={M}
-              className={
-                "navb" +
-                (navOn === M ? " on" : "") +
-                (M === "today" ? " nav-today" : "")
-              }
-              aria-current={navOn === M ? "page" : void 0}
-              onClick={() => {
-                navigate(hrefFor.tab(M));
-                if (window.scrollTo) {
-                  window.scrollTo(0, 0);
-                }
-              }}
+            )}
+          </ErrorBoundary>
+        </main>
+        {setModal && (
+          <div
+            className="set-modal-bg"
+            onMouseDown={(ev) => {
+              if (ev.target === ev.currentTarget) closeSettings();
+            }}
+          >
+            <div
+              className="set-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Settings"
+              ref={setModalRef}
             >
-              {M === "today" ? (
-                <span className="nav-disc">
-                  <Icon size={22} aria-hidden="true" />
-                  <span>{P}</span>
-                </span>
-              ) : (
-                <React.Fragment>
-                  <Icon size={20} aria-hidden="true" />
-                  <span>{P}</span>
-                </React.Fragment>
-              )}
-            </button>
-          ))}
-        </nav>
-      )}
-    </div>
+              <button
+                className="set-modal-x iconbtn"
+                aria-label="Close settings"
+                onClick={closeSettings}
+              >
+                <XIcon size={20} aria-hidden="true" />
+              </button>
+              <ErrorBoundary key={"settings" + (route.sub || "") + l}>
+                <SettingsScreen
+                  key={l}
+                  page={route.sub}
+                  modal
+                  onClose={closeSettings}
+                  S={t}
+                  update={v}
+                  notify={N}
+                  U={{
+                    users: liveUsers(f.users),
+                    current: f.current,
+                    switchTo: x,
+                    add: T,
+                    edit: E,
+                    remove: I,
+                    busy: p,
+                  }}
+                  sync={{ ...S, on: !!acct }}
+                  saveSync={d}
+                  syncState={U}
+                  runSync={D}
+                  leave={leave}
+                  signIn={() => setDemoMode(false)}
+                />
+              </ErrorBoundary>
+            </div>
+          </div>
+        )}
+        {u && (
+          <div className="toast" role="status">
+            {u}
+          </div>
+        )}
+        {!desk && (
+          <nav className="nav" aria-label="Sections">
+            {NAV_ITEMS.map(([M, P, Icon]) => (
+              <button
+                key={M}
+                className={
+                  "navb" +
+                  (navOn === M ? " on" : "") +
+                  (M === "today" ? " nav-today" : "")
+                }
+                aria-current={navOn === M ? "page" : void 0}
+                onClick={() => {
+                  navigate(hrefFor.tab(M));
+                  if (window.scrollTo) {
+                    window.scrollTo(0, 0);
+                  }
+                }}
+              >
+                {Icon ? (
+                  <React.Fragment>
+                    <PixelIcon name={Icon} px={3} />
+                    <span>{P}</span>
+                  </React.Fragment>
+                ) : (
+                  <React.Fragment>
+                    <span className="nav-disc">
+                      <PixelBarbell width={26} />
+                    </span>
+                    <span>{P}</span>
+                  </React.Fragment>
+                )}
+              </button>
+            ))}
+          </nav>
+        )}
+      </div>
+    </DemoCtx.Provider>
   ) : (
     <div className="ll">
       <style>{CSS}</style>

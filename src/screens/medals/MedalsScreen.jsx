@@ -1,3 +1,5 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { goBack } from "../../lib/router.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { hrefFor } from "../../lib/router.js";
@@ -163,8 +165,8 @@ export function MedalsScreen({ S: t, update, tier: routeTier }) {
     );
   }
   return (
-    <div className="stack">
-      <h1 className="sr-only">Medals</h1>
+    <div className="kj-gba me-gba med-gba">
+      <GbaBar title="MEDALS" onBack={() => goBack(hrefFor.tab("me"))} />
       <MedalsSwitch on={n} />
       {n === "achievements" ? (
         <AchievementsList S={t} />
@@ -277,157 +279,161 @@ function DeskMedals(props) {
   );
   let TOTAL_PTS = achievementDefs(t).reduce((s, a) => s + a.pts, 0);
   return (
-    <div className="md-wrap">
-      <h1 className="sr-only">Medals</h1>
-      <aside className="md-side">
-        <button
-          className={"md-view" + (view === "medals" ? " on" : "")}
-          aria-pressed={view === "medals"}
-          onClick={() => setView("medals")}
-        >
-          <span className="md-view-ic">
-            <Medal size={22} aria-hidden="true" />
-          </span>
-          <span className="md-view-t">
-            <b className="disp">Medals</b>
-            <span className="small muted">{`${earned} earned`}</span>
-          </span>
-        </button>
-        <button
-          className={"md-view ach" + (view === "achievements" ? " on" : "")}
-          aria-pressed={view === "achievements"}
-          onClick={() => setView("achievements")}
-        >
-          <span className="md-view-ic gold">
-            <Trophy size={22} aria-hidden="true" />
-          </span>
-          <span className="md-view-t">
-            <b className="disp">Achievements</b>
-            <span className="small muted">{`${got.length} of ${ach.length} unlocked`}</span>
-          </span>
-          <span className="md-pts">
-            <b className="disp">{pts}</b>
-            <span className="small muted">{`/${TOTAL_PTS} pts`}</span>
-          </span>
-          <span className="md-pbar">
-            <i style={{ width: (pts / TOTAL_PTS) * 100 + "%" }} />
-          </span>
-        </button>
-        {view === "achievements" && (
-          <div>
-            <h4 className="md-h">Show</h4>
-            {[
-              ["all", "All", ach.length],
-              ["unlocked", "Unlocked", got.length],
-              ["locked", "Locked", ach.length - got.length],
-            ].map(([w, b, k]) => (
-              <button
-                key={w}
-                className={"md-opt" + (achF === w ? " sel" : "")}
-                aria-pressed={achF === w}
-                onClick={() => setAchF(w)}
-              >
-                {b}
-                <b>{k}</b>
-              </button>
-            ))}
-          </div>
-        )}
-        {view === "medals" && (
-          <React.Fragment>
-            <div>
-              <h4 className="md-h">Medals</h4>
-              {MEDAL_TIERS.map((w, b) => (
-                <button
-                  key={w}
-                  className={"md-opt" + (tier === w ? " on" : "")}
-                  aria-pressed={tier === w}
-                  onClick={() => setTier(tier === w ? null : w)}
-                >
-                  <i className={"md-dot m-" + w} />
-                  {w}
-                  <b>{tiers[b]}</b>
-                </button>
-              ))}
-              <button
-                className={"md-opt muted" + (tier === "none" ? " on" : "")}
-                aria-pressed={tier === "none"}
-                onClick={() => setTier(tier === "none" ? null : "none")}
-              >
-                <i className="md-dot none" />
-                No medal
-                <b>{none}</b>
-              </button>
-            </div>
+    <div className="kj-gba me-gba desk medd-gba">
+      <GbaBar title="MEDALS" tab />
+      <div className="md-wrap">
+        <aside className="md-side">
+          <button
+            className={"md-view" + (view === "medals" ? " on" : "")}
+            aria-pressed={view === "medals"}
+            onClick={() => setView("medals")}
+          >
+            <span className="md-view-ic">
+              <Medal size={22} aria-hidden="true" />
+            </span>
+            <span className="md-view-t">
+              <b className="disp">Medals</b>
+              <span className="small muted">{`${earned} earned`}</span>
+            </span>
+          </button>
+          <button
+            className={"md-view ach" + (view === "achievements" ? " on" : "")}
+            aria-pressed={view === "achievements"}
+            onClick={() => setView("achievements")}
+          >
+            <span className="md-view-ic gold">
+              <Trophy size={22} aria-hidden="true" />
+            </span>
+            <span className="md-view-t">
+              <b className="disp">Achievements</b>
+              <span className="small muted">{`${got.length} of ${ach.length} unlocked`}</span>
+            </span>
+            <span className="md-pts">
+              <b className="disp">{pts}</b>
+              <span className="small muted">{`/${TOTAL_PTS} pts`}</span>
+            </span>
+            <span className="md-pbar">
+              <i style={{ width: (pts / TOTAL_PTS) * 100 + "%" }} />
+            </span>
+          </button>
+          {view === "achievements" && (
             <div>
               <h4 className="md-h">Show</h4>
               {[
-                ["all", "All categories"],
-                ["sets", "Sets"],
-                ["vol", "Volume"],
-                ["max", "Max Weight"],
-              ].map(([w, b]) => (
+                ["all", "All", ach.length],
+                ["unlocked", "Unlocked", got.length],
+                ["locked", "Locked", ach.length - got.length],
+              ].map(([w, b, k]) => (
                 <button
                   key={w}
-                  className={"md-opt" + (cat === w ? " sel" : "")}
-                  aria-pressed={cat === w}
-                  onClick={() => setCat(w)}
+                  className={"md-opt" + (achF === w ? " sel" : "")}
+                  aria-pressed={achF === w}
+                  onClick={() => setAchF(w)}
                 >
                   {b}
+                  <b>{k}</b>
                 </button>
               ))}
             </div>
-            <div>
-              <h4 className="md-h">Sort</h4>
-              {MEDAL_SORTS.map(([w, b]) => (
+          )}
+          {view === "medals" && (
+            <React.Fragment>
+              <div>
+                <h4 className="md-h">Medals</h4>
+                {MEDAL_TIERS.map((w, b) => (
+                  <button
+                    key={w}
+                    className={"md-opt" + (tier === w ? " on" : "")}
+                    aria-pressed={tier === w}
+                    onClick={() => setTier(tier === w ? null : w)}
+                  >
+                    <i className={"md-dot m-" + w} />
+                    {w}
+                    <b>{tiers[b]}</b>
+                  </button>
+                ))}
                 <button
-                  key={w}
-                  className={"md-opt" + (sort === w ? " sel" : "")}
-                  aria-pressed={sort === w}
-                  onClick={() =>
-                    update((x) => ({
-                      ...x,
-                      settings: { ...x.settings, medalSort: w },
-                    }))
-                  }
+                  className={"md-opt muted" + (tier === "none" ? " on" : "")}
+                  aria-pressed={tier === "none"}
+                  onClick={() => setTier(tier === "none" ? null : "none")}
                 >
-                  {b}
+                  <i className="md-dot none" />
+                  No medal
+                  <b>{none}</b>
                 </button>
+              </div>
+              <div>
+                <h4 className="md-h">Show</h4>
+                {[
+                  ["all", "All categories"],
+                  ["sets", "Sets"],
+                  ["vol", "Volume"],
+                  ["max", "Max Weight"],
+                ].map(([w, b]) => (
+                  <button
+                    key={w}
+                    className={"md-opt" + (cat === w ? " sel" : "")}
+                    aria-pressed={cat === w}
+                    onClick={() => setCat(w)}
+                  >
+                    {b}
+                  </button>
+                ))}
+              </div>
+              <div>
+                <h4 className="md-h">Sort</h4>
+                {MEDAL_SORTS.map(([w, b]) => (
+                  <button
+                    key={w}
+                    className={"md-opt" + (sort === w ? " sel" : "")}
+                    aria-pressed={sort === w}
+                    onClick={() =>
+                      update((x) => ({
+                        ...x,
+                        settings: { ...x.settings, medalSort: w },
+                      }))
+                    }
+                  >
+                    {b}
+                  </button>
+                ))}
+              </div>
+              {!(prof.ageSet && prof.weightSet) && (
+                <p className="small muted md-note">
+                  Add your age and weight in Settings, Account, Profile for
+                  targets that fit you.
+                </p>
+              )}
+            </React.Fragment>
+          )}
+        </aside>
+        <div className="md-main">
+          {view === "achievements" ? (
+            <AchievementsList S={t} desk filter={achF} />
+          ) : list.length === 0 ? (
+            <p className="muted small emptymsg">
+              {tier
+                ? `No ${tier === "none" ? "unmedaled" : tier} medals${cat === "all" ? "" : " in this category"}.`
+                : "No medals to show."}
+            </p>
+          ) : (
+            <div className="md-list">
+              {list.map((w) => (
+                <section className="card md-card" key={w.name}>
+                  <div className="md-card-h">
+                    <a className="exlink" href={hrefFor.exercise(w.name)}>
+                      {w.name}
+                    </a>
+                    {label(w) && (
+                      <span className="small muted">{label(w)}</span>
+                    )}
+                  </div>
+                  <MedalRows medals={w.rs} run={w.run} />
+                </section>
               ))}
             </div>
-            {!(prof.ageSet && prof.weightSet) && (
-              <p className="small muted md-note">
-                Add your age and weight in Settings, Account, Profile for
-                targets that fit you.
-              </p>
-            )}
-          </React.Fragment>
-        )}
-      </aside>
-      <div className="md-main">
-        {view === "achievements" ? (
-          <AchievementsList S={t} desk filter={achF} />
-        ) : list.length === 0 ? (
-          <p className="muted small emptymsg">
-            {tier
-              ? `No ${tier === "none" ? "unmedaled" : tier} medals${cat === "all" ? "" : " in this category"}.`
-              : "No medals to show."}
-          </p>
-        ) : (
-          <div className="md-list">
-            {list.map((w) => (
-              <section className="card md-card" key={w.name}>
-                <div className="md-card-h">
-                  <a className="exlink" href={hrefFor.exercise(w.name)}>
-                    {w.name}
-                  </a>
-                  {label(w) && <span className="small muted">{label(w)}</span>}
-                </div>
-                <MedalRows medals={w.rs} run={w.run} />
-              </section>
-            ))}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

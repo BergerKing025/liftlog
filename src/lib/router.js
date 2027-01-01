@@ -26,6 +26,7 @@ export const TABS = [
   "kaiju",
   "routines",
   "log",
+  "shop",
   "me",
   "settings",
 ];
@@ -65,8 +66,8 @@ export const navTabOf = (route) =>
     ? "exercises"
     : route.tab === "routine"
       ? "me"
-      : route.tab === "day"
-        ? "log"
+      : route.tab === "day" || route.tab === "log"
+        ? "me"
         : route.tab === "settings"
           ? "me"
           : route.tab === "gymdex"

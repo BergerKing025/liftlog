@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { useSteps } from "../../logic/health.js";
 import React, { useMemo, useState } from "react";
 import {
@@ -80,51 +81,53 @@ export function DayPage({ date, S: t, update, notify, onDate, only }) {
         : n + realSets(e.sets).reduce((m, s) => m + s.r * s.w, 0),
     0,
   );
-  return (
-    <div className="stack">
-      <div className="day-top">
-        {onDate ? (
-          <span />
-        ) : (
-          <button
-            className="back"
-            onClick={() =>
-              desk
-                ? navigate(hrefFor.tab("home"))
-                : goBack(hrefFor.month(date.slice(0, 7)))
-            }
+  let arrows = (
+    <div className="day-arrows">
+      {[
+        [prev, only ? "Previous session" : "Previous day", ChevronLeft],
+        [next, only ? "Next session" : "Next day", ChevronRight],
+      ].map(([d, label, Icon]) =>
+        d ? (
+          <a
+            key={label}
+            className="iconbtn"
+            href={hrefFor.day(d)}
+            aria-label={label}
+            onClick={(ev) => {
+              ev.preventDefault();
+              if (onDate) onDate(d);
+              else navigate(hrefFor.day(d), { replace: true });
+            }}
           >
-            <ChevronLeft size={20} aria-hidden="true" />
-            {desk ? "Dashboard" : "Log"}
-          </button>
-        )}
-        <div className="day-arrows">
-          {[
-            [prev, only ? "Previous session" : "Previous day", ChevronLeft],
-            [next, only ? "Next session" : "Next day", ChevronRight],
-          ].map(([d, label, Icon]) =>
-            d ? (
-              <a
-                key={label}
-                className="iconbtn"
-                href={hrefFor.day(d)}
-                aria-label={label}
-                onClick={(ev) => {
-                  ev.preventDefault();
-                  if (onDate) onDate(d);
-                  else navigate(hrefFor.day(d), { replace: true });
-                }}
-              >
-                <Icon size={20} aria-hidden="true" />
-              </a>
-            ) : (
-              <span key={label} className="iconbtn off" aria-hidden="true">
-                <Icon size={20} />
-              </span>
-            ),
-          )}
+            <Icon size={20} aria-hidden="true" />
+          </a>
+        ) : (
+          <span key={label} className="iconbtn off" aria-hidden="true">
+            <Icon size={20} />
+          </span>
+        ),
+      )}
+    </div>
+  );
+  let barTitle = new Date(date + "T12:00:00")
+    .toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    .toUpperCase();
+  return (
+    <div className={"kj-gba me-gba day-gba" + (desk && !onDate ? " desk" : "")}>
+      {onDate ? (
+        <div className="day-top">
+          <span />
+          {arrows}
         </div>
-      </div>
+      ) : (
+        <GbaBar
+          title={barTitle}
+          onBack={() =>
+            desk ? navigate(hrefFor.tab("home")) : goBack(hrefFor.tab("me"))
+          }
+          right={arrows}
+        />
+      )}
       <section className="card">
         <div className="day-head">
           <div className="grow">

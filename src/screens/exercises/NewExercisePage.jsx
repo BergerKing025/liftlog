@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import React from "react";
 import { goBack, hrefFor, navigate, slugify } from "../../lib/router.js";
 import { ChevronLeft } from "../../ui/icons.jsx";
@@ -32,12 +33,8 @@ export function NewExercisePage({
   );
   if (modal) return form;
   return (
-    <div className="stack">
-      <button className="back" onClick={back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        {routine || "Exercises"}
-      </button>
-      <h1 className="disp page-title">New Exercise</h1>
+    <div className="kj-gba me-gba newex-gba">
+      <GbaBar title="NEW EXERCISE" onBack={back} />
       <section className="card">
         <NewExerciseForm
           S={t}

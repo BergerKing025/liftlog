@@ -1,4 +1,7 @@
+import { DemoCtx } from "../../lib/demoCtx.js";
+import { PixelIcon } from "../../components/PixelIcon.jsx";
 import React, {
+  useContext,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -39,18 +42,45 @@ export const kaijuPickHref = "#/kaiju/pick";
 
 // The red title bar every kaiju screen opens with (GBA style): an optional
 // Back on the left, the title in the middle, a short note on the right.
-export function GbaBar({ title, onBack, right }) {
+export function GbaBar({ title, onBack, right, tab, noDemo }) {
+  const demo = useContext(DemoCtx);
+  // On desktop the red header already names the tab, so a tab's own bar hides.
+  if (tab && demo && demo.desk)
+    return demo.demo ? <DemoBox demo={demo} /> : null;
   return (
-    <div className="gba-bar">
-      {onBack ? (
-        <button className="gba-back" onClick={onBack}>
-          ◀ BACK
-        </button>
-      ) : (
-        <span />
-      )}
-      <h1 className="gba-title">{title}</h1>
-      <span className="gba-barnum">{right}</span>
+    <React.Fragment>
+      <div className={"gba-bar" + (onBack ? " has-back" : "")}>
+        {onBack ? (
+          <button className="gba-back" onClick={onBack} aria-label="Back">
+            <PixelIcon name="back" px={3} />
+          </button>
+        ) : (
+          <span />
+        )}
+        <h1
+          className={
+            "gba-title" + (String(title || "").length > 14 ? " long" : "")
+          }
+        >
+          {title}
+        </h1>
+        <span className="gba-barnum">{right}</span>
+      </div>
+      {!noDemo && demo && demo.demo && <DemoBox demo={demo} />}
+    </React.Fragment>
+  );
+}
+
+function DemoBox({ demo }) {
+  return (
+    <div className="gba-win gba-demo" role="status">
+      <p>
+        You're trying the demo. Sign in to start your own log.
+        <span className="gba-demo-arrow"> ▼</span>
+      </p>
+      <button className="gba-btn gba-demo-btn" onClick={demo.signIn}>
+        SIGN IN
+      </button>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { TypeChip } from "../kaiju/KaijuArt.jsx";
 import React, { useMemo, useState } from "react";
 import { MedalBadges } from "../../components/MedalBadges.jsx";
 import { fmtDuration } from "../../lib/format.js";
@@ -80,18 +82,23 @@ export function ExercisePage({ slug, S: t, update, notify, dark, onClose }) {
   let routines = Object.keys(t.plan || {}).filter((r) =>
     t.plan[r].includes(name),
   );
+  let goBackTo = () =>
+    goBack(hrefFor.tab(t.settings.layout === "desktop" ? "home" : "exercises"));
   let page = (
-    <div className="stack">
-      {!modal && back}
-      <section className="card">
-        {!modal && <h1 className="disp page-title">{name}</h1>}
+    <div className={"kj-gba me-gba exp-gba" + (desk ? " desk" : "")}>
+      {!modal && <GbaBar title={name.toUpperCase()} onBack={goBackTo} />}
+      <section className="card exp-head">
         {!run && (
-          <p className="muted small">
-            {cfg.muscles.join(", ") || "Custom"}
-            {" | "}
-            {cfg.type}
-            {timed ? " | Timed" : cfg.mode === "reps" ? " | Reps only" : ""}
-          </p>
+          <div className="exp-types">
+            {(cfg.muscles.length ? cfg.muscles : ["Custom"]).map((m) => (
+              <TypeChip key={m} type={m} small />
+            ))}
+            <span className="kj-type sm exp-equip">{cfg.type}</span>
+            {timed && <span className="kj-type sm exp-equip">Timed</span>}
+            {cfg.mode === "reps" && (
+              <span className="kj-type sm exp-equip">Reps only</span>
+            )}
+          </div>
         )}
         {medals.length > 0 && (
           <div className="ex-medals">

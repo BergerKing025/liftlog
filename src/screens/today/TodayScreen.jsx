@@ -18,6 +18,10 @@ import { ExerciseCard } from "./ExerciseCard.jsx";
 import { ExerciseNote } from "./ExerciseNote.jsx";
 import { RunCard } from "./RunCard.jsx";
 import { KaijuRecap } from "../kaiju/KaijuRecap.jsx";
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
+import { TeamRow } from "../../components/TeamRow.jsx";
+import { hrefFor, navigate } from "../../lib/router.js";
+import { Menu } from "../../ui/icons.jsx";
 
 export function TodayScreen({ S: t, update, notify, userName }) {
   let l = t.draft;
@@ -127,8 +131,14 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     }
   };
   let $ = allExerciseNames(t).filter((d) => !l.items.some((D) => D.name === d));
+  let setsAll = l.items.reduce((a, d) => a + d.sets.length, 0);
+  let setsDone = l.items.reduce(
+    (a, d) => a + d.sets.filter((x) => x.done).length,
+    0,
+  );
+  let desk = t.settings.layout === "desktop";
   return (
-    <div className="stack">
+    <div className={"kj-gba me-gba today-gba" + (desk ? " desk" : "")}>
       {C && <Confetti key={C.id} count={C.count} />}
       {kr && (
         <KaijuRecap
@@ -138,28 +148,59 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           onDone={() => setKr(null)}
         />
       )}
-      <div className="titlebar">
-        <button
-          className={"switch" + (l.deload ? " on" : "")}
-          role="switch"
-          aria-checked={l.deload}
-          onClick={U}
-        >
-          <span className="knob" /> <span className="small">Deload Week</span>
-        </button>
-      </div>
-      <div className="pills" role="tablist" aria-label="Choose workout">
-        {routineChoices(t, l.day).map((d) => (
+      <GbaBar
+        title={String(l.day || "TRAIN").toUpperCase()}
+        right={
+          !desk && (
+            <button
+              className="gba-set"
+              aria-label="Settings"
+              onClick={() => navigate(hrefFor.settings())}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+          )
+        }
+      />
+      <div className="gba-win today-top">
+        <div className="today-pills" role="tablist" aria-label="Choose workout">
+          {routineChoices(t, l.day).map((d) => (
+            <button
+              key={d}
+              role="tab"
+              aria-selected={d === l.day}
+              className={"today-pill" + (d === l.day ? " on" : "")}
+              onClick={() => L(d)}
+            >
+              {String(d).toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <div className="today-meta">
           <button
-            key={d}
-            role="tab"
-            aria-selected={d === l.day}
-            className={"pill" + (d === l.day ? " on" : "")}
-            onClick={() => L(d)}
+            className={"today-deload" + (l.deload ? " on" : "")}
+            role="switch"
+            aria-checked={l.deload}
+            onClick={U}
           >
-            {d}
+            <span className="today-knob" />
+            DELOAD
           </button>
-        ))}
+          <div className="today-prog">
+            <span className="today-lbl">SETS</span>
+            <span className="today-bar" aria-hidden="true">
+              <i
+                style={{
+                  width: (setsAll ? (setsDone / setsAll) * 100 : 0) + "%",
+                }}
+              />
+            </span>
+            <span className="today-num">
+              {setsDone}/{setsAll}
+            </span>
+          </div>
+        </div>
+        <TeamRow S={t} />
       </div>
       {f && (
         <div className="notice warn" role="alert">
@@ -271,7 +312,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           />
         ))}
       </div>
-      <div className="card addrow">
+      <div className="gba-win today-add">
         <label className="field grow">
           Add another exercise
           <select className="inp" value={c} onChange={(d) => W(d.target.value)}>
@@ -284,8 +325,8 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           </select>
         </label>
       </div>
-      <button className="btn big" onClick={z}>
-        Finish workout
+      <button className="gba-btn today-finish" onClick={z}>
+        FINISH WORKOUT ▶
       </button>
       <RunCard S={t} update={update} notify={notify} />
       {o > 0 && (

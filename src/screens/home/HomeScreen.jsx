@@ -1,3 +1,4 @@
+import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import React, { useMemo, useState } from "react";
 import { Modal } from "../../components/Modal.jsx";
 import { DayPage } from "../day/DayPage.jsx";
@@ -70,32 +71,34 @@ function GoalHero({ goal, streak, month, vacWeek }) {
   let pct = Math.min(1, have / goal) * 100;
   let hit = have >= goal;
   return (
-    <div className="home-hero">
+    <div className="me-gstats home-gstats">
       <div
-        className={
-          "home-ring" + (hit ? " hit" : "") + (vacWeek && !hit ? " vac" : "")
-        }
-        style={{ "--p": pct + "%" }}
-        role="img"
-        aria-label={
-          `${have} of ${goal} workouts this week` +
-          (vacWeek ? ". Vacation week, streak is safe." : "")
-        }
+        className={"gba-win me-gstat" + (hit ? " hit" : "")}
         title={vacWeek ? "Vacation week. Your streak is safe." : undefined}
       >
-        <span className="disp">{`${have}/${goal}`}</span>
+        <b>
+          {have}
+          <small>/{goal}</small>
+        </b>
+        <span>THIS WEEK</span>
       </div>
-      <div className="home-hero-s">
-        <span className="disp">{wk(streak.cur)}</span>
-        <span className="small muted">Current Streak</span>
+      <div className="gba-win me-gstat">
+        <b>
+          {streak.cur}
+          <small> WK</small>
+        </b>
+        <span>STREAK</span>
       </div>
-      <div className="home-hero-s">
-        <span className="disp">{wk(streak.best)}</span>
-        <span className="small muted">Best Streak</span>
+      <div className="gba-win me-gstat">
+        <b>
+          {streak.best}
+          <small> WK</small>
+        </b>
+        <span>BEST</span>
       </div>
-      <div className="home-hero-s">
-        <span className="disp">{month}</span>
-        <span className="small muted">This Month</span>
+      <div className="gba-win me-gstat">
+        <b>{month}</b>
+        <span>THIS MONTH</span>
       </div>
     </div>
   );
@@ -446,8 +449,8 @@ export function HomeScreen({ S: t, dark, update, notify, U }) {
     ),
   };
   return (
-    <div className="home">
-      <h1 className="sr-only">Dashboard</h1>
+    <div className="home kj-gba me-gba home-gba desk">
+      <GbaBar title="DASHBOARD" tab />
       <MeScreen
         {...me}
         part="head"
