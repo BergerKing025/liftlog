@@ -1060,19 +1060,18 @@ export function App() {
   }, [t]);
   let me = paletteVars(te, ee);
   useEffect(() => {
-    let M = me["--paper"] || (ee ? "#0F1512" : "#EDF0ED");
+    // Behind the phone's status bar: the same dark blue as the tab bar.
+    let M = "#2A3348";
     document.documentElement.style.background = M;
     document.body.style.background = M;
     let P = document.querySelector('meta[name="theme-color"]');
     if (P) {
       P.setAttribute("content", M);
     }
-    // iPhone app: dark status-bar text on light themes and the reverse.
+    // iPhone app: light status-bar text on it.
     if (isNativeApp())
-      StatusBar.setStyle({ style: ee ? Style.Dark : Style.Light }).catch(
-        () => {},
-      );
-  }, [ee, te]);
+      StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+  }, []);
   let cloud = cloudReady();
   setDemoLock(cloud && !acct && !!t && t.uid === DEMO_USER_ID);
   // An account waiting to be deleted: whoever signs in to it is asked first

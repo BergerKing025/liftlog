@@ -2218,4 +2218,5 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .me-gba .dz-confirm{border-radius:0}
 .ll .me-gba .pov-title{font:700 17px Silkscreen,monospace;letter-spacing:1px;text-transform:uppercase}
 .ll .page>.kj-gba:first-child .kj-rc .gba-bar{margin-top:0}
+.ll.gba-app::before{background:#2A3348;z-index:70}
 `;
