@@ -1,5 +1,7 @@
 import React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { hrefFor } from "../../lib/router.js";
+import { TypeChip } from "../kaiju/KaijuArt.jsx";
 import { fmtNum, formatShortDate, nowISO, today } from "../../lib/format.js";
 import {
   achievementToast,
@@ -19,14 +21,20 @@ import {
   suggestRun,
 } from "../../logic/runs.js";
 import { newId } from "../../logic/state.js";
-import { Activity, ChevronDown, ChevronUp } from "../../ui/icons.jsx";
+import { X as XIcon } from "../../ui/icons.jsx";
 
-export function RunCard({ S: t, update, notify }) {
+// The run at the end of a workout. It has its own Log Run button, so a run
+// can be saved on its own. `onTyped` says whether one is typed in but not
+// saved; `onRemove` is set when it was added from the exercise menu.
+export function RunCard({ S: t, update, notify, onTyped, onRemove }) {
   let a = today();
   let l = useMemo(() => suggestRun(t, a), [t.log]);
-  let [o, u] = useState(false);
   let [i, r] = useState("");
   let [f, h] = useState("");
+  useEffect(() => {
+    if (onTyped) onTyped(!!(i.trim() || f.trim()));
+    return () => onTyped && onTyped(false);
+  }, [i, f]);
   let c = parseFloat(i);
   let p = parseRunTime(f);
   let C = c > 0 && p > 0 ? fmtPace(p / c) : "";
@@ -134,89 +142,102 @@ export function RunCard({ S: t, update, notify }) {
       $ += ` ${displayName(speciesOf(k2, met.id), k2.owned[met.id])} showed up!`;
     }
     notify($);
-    u(false);
     r("");
     h("");
   };
   return (
-    <section className="card">
-      <button className="run-toggle" onClick={() => u(!o)} aria-expanded={o}>
-        <Activity size={18} aria-hidden="true" />
-        <span className="disp">Run</span>
-        <span className="muted small grow">
-          {k
-            ? `Last: ${fmtNum(k.sets[0].w)} mi in ${fmtPace(runMinutes(k.sets[0]))} on ${formatShortDate(k.date)}`
-            : "No runs yet"}
-        </span>
-        {o ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-      </button>
+    <section className="card ex runx" aria-label="Run">
+      <div className="ex-head">
+        <h3 className="disp">
+          <a className="exlink" href={hrefFor.exercise("Run")}>
+            Run
+          </a>
+        </h3>
+        <div className="ex-types">
+          <TypeChip type="Cardio" small />
+        </div>
+      </div>
+      <p className="lastline small">
+        {k ? (
+          <React.Fragment>
+            <span className="strong">Last Time:</span>{" "}
+            {`${fmtNum(k.sets[0].w)} mi in ${fmtPace(runMinutes(k.sets[0]))} on ${formatShortDate(k.date)}`}
+          </React.Fragment>
+        ) : (
+          "No runs yet."
+        )}
+      </p>
       {U.length > 0 && (
         <p className="small muted run-week">
           {"This week: "}
           {U.join(", ")}
         </p>
       )}
-      {o && (
-        <div className="run-body">
-          {(v.dist > 0 || v.step > 0) && <p className="small">{l.why}</p>}
-          {(v.dist > 0 || (v.tTime > 0 && v.tDist > 0)) && (
-            <div className="run-goals small">
-              {v.dist > 0 && (
-                <p>
-                  {"Distance goal: "}
-                  {fmtNum(v.dist)}
-                  {" mi. "}
-                  {w >= v.dist
-                    ? "Reached."
-                    : `Longest so far: ${fmtNum(w)} mi.`}
-                </p>
-              )}
-              {v.tTime > 0 && v.tDist > 0 && (
-                <p>
-                  {"Time goal: "}
-                  {fmtNum(v.tDist)}
-                  {" mi in "}
-                  {fmtPace(v.tTime)}
-                  {" ("}
-                  {fmtPace(v.tTime / v.tDist)}
-                  {" /mi). "}
-                  {L
-                    ? `Best pace over ${fmtNum(v.tDist)} mi or more: ${fmtPace(L)} /mi.`
-                    : `No run of ${fmtNum(v.tDist)} mi yet.`}
-                </p>
-              )}
-            </div>
-          )}
-          <div className="run-fields">
-            <label className="field">
-              Distance (mi)
-              <input
-                className="inp w"
-                inputMode="decimal"
-                placeholder="miles"
-                value={i}
-                onChange={(z) => r(z.target.value)}
-              />
-            </label>
-            <label className="field">
-              Time
-              <input
-                className="inp w"
-                inputMode="text"
-                placeholder="mm:ss"
-                value={f}
-                onChange={(z) => h(z.target.value)}
-              />
-            </label>
-            <div className="field">
-              Pace<div className="inp w static">{C ? C + " /mi" : "-"}</div>
-            </div>
+      <div className="run-body">
+        {(v.dist > 0 || v.step > 0) && <p className="small">{l.why}</p>}
+        {(v.dist > 0 || (v.tTime > 0 && v.tDist > 0)) && (
+          <div className="run-goals small">
+            {v.dist > 0 && (
+              <p>
+                {"Distance goal: "}
+                {fmtNum(v.dist)}
+                {" mi. "}
+                {w >= v.dist ? "Reached." : `Longest so far: ${fmtNum(w)} mi.`}
+              </p>
+            )}
+            {v.tTime > 0 && v.tDist > 0 && (
+              <p>
+                {"Time goal: "}
+                {fmtNum(v.tDist)}
+                {" mi in "}
+                {fmtPace(v.tTime)}
+                {" ("}
+                {fmtPace(v.tTime / v.tDist)}
+                {" /mi). "}
+                {L
+                  ? `Best pace over ${fmtNum(v.tDist)} mi or more: ${fmtPace(L)} /mi.`
+                  : `No run of ${fmtNum(v.tDist)} mi yet.`}
+              </p>
+            )}
           </div>
-          <button className="btn" onClick={F}>
-            Log run
-          </button>
+        )}
+        <div className="run-fields">
+          <label className="field">
+            Distance (mi)
+            <input
+              className="inp w"
+              inputMode="decimal"
+              placeholder="miles"
+              value={i}
+              onChange={(z) => r(z.target.value)}
+            />
+          </label>
+          <label className="field">
+            Time
+            <input
+              className="inp w"
+              inputMode="text"
+              placeholder="mm:ss"
+              value={f}
+              onChange={(z) => h(z.target.value)}
+            />
+          </label>
+          <div className="field">
+            Pace<div className="inp w static">{C ? C + " /mi" : "-"}</div>
+          </div>
         </div>
-      )}
+        <div className="run-acts">
+          <button className="btn" onClick={F}>
+            Log Run
+          </button>
+          {onRemove && (
+            <button className="btn ghost" onClick={onRemove}>
+              <XIcon size={14} aria-hidden="true" />
+              Remove
+            </button>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

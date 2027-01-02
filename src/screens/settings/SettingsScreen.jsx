@@ -1,12 +1,8 @@
 import { GSelect } from "../../components/PixelSelect.jsx";
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { PixelIcon } from "../../components/PixelIcon.jsx";
 import { NumberInput } from "../../components/inputs.jsx";
-import {
-  TAPE_COLORS,
-  WEIGHT_LOOKS,
-  WeightBadge,
-} from "../../components/WeightBadge.jsx";
 import {
   APP_VERSION,
   DEFAULT_WEEKLY_SET_GOALS,
@@ -53,6 +49,7 @@ const SETTINGS_SLUGS = {
   health: "apple-health",
   look: "appearance",
   plan: "routines",
+  programs: "programs",
   goals: "goals",
   equip: "equipment",
   vacations: "vacations",
@@ -84,7 +81,7 @@ import {
 import { Confetti } from "../today/Confetti.jsx";
 import {
   AccountCard,
-  DeleteAccountCard,
+  DeleteAccountSection,
   PasswordCard,
   syncLine,
 } from "./AccountCard.jsx";
@@ -101,6 +98,8 @@ import { HealthImportCard } from "./HealthImportCard.jsx";
 import { isNativeApp } from "../../logic/nativeHealth.js";
 import { firstWorkoutDate, stepGoalOf } from "../../logic/health.js";
 import { RoutinesList } from "../routines/RoutinesList.jsx";
+import { DemoLockNote } from "../../logic/demoLock.jsx";
+import { ProgramPicker } from "../routines/Programs.jsx";
 import { Stepper } from "../../components/controls.jsx";
 
 export function SettingsScreen({
@@ -171,6 +170,7 @@ export function SettingsScreen({
     look: "Appearance",
     equip: "Equipment and Rest",
     plan: "Routines",
+    programs: "Programs",
     sync: "Account and Sync",
     goals: "Goals",
     rules: "How It Works",
@@ -205,7 +205,12 @@ export function SettingsScreen({
     {
       title: "Training",
       rows: [
-        ...(desk ? [] : [["plan", programName(t)]]),
+        ...(desk
+          ? []
+          : [
+              ["plan", `${Object.keys(t.plan).length}`],
+              ["programs", programName(t)],
+            ]),
         ["goals", goalPreset],
         ["equip", ""],
         ["vacations", ""],
@@ -690,7 +695,7 @@ export function SettingsScreen({
               <h2 className="disp">Danger Zone</h2>
               <p className="small">
                 {
-                  "These actions can't be undone. Nothing here happens until you confirm it more than once."
+                  "Nothing here happens until you confirm it more than once. Deleted exercises can't be brought back."
                 }
               </p>
               <h3 className="disp dz-h">Delete an Exercise</h3>
@@ -929,6 +934,7 @@ export function SettingsScreen({
                   </div>
                 </div>
               )}
+              <DeleteAccountSection S={t} leave={leave} notify={notify} />
             </section>
           );
         })()}
@@ -1256,40 +1262,8 @@ export function SettingsScreen({
             </div>
           </section>
           <section className="card">
-            <h2 className="disp">Theme</h2>
-            <div className="seg" role="group" aria-label="Theme">
-              {[
-                ["light", "Light"],
-                ["dark", "Dark"],
-                ["system", "Match My Device"],
-              ].map(([g, O]) => (
-                <button
-                  key={g}
-                  className={
-                    "segb" + ((t.settings.theme || "system") === g ? " on" : "")
-                  }
-                  aria-pressed={(t.settings.theme || "system") === g}
-                  onClick={() =>
-                    update((J) => ({
-                      ...J,
-                      settings: {
-                        ...J.settings,
-                        theme: g,
-                      },
-                    }))
-                  }
-                >
-                  {O}
-                </button>
-              ))}
-            </div>
-          </section>
-          <section className="card">
             <h2 className="disp">Color Palette</h2>
-            <p className="muted small">
-              Pick a color scheme. It works with Light, Dark, or Match My Device
-              above. Each swatch shows the light and dark versions.
-            </p>
+            <p className="muted small">Pick a color scheme.</p>
             <div className="pals" role="group" aria-label="Color palette">
               {PALETTES.map((g) => {
                 let O = (t.settings.palette || "forest") === g.id;
@@ -1324,69 +1298,6 @@ export function SettingsScreen({
                 );
               })}
             </div>
-          </section>
-          <section className="card">
-            <h2 className="disp">Weight Look</h2>
-            <p className="muted small">
-              How the target weight shows on each exercise. Tap one to try it.
-            </p>
-            <div className="looks">
-              {WEIGHT_LOOKS.map((g) => (
-                <button
-                  key={g.id}
-                  className={
-                    "look" +
-                    ((t.settings.weightLook || "plain") === g.id ? " on" : "")
-                  }
-                  aria-pressed={(t.settings.weightLook || "plain") === g.id}
-                  onClick={() =>
-                    update((O) => ({
-                      ...O,
-                      settings: {
-                        ...O.settings,
-                        weightLook: g.id,
-                      },
-                    }))
-                  }
-                >
-                  <span className="look-prev">
-                    <WeightBadge
-                      weight={145}
-                      look={g.id}
-                      color={t.settings.tapeColor}
-                    />
-                  </span>
-                  <span className="small strong">{g.label}</span>
-                </button>
-              ))}
-            </div>
-            {(t.settings.weightLook || "plain") === "tape" && (
-              <div className="swatches" role="group" aria-label="Tape color">
-                {TAPE_COLORS.map(([g, O]) => (
-                  <button
-                    key={O}
-                    className={
-                      "swatch" +
-                      ((t.settings.tapeColor || "#F4C20D") === O ? " on" : "")
-                    }
-                    style={{
-                      background: O,
-                    }}
-                    aria-label={g}
-                    aria-pressed={(t.settings.tapeColor || "#F4C20D") === O}
-                    onClick={() =>
-                      update((J) => ({
-                        ...J,
-                        settings: {
-                          ...J.settings,
-                          tapeColor: O,
-                        },
-                      }))
-                    }
-                  />
-                ))}
-              </div>
-            )}
           </section>
           <section className="card">
             <h2 className="disp">Celebrations</h2>
@@ -1606,6 +1517,14 @@ export function SettingsScreen({
         </section>
       )}
       {Q === "plan" && <RoutinesList S={t} update={update} notify={notify} />}
+      {Q === "programs" && (
+        <React.Fragment>
+          <DemoLockNote />
+          <section className="card pg-card">
+            <ProgramPicker S={t} update={update} notify={notify} />
+          </section>
+        </React.Fragment>
+      )}
       {Q === "sync" && (
         <AccountCard
           leave={leave}
@@ -1640,7 +1559,6 @@ export function SettingsScreen({
         />
       )}
       {Q === "sync" && <PasswordCard notify={notify} />}
-      {Q === "sync" && <DeleteAccountCard leave={leave} notify={notify} />}
       {Q === "goals" && (
         <React.Fragment>
           <section className="card">
@@ -1762,7 +1680,7 @@ export function SettingsScreen({
             <ul className="rules small">
               <li>
                 {
-                  "Today shows the next routine in your rotation. Tap another routine to switch."
+                  "Train shows the next routine in your rotation. Tap another routine to switch."
                 }
               </li>
               <li>
@@ -2051,13 +1969,18 @@ function DumbbellRack({ rack, max, onChange }) {
   return (
     <div className="dbr">
       <div className="dbr-head">
-        <span className="field-l">Dumbbells at my gym</span>
+        <span className="field-l">Dumbbells I Own</span>
         {rack.length > 0 && (
           <button className="link small" onClick={() => onChange([])}>
             Clear
           </button>
         )}
       </div>
+      <p className="muted small dbr-hint">
+        {rack.length
+          ? `${rack.length} checked. Dumbbell lifts only suggest these weights.`
+          : "Tap the ones you have. With none checked, every weight can be suggested."}
+      </p>
       <div className="dbr-chips">
         {all.map((w) => (
           <button
@@ -2066,6 +1989,9 @@ function DumbbellRack({ rack, max, onChange }) {
             aria-pressed={has.has(w)}
             onClick={() => toggle(w)}
           >
+            <span className="dbr-box" aria-hidden="true">
+              {has.has(w) && <PixelIcon name="check" px={2} />}
+            </span>
             {w}
           </button>
         ))}
@@ -2083,11 +2009,6 @@ function DumbbellRack({ rack, max, onChange }) {
           Add
         </button>
       </div>
-      <p className="muted small">
-        {rack.length
-          ? "Dumbbell lifts only suggest these weights, jumping to the next one you have."
-          : "Leave empty to use every weight."}
-      </p>
     </div>
   );
 }

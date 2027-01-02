@@ -1,5 +1,5 @@
 import { GSelect } from "../../components/PixelSelect.jsx";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Pencil } from "../../ui/icons.jsx";
 import { chime, unlockAudio } from "../../lib/sound.js";
 import { formatShortDate, pad2, today } from "../../lib/format.js";
@@ -13,7 +13,6 @@ import {
 } from "../../logic/draft.js";
 import { allExerciseNames, getExerciseConfig } from "../../logic/exercises.js";
 import { activeVacation, weeksSinceDeload } from "../../logic/schedule.js";
-import { Timer } from "../../ui/icons.jsx";
 import { Confetti } from "./Confetti.jsx";
 import { ExerciseCard } from "./ExerciseCard.jsx";
 import { ExerciseNote } from "./ExerciseNote.jsx";
@@ -21,8 +20,6 @@ import { RunCard } from "./RunCard.jsx";
 import { KaijuRecap } from "../kaiju/KaijuRecap.jsx";
 import { GbaBar } from "../kaiju/KaijuHome.jsx";
 import { TeamRow } from "../../components/TeamRow.jsx";
-import { hrefFor, navigate } from "../../lib/router.js";
-import { Menu } from "../../ui/icons.jsx";
 
 export function TodayScreen({ S: t, update, notify, userName }) {
   let l = t.draft;
@@ -30,6 +27,7 @@ export function TodayScreen({ S: t, update, notify, userName }) {
   let [f, h] = useState(null);
   let [c, p] = useState("");
   let [C, k] = useState(null);
+  let runTyped = useRef(false); // a run is typed in but not logged
   let [kr, setKr] = useState(null); // kaiju recap after Finish Workout
   useEffect(() => {
     if (o <= 0) {
@@ -96,6 +94,10 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     h(null);
   };
   let z = () => {
+    if (showRun && runTyped.current) {
+      notify("Tap Log Run to save your run first, or clear it.");
+      return;
+    }
     let d = finishWorkout(t);
     if (!d) {
       notify("Mark at least one set done first.");
@@ -117,6 +119,10 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     }
   };
   let W = (d) => {
+    if (d === "Run") {
+      b((D) => ({ ...D, run: true }));
+      return;
+    }
     if (d) {
       update((D) => ({
         ...D,
@@ -132,11 +138,12 @@ export function TodayScreen({ S: t, update, notify, userName }) {
     }
   };
   let $ = allExerciseNames(t).filter((d) => !l.items.some((D) => D.name === d));
-  let setsAll = l.items.reduce((a, d) => a + d.sets.length, 0);
-  let setsDone = l.items.reduce(
-    (a, d) => a + d.sets.filter((x) => x.done).length,
-    0,
-  );
+  // Runs: on, they close every workout; off, one can be added from the menu.
+  let runsOn = t.settings.runs !== false;
+  let showRun = runsOn || !!l.run;
+  if (!showRun) $ = [...$, "Run"].sort();
+  // The deload switch only shows when an easier week is due (or is on).
+  let deloadDue = !S && (N >= 8 || w >= 3);
   let desk = t.settings.layout === "desktop";
   return (
     <div className={"kj-gba me-gba today-gba" + (desk ? " desk" : "")}>
@@ -164,31 +171,20 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             </button>
           ))}
         </div>
-        <div className="today-meta">
-          <button
-            className={"today-deload" + (l.deload ? " on" : "")}
-            role="switch"
-            aria-checked={l.deload}
-            onClick={U}
-          >
-            <span className="today-knob" />
-            DELOAD
-          </button>
-          <div className="today-prog">
-            <span className="today-lbl">SETS</span>
-            <span className="today-bar" aria-hidden="true">
-              <i
-                style={{
-                  width: (setsAll ? (setsDone / setsAll) * 100 : 0) + "%",
-                }}
-              />
-            </span>
-            <span className="today-num">
-              {setsDone}/{setsAll}
-            </span>
+        {(l.deload || deloadDue) && (
+          <div className="today-meta">
+            <button
+              className={"today-deload" + (l.deload ? " on" : "")}
+              role="switch"
+              aria-checked={l.deload}
+              onClick={U}
+            >
+              <span className="today-knob" />
+              DELOAD WEEK
+            </button>
           </div>
-        </div>
-        <TeamRow S={t} label={false} center />
+        )}
+        <TeamRow S={t} label={false} center box={68} />
       </div>
       {f && (
         <div className="notice warn" role="alert">
@@ -218,13 +214,13 @@ export function TodayScreen({ S: t, update, notify, userName }) {
           </p>
         </div>
       )}
-      {!l.deload && !S && (N >= 8 || w >= 3) && (
+      {!l.deload && deloadDue && (
         <div className="notice">
           <p className="small">
             {N >= 8
               ? `It's been ${N} weeks since your last easier week on ${l.day}.`
               : `${w} exercises are stalled or capped.`}
-            {` A deload week (about 10% lighter, one fewer set) usually restarts progress. Turn on "Deload week" above when you're ready.`}
+            {` A deload week (about 10% lighter, one fewer set) usually restarts progress. Turn on Deload above when you're ready.`}
           </p>
         </div>
       )}
@@ -245,8 +241,6 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             key={d.name + D}
             item={d}
             cfg={getExerciseConfig(d.name, t, l.day)}
-            look={t.settings.weightLook || "plain"}
-            tapeColor={t.settings.tapeColor || "#F4C20D"}
             note={(t.notes || {})[d.name]}
             noteEl={
               <ExerciseNote
@@ -299,6 +293,17 @@ export function TodayScreen({ S: t, update, notify, userName }) {
             }
           />
         ))}
+        {showRun && (
+          <RunCard
+            S={t}
+            update={update}
+            notify={notify}
+            onTyped={(on) => (runTyped.current = on)}
+            onRemove={
+              runsOn ? null : () => b((D) => ({ ...D, run: undefined }))
+            }
+          />
+        )}
       </div>
       <div className="gba-win today-add">
         <label className="field grow">
@@ -320,18 +325,23 @@ export function TodayScreen({ S: t, update, notify, userName }) {
       <button className="gba-btn today-finish" onClick={z}>
         FINISH WORKOUT ▶
       </button>
-      <RunCard S={t} update={update} notify={notify} />
       {o > 0 && (
         <div className="rest" role="timer" aria-label="Rest timer">
-          <Timer size={18} aria-hidden="true" />
-          <span className="disp rest-n">
+          <span className="rest-l">REST</span>
+          <span className="rest-n">
             {Math.floor(o / 60)}
             {":"}
             {pad2(o % 60)}
           </span>
-          <span className="small grow">Rest</span>
-          <button className="btn sm ghost light" onClick={() => u(0)}>
-            Skip
+          <span className="rest-bar" aria-hidden="true">
+            <i
+              style={{
+                width: Math.min(100, (o / (t.settings.rest || o)) * 100) + "%",
+              }}
+            />
+          </span>
+          <button className="gba-sbtn" onClick={() => u(0)}>
+            SKIP
           </button>
         </div>
       )}

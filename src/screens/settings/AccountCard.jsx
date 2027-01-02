@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { GbaPopup } from "../../components/GbaPopup.jsx";
+import { today } from "../../lib/format.js";
+import { stateSummary } from "../../logic/users.js";
 import { cloudReady, setPassword, useAccount } from "../../sync/cloud.js";
 
 const when = (iso) =>
@@ -239,66 +242,204 @@ export function PasswordCard({ notify }) {
   );
 }
 
-export function DeleteAccountCard({ notify, leave }) {
+const longDate = (iso) =>
+  new Date(iso).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+// Danger Zone > Delete Account. Same steps as deleting anything big: what
+// goes, a backup, a checkbox and a typed word.
+export function DeleteAccountSection({ S, notify, leave }) {
   let acct = useAccount();
-  let [confirm, setConfirm] = useState(false);
+  let [open, setOpen] = useState(false);
+  let [ok, setOk] = useState(false);
   let [typed, setTyped] = useState("");
   let [busy, setBusy] = useState(false);
+  let [backup, setBackup] = useState("");
+  let [err, setErr] = useState("");
   if (!acct) return null;
+  let sum = stateSummary(S);
+  let count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  let close = () => {
+    setOpen(false);
+    setOk(false);
+    setTyped("");
+    setBackup("");
+    setErr("");
+  };
   return (
-    <section className="card">
-      <h2 className="disp">Delete Account</h2>
+    <React.Fragment>
+      <h3 className="disp dz-h">Delete Account</h3>
       <p className="muted small">
-        Deletes your account and everything saved to it. A paid plan is managed
-        by Apple and must be cancelled there.
+        Deletes your account and everything in it. It's kept for 30 days in case
+        you change your mind, then erased for good.
       </p>
-      {!confirm ? (
+      {!open ? (
         <div className="row">
-          <button
-            className="btn sm ghost danger"
-            onClick={() => {
-              setConfirm(true);
-              setTyped("");
-            }}
-          >
-            Delete Account
+          <button className="btn sm ghost danger" onClick={() => setOpen(true)}>
+            Delete Account...
           </button>
         </div>
       ) : (
-        <div className="acct-form">
+        <div
+          className="dz-confirm"
+          role="group"
+          aria-label="Confirm deleting your account"
+        >
+          <h3 className="disp">Delete your account?</h3>
+          <p className="small strong">{acct.email || "Your account"}</p>
+          <p className="small">
+            {[
+              count(sum.workouts, "workout day", "workout days"),
+              count(sum.runs, "run", "runs"),
+              count(sum.weighIns, "weigh-in", "weigh-ins"),
+            ].join(", ")}
+            , and all your routines, goals, medals, coins and kaiju.
+          </p>
+          <ul className="rules small">
+            <li>You're signed out, and this device is cleared.</li>
+            <li>
+              For 30 days, signing back in lets you keep the account with
+              everything in it.
+            </li>
+            <li>After 30 days it's erased and can't be brought back.</li>
+          </ul>
+          <button
+            className="btn sm ghost"
+            onClick={async () => {
+              let text = JSON.stringify({
+                app: "LiftLog",
+                v: 2,
+                saved: today(),
+                state: { ...S, draft: null },
+              });
+              try {
+                await navigator.clipboard.writeText(text);
+                notify("Backup copied.");
+              } catch {
+                setBackup(text);
+                notify("Select the text below and copy it.");
+              }
+            }}
+          >
+            Copy a Backup First
+          </button>
+          {backup && (
+            <textarea
+              className="inp ta"
+              readOnly={true}
+              value={backup}
+              aria-label="Backup text"
+            />
+          )}
+          <label className="chk small dz-ack">
+            <input
+              type="checkbox"
+              checked={ok}
+              onChange={(e) => setOk(e.target.checked)}
+            />
+            I understand that my account and all of its data will be deleted.
+          </label>
           <label className="field">
-            Type DELETE to confirm
+            <span>
+              Type <span className="strong">DELETE</span> to confirm
+            </span>
             <input
               className="inp"
               value={typed}
               autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
               onChange={(e) => setTyped(e.target.value)}
             />
           </label>
+          {err && (
+            <p className="small strong bad-note" role="alert">
+              {err}
+            </p>
+          )}
           <div className="row">
-            <button
-              className="btn sm danger-solid"
-              disabled={typed.trim() !== "DELETE" || busy}
-              onClick={async () => {
-                setBusy(true);
-                let r = await leave(true);
-                setBusy(false);
-                if (r && r.ok) notify("Your account was deleted.");
-                else notify((r && r.msg) || "Couldn't delete the account.");
-              }}
-            >
-              {busy ? "Deleting…" : "Delete Forever"}
+            <button className="btn ghost" disabled={busy} onClick={close}>
+              Cancel
             </button>
             <button
-              className="btn sm ghost"
-              disabled={busy}
-              onClick={() => setConfirm(false)}
+              className="btn danger-solid"
+              disabled={!ok || typed.trim().toUpperCase() !== "DELETE" || busy}
+              onClick={async () => {
+                setBusy(true);
+                setErr("");
+                let r = await leave(true);
+                setBusy(false);
+                if (!r.ok) setErr(r.msg);
+              }}
             >
-              Cancel
+              {busy ? "Deleting…" : "Delete My Account"}
             </button>
           </div>
         </div>
       )}
-    </section>
+    </React.Fragment>
+  );
+}
+
+// Shown on the welcome screen right after deleting.
+export function DeletedNotice({ on, onClose }) {
+  return (
+    <GbaPopup title="Account deleted" onClose={onClose}>
+      <div className="gba-release">
+        <p>
+          Changed your mind? Sign in before {longDate(on)} and you can keep it,
+          with everything in it. After that it's erased for good.
+        </p>
+        <button className="gba-sbtn" onClick={onClose}>
+          OK
+        </button>
+      </div>
+    </GbaPopup>
+  );
+}
+
+// Signed in to an account that's waiting to be deleted.
+export function PendingDeletion({ on, onKeep, onLeave }) {
+  let [busy, setBusy] = useState(false);
+  let [err, setErr] = useState("");
+  return (
+    <GbaPopup title="Welcome back">
+      <div className="gba-release">
+        <p>
+          This account is set to be erased on {longDate(on)}. Do you want to
+          keep it? Everything is still here.
+        </p>
+        {err && <p role="alert">{err}</p>}
+        <div className="gba-row gba-confirm">
+          <button
+            className="gba-sbtn alt"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              await onLeave();
+            }}
+          >
+            SIGN OUT
+          </button>
+          <button
+            className="gba-sbtn"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              let r = await onKeep();
+              if (!r.ok) {
+                setErr(r.msg);
+                setBusy(false);
+              }
+            }}
+          >
+            KEEP IT
+          </button>
+        </div>
+      </div>
+    </GbaPopup>
   );
 }

@@ -398,11 +398,35 @@ export async function signOut() {
   set(null);
 }
 
-export async function deleteAccount() {
-  let { error } = await sb().rpc("delete_my_account");
+// Deleting an account only marks it: the server keeps everything for 30 days
+// and then erases it (see supabase/schema.sql). Signing in before then and
+// choosing to keep it takes the mark off.
+export async function requestDeletion() {
+  let { data, error } = await sb().rpc("request_account_deletion");
   if (error)
-    return { ok: false, msg: friendly(error, "Couldn't delete the account.") };
-  await signOut();
+    return {
+      ok: false,
+      msg: missingSql(error)
+        ? "Nothing was deleted. Account deletion isn't set up on the server yet: run the latest supabase/schema.sql in Supabase first."
+        : friendly(error, "Couldn't delete the account."),
+    };
+  return { ok: true, on: data };
+}
+
+// `on`: when the account will be erased, or null if it isn't marked.
+export async function deletionStatus() {
+  try {
+    let { data, error } = await sb().rpc("account_deletion_date");
+    return error ? { ok: false } : { ok: true, on: data || null };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export async function keepAccount() {
+  let { error } = await sb().rpc("cancel_account_deletion");
+  if (error)
+    return { ok: false, msg: friendly(error, "Couldn't restore the account.") };
   return { ok: true };
 }
 

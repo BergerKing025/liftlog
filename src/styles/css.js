@@ -2154,4 +2154,68 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .today-gba .more[open] summary::before{content:"▼"}
 .ll .today-gba .more[open] summary{margin-bottom:10px}
 @media (max-width:380px){.ll .today-gba .setrow{gap:5px}.ll .today-gba .setrow .inp{width:34px}.ll .today-gba .setrow .inp.w{width:46px}.ll .today-gba .setrow .step{width:25px}.ll .today-gba .card.ex{padding-left:12px;padding-right:12px}}
+/* ===== One title bar size on every page ===== */
+.ll .kj-gba .gba-bar,.ll .kj-gba .gba-bar.has-back{grid-template-columns:44px minmax(0,1fr) 44px;grid-auto-rows:42px;flex:none}
+.ll .kj-gba .gba-bar:has(.day-arrows){grid-template-columns:90px minmax(0,1fr) 90px}
+.ll .kj-gba .gba-bar .gba-title{line-height:1.25;overflow:visible}
+.ll .gba-bar .gba-set{margin:3px 0 3px 3px}
+.ll.desk .kj-gba .gba-bar{min-height:66px;box-sizing:border-box}
+/* ===== Graph pages ===== */
+.ll .me-gba .card h2.disp.graph-h{font-size:22px;line-height:1.2}
+.ll .me-gba .me-cal .card>.stats:first-child{margin-top:0}
+/* ===== Train ===== */
+.ll .today-gba .ex-head h3{display:flow-root;font-size:19px;line-height:1.3}
+.ll .today-gba .ex-head h3 .exlink{display:block}
+.ll .today-top .me-card-team{gap:16px;padding-top:0;border-top:0}
+.ll .today-top .today-meta+.me-card-team{padding-top:0}
+.ll.gba-app .today-top .me-card-mate,.ll.gba-app .today-top .me-card-open{width:84px;height:84px}
+.ll .today-top .me-card-open{font-size:30px}
+@media (max-width:350px){.ll.gba-app .today-top .me-card-mate,.ll.gba-app .today-top .me-card-open{width:72px;height:72px}}
+.ll .today-gba .setrow:not(.done) .inp:not(.w){color:var(--gba-ink)}
+.ll .kj-gba .inp:focus::placeholder{color:transparent}
+.ll .today-gba .setrow .inp.hit{background:#CFEBC8}
+.ll .today-gba .setrow .timerbtn{width:38px;height:38px;color:var(--gba-ink);flex:none}
+.ll .today-gba .setrow .timerbtn.on{background:#E8584A;color:#FFF}
+.ll .today-gba .setrow .timerbtn:disabled{opacity:1;color:#9AA6B8}
+.ll.gba-app .rest{width:min(340px,calc(100vw - 40px));max-width:none;box-sizing:border-box;gap:14px;padding:12px 16px;border-radius:0;background:#F8F4E8;color:#2A3348;z-index:20;bottom:calc(104px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 #2A3348,0 4px 0 #2A3348,-4px 0 0 #2A3348,4px 0 0 #2A3348,inset 0 0 0 4px #8FB4E8,6px 8px 0 rgba(26,32,48,.35)}
+.ll .rest-l{font:12px Silkscreen,monospace}
+.ll.gba-app .rest-n{font:34px/1 "Jersey 10",monospace;min-width:58px}
+.ll .rest-bar{flex:1;height:12px;background:#2A3348;padding:2px;box-sizing:border-box;display:flex}
+.ll .rest-bar i{background:#4A9BE8;transition:width 1s linear}
+.ll.gba-app .rest .gba-sbtn{padding:10px 12px;margin:2px}
+.ll.desk.gba-app .rest{left:50%;right:auto;bottom:28px;transform:translateX(-50%)}
+.ll .today-gba .runx .run-body{gap:12px;margin-top:4px}
+.ll .today-gba .runx .run-fields{width:100%;flex-wrap:nowrap;gap:12px}
+.ll .today-gba .runx .run-fields .field{flex:1 1 0;min-width:0}
+.ll .today-gba .runx .inp{border:0;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink);width:calc(100% - 4px);height:42px;margin:2px;box-sizing:border-box;display:flex;align-items:center}
+.ll .today-gba .runx .run-acts{display:flex;gap:16px;width:100%}
+.ll .today-gba .runx .run-acts .btn{flex:1}
+.ll .runs-sw p{margin:6px 0 0}
+.ll .runs-sw .swrow{font:700 14px Silkscreen,monospace;text-transform:uppercase}
+.ll .me-gba .sw{border-radius:0;box-shadow:0 0 0 2px var(--gba-ink)}
+.ll .me-gba .sw::after{border-radius:0;box-shadow:0 0 0 2px var(--gba-ink)}
+.ll .me-card-mate{text-decoration:none}
+/* ===== Popups sit in the middle, with room around them to tap away ===== */
+.ll .gba-pop{max-width:min(290px,calc(100vw - 96px));max-height:min(520px,calc(100vh - 220px))}
+.ll .gba-pop:has(.gba-release,.gba-swap){max-width:min(340px,calc(100vw - 56px));max-height:calc(100vh - 120px)}
+.ll.gba-app .toast{top:50%;bottom:auto;transform:translate(-50%,-50%);width:max-content;max-width:min(320px,calc(100vw - 72px));box-sizing:border-box;z-index:80;cursor:pointer}
+/* ===== Kaiju ===== */
+.ll .kj-gba .kj-teamopen{width:100%;box-sizing:border-box}
+.ll .kj-gba .kj-tile .kj-favtag,.ll .kj-gba .kj-teamtag~.kj-favtag{top:auto;right:8px;bottom:18px}
+.ll.desk .kj-gba .kj-tile .kj-favtag{bottom:23px}
+/* ===== Dumbbells ===== */
+.ll .me-gba .dbr{gap:12px;margin:20px 0}
+.ll .me-gba .dbr-hint{margin:0}
+.ll .me-gba .dbr-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px;padding:2px}
+.ll .me-gba .dbr-chip{display:flex;align-items:center;gap:7px;min-width:0;height:44px;padding:0 7px;border:0;background:#FFF;color:var(--gba-ink);font:22px "Jersey 10",monospace;box-shadow:0 -2px 0 var(--gba-ink),0 2px 0 var(--gba-ink),-2px 0 0 var(--gba-ink),2px 0 0 var(--gba-ink)}
+.ll .me-gba .dbr-chip.on{background:#FFE08A;color:var(--gba-ink);font-weight:400}
+.ll .dbr-box{width:18px;height:18px;flex:none;display:flex;align-items:center;justify-content:center;background:#FFF;box-shadow:0 0 0 2px #8FA0B8}
+.ll .dbr-chip.on .dbr-box{background:#3FA34D;color:#FFF;box-shadow:0 0 0 2px var(--gba-ink)}
+/* ===== Routines and Programs (desktop) ===== */
+.ll .rtd-tabs{max-width:420px}
+.ll .gba-pop-back{--gba-ink:#2A3348}
+.ll .gba-release>.gba-sbtn{padding:12px;margin:2px}
+.ll .me-gba .dz-confirm{border-radius:0}
+.ll .me-gba .pov-title{font:700 17px Silkscreen,monospace;letter-spacing:1px;text-transform:uppercase}
+.ll .page>.kj-gba:first-child .kj-rc .gba-bar{margin-top:0}
 `;

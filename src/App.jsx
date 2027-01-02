@@ -56,6 +56,10 @@ import { preloadKaiju } from "./screens/kaiju/KaijuArt.jsx";
 import { ExercisesScreen } from "./screens/exercises/ExercisesScreen.jsx";
 import { MeScreen } from "./screens/me/MeScreen.jsx";
 import { HomeScreen } from "./screens/home/HomeScreen.jsx";
+import {
+  DeletedNotice,
+  PendingDeletion,
+} from "./screens/settings/AccountCard.jsx";
 import { SettingsScreen } from "./screens/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./screens/today/TodayScreen.jsx";
 import {
@@ -79,8 +83,10 @@ import {
   cloudWriteState,
   cloudWriteUsers,
   cloudReady,
-  deleteAccount,
+  deletionStatus,
+  keepAccount,
   endRecovery,
+  requestDeletion,
   setPassword,
   signOut,
   useAccount,
@@ -280,6 +286,16 @@ export function App() {
     clearTimeout(r.current);
     r.current = setTimeout(() => i(""), 2600);
   }, []);
+  // A message goes away at the next tap anywhere.
+  useEffect(() => {
+    if (!u) return;
+    let off = () => {
+      clearTimeout(r.current);
+      i("");
+    };
+    document.addEventListener("pointerdown", off, true);
+    return () => document.removeEventListener("pointerdown", off, true);
+  }, [u]);
   // Steps pack achievements re-check when new steps come in.
   let achSteps = useAllSteps(t && t.uid);
   useEffect(() => {
@@ -963,32 +979,6 @@ export function App() {
     document.addEventListener("visibilitychange", go);
     return () => document.removeEventListener("visibilitychange", go);
   }, [healthUid]);
-  let [Q, de] = useState(
-    () =>
-      !!(
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ),
-  );
-  useEffect(() => {
-    if (!window.matchMedia) {
-      return;
-    }
-    let M = window.matchMedia("(prefers-color-scheme: dark)");
-    let P = (y) => de(y.matches);
-    if (M.addEventListener) {
-      M.addEventListener("change", P);
-    } else if (M.addListener) {
-      M.addListener(P);
-    }
-    return () => {
-      if (M.removeEventListener) {
-        M.removeEventListener("change", P);
-      } else if (M.removeListener) {
-        M.removeListener(P);
-      }
-    };
-  }, []);
   let be = f ? f.users.find((M) => M.id === f.current) : null;
   // Home Screen / tab icon: its own setting, falling back to the user's icon.
   let j = t
@@ -1003,13 +993,13 @@ export function App() {
       } catch {}
     }
   }, [j]);
-  let X = (t && t.settings.theme) || "system";
   // Remember this device's look outside any profile, so neither a sync nor
   // switching profiles can change it.
   useEffect(() => {
     if (t) saveDeviceSettings(t.settings);
-  }, [t && t.settings.theme, t && t.settings.layout, t && t.settings.palette]);
-  let ee = X === "dark" || (X === "system" && Q);
+  }, [t && t.settings.layout, t && t.settings.palette]);
+  // The game theme has one look: no dark version.
+  let ee = false;
   let te = (t && t.settings.palette) || "forest";
   let desk = !!t && t.settings.layout === "desktop";
   // Desktop shows Settings as a dialog over the page you came from.
@@ -1085,18 +1075,52 @@ export function App() {
   }, [ee, te]);
   let cloud = cloudReady();
   setDemoLock(cloud && !acct && !!t && t.uid === DEMO_USER_ID);
+  // An account waiting to be deleted: whoever signs in to it is asked first
+  // whether to keep it.
+  let [delOn, setDelOn] = useState(null);
+  let [goneOn, setGoneOn] = useState(null); // just deleted: the erase date
+  useEffect(() => {
+    setDelOn(null);
+    if (!acctId) return;
+    let live = true;
+    let check = async () => {
+      if (document.visibilityState === "hidden") return;
+      let r = await deletionStatus();
+      if (live && r.ok) setDelOn(r.on);
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      live = false;
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [acctId]);
   // Sign out or delete the account: this device keeps nothing of it, so the
   // next person to sign in here starts clean.
   let leave = async (del) => {
-    if (!del && z.current.acct && navigator.onLine !== false)
-      await Promise.race([
-        W.current(true),
-        new Promise((ok) => setTimeout(ok, 7000)),
-      ]);
     if (del) {
-      let r = await deleteAccount();
+      // The account is kept for 30 days, so it has to hold everything that's
+      // on this device before this device is cleared.
+      for (let n = 0; z.current.busy && n < 100; n++)
+        await new Promise((ok) => setTimeout(ok, 100));
+      let saved = await W.current(true);
+      if (!saved.ok)
+        return {
+          ok: false,
+          msg: "Nothing was deleted: your latest data couldn't be saved to your account first. Check your connection and try again.",
+        };
+      let r = await requestDeletion();
       if (!r.ok) return r;
-    } else await signOut();
+      del = r;
+      await signOut();
+    } else {
+      if (z.current.acct && navigator.onLine !== false)
+        await Promise.race([
+          W.current(true),
+          new Promise((ok) => setTimeout(ok, 7000)),
+        ]);
+      await signOut();
+    }
     let users = (c.current && c.current.users) || [];
     for (let u of users)
       if (u.id !== DEMO_USER_ID) {
@@ -1113,6 +1137,7 @@ export function App() {
     s(state);
     setDemoMode(false);
     navigate(hrefFor.tab(desk ? "home" : "today"));
+    if (del) setGoneOn(del.on);
     return { ok: true };
   };
   if (t && cloud && acct === undefined)
@@ -1148,6 +1173,27 @@ export function App() {
               await x(DEMO_USER_ID);
             navigate(hrefFor.tab(desk ? "home" : "today"));
           }}
+        />
+        {goneOn && (
+          <DeletedNotice on={goneOn} onClose={() => setGoneOn(null)} />
+        )}
+      </div>
+    );
+  if (t && acct && delOn)
+    return (
+      <div className={"ll gba-app" + (desk ? " desk" : "")} style={me}>
+        <style>{CSS}</style>
+        <PendingDeletion
+          on={delOn}
+          onKeep={async () => {
+            let r = await keepAccount();
+            if (r.ok) {
+              setDelOn(null);
+              N("Welcome back. Your account is safe.");
+            }
+            return r;
+          }}
+          onLeave={() => leave(false)}
         />
       </div>
     );
@@ -1343,7 +1389,7 @@ export function App() {
               <div className="kj-gba me-gba set-gba">
                 <GbaBar
                   title="PROGRAM"
-                  onBack={() => goBack(hrefFor.settings("routines"))}
+                  onBack={() => goBack(hrefFor.settings("programs"))}
                 />
                 <ProgramOverview S={t} />
               </div>

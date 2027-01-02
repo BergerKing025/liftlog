@@ -43,6 +43,7 @@ export function WorkoutCalendar({
   month,
   local,
   bare,
+  noTitle,
   onDay,
   onMonth,
 }) {
@@ -113,7 +114,7 @@ export function WorkoutCalendar({
   let b = v.filter((F) => F && r[F]).length;
   return (
     <section className="card">
-      {!bare && <h2 className="disp">Workout Calendar</h2>}
+      {!bare && !noTitle && <h2 className="disp">Workout Calendar</h2>}
       {!bare && (
         <div className="stats">
           <div className="stat">

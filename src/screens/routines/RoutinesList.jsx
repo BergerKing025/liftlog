@@ -13,7 +13,27 @@ import {
 } from "../../logic/routines.js";
 import { ChevronRight, Grip, Plus } from "../../ui/icons.jsx";
 import { SwitchRow } from "../../components/controls.jsx";
-import { ProgramPicker } from "./Programs.jsx";
+
+// Runs at the end of every workout, or only when picked from the menu.
+export function RunsSwitch({ S: t, update }) {
+  let on = t.settings.runs !== false;
+  return (
+    <section className="card runs-sw">
+      <SwitchRow
+        label="Runs"
+        on={on}
+        onChange={(v) =>
+          update((m) => ({ ...m, settings: { ...m.settings, runs: v } }))
+        }
+      />
+      <p className="muted small">
+        {on
+          ? "A run is at the end of every workout."
+          : "Runs are hidden. Pick Run under Add another exercise when you want one."}
+      </p>
+    </section>
+  );
+}
 
 // Settings > Routines: every routine, in rotation order.
 export function RoutinesList({ S: t, update, notify }) {
@@ -66,9 +86,6 @@ export function RoutinesList({ S: t, update, notify }) {
     <React.Fragment>
       <h1 className="disp page-title rl-title">Routines</h1>
       <DemoLockNote />
-      <section className="card pg-card">
-        <ProgramPicker S={t} update={update} notify={notify} />
-      </section>
       {rot.length > 0 && (
         <React.Fragment>
           <div className="sec-h">
@@ -137,6 +154,7 @@ export function RoutinesList({ S: t, update, notify }) {
           New Routine
         </button>
       )}
+      <RunsSwitch S={t} update={update} />
     </React.Fragment>
   );
 }

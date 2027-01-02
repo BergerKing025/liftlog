@@ -36,19 +36,80 @@ create policy "own docs change" on public.liftlog_docs
 create policy "own docs remove" on public.liftlog_docs
   for delete to authenticated using ((select auth.uid()) = user_id);
 
--- Delete account (the App Store requires it). Removes the sign-in and,
--- through the foreign key, every row above.
-create or replace function public.delete_my_account()
+-- Delete account (the App Store requires it). Deleting only marks the
+-- account; a daily job erases it 30 days later. Until then, signing in and
+-- choosing to keep the account takes the mark off.
+create table if not exists public.liftlog_deletions (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  requested_at timestamptz not null default now()
+);
+alter table public.liftlog_deletions enable row level security;
+revoke all on public.liftlog_deletions from anon, authenticated;
+
+-- The old version erased the account on the spot.
+drop function if exists public.delete_my_account();
+
+-- Marks the account and returns the day it will be erased. Asking again
+-- doesn't move the date.
+create or replace function public.request_account_deletion()
+returns timestamptz
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then raise exception 'Sign in first.'; end if;
+  insert into public.liftlog_deletions (user_id) values (auth.uid())
+  on conflict (user_id) do nothing;
+  return (select requested_at + interval '30 days'
+          from public.liftlog_deletions where user_id = auth.uid());
+end;
+$$;
+
+create or replace function public.account_deletion_date()
+returns timestamptz
+language sql
+security definer
+set search_path = ''
+as $$
+  select requested_at + interval '30 days' from public.liftlog_deletions
+  where user_id = auth.uid();
+$$;
+
+create or replace function public.cancel_account_deletion()
 returns void
 language sql
 security definer
 set search_path = ''
 as $$
-  delete from auth.users where id = auth.uid();
+  delete from public.liftlog_deletions where user_id = auth.uid();
 $$;
 
-revoke execute on function public.delete_my_account() from public, anon;
-grant execute on function public.delete_my_account() to authenticated;
+-- Removes the sign-in and, through the foreign keys, every row it owns.
+-- Only the daily job may run this.
+create or replace function public.erase_deleted_accounts()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id in (
+    select user_id from public.liftlog_deletions
+    where requested_at < now() - interval '30 days');
+$$;
+
+revoke execute on function public.request_account_deletion() from public, anon;
+revoke execute on function public.account_deletion_date() from public, anon;
+revoke execute on function public.cancel_account_deletion() from public, anon;
+revoke execute on function public.erase_deleted_accounts() from public, anon, authenticated;
+grant execute on function public.request_account_deletion() to authenticated;
+grant execute on function public.account_deletion_date() to authenticated;
+grant execute on function public.cancel_account_deletion() to authenticated;
+
+-- Every day at 09:10 UTC. Scheduling it again under the same name replaces it.
+create extension if not exists pg_cron;
+select cron.schedule('liftlog-erase-deleted-accounts', '10 9 * * *',
+  'select public.erase_deleted_accounts()');
 
 -- Steps from an iPhone Shortcut (for the website / home-screen app).
 -- Each account can make one step key in Settings > Apple Health. The

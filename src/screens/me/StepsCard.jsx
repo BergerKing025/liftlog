@@ -98,7 +98,7 @@ export function StepsCard({ S: t }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2 className="disp">Steps</h2>
+        <h2 className="disp graph-h">Steps</h2>
         <span className="wbadge">{"Goal " + fmt(goal)}</span>
       </div>
       <div className="stats two">

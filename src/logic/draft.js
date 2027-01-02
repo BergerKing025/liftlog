@@ -83,15 +83,15 @@ export function ensureDraft(t) {
     return t;
   }
   let s = today();
-  return {
-    ...t,
-    draft: buildDraft(
-      t,
-      t.draft ? t.draft.day : nextRoutine(t),
-      t.draft ? t.draft.deload : false,
-      s,
-    ),
-  };
+  let draft = buildDraft(
+    t,
+    t.draft ? t.draft.day : nextRoutine(t),
+    t.draft ? t.draft.deload : false,
+    s,
+  );
+  // A run added to today's workout stays in it.
+  if (t.draft && t.draft.run && t.draft.date === s) draft.run = true;
+  return { ...t, draft };
 }
 
 export function finishWorkout(t) {

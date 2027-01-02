@@ -118,7 +118,7 @@ function NewProgram({ t, update, notify, onClose }) {
 
 // The current program and the saved ones, with switching. Switching keeps
 // all history; the old program is saved so you can switch back.
-export function ProgramPicker({ S: t, update, notify }) {
+export function ProgramPicker({ S: t, update, notify, noOverview }) {
   let [editing, setEditing] = useState(null);
   let [ask, setAsk] = useState(null);
   let [adding, setAdding] = useState(false);
@@ -220,18 +220,20 @@ export function ProgramPicker({ S: t, update, notify }) {
           )}
         </div>
       ))}
-      <a
-        className="pg-ov"
-        href="#/routines/overview"
-        onClick={(ev) => {
-          ev.preventDefault();
-          navigate("#/routines/overview");
-        }}
-      >
-        <span>Program Overview</span>
-        <span className="small muted">Weekly sets per muscle</span>
-        <ChevronRight size={16} aria-hidden="true" />
-      </a>
+      {!noOverview && (
+        <a
+          className="pg-ov"
+          href="#/routines/overview"
+          onClick={(ev) => {
+            ev.preventDefault();
+            navigate("#/routines/overview");
+          }}
+        >
+          <span>Program Overview</span>
+          <span className="small muted">Weekly sets per muscle</span>
+          <ChevronRight size={16} aria-hidden="true" />
+        </a>
+      )}
       <button
         hidden={demoLocked()}
         className="dash-btn pg-new"

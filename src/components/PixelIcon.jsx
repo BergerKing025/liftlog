@@ -39,6 +39,7 @@ const GRIDS = {
   ],
   bell: ["X......X", "XX....XX", "XXXXXXXX", "XX....XX", "X......X"],
   back: ["...X", "..XX", ".XXX", "XXXX", ".XXX", "..XX", "...X"],
+  stop: ["XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX", "XXXXXX"],
   fwd: ["X...", "XX..", "XXX.", "XXXX", "XXX.", "XX..", "X..."],
   menu: ["XXXXXXX", ".......", "XXXXXXX", ".......", "XXXXXXX"],
   plus: ["..X..", "..X..", "XXXXX", "..X..", "..X.."],

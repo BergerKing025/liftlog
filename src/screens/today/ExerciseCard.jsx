@@ -8,7 +8,8 @@ import { hrefFor } from "../../lib/router.js";
 import { useEffect, useRef, useState } from "react";
 import { kindLabel } from "../../components/KindChip.jsx";
 import { WeightStatus } from "../../components/WeightStatus.jsx";
-import { WeightBadge } from "../../components/WeightBadge.jsx";
+import { FitText } from "../../components/FitText.jsx";
+import { PixelIcon } from "../../components/PixelIcon.jsx";
 import {
   fmtDuration,
   fmtHoldTimes,
@@ -16,21 +17,11 @@ import {
   fmtSeconds,
 } from "../../lib/format.js";
 import { fmtSets } from "../../logic/exercises.js";
-import {
-  Check,
-  Lock,
-  Minus,
-  Play,
-  Plus,
-  Square,
-  X as XIcon,
-} from "../../ui/icons.jsx";
+import { Check, Lock, Minus, Plus, X as XIcon } from "../../ui/icons.jsx";
 
 export function ExerciseCard({
   item,
   cfg,
-  look,
-  tapeColor,
   note,
   noteEl,
   onSets,
@@ -179,7 +170,7 @@ export function ExerciseCard({
                 }
               />
             );
-            return (look || "plain") === "plain" ? (
+            return (
               <div className="exw">
                 <b className="exw-n">
                   {n == null ? "?" : timed ? fmtSeconds(n) : fmtNum(n)}
@@ -191,23 +182,14 @@ export function ExerciseCard({
                   </span>
                 </span>
               </div>
-            ) : (
-              <div className="exw-other">
-                <WeightBadge
-                  weight={n}
-                  look={look}
-                  color={tapeColor}
-                  timed={timed}
-                  reps={ro}
-                />
-                {status}
-              </div>
             );
           })()}
         </div>
         <h3 className="disp">
           <a className="exlink" href={hrefFor.exercise(item.name)}>
-            {item.name}
+            <FitText oneLine={12} twoLineMax={14} min={10}>
+              {item.name}
+            </FitText>
           </a>
         </h3>
         <div className="ex-types">
@@ -338,7 +320,7 @@ export function ExerciseCard({
                     onClick={() => U(d)}
                     disabled={$.done || (!!N && !T)}
                   >
-                    {T ? <Square size={15} /> : <Play size={15} />}
+                    <PixelIcon name={T ? "stop" : "fwd"} px={2} />
                   </button>
                   <button
                     className={"check" + ($.done ? " on" : "")}

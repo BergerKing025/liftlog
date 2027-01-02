@@ -9,17 +9,7 @@ export function ShopScreen({ S }) {
   const desk = S.settings.layout === "desktop";
   return (
     <div className={"kj-gba me-gba shop-gba" + (desk ? " desk" : "")}>
-      <GbaBar
-        title="SHOP"
-        tab
-        menu
-        right={
-          <span className="shop-coins" aria-label={`${coins.toLocaleString()} coins`}>
-            <CoinIcon size={14} />
-            {coins.toLocaleString()}
-          </span>
-        }
-      />
+      <GbaBar title="SHOP" tab menu />
       <div className="gba-win shop-soon">
         <h2>COMING SOON</h2>
         <p>

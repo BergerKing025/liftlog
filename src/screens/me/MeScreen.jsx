@@ -334,7 +334,12 @@ export function MeScreen({
       )}
       {!part && (view === "all" || view === "calendar") && (
         <div className="me-cal">
-          <WorkoutCalendar S={t} update={update} local />
+          <WorkoutCalendar
+            S={t}
+            update={update}
+            local
+            noTitle={view === "calendar"}
+          />
         </div>
       )}
       {part && show("head") && (

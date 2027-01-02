@@ -199,7 +199,7 @@ function List({ S, desk }) {
   );
   return (
     <div className={"kj-gba" + (desk ? " desk" : "")}>
-      <GbaBar title="GYMDEX" right={found + "/" + DEX.length} menu />
+      <GbaBar title="GYMDEX" menu />
       <KaijuSwitch on="gymdex" />
       <div className="gba-win gba-found">
         <span>FOUND</span>
@@ -402,7 +402,7 @@ function DexPage({ S, sp, stage, desk }) {
   // A GBA-style summary screen: pixel windows on a striped field.
   return (
     <div className={"kj-gba" + (desk ? " desk" : "")}>
-      <GbaBar title="GYMDEX" onBack={goBack} right={num} />
+      <GbaBar title="GYMDEX" onBack={goBack} />
       <div className="gba-grid">
         <div className="gba-win gba-stagewin">
           <KaijuStage
@@ -486,7 +486,7 @@ function Detail({ S, id, update, notify, desk }) {
   let num = String(dexNum(sp.id, stage)).padStart(3, "0");
   return (
     <div className={"kj-gba" + (desk ? " desk" : "")}>
-      <GbaBar title="KAIJU" onBack={goBack} right={"Lv" + li.lv} />
+      <GbaBar title="KAIJU" onBack={goBack} />
       <div className="gba-grid">
         <div className="gba-win gba-stagewin">
           <KaijuStage plain sp={formArt(sp, stage)}>

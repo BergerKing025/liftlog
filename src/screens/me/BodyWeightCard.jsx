@@ -139,7 +139,7 @@ export function BodyWeightCard({ S: t, update, notify, C: a, hideAdd }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2 className="disp">Weight</h2>
+        <h2 className="disp graph-h">Weight</h2>
         {!hideAdd && (
           <button
             className={"plusbtn" + (addOpen ? " open" : "")}

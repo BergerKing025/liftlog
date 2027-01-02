@@ -17,8 +17,6 @@ export const DEFAULT_CLOUD = {
 // used so a new user starts with the current look, and so data synced
 // before these settings were included doesn't wipe a device's look.
 export const APPEARANCE_SETTINGS = [
-  "weightLook",
-  "tapeColor",
   "appIcon",
   "medalSort",
   "confetti",

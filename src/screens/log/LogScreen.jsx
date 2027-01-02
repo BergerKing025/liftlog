@@ -19,7 +19,7 @@ export function LogScreen({ S, update, dark, month }) {
   return (
     <div className="kj-gba me-gba log-gba">
       <GbaBar title="LOG" onBack={() => goBack(hrefFor.tab("me"))} />
-      <WorkoutCalendar S={S} update={update} month={month} />
+      <WorkoutCalendar S={S} update={update} month={month} noTitle />
     </div>
   );
 }

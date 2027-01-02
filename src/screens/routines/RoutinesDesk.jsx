@@ -30,6 +30,7 @@ import {
 import { ChevronDown, Grip, Lock, Pencil, Plus } from "../../ui/icons.jsx";
 import { DayPage } from "../day/DayPage.jsx";
 import { ProgramOverview, ProgramPicker } from "./Programs.jsx";
+import { RunsSwitch } from "./RoutinesList.jsx";
 import {
   AddSheet,
   ExerciseEditor,
@@ -464,12 +465,42 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
     (slug && Object.keys(t.plan).find((r) => slugify(r) === slug)) ||
     rot[0] ||
     Object.keys(t.plan)[0];
+  let tabs = (
+    <div className="gba-tabs rtd-tabs" role="group" aria-label="Show">
+      {[
+        ["ROUTINES", "#/routines", !overview],
+        ["PROGRAMS", "#/routines/overview", !!overview],
+      ].map(([label, href, on]) => (
+        <button
+          key={label}
+          className={"gba-tab" + (on ? " on" : "")}
+          aria-pressed={on}
+          onClick={() => navigate(href)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+  if (overview)
+    return (
+      <div className="kj-gba me-gba desk rtd-gba">
+        <GbaBar title="PROGRAMS" tab />
+        {tabs}
+        <div className="md-wrap rt-wrap">
+          <aside className="md-side rt-side">
+            <ProgramPicker S={t} update={update} notify={notify} noOverview />
+          </aside>
+          <ProgramOverview S={t} />
+        </div>
+      </div>
+    );
   return (
     <div className="kj-gba me-gba desk rtd-gba">
       <GbaBar title="ROUTINES" tab />
+      {tabs}
       <div className="md-wrap rt-wrap">
         <aside className="md-side rt-side">
-          <ProgramPicker S={t} update={update} notify={notify} />
           <div>
             <div className="rt-sh">
               <span>In Rotation</span>
@@ -481,7 +512,7 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
                   key={r}
                   r={r}
                   n={i + 1}
-                  sel={!overview && r === name}
+                  sel={r === name}
                   t={t}
                   drag={demoLocked() ? undefined : drag}
                 />
@@ -498,7 +529,7 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
               </div>
               <div className="rt-slist">
                 {others.map((r) => (
-                  <SideRow key={r} r={r} sel={!overview && r === name} t={t} />
+                  <SideRow key={r} r={r} sel={r === name} t={t} />
                 ))}
               </div>
             </div>
@@ -511,10 +542,9 @@ export function RoutinesDesk({ slug, overview, S: t, update, notify }) {
             <Plus size={16} aria-hidden="true" />
             New Routine
           </button>
+          <RunsSwitch S={t} update={update} />
         </aside>
-        {overview ? (
-          <ProgramOverview S={t} />
-        ) : name ? (
+        {name ? (
           <Detail
             key={name}
             name={name}

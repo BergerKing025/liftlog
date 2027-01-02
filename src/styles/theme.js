@@ -552,12 +552,7 @@ export function paletteVars(t, s) {
   return l;
 }
 
-export const paletteSwatches = (t) => [
-  t.L.paper,
-  t.L.solid,
-  t.D.paper,
-  t.D.solid,
-];
+export const paletteSwatches = (t) => [t.L.paper, t.L.solid];
 
 const CHART_DARK = {
   grid: "#2C3832",

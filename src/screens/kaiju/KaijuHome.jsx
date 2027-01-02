@@ -1,5 +1,6 @@
 import { DemoCtx } from "../../lib/demoCtx.js";
 import { PixelIcon } from "../../components/PixelIcon.jsx";
+import { FitText } from "../../components/FitText.jsx";
 import { StarIcon } from "../../components/StarIcon.jsx";
 import React, {
   useContext,
@@ -42,7 +43,8 @@ export const kaijuCollectionHref = "#/kaiju/collection";
 export const kaijuPickHref = "#/kaiju/pick";
 
 // The red title bar every kaiju screen opens with (GBA style): an optional
-// Back on the left, the title in the middle, a short note on the right.
+// Back on the left, the title in the middle, buttons (menu, arrows) on the
+// right. It is the same height on every page, whatever is in it.
 export function GbaBar({ title, onBack, right, tab, noDemo, menu }) {
   const demo = useContext(DemoCtx);
   // On desktop the red header already names the tab, so a tab's own bar hides.
@@ -58,12 +60,10 @@ export function GbaBar({ title, onBack, right, tab, noDemo, menu }) {
         ) : (
           <span />
         )}
-        <h1
-          className={
-            "gba-title" + (String(title || "").length > 14 ? " long" : "")
-          }
-        >
-          {title}
+        <h1 className="gba-title">
+          <FitText oneLine={14} twoLineMax={15}>
+            {title}
+          </FitText>
         </h1>
         <span className="gba-barnum">
           {right}
@@ -315,7 +315,7 @@ export function TeamScreen({ S, update, notify }) {
   useFitLock(ref, [team.length, S.settings.layout]);
   return (
     <div className={gbaClass(S)} ref={ref}>
-      <GbaBar title="TEAM" right={team.length + "/" + TEAM_SIZE} menu />
+      <GbaBar title="TEAM" menu />
       <KaijuSwitch on="team" />
       <div className="gba-win gba-text gba-lead">
         <p>
@@ -403,7 +403,6 @@ export function CollectionScreen({ S, update, notify, pick, only }) {
       <GbaBar
         title={pick ? "PICK A KAIJU" : "COLLECTION"}
         onBack={pick ? () => navigate(kaijuTeamHref, { replace: true }) : null}
-        right={"×" + ids.length}
         menu={!pick}
       />
       {!pick && <KaijuSwitch on="collection" />}
