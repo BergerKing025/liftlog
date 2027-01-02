@@ -2159,8 +2159,8 @@ html:has(.kj-gba)::-webkit-scrollbar,body:has(.kj-gba)::-webkit-scrollbar{displa
 .ll .today-gba .exw-other{display:flex;align-items:center;gap:6px}
 .ll .today-gba .wstat{border:0;background:none;padding:4px;margin:-4px;cursor:pointer;line-height:0}
 .ll .today-gba .ex-head h3{margin:0 0 6px}
-.ll .today-gba .ex-head .ex-types{display:block;margin:0;line-height:24px}
-.ll .today-gba .ex-head .ex-types>*{margin:0 8px 0 2px}
+.ll .today-gba .ex-head .ex-types{display:flex;flex-wrap:nowrap;gap:10px;width:max-content;max-width:100%;margin:0;padding:2px}
+.ll .today-gba .ex-head .ex-types>*{flex:none;white-space:nowrap}
 .ll .today-gba .lastline{margin:8px 0;color:#5E6880}
 .ll .today-gba .sets{gap:0;margin-top:0}
 .ll .today-gba .setrow{gap:8px;padding:6px 0}
