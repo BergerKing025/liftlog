@@ -6,13 +6,14 @@ import { fmtTimedSets } from "../../logic/exercises.js";
 import { timedWeightJump } from "../../logic/progression.js";
 import { hrefFor } from "../../lib/router.js";
 import { useEffect, useRef, useState } from "react";
-import { KindChip } from "../../components/KindChip.jsx";
+import { kindLabel } from "../../components/KindChip.jsx";
+import { WeightStatus } from "../../components/WeightStatus.jsx";
 import { WeightBadge } from "../../components/WeightBadge.jsx";
 import {
   fmtDuration,
   fmtHoldTimes,
   fmtNum,
-  formatShortDate,
+  fmtSeconds,
 } from "../../lib/format.js";
 import { fmtSets } from "../../logic/exercises.js";
 import {
@@ -164,38 +165,60 @@ export function ExerciseCard({
       aria-label={item.name}
     >
       <div className="ex-head">
-        <div className="ex-title">
-          <h3 className="disp">
-            <a className="exlink" href={hrefFor.exercise(item.name)}>
-              {item.name}
-            </a>
-          </h3>
-          <div className="exp-types ex-types">
-            {(cfg.muscles.length ? cfg.muscles : ["Custom"]).map((m) => (
-              <TypeChip key={m} type={m} small />
-            ))}
-            <span className="kj-type sm exp-equip">{cfg.type}</span>
-          </div>
+        <div className="ex-weight">
+          {(() => {
+            let n = (p && !tw) || ro ? sug.target : sug.weight;
+            let timed = p && !tw;
+            let label = kindLabel(sug.kind, p, ro);
+            let status = (
+              <WeightStatus
+                kind={sug.kind}
+                label={label}
+                onClick={() =>
+                  notify(sug.why ? `${label}. ${sug.why}` : `${label}.`)
+                }
+              />
+            );
+            return (look || "plain") === "plain" ? (
+              <div className="exw">
+                <b className="exw-n">
+                  {n == null ? "?" : timed ? fmtSeconds(n) : fmtNum(n)}
+                </b>
+                <span className="exw-side">
+                  {status}
+                  <span className="exw-u">
+                    {timed ? (n >= 60 ? "min" : "sec") : ro ? "reps" : "lb"}
+                  </span>
+                </span>
+              </div>
+            ) : (
+              <div className="exw-other">
+                <WeightBadge
+                  weight={n}
+                  look={look}
+                  color={tapeColor}
+                  timed={timed}
+                  reps={ro}
+                />
+                {status}
+              </div>
+            );
+          })()}
         </div>
-        <WeightBadge
-          weight={(p && !tw) || ro ? sug.target : sug.weight}
-          look={look}
-          color={tapeColor}
-          timed={p && !tw}
-          reps={ro}
-        />
-      </div>
-      <div className="why">
-        <KindChip kind={sug.kind} timed={p} repsOnly={ro} />
-        {sug.why && <p className="small">{sug.why}</p>}
+        <h3 className="disp">
+          <a className="exlink" href={hrefFor.exercise(item.name)}>
+            {item.name}
+          </a>
+        </h3>
+        <div className="ex-types">
+          {(cfg.muscles.length ? cfg.muscles : ["Custom"]).map((m) => (
+            <TypeChip key={m} type={m} small />
+          ))}
+        </div>
       </div>
       {sug.last ? (
         <p className="lastline small">
-          <span className="strong">
-            {"Last time, "}
-            {formatShortDate(sug.last.date)}
-            {":"}
-          </span>{" "}
+          <span className="strong">{"Last Time:"}</span>{" "}
           {p
             ? fmtTimedSets(sug.last.sets)
             : ro
@@ -336,14 +359,14 @@ export function ExerciseCard({
                     className="inp"
                     inputMode="numeric"
                     aria-label={`Set ${d + 1} ${tw ? "seconds" : "reps"}`}
-                    placeholder={
-                      tw && sug.target ? String(sug.target) : undefined
-                    }
+                    placeholder={String(
+                      (tw ? sug.target : sug.reps && sug.reps[d]) || "",
+                    )}
                     value={$.r}
                     onChange={(E) => C(d, "r", E.target.value)}
                     disabled={$.done}
                   />
-                  <span className="muted">{tw ? "sec at" : "reps at"}</span>
+                  <span className="muted">{tw ? "s ×" : "×"}</span>
                   <button
                     className="step"
                     aria-label="Lighter"
@@ -368,6 +391,7 @@ export function ExerciseCard({
                   >
                     <Plus size={14} />
                   </button>
+                  <span className="muted unit">lb</span>
                   <button
                     className={"check" + ($.done ? " on" : "")}
                     aria-label={

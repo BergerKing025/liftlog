@@ -62,6 +62,11 @@ const REPS_KIND_LABELS = {
   up: "Add Reps",
 };
 
+export const kindLabel = (kind, timed, repsOnly) =>
+  (timed && TIMED_KIND_LABELS[kind]) ||
+  (repsOnly && REPS_KIND_LABELS[kind]) ||
+  KIND_META[kind].label;
+
 export const KindChip = ({ kind, timed, repsOnly }) => {
   let n = KIND_META[kind];
   let Icon = n.Icon;
